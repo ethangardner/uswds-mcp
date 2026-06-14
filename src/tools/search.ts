@@ -1,0 +1,44 @@
+import { z } from "zod";
+import { search } from "../lib/search-index.js";
+import type { ContentStore, ContentType } from "../types.js";
+
+const schema = z.object({
+  query: z.string().describe(
+    "Search keywords, e.g. 'navigation menu', 'form validation', 'file upload'."
+  ),
+  type: z.enum(["component", "pattern", "utility", "all"]).optional().default("all"),
+  limit: z.number().int().min(1).max(20).optional().default(10),
+});
+
+export const searchTool = {
+  name: "search",
+  description:
+    "Search across all USWDS documentation — components, patterns, and utilities — by keyword. " +
+    "Returns ranked results with excerpts. Useful for discovering what USWDS offers for a given use case.",
+  inputSchema: {
+    type: "object" as const,
+    properties: {
+      query: {
+        type: "string",
+        description: "Search keywords.",
+      },
+      type: {
+        type: "string",
+        enum: ["component", "pattern", "utility", "all"],
+        description: "Filter by content type. Defaults to 'all'.",
+      },
+      limit: {
+        type: "number",
+        description: "Max results to return (1-20). Defaults to 10.",
+      },
+    },
+    required: ["query"],
+  },
+  handler(args: unknown, _store: ContentStore) {
+    const { query, type, limit } = schema.parse(args);
+    const results = search(query, type as ContentType | "all", limit);
+    return {
+      content: [{ type: "text" as const, text: JSON.stringify(results, null, 2) }],
+    };
+  },
+};

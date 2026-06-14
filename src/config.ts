@@ -1,0 +1,20 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// This project is a standalone sibling of uswds-site (both under ~/devspace/).
+// dist/server.js is at uswds-mcp/dist/server.js
+// src/config.ts is at uswds-mcp/src/config.ts
+// Either way, ../../uswds-site reaches the sibling repo from uswds-mcp/
+export const SITE_ROOT = process.env.USWDS_SITE_ROOT
+  ?? path.resolve(__dirname, "../../uswds-site");
+
+export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
+export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");
+export const UTILITIES_DIR = path.join(SITE_ROOT, "_utilities");
+export const TOKENS_DIR = path.join(SITE_ROOT, "_data/tokens");
+export const SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings/components");
+export const PACKAGES_FILE = path.join(SITE_ROOT, "_data/packages.yml");
+export const LIFECYCLE_FILE = path.join(SITE_ROOT, "_data/lifecycle-status.yml");
