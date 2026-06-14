@@ -55,7 +55,6 @@ export function buildSearchIndex(store: ContentStore): void {
 
   for (const utility of store.utilities.values()) {
     const varText = utility.utilities.map(u => u.var).join(" ");
-    const rawBody = varText;
     index.push({
       type: "utility",
       slug: utility.slug,
@@ -64,7 +63,7 @@ export function buildSearchIndex(store: ContentStore): void {
       titleText: utility.title.toLowerCase(),
       leadText: utility.lead.toLowerCase(),
       bodyText: varText.toLowerCase(),
-      rawBody,
+      rawBody: varText,
     });
   }
 }

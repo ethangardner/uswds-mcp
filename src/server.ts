@@ -6,6 +6,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { loadAllContent } from "./loaders/index.js";
 import { TOOLS } from "./tools/index.js";
+import { errorResult } from "./lib/tool-result.js";
 
 async function main() {
   process.stderr.write("Loading USWDS documentation...\n");
@@ -30,18 +31,12 @@ async function main() {
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const tool = TOOLS.find((t) => t.name === request.params.name);
     if (!tool) {
-      return {
-        content: [{ type: "text" as const, text: `Unknown tool: ${request.params.name}` }],
-        isError: true,
-      };
+      return errorResult(`Unknown tool: ${request.params.name}`);
     }
     try {
       return tool.handler(request.params.arguments, store);
     } catch (err) {
-      return {
-        content: [{ type: "text" as const, text: String(err) }],
-        isError: true,
-      };
+      return errorResult(String(err));
     }
   });
 

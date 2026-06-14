@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
+import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 
 const schema = z.object({
   slug: z.string().describe(
@@ -27,20 +28,9 @@ export const getUtilityTool = {
     const utility = store.utilities.get(slug);
 
     if (!utility) {
-      const available = [...store.utilities.keys()].sort().join(", ");
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: `Utility "${slug}" not found. Available slugs: ${available}`,
-          },
-        ],
-        isError: true,
-      };
+      return notFoundResult("Utility", slug, store.utilities.keys());
     }
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(utility, null, 2) }],
-    };
+    return jsonResult(utility);
   },
 };

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
+import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 
 const schema = z.object({
   slug: z.string().describe(
@@ -27,20 +28,9 @@ export const getPatternTool = {
     const pattern = store.patterns.get(slug);
 
     if (!pattern) {
-      const available = [...store.patterns.keys()].sort().join(", ");
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: `Pattern "${slug}" not found. Available slugs: ${available}`,
-          },
-        ],
-        isError: true,
-      };
+      return notFoundResult("Pattern", slug, store.patterns.keys());
     }
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(pattern, null, 2) }],
-    };
+    return jsonResult(pattern);
   },
 };

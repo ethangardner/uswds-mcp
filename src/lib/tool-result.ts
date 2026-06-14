@@ -1,0 +1,19 @@
+// Must stay a `type` (object literal), not an `interface` — the MCP SDK's
+// ServerResult union relies on the implicit index signature TS gives to
+// object literal types, which named interfaces don't get.
+export type ToolResult = {
+  content: Array<{ type: "text"; text: string }>;
+  isError?: boolean;
+};
+
+export function jsonResult(data: unknown): ToolResult {
+  return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+}
+
+export function errorResult(text: string): ToolResult {
+  return { content: [{ type: "text", text }], isError: true };
+}
+
+export function notFoundResult(typeName: string, slug: string, available: Iterable<string>): ToolResult {
+  return errorResult(`${typeName} "${slug}" not found. Available slugs: ${[...available].sort().join(", ")}`);
+}

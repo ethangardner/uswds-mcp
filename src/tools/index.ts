@@ -7,6 +7,7 @@ import { getUtilityTool } from "./get-utility.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
 import type { ContentStore } from "../types.js";
+import type { ToolResult } from "../lib/tool-result.js";
 
 export interface Tool {
   name: string;
@@ -16,7 +17,7 @@ export interface Tool {
     properties: Record<string, unknown>;
     required?: string[];
   };
-  handler(args: unknown, store: ContentStore): { content: Array<{ type: "text"; text: string }>; isError?: boolean };
+  handler(args: unknown, store: ContentStore): ToolResult;
 }
 
 export const TOOLS: Tool[] = [
