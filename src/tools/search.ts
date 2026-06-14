@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { search } from "../lib/search-index.js";
+import { jsonResult } from "../lib/tool-result.js";
 import type { ContentStore, ContentType } from "../types.js";
 
 const schema = z.object({
@@ -37,8 +38,6 @@ export const searchTool = {
   handler(args: unknown, _store: ContentStore) {
     const { query, type, limit } = schema.parse(args);
     const results = search(query, type as ContentType | "all", limit);
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(results, null, 2) }],
-    };
+    return jsonResult(results);
   },
 };

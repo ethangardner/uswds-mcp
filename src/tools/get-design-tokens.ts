@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
+import { jsonResult } from "../lib/tool-result.js";
 
 const CATEGORIES = ["color", "spacing", "typography", "shadow", "opacity", "z-index", "flex"] as const;
 
@@ -102,8 +103,6 @@ export const getDesignTokensTool = {
         break;
     }
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }],
-    };
+    return jsonResult(result);
   },
 };

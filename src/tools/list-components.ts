@@ -1,4 +1,5 @@
 import type { ContentStore } from "../types.js";
+import { jsonResult } from "../lib/tool-result.js";
 
 export const listComponentsTool = {
   name: "list_components",
@@ -22,8 +23,6 @@ export const listComponentsTool = {
         permalink,
       }));
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(summaries, null, 2) }],
-    };
+    return jsonResult(summaries);
   },
 };

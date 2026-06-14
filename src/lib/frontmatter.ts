@@ -13,14 +13,9 @@ function deduplicateYamlKeys(raw: string): string {
     const keyMatch = lines[i].match(/^([a-zA-Z_][a-zA-Z0-9_-]*):/);
     if (keyMatch) lastIdx.set(keyMatch[1], i);
   }
-  const seen = new Set<string>();
   const cleaned = lines.filter((line, i) => {
     const keyMatch = line.match(/^([a-zA-Z_][a-zA-Z0-9_-]*):/);
-    if (keyMatch) {
-      const key = keyMatch[1];
-      if (i < (lastIdx.get(key) ?? i)) return false; // earlier duplicate — drop it
-      seen.add(key);
-    }
+    if (keyMatch && i < (lastIdx.get(keyMatch[1]) ?? i)) return false; // earlier duplicate — drop it
     return true;
   });
 

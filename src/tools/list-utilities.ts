@@ -1,4 +1,5 @@
 import type { ContentStore } from "../types.js";
+import { jsonResult } from "../lib/tool-result.js";
 
 export const listUtilitiesTool = {
   name: "list_utilities",
@@ -14,8 +15,6 @@ export const listUtilitiesTool = {
     const utilities = [...store.utilities.values()]
       .sort((a, b) => a.title.localeCompare(b.title));
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(utilities, null, 2) }],
-    };
+    return jsonResult(utilities);
   },
 };

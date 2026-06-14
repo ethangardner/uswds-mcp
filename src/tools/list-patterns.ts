@@ -1,4 +1,5 @@
 import type { ContentStore } from "../types.js";
+import { jsonResult } from "../lib/tool-result.js";
 
 export const listPatternsTool = {
   name: "list_patterns",
@@ -26,8 +27,6 @@ export const listPatternsTool = {
         subCategory,
       }));
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(summaries, null, 2) }],
-    };
+    return jsonResult(summaries);
   },
 };

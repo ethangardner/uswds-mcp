@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
+import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 
 const schema = z.object({
   slug: z.string().describe(
@@ -27,16 +28,7 @@ export const getComponentTool = {
     const component = store.components.get(slug);
 
     if (!component) {
-      const available = [...store.components.keys()].sort().join(", ");
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: `Component "${slug}" not found. Available slugs: ${available}`,
-          },
-        ],
-        isError: true,
-      };
+      return notFoundResult("Component", slug, store.components.keys());
     }
 
     const payload = {
@@ -47,8 +39,6 @@ export const getComponentTool = {
       },
     };
 
-    return {
-      content: [{ type: "text" as const, text: JSON.stringify(payload, null, 2) }],
-    };
+    return jsonResult(payload);
   },
 };
