@@ -6,6 +6,10 @@ import { listUtilitiesTool } from "./list-utilities.js";
 import { getUtilityTool } from "./get-utility.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
+import { listUswdsSourceTool } from "./list-uswds-source.js";
+import { getUswdsSourceFileTool } from "./get-uswds-source-file.js";
+import { searchUswdsSourceTool } from "./search-uswds-source.js";
+import { getComponentSourceTool } from "./get-component-source.js";
 import type { ContentStore } from "../types.js";
 import type { ToolResult } from "../lib/tool-result.js";
 
@@ -17,7 +21,7 @@ export interface Tool {
     properties: Record<string, unknown>;
     required?: string[];
   };
-  handler(args: unknown, store: ContentStore): ToolResult;
+  handler(args: unknown, store: ContentStore): ToolResult | Promise<ToolResult>;
 }
 
 export const TOOLS: Tool[] = [
@@ -29,4 +33,8 @@ export const TOOLS: Tool[] = [
   getUtilityTool,
   getDesignTokensTool,
   searchTool,
+  listUswdsSourceTool,
+  getUswdsSourceFileTool,
+  searchUswdsSourceTool,
+  getComponentSourceTool,
 ];

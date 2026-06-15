@@ -18,3 +18,14 @@ export const TOKENS_DIR = path.join(SITE_ROOT, "_data/tokens");
 export const SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings/components");
 export const PACKAGES_FILE = path.join(SITE_ROOT, "_data/packages.yml");
 export const LIFECYCLE_FILE = path.join(SITE_ROOT, "_data/lifecycle-status.yml");
+
+// uswds-mcp is also a sibling of the uswds (source) repo under ~/devspace/.
+// Source is read via `git show`/`git ls-tree`/`git grep` against a git ref,
+// so the checkout's currently-checked-out branch doesn't matter.
+export const USWDS_SOURCE_ROOT = process.env.USWDS_SOURCE_ROOT
+  ?? path.resolve(__dirname, "../../uswds");
+
+// Optional pin/override (tag, branch, or commit). If unset, git-source.ts
+// resolves the most recent stable vX.Y.Z release tag at startup, so the
+// server always tracks the latest USWDS release without code changes.
+export const USWDS_SOURCE_REF_OVERRIDE = process.env.USWDS_SOURCE_REF;
