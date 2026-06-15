@@ -1,22 +1,11 @@
-import type { ContentStore, ContentType, SearchResult } from "../types.js";
+import type { ContentStore, ContentType, SearchDocument, SearchResult } from "../types.js";
 
-interface SearchDocument {
-  type: ContentType;
-  slug: string;
-  title: string;
-  permalink: string;
-  titleText: string;
-  leadText: string;
-  bodyText: string;
-  rawBody: string;
-}
+export function buildSearchIndex(
+  content: Pick<ContentStore, "components" | "patterns" | "utilities">
+): SearchDocument[] {
+  const index: SearchDocument[] = [];
 
-let index: SearchDocument[] = [];
-
-export function buildSearchIndex(store: ContentStore): void {
-  index = [];
-
-  for (const component of store.components.values()) {
+  for (const component of content.components.values()) {
     const guidanceParts = [
       component.guidance.whenToUse,
       component.guidance.whenToConsiderSomethingElse,
@@ -39,7 +28,7 @@ export function buildSearchIndex(store: ContentStore): void {
     });
   }
 
-  for (const pattern of store.patterns.values()) {
+  for (const pattern of content.patterns.values()) {
     const rawBody = [pattern.story, pattern.body].filter(Boolean).join("\n\n");
     index.push({
       type: "pattern",
@@ -53,7 +42,7 @@ export function buildSearchIndex(store: ContentStore): void {
     });
   }
 
-  for (const utility of store.utilities.values()) {
+  for (const utility of content.utilities.values()) {
     const varText = utility.utilities.map(u => u.var).join(" ");
     index.push({
       type: "utility",
@@ -66,9 +55,12 @@ export function buildSearchIndex(store: ContentStore): void {
       rawBody: varText,
     });
   }
+
+  return index;
 }
 
 export function search(
+  index: SearchDocument[],
   query: string,
   typeFilter: ContentType | "all" = "all",
   limit = 10
@@ -109,7 +101,7 @@ export function search(
   return results.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
-function makeExcerpt(text: string, terms: string[]): string {
+export function makeExcerpt(text: string, terms: string[]): string {
   if (!text) return "";
   const lower = text.toLowerCase();
   let pos = -1;

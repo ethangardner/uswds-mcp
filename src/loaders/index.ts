@@ -27,7 +27,6 @@ export async function loadAllContent(): Promise<ContentStore> {
     readUswdsVersion(),
   ]);
 
-  const store: ContentStore = { components, patterns, utilities, tokens, uswdsVersion };
-  buildSearchIndex(store);
-  return store;
+  const searchIndex = buildSearchIndex({ components, patterns, utilities });
+  return { components, patterns, utilities, tokens, uswdsVersion, searchIndex };
 }
