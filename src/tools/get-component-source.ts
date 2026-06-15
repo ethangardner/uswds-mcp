@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
-import { jsonResult, textResult, errorResult } from "../lib/tool-result.js";
-import { listSourceFiles, readSourceFile, getSourceRef, SourceFileNotFoundError } from "../lib/git-source.js";
+import { jsonResult, errorResult } from "../lib/tool-result.js";
+import { listSourceFiles, getSourceRef } from "../lib/git-source.js";
+import { readSourceFileResult } from "../lib/source-file-result.js";
 
 const schema = z.object({
   slug: z.string().describe(
@@ -59,15 +60,7 @@ export const getComponentSourceTool = {
     const pkgPath = `packages/${pkg}`;
 
     if (file) {
-      const filePath = `${pkgPath}/${file}`;
-      try {
-        const content = await readSourceFile(filePath);
-        const ref = await getSourceRef();
-        return textResult(`# ${filePath}  (USWDS source @ ${ref})\n\n${content}`);
-      } catch (err) {
-        if (err instanceof SourceFileNotFoundError) return errorResult(err.message);
-        throw err;
-      }
+      return readSourceFileResult(`${pkgPath}/${file}`);
     }
 
     const files = await listSourceFiles(pkgPath);

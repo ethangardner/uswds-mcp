@@ -1,7 +1,6 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
-import { textResult, errorResult } from "../lib/tool-result.js";
-import { readSourceFile, getSourceRef, SourceFileNotFoundError } from "../lib/git-source.js";
+import { readSourceFileResult } from "../lib/source-file-result.js";
 
 const schema = z.object({
   path: z.string().describe(
@@ -27,14 +26,6 @@ export const getUswdsSourceFileTool = {
   },
   async handler(args: unknown, _store: ContentStore) {
     const { path: relPath } = schema.parse(args);
-
-    try {
-      const content = await readSourceFile(relPath);
-      const ref = await getSourceRef();
-      return textResult(`# ${relPath}  (USWDS source @ ${ref})\n\n${content}`);
-    } catch (err) {
-      if (err instanceof SourceFileNotFoundError) return errorResult(err.message);
-      throw err;
-    }
+    return readSourceFileResult(relPath);
   },
 };

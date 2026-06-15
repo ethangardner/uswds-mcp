@@ -35,9 +35,9 @@ export const searchTool = {
     },
     required: ["query"],
   },
-  handler(args: unknown, _store: ContentStore) {
+  handler(args: unknown, store: ContentStore) {
     const { query, type, limit } = schema.parse(args);
-    const results = search(query, type as ContentType | "all", limit);
+    const results = search(store.searchIndex, query, type as ContentType | "all", limit);
     return jsonResult(results);
   },
 };

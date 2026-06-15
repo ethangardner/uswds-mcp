@@ -132,10 +132,22 @@ export interface SearchResult {
   permalink: string;
 }
 
+export interface SearchDocument {
+  type: ContentType;
+  slug: string;
+  title: string;
+  permalink: string;
+  titleText: string;
+  leadText: string;
+  bodyText: string;
+  rawBody: string;
+}
+
 export interface ContentStore {
   components: Map<string, Component>;
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
   tokens: TokenStore;
   uswdsVersion: string;
+  searchIndex: SearchDocument[];
 }
