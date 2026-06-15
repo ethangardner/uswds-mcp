@@ -14,6 +14,10 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `get_utility` | Full utility documentation with all CSS variables |
 | `get_design_tokens` | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex) |
 | `search` | Full-text search across all components, patterns, and utilities |
+| `list_uswds_source` | Browse the USWDS source code tree (packages, stylesheets, etc.) |
+| `get_uswds_source_file` | Get the raw content of any file from the USWDS source |
+| `search_uswds_source` | Grep the USWDS source code for a string or pattern |
+| `get_component_source` | Get a component's SCSS/JS/Twig source, grouped by category |
 
 ## Setup
 
@@ -70,3 +74,21 @@ Requires `tsx` (included in devDependencies).
 ## Configuration
 
 `USWDS_SITE_ROOT` — path to the uswds-site repo root. Defaults to the `uswds-site` sibling directory (`../uswds-site` relative to this project's parent, i.e. `~/devspace/uswds-site`).
+
+`USWDS_SOURCE_ROOT` — path to a local clone of the [uswds](https://github.com/uswds/uswds) repo. Defaults to the `uswds` sibling directory (`~/devspace/uswds`).
+
+`USWDS_SOURCE_REF` — optional. Pins source reads to a specific git ref (tag, branch, or commit). If unset
+(the default), the server resolves the most recent stable `vX.Y.Z` release tag in `USWDS_SOURCE_ROOT` at
+startup and uses that for the life of the process.
+
+### USWDS source tools
+
+The `list_uswds_source`, `get_uswds_source_file`, `search_uswds_source`, and `get_component_source` tools read
+file content directly from git history via `git show`/`git ls-tree`/`git grep` against the resolved ref. This
+means they return the code at the latest released USWDS version **regardless of which branch is currently
+checked out** in `USWDS_SOURCE_ROOT` — no `git checkout` of your working copy is needed or performed, and tags
+are repo-wide so they aren't affected by the checked-out branch either.
+
+The resolved ref and commit are logged to stderr on startup, and included as a `ref` field in every source
+tool's response. If a newer USWDS version has been released upstream but isn't showing up, run
+`git fetch --tags` in `USWDS_SOURCE_ROOT` — the server picks up new tags the next time it starts.

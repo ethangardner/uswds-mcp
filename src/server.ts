@@ -7,6 +7,7 @@ import {
 import { loadAllContent } from "./loaders/index.js";
 import { TOOLS } from "./tools/index.js";
 import { errorResult } from "./lib/tool-result.js";
+import { getSourceRef, resolveSourceCommit } from "./lib/git-source.js";
 
 async function main() {
   process.stderr.write("Loading USWDS documentation...\n");
@@ -14,6 +15,14 @@ async function main() {
   process.stderr.write(
     `Loaded ${store.components.size} components, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`
   );
+
+  try {
+    const ref = await getSourceRef();
+    const commit = await resolveSourceCommit();
+    process.stderr.write(`USWDS source pinned to ${ref} (${commit.slice(0, 7)})\n`);
+  } catch (err) {
+    process.stderr.write(`Warning: could not resolve USWDS source ref — source tools will fail. ${String(err)}\n`);
+  }
 
   const server = new Server(
     { name: "uswds-docs", version: "0.1.0" },
@@ -34,7 +43,7 @@ async function main() {
       return errorResult(`Unknown tool: ${request.params.name}`);
     }
     try {
-      return tool.handler(request.params.arguments, store);
+      return await tool.handler(request.params.arguments, store);
     } catch (err) {
       return errorResult(String(err));
     }
