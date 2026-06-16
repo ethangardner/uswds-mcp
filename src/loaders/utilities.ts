@@ -33,7 +33,7 @@ export async function loadUtilities(): Promise<Map<string, Utility>> {
       };
 
       utilities.set(slug, utility);
-    })
+    }),
   );
 
   return utilities;

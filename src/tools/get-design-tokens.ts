@@ -2,20 +2,34 @@ import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult } from "../lib/tool-result.js";
 
-const CATEGORIES = ["color", "spacing", "typography", "shadow", "opacity", "z-index", "flex"] as const;
+const CATEGORIES = [
+  "color",
+  "spacing",
+  "typography",
+  "shadow",
+  "opacity",
+  "z-index",
+  "flex",
+] as const;
 
 const schema = z.object({
-  category: z.enum(CATEGORIES).describe(
-    "Token category: color, spacing, typography, shadow, opacity, z-index, or flex."
-  ),
-  subCategory: z.string().optional().describe(
-    "For color: 'basic' | 'grayscale' | 'state' | 'theme' | 'system'. " +
-    "For typography: 'size' | 'family' | 'weight' | 'lineHeight' | 'letterSpacing' | 'measure'. " +
-    "For spacing: 'positive' | 'negative'."
-  ),
-  family: z.string().optional().describe(
-    "For color system sub-category only: color family name e.g. 'red-cool', 'blue', 'green-cool'."
-  ),
+  category: z
+    .enum(CATEGORIES)
+    .describe("Token category: color, spacing, typography, shadow, opacity, z-index, or flex."),
+  subCategory: z
+    .string()
+    .optional()
+    .describe(
+      "For color: 'basic' | 'grayscale' | 'state' | 'theme' | 'system'. " +
+        "For typography: 'size' | 'family' | 'weight' | 'lineHeight' | 'letterSpacing' | 'measure'. " +
+        "For spacing: 'positive' | 'negative'.",
+    ),
+  family: z
+    .string()
+    .optional()
+    .describe(
+      "For color system sub-category only: color family name e.g. 'red-cool', 'blue', 'green-cool'.",
+    ),
 });
 
 export const getDesignTokensTool = {
@@ -40,8 +54,7 @@ export const getDesignTokensTool = {
       },
       family: {
         type: "string",
-        description:
-          "For color system sub-category only: color family name e.g. 'red-cool'.",
+        description: "For color system sub-category only: color family name e.g. 'red-cool'.",
       },
     },
     required: ["category"],
@@ -56,19 +69,29 @@ export const getDesignTokensTool = {
         const colorTokens = store.tokens.color;
         if (!subCategory) {
           // Return semantic categories only (omit system palette to keep response size manageable)
-          const { basic, grayscale, state, theme, required } = colorTokens as Record<string, unknown>;
+          const { basic, grayscale, state, theme, required } = colorTokens as Record<
+            string,
+            unknown
+          >;
           result = { basic, grayscale, state, theme, required };
         } else if (subCategory === "system") {
           const system = colorTokens["system"] as Record<string, unknown> | undefined;
           if (!system) {
             result = { message: "No system colors found", available: Object.keys(colorTokens) };
           } else if (family) {
-            result = { family, tokens: system[family] ?? `Family "${family}" not found. Available: ${Object.keys(system).join(", ")}` };
+            result = {
+              family,
+              tokens:
+                system[family] ??
+                `Family "${family}" not found. Available: ${Object.keys(system).join(", ")}`,
+            };
           } else {
             result = { availableFamilies: Object.keys(system) };
           }
         } else {
-          result = colorTokens[subCategory] ?? `Sub-category "${subCategory}" not found. Available: ${Object.keys(colorTokens).join(", ")}`;
+          result =
+            colorTokens[subCategory] ??
+            `Sub-category "${subCategory}" not found. Available: ${Object.keys(colorTokens).join(", ")}`;
         }
         break;
       }
@@ -76,7 +99,8 @@ export const getDesignTokensTool = {
       case "spacing": {
         const spacingTokens = store.tokens.spacing;
         result = subCategory
-          ? (spacingTokens[subCategory] ?? `Sub-category "${subCategory}" not found. Available: ${Object.keys(spacingTokens).join(", ")}`)
+          ? (spacingTokens[subCategory] ??
+            `Sub-category "${subCategory}" not found. Available: ${Object.keys(spacingTokens).join(", ")}`)
           : spacingTokens;
         break;
       }
@@ -84,7 +108,10 @@ export const getDesignTokensTool = {
       case "typography": {
         const typo = store.tokens.typography;
         result = subCategory
-          ? (typo[subCategory] ?? `Sub-category "${subCategory}" not found. Available: ${Object.keys(typo).filter(k => typo[k] !== null).join(", ")}`)
+          ? (typo[subCategory] ??
+            `Sub-category "${subCategory}" not found. Available: ${Object.keys(typo)
+              .filter((k) => typo[k] !== null)
+              .join(", ")}`)
           : typo;
         break;
       }

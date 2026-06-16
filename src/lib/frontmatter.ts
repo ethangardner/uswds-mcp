@@ -23,7 +23,7 @@ function deduplicateYamlKeys(raw: string): string {
 }
 
 export async function parseFrontMatter<T = Record<string, unknown>>(
-  filePath: string
+  filePath: string,
 ): Promise<{ data: T; content: string }> {
   const raw = await readFile(filePath, "utf8");
   try {
@@ -50,10 +50,10 @@ export async function readGuidanceFile(filePath: string): Promise<string | undef
 
 export function stripLiquid(markdown: string): string {
   return markdown
-    .replace(/\{%-?\s[\s\S]*?-?%\}/g, "")    // {% ... %} including multiline
-    .replace(/\{\{[^}]*\}\}/g, "")             // {{ ... }}
-    .replace(/\{:[^}]*\}\s*/g, "")             // {:.attr} kramdown attributes
-    .replace(/<[^>]+>/g, "")                   // HTML tags
+    .replace(/\{%-?\s[\s\S]*?-?%\}/g, "") // {% ... %} including multiline
+    .replace(/\{\{[^}]*\}\}/g, "") // {{ ... }}
+    .replace(/\{:[^}]*\}\s*/g, "") // {:.attr} kramdown attributes
+    .replace(/<[^>]+>/g, "") // HTML tags
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }

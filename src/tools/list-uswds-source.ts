@@ -1,15 +1,27 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult, errorResult } from "../lib/tool-result.js";
-import { listSourceEntries, listSourceFiles, getSourceRef, SourceFileNotFoundError } from "../lib/git-source.js";
+import {
+  listSourceEntries,
+  listSourceFiles,
+  getSourceRef,
+  SourceFileNotFoundError,
+} from "../lib/git-source.js";
 
 const schema = z.object({
-  path: z.string().optional().describe(
-    "Directory path within the USWDS repo, e.g. 'packages', 'packages/usa-accordion', 'src/stylesheets'. Omit to list the repo root."
-  ),
-  recursive: z.boolean().optional().default(false).describe(
-    "If true, recursively list every file under path (path is required). If false, list only the immediate entries of path."
-  ),
+  path: z
+    .string()
+    .optional()
+    .describe(
+      "Directory path within the USWDS repo, e.g. 'packages', 'packages/usa-accordion', 'src/stylesheets'. Omit to list the repo root.",
+    ),
+  recursive: z
+    .boolean()
+    .optional()
+    .default(false)
+    .describe(
+      "If true, recursively list every file under path (path is required). If false, list only the immediate entries of path.",
+    ),
 });
 
 export const listUswdsSourceTool = {
@@ -24,7 +36,8 @@ export const listUswdsSourceTool = {
     properties: {
       path: {
         type: "string",
-        description: "Directory path within the USWDS repo, e.g. 'packages' or 'packages/usa-accordion'. Omit for the repo root.",
+        description:
+          "Directory path within the USWDS repo, e.g. 'packages' or 'packages/usa-accordion'. Omit for the repo root.",
       },
       recursive: {
         type: "boolean",
@@ -41,7 +54,9 @@ export const listUswdsSourceTool = {
     }
 
     try {
-      const entries = recursive ? await listSourceFiles(relPath!) : await listSourceEntries(relPath);
+      const entries = recursive
+        ? await listSourceFiles(relPath!)
+        : await listSourceEntries(relPath);
       return jsonResult({
         ref: await getSourceRef(),
         path: relPath ?? "",

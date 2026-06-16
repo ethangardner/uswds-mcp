@@ -3,7 +3,13 @@ import { glob } from "glob";
 import { parseFrontMatter, readGuidanceFile } from "../lib/frontmatter.js";
 import { loadYaml, tryLoadYaml } from "../lib/yaml-loader.js";
 import { COMPONENTS_DIR, SETTINGS_DIR, PACKAGES_FILE, LIFECYCLE_FILE } from "../config.js";
-import type { Component, ComponentSetting, ComponentVariant, PackageInfo, LifecycleStatus } from "../types.js";
+import type {
+  Component,
+  ComponentSetting,
+  ComponentVariant,
+  PackageInfo,
+  LifecycleStatus,
+} from "../types.js";
 
 interface ComponentFrontMatter {
   type?: string;
@@ -94,9 +100,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
           readGuidanceFile(path.join(guidanceDir, "related.md")),
         ]);
 
-      const settingsData = await tryLoadYaml<SettingsData>(
-        path.join(SETTINGS_DIR, `${slug}.yml`)
-      );
+      const settingsData = await tryLoadYaml<SettingsData>(path.join(SETTINGS_DIR, `${slug}.yml`));
 
       const pkg = data.component?.package ?? "";
 
@@ -122,7 +126,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
       };
 
       components.set(slug, component);
-    })
+    }),
   );
 
   return components;

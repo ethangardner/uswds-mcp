@@ -3,10 +3,12 @@ import type { ContentStore } from "../types.js";
 import { readSourceFileResult } from "../lib/source-file-result.js";
 
 const schema = z.object({
-  path: z.string().describe(
-    "File path within the USWDS repo, e.g. 'packages/usa-accordion/src/styles/_usa-accordion.scss' or " +
-    "'packages/usa-accordion/src/index.js'. Use list_uswds_source or get_component_source to find paths."
-  ),
+  path: z
+    .string()
+    .describe(
+      "File path within the USWDS repo, e.g. 'packages/usa-accordion/src/styles/_usa-accordion.scss' or " +
+        "'packages/usa-accordion/src/index.js'. Use list_uswds_source or get_component_source to find paths.",
+    ),
 });
 
 export const getUswdsSourceFileTool = {
@@ -19,7 +21,8 @@ export const getUswdsSourceFileTool = {
     properties: {
       path: {
         type: "string",
-        description: "File path within the USWDS repo, e.g. 'packages/usa-accordion/src/styles/_usa-accordion.scss'.",
+        description:
+          "File path within the USWDS repo, e.g. 'packages/usa-accordion/src/styles/_usa-accordion.scss'.",
       },
     },
     required: ["path"],

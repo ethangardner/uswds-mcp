@@ -3,9 +3,9 @@ import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 
 const schema = z.object({
-  slug: z.string().describe(
-    "Pattern slug derived from its permalink. Use list_patterns to find slugs."
-  ),
+  slug: z
+    .string()
+    .describe("Pattern slug derived from its permalink. Use list_patterns to find slugs."),
 });
 
 export const getPatternTool = {
