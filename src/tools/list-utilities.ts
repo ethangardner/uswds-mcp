@@ -12,8 +12,7 @@ export const listUtilitiesTool = {
     required: [],
   },
   handler(_args: unknown, store: ContentStore) {
-    const utilities = [...store.utilities.values()]
-      .sort((a, b) => a.title.localeCompare(b.title));
+    const utilities = [...store.utilities.values()].sort((a, b) => a.title.localeCompare(b.title));
 
     return jsonResult(utilities);
   },

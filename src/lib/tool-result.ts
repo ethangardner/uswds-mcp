@@ -18,6 +18,12 @@ export function errorResult(text: string): ToolResult {
   return { content: [{ type: "text", text }], isError: true };
 }
 
-export function notFoundResult(typeName: string, slug: string, available: Iterable<string>): ToolResult {
-  return errorResult(`${typeName} "${slug}" not found. Available slugs: ${[...available].sort().join(", ")}`);
+export function notFoundResult(
+  typeName: string,
+  slug: string,
+  available: Iterable<string>,
+): ToolResult {
+  return errorResult(
+    `${typeName} "${slug}" not found. Available slugs: ${[...available].sort().join(", ")}`,
+  );
 }

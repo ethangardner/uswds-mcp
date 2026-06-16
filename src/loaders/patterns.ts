@@ -48,7 +48,7 @@ export async function loadPatterns(): Promise<Map<string, Pattern>> {
       };
 
       patterns.set(slug, pattern);
-    })
+    }),
   );
 
   return patterns;

@@ -1,9 +1,6 @@
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { loadAllContent } from "./loaders/index.js";
 import { TOOLS } from "./tools/index.js";
 import { errorResult } from "./lib/tool-result.js";
@@ -13,7 +10,7 @@ async function main() {
   process.stderr.write("Loading USWDS documentation...\n");
   const store = await loadAllContent();
   process.stderr.write(
-    `Loaded ${store.components.size} components, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`
+    `Loaded ${store.components.size} components, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`,
   );
 
   try {
@@ -21,12 +18,14 @@ async function main() {
     const commit = await resolveSourceCommit();
     process.stderr.write(`USWDS source pinned to ${ref} (${commit.slice(0, 7)})\n`);
   } catch (err) {
-    process.stderr.write(`Warning: could not resolve USWDS source ref — source tools will fail. ${String(err)}\n`);
+    process.stderr.write(
+      `Warning: could not resolve USWDS source ref — source tools will fail. ${String(err)}\n`,
+    );
   }
 
   const server = new Server(
     { name: "uswds-docs", version: "0.1.0" },
-    { capabilities: { tools: {} } }
+    { capabilities: { tools: {} } },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({

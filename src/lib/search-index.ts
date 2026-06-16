@@ -1,7 +1,7 @@
 import type { ContentStore, ContentType, SearchDocument, SearchResult } from "../types.js";
 
 export function buildSearchIndex(
-  content: Pick<ContentStore, "components" | "patterns" | "utilities">
+  content: Pick<ContentStore, "components" | "patterns" | "utilities">,
 ): SearchDocument[] {
   const index: SearchDocument[] = [];
 
@@ -13,7 +13,7 @@ export function buildSearchIndex(
       component.guidance.accessibility,
       component.guidance.implementation,
       component.guidance.related,
-      component.variants.map(v => `${v.variant} ${v.description}`).join(" "),
+      component.variants.map((v) => `${v.variant} ${v.description}`).join(" "),
     ].filter(Boolean);
     const rawBody = guidanceParts.join("\n\n");
     index.push({
@@ -43,7 +43,7 @@ export function buildSearchIndex(
   }
 
   for (const utility of content.utilities.values()) {
-    const varText = utility.utilities.map(u => u.var).join(" ");
+    const varText = utility.utilities.map((u) => u.var).join(" ");
     index.push({
       type: "utility",
       slug: utility.slug,
@@ -63,7 +63,7 @@ export function search(
   index: SearchDocument[],
   query: string,
   typeFilter: ContentType | "all" = "all",
-  limit = 10
+  limit = 10,
 ): SearchResult[] {
   const q = query.toLowerCase();
   const terms = q.split(/\s+/).filter(Boolean);
@@ -107,7 +107,10 @@ export function makeExcerpt(text: string, terms: string[]): string {
   let pos = -1;
   for (const term of terms) {
     const idx = lower.indexOf(term);
-    if (idx !== -1) { pos = idx; break; }
+    if (idx !== -1) {
+      pos = idx;
+      break;
+    }
   }
   if (pos === -1) return text.slice(0, 150).replace(/\s+/g, " ").trim() + "...";
   const start = Math.max(0, pos - 60);
