@@ -4,20 +4,20 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 
 ## Tools
 
-| Tool | Description |
-|------|-------------|
-| `list_components` | List all 45+ components with name, description, package, status, and URL |
-| `get_component` | Full component docs: guidance, variants, SCSS settings, package info |
-| `list_patterns` | List UX patterns with user story and description |
-| `get_pattern` | Full pattern guidance including do's/don'ts and accessibility notes |
-| `list_utilities` | List all CSS utility modules |
-| `get_utility` | Full utility documentation with all CSS variables |
-| `get_design_tokens` | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex) |
-| `search` | Full-text search across all components, patterns, and utilities |
-| `list_uswds_source` | Browse the USWDS source code tree (packages, stylesheets, etc.) |
-| `get_uswds_source_file` | Get the raw content of any file from the USWDS source |
-| `search_uswds_source` | Grep the USWDS source code for a string or pattern |
-| `get_component_source` | Get a component's SCSS/JS/Twig source, grouped by category |
+| Tool                    | Description                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `list_components`       | List all 45+ components with name, description, package, status, and URL               |
+| `get_component`         | Full component docs: guidance, variants, SCSS settings, package info                   |
+| `list_patterns`         | List UX patterns with user story and description                                       |
+| `get_pattern`           | Full pattern guidance including do's/don'ts and accessibility notes                    |
+| `list_utilities`        | List all CSS utility modules                                                           |
+| `get_utility`           | Full utility documentation with all CSS variables                                      |
+| `get_design_tokens`     | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex) |
+| `search`                | Full-text search across all components, patterns, and utilities                        |
+| `list_uswds_source`     | Browse the USWDS source code tree (packages, stylesheets, etc.)                        |
+| `get_uswds_source_file` | Get the raw content of any file from the USWDS source                                  |
+| `search_uswds_source`   | Grep the USWDS source code for a string or pattern                                     |
+| `get_component_source`  | Get a component's SCSS/JS/Twig source, grouped by category                             |
 
 ## Setup
 

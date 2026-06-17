@@ -5,9 +5,12 @@ import { searchSource, getSourceRef } from "../lib/git-source.js";
 
 const schema = z.object({
   query: z.string().describe("Text or basic regex pattern to search for in USWDS source files."),
-  path: z.string().optional().describe(
-    "Limit the search to a directory, e.g. 'packages/usa-accordion' or 'packages/uswds-core/src/styles'."
-  ),
+  path: z
+    .string()
+    .optional()
+    .describe(
+      "Limit the search to a directory, e.g. 'packages/usa-accordion' or 'packages/uswds-core/src/styles'.",
+    ),
   caseSensitive: z.boolean().optional().default(false),
   limit: z.number().int().min(1).max(200).optional().default(50),
 });

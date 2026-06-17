@@ -3,9 +3,11 @@ import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 
 const schema = z.object({
-  slug: z.string().describe(
-    "Component slug, e.g. 'accordion', 'button', 'date-picker'. Use list_components to find slugs."
-  ),
+  slug: z
+    .string()
+    .describe(
+      "Component slug, e.g. 'accordion', 'button', 'date-picker'. Use list_components to find slugs.",
+    ),
 });
 
 export const getComponentTool = {

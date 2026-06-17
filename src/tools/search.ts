@@ -4,9 +4,9 @@ import { jsonResult } from "../lib/tool-result.js";
 import type { ContentStore, ContentType } from "../types.js";
 
 const schema = z.object({
-  query: z.string().describe(
-    "Search keywords, e.g. 'navigation menu', 'form validation', 'file upload'."
-  ),
+  query: z
+    .string()
+    .describe("Search keywords, e.g. 'navigation menu', 'form validation', 'file upload'."),
   type: z.enum(["component", "pattern", "utility", "all"]).optional().default("all"),
   limit: z.number().int().min(1).max(20).optional().default(10),
 });
