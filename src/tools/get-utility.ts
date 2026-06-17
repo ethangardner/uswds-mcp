@@ -3,9 +3,11 @@ import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 
 const schema = z.object({
-  slug: z.string().describe(
-    "Utility slug, e.g. 'border', 'color', 'flex', 'margin-and-padding'. Use list_utilities to find slugs."
-  ),
+  slug: z
+    .string()
+    .describe(
+      "Utility slug, e.g. 'border', 'color', 'flex', 'margin-and-padding'. Use list_utilities to find slugs.",
+    ),
 });
 
 export const getUtilityTool = {

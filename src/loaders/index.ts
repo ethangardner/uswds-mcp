@@ -11,7 +11,10 @@ async function readUswdsVersion(): Promise<string> {
   try {
     const pkgPath = `${SITE_ROOT}/package.json`;
     const raw = await fs.readFile(pkgPath, "utf-8");
-    const pkg = JSON.parse(raw) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
+    const pkg = JSON.parse(raw) as {
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    };
     return pkg.dependencies?.["@uswds/uswds"] ?? pkg.devDependencies?.["@uswds/uswds"] ?? "unknown";
   } catch {
     return "unknown";

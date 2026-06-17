@@ -12,7 +12,9 @@ const STABLE_VERSION_TAG = /^v\d+\.\d+\.\d+$/;
 
 function assertRelativePath(relPath: string): void {
   if (path.isAbsolute(relPath) || relPath.split("/").some((seg) => seg === "..")) {
-    throw new Error(`Invalid path "${relPath}": must be a relative path within the USWDS repo, without "..".`);
+    throw new Error(
+      `Invalid path "${relPath}": must be a relative path within the USWDS repo, without "..".`,
+    );
   }
 }
 
@@ -39,7 +41,7 @@ async function resolveLatestVersionTag(): Promise<string> {
   if (!tag) {
     throw new Error(
       `No stable version tags (vX.Y.Z) found in USWDS_SOURCE_ROOT (${USWDS_SOURCE_ROOT}). ` +
-      `Run \`git fetch --tags\` there, or set USWDS_SOURCE_REF to pin a specific ref.`
+        `Run \`git fetch --tags\` there, or set USWDS_SOURCE_REF to pin a specific ref.`,
     );
   }
   return tag;
@@ -112,7 +114,11 @@ export interface SourceMatch {
 }
 
 /** Search file contents at the active source ref using `git grep`. */
-export async function searchSource(query: string, relPath?: string, ignoreCase = true): Promise<SourceMatch[]> {
+export async function searchSource(
+  query: string,
+  relPath?: string,
+  ignoreCase = true,
+): Promise<SourceMatch[]> {
   const ref = await getSourceRef();
   const args = ["grep", "-n", "-I", "--no-color"];
   if (ignoreCase) args.push("-i");

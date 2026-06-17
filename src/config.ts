@@ -8,8 +8,7 @@ const __dirname = path.dirname(__filename);
 // dist/server.js is at uswds-mcp/dist/server.js
 // src/config.ts is at uswds-mcp/src/config.ts
 // Either way, ../../uswds-site reaches the sibling repo from uswds-mcp/
-export const SITE_ROOT = process.env.USWDS_SITE_ROOT
-  ?? path.resolve(__dirname, "../../uswds-site");
+export const SITE_ROOT = process.env.USWDS_SITE_ROOT ?? path.resolve(__dirname, "../../uswds-site");
 
 export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
 export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");
@@ -22,8 +21,8 @@ export const LIFECYCLE_FILE = path.join(SITE_ROOT, "_data/lifecycle-status.yml")
 // uswds-mcp is also a sibling of the uswds (source) repo under ~/devspace/.
 // Source is read via `git show`/`git ls-tree`/`git grep` against a git ref,
 // so the checkout's currently-checked-out branch doesn't matter.
-export const USWDS_SOURCE_ROOT = process.env.USWDS_SOURCE_ROOT
-  ?? path.resolve(__dirname, "../../uswds");
+export const USWDS_SOURCE_ROOT =
+  process.env.USWDS_SOURCE_ROOT ?? path.resolve(__dirname, "../../uswds");
 
 // Optional pin/override (tag, branch, or commit). If unset, git-source.ts
 // resolves the most recent stable vX.Y.Z release tag at startup, so the
