@@ -55,6 +55,12 @@ export interface ComponentSummary {
   permalink: string;
 }
 
+export interface ConditionalGuidanceItem {
+  guidance: string;
+  condition: string;
+  section: "do" | "dont" | "consideration";
+}
+
 export interface Pattern {
   slug: string;
   title: string;
@@ -63,6 +69,9 @@ export interface Pattern {
   permalink: string;
   category: string;
   subCategory?: string;
+  dos: string[];
+  donts: string[];
+  conditionalGuidance: ConditionalGuidanceItem[];
   body: string;
 }
 

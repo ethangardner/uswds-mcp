@@ -12,7 +12,9 @@ export const getPatternTool = {
   name: "get_pattern",
   description:
     "Get the full guidance document for a USWDS UX pattern including when to use, " +
-    "do's and don'ts, accessibility guidance, and related components.",
+    "do's and don'ts, accessibility guidance, conditional guidance items requiring " +
+    "user decisions, and related components. If the response contains a " +
+    "conditionalGuidance field, those items MUST be presented to the user before implementing.",
   inputSchema: {
     type: "object" as const,
     properties: {
@@ -29,6 +31,22 @@ export const getPatternTool = {
 
     if (!pattern) {
       return notFoundResult("Pattern", slug, store.patterns.keys());
+    }
+
+    // Add prominent annotation if conditional guidance exists
+    const hasConditional = pattern.conditionalGuidance.length > 0;
+
+    if (hasConditional) {
+      const annotation = [
+        `⚠️ CONDITIONAL GUIDANCE: This pattern contains ${pattern.conditionalGuidance.length} item(s) that require program-specific decisions.`,
+        `You MUST present each item in the "conditionalGuidance" field to the user and get their input before implementing.`,
+        `Do not assume answers to these questions.`,
+        "",
+      ].join("\n");
+
+      return {
+        content: [{ type: "text" as const, text: annotation + JSON.stringify(pattern, null, 2) }],
+      };
     }
 
     return jsonResult(pattern);

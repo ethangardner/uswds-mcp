@@ -2,6 +2,7 @@ import path from "node:path";
 import { glob } from "glob";
 import { parseFrontMatter } from "../lib/frontmatter.js";
 import { stripLiquid } from "../lib/frontmatter.js";
+import { parseGuidance } from "../lib/parse-guidance.js";
 import { PATTERNS_DIR } from "../config.js";
 import type { Pattern } from "../types.js";
 
@@ -34,6 +35,7 @@ export async function loadPatterns(): Promise<Map<string, Pattern>> {
       if (!data.title || !data.permalink) return;
 
       const slug = permalinkToSlug(data.permalink);
+      const { dos, donts, conditionalGuidance } = parseGuidance(content);
       const body = stripLiquid(content);
 
       const pattern: Pattern = {
@@ -44,6 +46,9 @@ export async function loadPatterns(): Promise<Map<string, Pattern>> {
         permalink: data.permalink,
         category: data.category ?? "Patterns",
         subCategory: data["sub-category"],
+        dos,
+        donts,
+        conditionalGuidance,
         body,
       };
 
