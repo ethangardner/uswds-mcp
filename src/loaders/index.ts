@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { loadComponents } from "./components.js";
 import { loadPatterns } from "./patterns.js";
 import { loadUtilities } from "./utilities.js";
+import { loadSettings, loadUtilityModules } from "./settings.js";
 import { loadTokens } from "./tokens.js";
 import { buildSearchIndex } from "../lib/search-index.js";
 import { SITE_ROOT } from "../config.js";
@@ -22,14 +23,26 @@ async function readUswdsVersion(): Promise<string> {
 }
 
 export async function loadAllContent(): Promise<ContentStore> {
-  const [components, patterns, utilities, tokens, uswdsVersion] = await Promise.all([
-    loadComponents(),
-    loadPatterns(),
-    loadUtilities(),
-    loadTokens(),
-    readUswdsVersion(),
-  ]);
+  const [components, patterns, utilities, settings, utilityModules, tokens, uswdsVersion] =
+    await Promise.all([
+      loadComponents(),
+      loadPatterns(),
+      loadUtilities(),
+      loadSettings(),
+      loadUtilityModules(),
+      loadTokens(),
+      readUswdsVersion(),
+    ]);
 
-  const searchIndex = buildSearchIndex({ components, patterns, utilities });
-  return { components, patterns, utilities, tokens, uswdsVersion, searchIndex };
+  const searchIndex = buildSearchIndex({ components, patterns, utilities, settings });
+  return {
+    components,
+    patterns,
+    utilities,
+    settings,
+    utilityModules,
+    tokens,
+    uswdsVersion,
+    searchIndex,
+  };
 }

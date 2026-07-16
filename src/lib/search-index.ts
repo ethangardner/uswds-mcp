@@ -1,7 +1,7 @@
 import type { ContentStore, ContentType, SearchDocument, SearchResult } from "../types.js";
 
 export function buildSearchIndex(
-  content: Pick<ContentStore, "components" | "patterns" | "utilities">,
+  content: Pick<ContentStore, "components" | "patterns" | "utilities" | "settings">,
 ): SearchDocument[] {
   const index: SearchDocument[] = [];
 
@@ -53,6 +53,23 @@ export function buildSearchIndex(
       leadText: utility.lead.toLowerCase(),
       bodyText: varText.toLowerCase(),
       rawBody: varText,
+    });
+  }
+
+  for (const group of content.settings.values()) {
+    const bodyParts = group.contents.map((item) =>
+      [item.name, item.var, item.description].filter(Boolean).join(" "),
+    );
+    const rawBody = bodyParts.join("\n");
+    index.push({
+      type: "setting",
+      slug: group.slug,
+      title: group.name,
+      permalink: "/documentation/settings/",
+      titleText: group.name.toLowerCase(),
+      leadText: (group.description ?? "").toLowerCase(),
+      bodyText: rawBody.toLowerCase(),
+      rawBody,
     });
   }
 

@@ -16,6 +16,8 @@ export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");
 export const UTILITIES_DIR = path.join(SITE_ROOT, "_utilities");
 export const TOKENS_DIR = path.join(SITE_ROOT, "_data/tokens");
 export const SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings/components");
+export const GLOBAL_SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings");
+export const UTILITY_MODULES_FILE = path.join(SITE_ROOT, "_data/utility-modules.yml");
 export const PACKAGES_FILE = path.join(SITE_ROOT, "_data/packages.yml");
 export const LIFECYCLE_FILE = path.join(SITE_ROOT, "_data/lifecycle-status.yml");
 
