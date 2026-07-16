@@ -13,12 +13,17 @@ export async function loadTokens(): Promise<TokenStore> {
     opacity,
     zIndex,
     flex,
+    conversion,
+    order,
+    special,
     size,
     family,
     weight,
     lineHeight,
     letterSpacing,
     measure,
+    stack,
+    meta,
   ] = await Promise.all([
     loadYaml<Record<string, unknown>>(path.join(TOKENS_DIR, "color.yml")),
     loadYaml<Record<string, unknown>>(path.join(TOKENS_DIR, "spacing.yml")),
@@ -26,12 +31,17 @@ export async function loadTokens(): Promise<TokenStore> {
     tryLoadYaml<unknown[]>(path.join(TOKENS_DIR, "opacity.yml")),
     tryLoadYaml<unknown[]>(path.join(TOKENS_DIR, "z-index.yml")),
     tryLoadYaml<unknown[]>(path.join(TOKENS_DIR, "flex.yml")),
+    tryLoadYaml<unknown[]>(path.join(TOKENS_DIR, "conversion.yml")),
+    tryLoadYaml<unknown[]>(path.join(TOKENS_DIR, "order.yml")),
+    tryLoadYaml<Record<string, unknown>>(path.join(TOKENS_DIR, "special.yml")),
     tryLoadYaml<unknown>(path.join(typesettingDir, "size.yml")),
     tryLoadYaml<unknown>(path.join(typesettingDir, "family.yml")),
     tryLoadYaml<unknown>(path.join(typesettingDir, "weight.yml")),
     tryLoadYaml<unknown>(path.join(typesettingDir, "line-height.yml")),
     tryLoadYaml<unknown>(path.join(typesettingDir, "letterspacing.yml")),
     tryLoadYaml<unknown>(path.join(typesettingDir, "measure.yml")),
+    tryLoadYaml<unknown>(path.join(typesettingDir, "stack.yml")),
+    tryLoadYaml<unknown>(path.join(typesettingDir, "meta.yml")),
   ]);
 
   return {
@@ -41,6 +51,9 @@ export async function loadTokens(): Promise<TokenStore> {
     opacity: opacity ?? [],
     zIndex: zIndex ?? [],
     flex: flex ?? [],
+    conversion: conversion ?? [],
+    order: order ?? [],
+    special: special ?? {},
     typography: {
       size,
       family,
@@ -48,6 +61,8 @@ export async function loadTokens(): Promise<TokenStore> {
       lineHeight,
       letterSpacing,
       measure,
+      stack,
+      meta,
     },
   };
 }

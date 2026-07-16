@@ -10,18 +10,25 @@ const CATEGORIES = [
   "opacity",
   "z-index",
   "flex",
+  "conversion",
+  "order",
+  "special",
 ] as const;
 
 const schema = z.object({
   category: z
     .enum(CATEGORIES)
-    .describe("Token category: color, spacing, typography, shadow, opacity, z-index, or flex."),
+    .describe(
+      "Token category: color, spacing, typography, shadow, opacity, z-index, flex, " +
+        "conversion, order, or special.",
+    ),
   subCategory: z
     .string()
     .optional()
     .describe(
       "For color: 'basic' | 'grayscale' | 'state' | 'theme' | 'system'. " +
-        "For typography: 'size' | 'family' | 'weight' | 'lineHeight' | 'letterSpacing' | 'measure'. " +
+        "For typography: 'size' | 'family' | 'weight' | 'lineHeight' | 'letterSpacing' | " +
+        "'measure' | 'stack' | 'meta'. " +
         "For spacing: 'positive' | 'negative'.",
     ),
   family: z
@@ -36,8 +43,11 @@ export const getDesignTokensTool = {
   name: "get_design_tokens",
   description:
     "Get USWDS design tokens by category. Available categories: color, spacing, typography, " +
-    "shadow, opacity, z-index, flex. For color, provide a subCategory to avoid large responses " +
-    "(default returns basic/grayscale/state/theme only; use subCategory 'system' for palette colors).",
+    "shadow, opacity, z-index, flex, conversion (unitless-number to Sass-unit token map), " +
+    "order (flex/grid order tokens), special (one-off token/value pairs like 'auto', 'full', " +
+    "'none' used across multiple utilities). For color, provide a subCategory to avoid large " +
+    "responses (default returns basic/grayscale/state/theme only; use subCategory 'system' for " +
+    "palette colors).",
   inputSchema: {
     type: "object" as const,
     properties: {
@@ -127,6 +137,15 @@ export const getDesignTokensTool = {
         break;
       case "flex":
         result = store.tokens.flex;
+        break;
+      case "conversion":
+        result = store.tokens.conversion;
+        break;
+      case "order":
+        result = store.tokens.order;
+        break;
+      case "special":
+        result = store.tokens.special;
         break;
     }
 

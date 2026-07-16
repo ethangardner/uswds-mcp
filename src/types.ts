@@ -125,7 +125,10 @@ export type TokenCategory =
   | "shadow"
   | "opacity"
   | "z-index"
-  | "flex";
+  | "flex"
+  | "conversion"
+  | "order"
+  | "special";
 
 export interface TokenStore {
   color: Record<string, unknown>;
@@ -134,10 +137,44 @@ export interface TokenStore {
   opacity: unknown[];
   zIndex: unknown[];
   flex: unknown[];
+  conversion: unknown[];
+  order: unknown[];
+  special: Record<string, unknown>;
   typography: Record<string, unknown>;
 }
 
-export type ContentType = "component" | "pattern" | "utility";
+export interface SettingMapEntry {
+  key: string;
+  description?: string;
+  value: string | number | boolean;
+  type: string;
+}
+
+export interface SettingItem {
+  name: string;
+  description?: string;
+  var?: string;
+  default?: string | number;
+  type: string;
+  subsection?: string;
+  usage?: string;
+  map?: SettingMapEntry[];
+}
+
+export interface SettingGroup {
+  slug: string;
+  name: string;
+  description?: string;
+  contents: SettingItem[];
+}
+
+export interface UtilityModule {
+  name: string;
+  base: string;
+  defaultSize?: number;
+}
+
+export type ContentType = "component" | "pattern" | "utility" | "setting";
 
 export interface SearchResult {
   type: ContentType;
@@ -163,6 +200,8 @@ export interface ContentStore {
   components: Map<string, Component>;
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
+  settings: Map<string, SettingGroup>;
+  utilityModules: UtilityModule[];
   tokens: TokenStore;
   uswdsVersion: string;
   searchIndex: SearchDocument[];

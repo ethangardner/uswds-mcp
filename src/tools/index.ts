@@ -4,6 +4,8 @@ import { listPatternsTool } from "./list-patterns.js";
 import { getPatternTool } from "./get-pattern.js";
 import { listUtilitiesTool } from "./list-utilities.js";
 import { getUtilityTool } from "./get-utility.js";
+import { listSettingsTool } from "./list-settings.js";
+import { getSettingsTool } from "./get-settings.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
 import { listUswdsSourceTool } from "./list-uswds-source.js";
@@ -33,6 +35,8 @@ export const TOOLS: Tool[] = [
   getPatternTool,
   listUtilitiesTool,
   getUtilityTool,
+  listSettingsTool,
+  getSettingsTool,
   getDesignTokensTool,
   searchTool,
   listUswdsSourceTool,
