@@ -41,6 +41,24 @@ export const getComponentTool = {
       },
     };
 
+    // Add annotation if component requires JavaScript
+    if (component.jsInitialization?.requiresJs) {
+      const initRequired = component.jsInitialization.requiresInitScript;
+      const annotation =
+        `⚠️ JAVASCRIPT REQUIRED: This component requires the USWDS JavaScript bundle.\n` +
+        (initRequired
+          ? `Load uswds-init.js in the <head> to prevent FOUC/CLS. Load uswds.min.js before </body>.\n`
+          : `Load uswds.min.js before </body>.\n`) +
+        `See the jsInitialization field for details.\n\n`;
+
+      return {
+        content: [
+          { type: "text" as const, text: annotation },
+          { type: "text" as const, text: JSON.stringify(payload, null, 2) },
+        ],
+      };
+    }
+
     return jsonResult(payload);
   },
 };

@@ -11,6 +11,12 @@ export interface ComponentSetting {
   type: string;
 }
 
+export interface JsInitialization {
+  requiresJs: boolean;
+  requiresInitScript: boolean; // needs uswds-init.js in <head>
+  initNote?: string; // human-readable explanation
+}
+
 export interface ComponentGuidance {
   whenToUse?: string;
   whenToConsiderSomethingElse?: string;
@@ -44,6 +50,7 @@ export interface Component {
   guidance: ComponentGuidance;
   packageInfo?: PackageInfo;
   lifecycleStatus?: LifecycleStatus;
+  jsInitialization?: JsInitialization;
 }
 
 export interface ComponentSummary {

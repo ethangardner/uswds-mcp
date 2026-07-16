@@ -1,6 +1,24 @@
 import matter from "gray-matter";
 import { readFile } from "node:fs/promises";
 
+let initNoteContent: string | null = null;
+
+export async function loadInitNote(includesDir: string): Promise<void> {
+  try {
+    initNoteContent = await readFile(`${includesDir}/init-note.html`, "utf8");
+  } catch {
+    initNoteContent = null;
+  }
+}
+
+function resolveIncludes(markdown: string): string {
+  if (!markdown) return markdown;
+  if (!initNoteContent) return markdown;
+
+  // Replace {% include init-note.html %}
+  return markdown.replace(/\{%-?\s*include\s+init-note\.html\s*-?%\}/g, initNoteContent);
+}
+
 function deduplicateYamlKeys(raw: string): string {
   const fmRegex = /^---\n([\s\S]*?)\n---/;
   const match = raw.match(fmRegex);
@@ -42,7 +60,8 @@ export async function readGuidanceFile(filePath: string): Promise<string | undef
   try {
     const raw = await readFile(filePath, "utf8");
     // Guidance files have no front matter — content is pure markdown
-    return raw.trim() || undefined;
+    const resolved = resolveIncludes(raw);
+    return resolved.trim() || undefined;
   } catch {
     return undefined;
   }
