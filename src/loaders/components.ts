@@ -1,15 +1,23 @@
 import path from "node:path";
 import { glob } from "glob";
-import { parseFrontMatter, readGuidanceFile } from "../lib/frontmatter.js";
+import { parseFrontMatter, readGuidanceFile, loadInitNote } from "../lib/frontmatter.js";
 import { loadYaml, tryLoadYaml } from "../lib/yaml-loader.js";
-import { COMPONENTS_DIR, SETTINGS_DIR, PACKAGES_FILE, LIFECYCLE_FILE } from "../config.js";
+import {
+  COMPONENTS_DIR,
+  SETTINGS_DIR,
+  PACKAGES_FILE,
+  LIFECYCLE_FILE,
+  SITE_DIR,
+} from "../config.js";
 import type {
   Component,
   ComponentSetting,
   ComponentVariant,
   PackageInfo,
   LifecycleStatus,
+  JsInitialization,
 } from "../types.js";
+import { readFile } from "node:fs/promises";
 
 interface ComponentFrontMatter {
   type?: string;
@@ -45,7 +53,74 @@ interface SettingsData {
   contents?: ComponentSetting[];
 }
 
+// Components that require uswds-init.js in <head>
+const INIT_REQUIRED_COMPONENTS = new Set(["banner", "header", "modal"]);
+
+async function aggregateVariantGuidance(
+  guidanceDir: string,
+  guidanceType: string,
+): Promise<string | undefined> {
+  const topLevel = await readGuidanceFile(path.join(guidanceDir, `${guidanceType}.md`));
+
+  // Check for variant-level guidance
+  const variantsDir = path.join(guidanceDir, "variants");
+  let variantGuidance: string[] = [];
+
+  try {
+    const variantDirs = await glob(`${variantsDir}/*/`);
+    variantGuidance = (
+      await Promise.all(
+        variantDirs.map((vDir) => readGuidanceFile(path.join(vDir, `${guidanceType}.md`))),
+      )
+    ).filter((g): g is string => !!g);
+  } catch {
+    // No variants directory
+  }
+
+  if (!topLevel && variantGuidance.length === 0) return undefined;
+
+  return [topLevel, ...variantGuidance].filter(Boolean).join("\n\n---\n\n");
+}
+
+async function detectJsInitialization(
+  slug: string,
+  guidanceDir: string,
+  pkgName: string,
+  packagesByName: Map<string, PackageInfo>,
+): Promise<JsInitialization | undefined> {
+  const requiresInitScript = INIT_REQUIRED_COMPONENTS.has(slug);
+
+  // Check if package has JS dependencies or files
+  const pkgInfo = packagesByName.get(pkgName);
+  const requiresJs =
+    !!pkgInfo &&
+    (pkgInfo.dependencies.includes("uswds-core") ||
+      pkgInfo.dependencies.some((d) => d.startsWith("usa-")));
+
+  if (!requiresJs && !requiresInitScript) return undefined;
+
+  let initNote: string | undefined;
+  if (requiresInitScript) {
+    // Load init-note.html content - it should be loaded globally
+    try {
+      initNote = await readFile(path.join(SITE_DIR, "_includes/init-note.html"), "utf8");
+    } catch {
+      // Fallback message
+      initNote = "This component requires uswds-init.js loaded in the <head> to prevent FOUC.";
+    }
+  }
+
+  return {
+    requiresJs,
+    requiresInitScript,
+    initNote,
+  };
+}
+
 export async function loadComponents(): Promise<Map<string, Component>> {
+  // Load init-note.html for include resolution
+  await loadInitNote(path.join(SITE_DIR, "_includes"));
+
   const [packagesRaw, lifecycleRaw] = await Promise.all([
     loadYaml<PackageData[]>(PACKAGES_FILE),
     loadYaml<LifecycleData>(LIFECYCLE_FILE),
@@ -90,19 +165,26 @@ export async function loadComponents(): Promise<Map<string, Component>> {
       const slug = permalinkMatch[1];
       const guidanceDir = path.join(COMPONENTS_DIR, slug, "guidance");
 
-      const [whenToUse, whenToConsider, usability, accessibility, implementation, related] =
-        await Promise.all([
-          readGuidanceFile(path.join(guidanceDir, "when-to-use.md")),
-          readGuidanceFile(path.join(guidanceDir, "when-to-consider-something-else.md")),
-          readGuidanceFile(path.join(guidanceDir, "usability.md")),
-          readGuidanceFile(path.join(guidanceDir, "accessibility.md")),
-          readGuidanceFile(path.join(guidanceDir, "implementation.md")),
-          readGuidanceFile(path.join(guidanceDir, "related.md")),
-        ]);
-
-      const settingsData = await tryLoadYaml<SettingsData>(path.join(SETTINGS_DIR, `${slug}.yml`));
+      const [
+        whenToUse,
+        whenToConsider,
+        usability,
+        accessibility,
+        implementation,
+        related,
+        settingsData,
+      ] = await Promise.all([
+        aggregateVariantGuidance(guidanceDir, "when-to-use"),
+        aggregateVariantGuidance(guidanceDir, "when-to-consider-something-else"),
+        aggregateVariantGuidance(guidanceDir, "usability"),
+        aggregateVariantGuidance(guidanceDir, "accessibility"),
+        aggregateVariantGuidance(guidanceDir, "implementation"),
+        aggregateVariantGuidance(guidanceDir, "related"),
+        tryLoadYaml<SettingsData>(path.join(SETTINGS_DIR, `${slug}.yml`)),
+      ]);
 
       const pkg = data.component?.package ?? "";
+      const jsInitialization = await detectJsInitialization(slug, guidanceDir, pkg, packagesByName);
 
       const component: Component = {
         slug,
@@ -123,6 +205,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
         },
         packageInfo: packagesByName.get(pkg),
         lifecycleStatus: lifecycleByName.get((data.title ?? slug).toLowerCase()),
+        jsInitialization,
       };
 
       components.set(slug, component);

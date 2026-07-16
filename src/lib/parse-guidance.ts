@@ -9,14 +9,20 @@ export interface ParsedGuidance {
 // Patterns that indicate conditional guidance requiring user decision
 const CONDITIONAL_PATTERNS = [
   { regex: /unless\s+(.+?)(?:\.|$)/i, captureCondition: true },
-  { regex: /if your (?:program|service|agency|use case)\s+(.+?)(?:[,.]|$)/i, captureCondition: true },
+  {
+    regex: /if your (?:program|service|agency|use case)\s+(.+?)(?:[,.]|$)/i,
+    captureCondition: true,
+  },
   { regex: /depending on\s+(.+?)(?:\.|$)/i, captureCondition: true },
   { regex: /consider whether\s+(.+?)(?:\.|$)/i, captureCondition: true },
   { regex: /you may want to\s+(.+?)(?:\.|$)/i, captureCondition: true },
   { regex: /may (?:include|exclude)\s+(.+?)(?:\.|$)/i, captureCondition: true },
   { regex: /should (?:include|provide) if\s+(.+?)(?:\.|$)/i, captureCondition: true },
   { regex: /omit if\s+(.+?)(?:\.|$)/i, captureCondition: true },
-  { regex: /(if (?:the )?(?:armed forces|territories|[\w\s]+) (?:are|is) not (?:included|served))/i, captureCondition: true },
+  {
+    regex: /(if (?:the )?(?:armed forces|territories|[\w\s]+) (?:are|is) not (?:included|served))/i,
+    captureCondition: true,
+  },
   { regex: /(appropriate for your audience)/i, captureCondition: true },
 ];
 
@@ -110,7 +116,8 @@ export function parseGuidance(rawContent: string): ParsedGuidance {
   }
 
   // Also scan markdown for considerations sections (fallback for non-HTML patterns)
-  const considerationRegex = /(?:^|\n)(?:###?\s*)?(?:Considerations?|Usability|When to use)[^\n]*\n([\s\S]*?)(?=\n##|\n###|$)/gi;
+  const considerationRegex =
+    /(?:^|\n)(?:###?\s*)?(?:Considerations?|Usability|When to use)[^\n]*\n([\s\S]*?)(?=\n##|\n###|$)/gi;
   let considerMatch: RegExpExecArray | null;
 
   while ((considerMatch = considerationRegex.exec(rawContent)) !== null) {

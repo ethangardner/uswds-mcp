@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 // src/config.ts is at uswds-mcp/src/config.ts
 // Either way, ../../uswds-site reaches the sibling repo from uswds-mcp/
 export const SITE_ROOT = process.env.USWDS_SITE_ROOT ?? path.resolve(__dirname, "../../uswds-site");
+export const SITE_DIR = SITE_ROOT; // Alias for clarity in some contexts
 
 export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
 export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");

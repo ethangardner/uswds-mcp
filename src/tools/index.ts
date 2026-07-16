@@ -10,6 +10,7 @@ import { listUswdsSourceTool } from "./list-uswds-source.js";
 import { getUswdsSourceFileTool } from "./get-uswds-source-file.js";
 import { searchUswdsSourceTool } from "./search-uswds-source.js";
 import { getComponentSourceTool } from "./get-component-source.js";
+import { getSetupTool } from "./get-setup.js";
 import type { ContentStore } from "../types.js";
 import type { ToolResult } from "../lib/tool-result.js";
 
@@ -27,6 +28,7 @@ export interface Tool {
 export const TOOLS: Tool[] = [
   listComponentsTool,
   getComponentTool,
+  getSetupTool,
   listPatternsTool,
   getPatternTool,
   listUtilitiesTool,
