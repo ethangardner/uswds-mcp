@@ -1,6 +1,25 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
+import { getSourceRef } from "../lib/git-source.js";
+
+// Individual pattern docs don't cover spacing/composition conventions for combining
+// multiple fieldsets/sections in one form. The real examples live in USWDS's own
+// template fixtures, which aren't otherwise discoverable from get_pattern.
+const RELATED_TEMPLATES: Record<string, Array<{ path: string; note: string }>> = {
+  "patterns-create-a-user-profile-name": [
+    {
+      path: "packages/templates/usa-name-form.twig",
+      note: "USWDS's own composition example — shows spacing conventions when combining multiple form sections",
+    },
+  ],
+  "patterns-create-a-user-profile-address": [
+    {
+      path: "packages/templates/usa-address-form.twig",
+      note: "USWDS's own composition example for an address form with multiple fieldsets",
+    },
+  ],
+};
 
 const schema = z.object({
   slug: z
@@ -25,13 +44,21 @@ export const getPatternTool = {
     },
     required: ["slug"],
   },
-  handler(args: unknown, store: ContentStore) {
+  async handler(args: unknown, store: ContentStore) {
     const { slug } = schema.parse(args);
     const pattern = store.patterns.get(slug);
 
     if (!pattern) {
       return notFoundResult("Pattern", slug, store.patterns.keys());
     }
+
+    const relatedTemplates = RELATED_TEMPLATES[slug];
+
+    const payload = {
+      ...pattern,
+      ...(relatedTemplates ? { relatedTemplates } : {}),
+      _meta: { resolvedRef: await getSourceRef() },
+    };
 
     // Add prominent annotation if conditional guidance exists
     const hasConditional = pattern.conditionalGuidance.length > 0;
@@ -45,10 +72,10 @@ export const getPatternTool = {
       ].join("\n");
 
       return {
-        content: [{ type: "text" as const, text: annotation + JSON.stringify(pattern, null, 2) }],
+        content: [{ type: "text" as const, text: annotation + JSON.stringify(payload, null, 2) }],
       };
     }
 
-    return jsonResult(pattern);
+    return jsonResult(payload);
   },
 };

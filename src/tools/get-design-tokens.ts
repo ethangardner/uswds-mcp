@@ -35,7 +35,12 @@ const schema = z.object({
     .string()
     .optional()
     .describe(
-      "For color system sub-category only: color family name e.g. 'red-cool', 'blue', 'green-cool'.",
+      "For color system sub-category only: color family name e.g. 'red-cool', 'blue', 'green-cool'. " +
+        "Vivid grades (tokens ending in 'v', e.g. 'blue-40v', 'red-warm-50v') are NOT nested inside " +
+        "their base family — they live under a separate family named '<family>-vivid' " +
+        "(e.g. family: 'blue-vivid' to get 'blue-40v', family: 'red-warm-vivid' to get 'red-warm-50v'). " +
+        "Use this to resolve a vivid token to its literal hex value directly — do not guess it or look " +
+        "for it in compiled CSS.",
     ),
 });
 
@@ -47,7 +52,9 @@ export const getDesignTokensTool = {
     "order (flex/grid order tokens), special (one-off token/value pairs like 'auto', 'full', " +
     "'none' used across multiple utilities). For color, provide a subCategory to avoid large " +
     "responses (default returns basic/grayscale/state/theme only; use subCategory 'system' for " +
-    "palette colors).",
+    "palette colors). To resolve a vivid-grade token like 'blue-40v' to its hex value, use " +
+    "subCategory 'system' with family '<family>-vivid' (e.g. family: 'blue-vivid') — vivid grades " +
+    "are stored under a separate '-vivid' family key, not nested inside the base family.",
   inputSchema: {
     type: "object" as const,
     properties: {
@@ -64,7 +71,9 @@ export const getDesignTokensTool = {
       },
       family: {
         type: "string",
-        description: "For color system sub-category only: color family name e.g. 'red-cool'.",
+        description:
+          "For color system sub-category only: color family name e.g. 'red-cool'. Vivid grades " +
+          "('blue-40v', etc.) live under a separate family named '<family>-vivid', e.g. 'blue-vivid'.",
       },
     },
     required: ["category"],
