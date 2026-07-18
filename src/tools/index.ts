@@ -13,6 +13,8 @@ import { getUswdsSourceFileTool } from "./get-uswds-source-file.js";
 import { searchUswdsSourceTool } from "./search-uswds-source.js";
 import { getComponentSourceTool } from "./get-component-source.js";
 import { getSetupTool } from "./get-setup.js";
+import { checkContrastTool } from "./check-contrast.js";
+import { getIconRecolorabilityTool } from "./get-icon-recolorability.js";
 import type { ContentStore } from "../types.js";
 import type { ToolResult } from "../lib/tool-result.js";
 
@@ -43,4 +45,6 @@ export const TOOLS: Tool[] = [
   getUswdsSourceFileTool,
   searchUswdsSourceTool,
   getComponentSourceTool,
+  checkContrastTool,
+  getIconRecolorabilityTool,
 ];

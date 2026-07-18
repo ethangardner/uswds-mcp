@@ -20,6 +20,8 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `get_uswds_source_file` | Get the raw content of any file from the USWDS source                                                              |
 | `search_uswds_source`   | Grep the USWDS source code for a string or pattern                                                                 |
 | `get_component_source`  | Get a component's SCSS/JS/Twig source, grouped by category                                                         |
+| `check_contrast`        | WCAG contrast ratio + AA/AAA pass/fail for two hex colors                                                          |
+| `get_icon_recolorability` | Classify a component's icons as CSS-recolorable (mask-image) or not (static background-image)                   |
 
 ## Setup
 
