@@ -1,6 +1,12 @@
 import { z } from "zod";
-import type { ContentStore } from "../types.js";
+import type { ContentStore, SettingItem } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
+import { getSettingNotes } from "../lib/settings-notes.js";
+
+function withNotes(item: SettingItem): SettingItem {
+  const notes = getSettingNotes(item.var);
+  return notes ? { ...item, notes } : item;
+}
 
 const CATEGORIES = ["general", "color", "spacing", "typography", "utilities"] as const;
 
@@ -38,10 +44,12 @@ export const getSettingsTool = {
       return notFoundResult("Settings category", category, store.settings.keys());
     }
 
+    const contents = group.contents.map(withNotes);
+
     if (category === "utilities") {
-      return jsonResult({ ...group, utilityModules: store.utilityModules });
+      return jsonResult({ ...group, contents, utilityModules: store.utilityModules });
     }
 
-    return jsonResult(group);
+    return jsonResult({ ...group, contents });
   },
 };

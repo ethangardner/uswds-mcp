@@ -18,6 +18,7 @@ export interface JsInitialization {
 }
 
 export interface ComponentGuidance {
+  about?: string;
   whenToUse?: string;
   whenToConsiderSomethingElse?: string;
   usability?: string;
@@ -159,6 +160,8 @@ export interface SettingItem {
   subsection?: string;
   usage?: string;
   map?: SettingMapEntry[];
+  /** Hand-maintained caveats not present in the underlying settings data — see src/lib/settings-notes.ts */
+  notes?: string[];
 }
 
 export interface SettingGroup {

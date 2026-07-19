@@ -67,10 +67,21 @@ async function aggregateVariantGuidance(
   let variantGuidance: string[] = [];
 
   try {
-    const variantDirs = await glob(`${variantsDir}/*/`);
+    // Sorted for deterministic, predictable ordering — glob's own order
+    // isn't guaranteed, and an unlabeled, order-dependent concatenation
+    // previously made it impossible to tell which variant a given
+    // paragraph described (confirmed live: header's "about" guidance came
+    // back with "extended-mega" content first, ahead of "basic", with no
+    // heading distinguishing them).
+    const variantDirs = (await glob(`${variantsDir}/*/`)).sort();
     variantGuidance = (
       await Promise.all(
-        variantDirs.map((vDir) => readGuidanceFile(path.join(vDir, `${guidanceType}.md`))),
+        variantDirs.map(async (vDir) => {
+          const content = await readGuidanceFile(path.join(vDir, `${guidanceType}.md`));
+          if (!content) return undefined;
+          const variantName = path.basename(vDir); // path.basename strips any trailing slash
+          return `**${variantName} variant:**\n\n${content}`;
+        }),
       )
     ).filter((g): g is string => !!g);
   } catch {
@@ -145,8 +156,12 @@ export async function loadComponents(): Promise<Map<string, Component>> {
     });
   }
 
-  // Discover all component markdown files
-  const files = await glob(`${COMPONENTS_DIR}/**/*.md`, { nodir: true });
+  // Discover all component doc files. Most components' primary page is
+  // .md, but `header` is a confirmed exception (`_components/header/header.html`)
+  // — it has full, correct `type: component` frontmatter but was silently
+  // excluded from every catalog tool because this glob only matched .md.
+  // Widened to catch any future components authored the same way.
+  const files = await glob(`${COMPONENTS_DIR}/**/*.{md,html}`, { nodir: true });
 
   // Filter to primary component files only
   const components = new Map<string, Component>();
@@ -166,6 +181,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
       const guidanceDir = path.join(COMPONENTS_DIR, slug, "guidance");
 
       const [
+        about,
         whenToUse,
         whenToConsider,
         usability,
@@ -174,6 +190,12 @@ export async function loadComponents(): Promise<Map<string, Component>> {
         related,
         settingsData,
       ] = await Promise.all([
+        // "about" holds the most direct variant-selection guidance for
+        // components with multiple variants (e.g. header's basic vs
+        // extended vs megamenu) — confirmed by reading the source content
+        // directly (e.g. _components/header/guidance/variants/{basic,extended}/about.md),
+        // it was never fetched here at all, not merely under-attributed.
+        aggregateVariantGuidance(guidanceDir, "about"),
         aggregateVariantGuidance(guidanceDir, "when-to-use"),
         aggregateVariantGuidance(guidanceDir, "when-to-consider-something-else"),
         aggregateVariantGuidance(guidanceDir, "usability"),
@@ -196,6 +218,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
         variants: data.variants ?? [],
         settings: settingsData?.contents ?? [],
         guidance: {
+          about,
           whenToUse,
           whenToConsiderSomethingElse: whenToConsider,
           usability,
