@@ -25,19 +25,36 @@ function deduplicateYamlKeys(raw: string): string {
   if (!match) return raw;
 
   const lines = match[1].split("\n");
-  // Two-pass: record last line index for each top-level key, then filter
-  const lastIdx = new Map<string, number>();
-  for (let i = 0; i < lines.length; i++) {
-    const keyMatch = lines[i].match(/^([a-zA-Z_][a-zA-Z0-9_-]*):/);
-    if (keyMatch) lastIdx.set(keyMatch[1], i);
+
+  // Group lines into blocks: each top-level "key:" line plus every indented
+  // continuation line that follows it (its value). Duplicates must be
+  // dropped as a whole block — dropping only the "key:" header line and
+  // leaving multi-line values (lists, nested maps) behind lets them survive
+  // and get silently reattached to whichever key precedes them.
+  interface Block {
+    key: string | null;
+    lines: string[];
   }
-  const cleaned = lines.filter((line, i) => {
+  const blocks: Block[] = [];
+  for (const line of lines) {
     const keyMatch = line.match(/^([a-zA-Z_][a-zA-Z0-9_-]*):/);
-    if (keyMatch && i < (lastIdx.get(keyMatch[1]) ?? i)) return false; // earlier duplicate — drop it
-    return true;
+    if (keyMatch) {
+      blocks.push({ key: keyMatch[1], lines: [line] });
+    } else if (blocks.length > 0) {
+      blocks[blocks.length - 1].lines.push(line);
+    } else {
+      blocks.push({ key: null, lines: [line] });
+    }
+  }
+
+  const lastBlockIdxForKey = new Map<string, number>();
+  blocks.forEach((block, i) => {
+    if (block.key) lastBlockIdxForKey.set(block.key, i);
   });
 
-  return raw.replace(match[1], cleaned.join("\n"));
+  const kept = blocks.filter((block, i) => !block.key || lastBlockIdxForKey.get(block.key) === i);
+
+  return raw.replace(match[1], kept.flatMap((block) => block.lines).join("\n"));
 }
 
 export async function parseFrontMatter<T = Record<string, unknown>>(

@@ -21,7 +21,15 @@ export async function loadUtilities(): Promise<Map<string, Utility>> {
       const slug = path.basename(filePath, ".md");
       if (slug === "overview") return;
 
-      const { data } = await parseFrontMatter<UtilityFrontMatter>(filePath);
+      let data: UtilityFrontMatter;
+      try {
+        ({ data } = await parseFrontMatter<UtilityFrontMatter>(filePath));
+      } catch (err) {
+        process.stderr.write(
+          `Warning: skipping utility file with invalid front matter: ${filePath} (${String(err)})\n`,
+        );
+        return;
+      }
       if (!data.title) return;
 
       const utility: Utility = {

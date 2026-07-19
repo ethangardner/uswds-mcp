@@ -1,4 +1,4 @@
-name: Lint & Format
+name: Lint, Format & Test
 
 on:
   push:
@@ -17,3 +17,4 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+      - run: npm test
