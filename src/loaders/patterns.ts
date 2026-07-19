@@ -29,7 +29,16 @@ export async function loadPatterns(): Promise<Map<string, Pattern>> {
       const basename = path.basename(filePath, ".md");
       if (basename === "overview" || basename === "introduction") return;
 
-      const { data, content } = await parseFrontMatter<PatternFrontMatter>(filePath);
+      let data: PatternFrontMatter;
+      let content: string;
+      try {
+        ({ data, content } = await parseFrontMatter<PatternFrontMatter>(filePath));
+      } catch (err) {
+        process.stderr.write(
+          `Warning: skipping pattern file with invalid front matter: ${filePath} (${String(err)})\n`,
+        );
+        return;
+      }
 
       if (data.layout !== "pattern") return;
       if (!data.title || !data.permalink) return;

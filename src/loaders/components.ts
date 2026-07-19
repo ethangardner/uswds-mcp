@@ -1,7 +1,7 @@
 import path from "node:path";
 import { glob } from "glob";
 import { parseFrontMatter, readGuidanceFile, loadInitNote } from "../lib/frontmatter.js";
-import { loadYaml, tryLoadYaml } from "../lib/yaml-loader.js";
+import { tryLoadYaml } from "../lib/yaml-loader.js";
 import {
   COMPONENTS_DIR,
   SETTINGS_DIR,
@@ -133,13 +133,24 @@ export async function loadComponents(): Promise<Map<string, Component>> {
   await loadInitNote(path.join(SITE_DIR, "_includes"));
 
   const [packagesRaw, lifecycleRaw] = await Promise.all([
-    loadYaml<PackageData[]>(PACKAGES_FILE),
-    loadYaml<LifecycleData>(LIFECYCLE_FILE),
+    tryLoadYaml<PackageData[]>(PACKAGES_FILE),
+    tryLoadYaml<LifecycleData>(LIFECYCLE_FILE),
   ]);
+
+  if (!packagesRaw) {
+    process.stderr.write(
+      `Warning: could not load ${PACKAGES_FILE}; package sizes/deps will be unavailable.\n`,
+    );
+  }
+  if (!lifecycleRaw) {
+    process.stderr.write(
+      `Warning: could not load ${LIFECYCLE_FILE}; lifecycle status will be unavailable.\n`,
+    );
+  }
 
   // Build lookup maps
   const packagesByName = new Map<string, PackageInfo>();
-  for (const pkg of packagesRaw) {
+  for (const pkg of packagesRaw ?? []) {
     packagesByName.set(pkg.name, {
       fullSize: pkg.fullSize,
       sourceSize: pkg.sourceSize,
@@ -148,7 +159,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
   }
 
   const lifecycleByName = new Map<string, LifecycleStatus>();
-  for (const item of lifecycleRaw.components) {
+  for (const item of lifecycleRaw?.components ?? []) {
     lifecycleByName.set(item.name.toLowerCase(), {
       statusMajor: item.status_major,
       statusMinor: item.status_minor,
@@ -168,7 +179,15 @@ export async function loadComponents(): Promise<Map<string, Component>> {
 
   await Promise.all(
     files.map(async (filePath) => {
-      const { data } = await parseFrontMatter<ComponentFrontMatter>(filePath);
+      let data: ComponentFrontMatter;
+      try {
+        ({ data } = await parseFrontMatter<ComponentFrontMatter>(filePath));
+      } catch (err) {
+        process.stderr.write(
+          `Warning: skipping component file with invalid front matter: ${filePath} (${String(err)})\n`,
+        );
+        return;
+      }
 
       if (data.type !== "component") return;
       if (!data.permalink) return;
