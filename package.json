@@ -19,7 +19,7 @@
     "@modelcontextprotocol/sdk": "^1.0.0",
     "glob": "^10.4.5",
     "gray-matter": "^4.0.3",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.3.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
