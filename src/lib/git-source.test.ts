@@ -1,0 +1,66 @@
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { createGitFixtureRepo, removeGitFixtureRepo } from "./test-support/git-fixture.js";
+import type * as GitSourceModule from "./git-source.js";
+
+let sourceRoot: string;
+let gitSource: typeof GitSourceModule;
+
+beforeAll(async () => {
+  sourceRoot = await createGitFixtureRepo();
+  process.env.USWDS_SOURCE_ROOT = sourceRoot;
+  gitSource = await import("./git-source.js");
+});
+
+afterAll(async () => {
+  delete process.env.USWDS_SOURCE_ROOT;
+  await removeGitFixtureRepo(sourceRoot);
+});
+
+describe("git-source", () => {
+  it("resolves the most recent stable version tag", async () => {
+    await expect(gitSource.getSourceRef()).resolves.toBe("v1.0.0");
+  });
+
+  it("resolves the tag to a commit sha", async () => {
+    const commit = await gitSource.resolveSourceCommit();
+    expect(commit).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  it("reads a file's content at the resolved ref", async () => {
+    const content = await gitSource.readSourceFile("packages/usa-accordion/src/index.js");
+    expect(content).toContain("export function init");
+  });
+
+  it("throws SourceFileNotFoundError for a path that doesn't exist at the ref", async () => {
+    await expect(gitSource.readSourceFile("nope.txt")).rejects.toBeInstanceOf(
+      gitSource.SourceFileNotFoundError,
+    );
+  });
+
+  it("rejects absolute paths and path traversal before touching git", async () => {
+    await expect(gitSource.readSourceFile("/etc/passwd")).rejects.toThrow(/relative path/i);
+    await expect(gitSource.readSourceFile("../../etc/passwd")).rejects.toThrow(/relative path/i);
+  });
+
+  it("lists immediate entries of a directory", async () => {
+    const entries = await gitSource.listSourceEntries("packages");
+    expect(entries.sort()).toEqual(["usa-accordion", "usa-button"]);
+  });
+
+  it("recursively lists files under a directory", async () => {
+    const files = await gitSource.listSourceFiles("packages/usa-accordion");
+    expect(files).toContain("packages/usa-accordion/src/index.js");
+    expect(files).toContain("packages/usa-accordion/src/styles/_usa-accordion.scss");
+  });
+
+  it("searches file contents via git grep", async () => {
+    const matches = await gitSource.searchSource("place-icon");
+    expect(matches.length).toBeGreaterThan(0);
+    expect(matches[0].file).toContain("_usa-accordion.scss");
+  });
+
+  it("returns no matches (not an error) for a query that doesn't appear anywhere", async () => {
+    const matches = await gitSource.searchSource("this-string-does-not-exist-anywhere");
+    expect(matches).toEqual([]);
+  });
+});
