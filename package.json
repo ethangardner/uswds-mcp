@@ -16,7 +16,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.31.0",
     "glob": "^10.4.5",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.3.2",
