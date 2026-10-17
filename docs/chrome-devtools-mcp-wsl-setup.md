@@ -15,7 +15,7 @@ Per the maintainers ([chrome-devtools-mcp#131](https://github.com/ChromeDevTools
 WSL drops file descriptors 3 & 4 when launching a subprocess. This is a bug in the WSL
 interop layer itself ([microsoft/WSL#14201](https://github.com/microsoft/WSL/issues/14201)),
 not something `chrome-devtools-mcp` can work around. As a result, the MCP server can
-never reliably *launch* a Windows Chrome process from inside WSL — `--executable-path`
+never reliably _launch_ a Windows Chrome process from inside WSL — `--executable-path`
 pointed at `/mnt/c/.../chrome.exe` will not work.
 
 The only reliable setup: start Chrome yourself (with a remote debugging port open) and
