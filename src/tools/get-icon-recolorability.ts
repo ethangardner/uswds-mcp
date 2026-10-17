@@ -21,7 +21,7 @@ const CLASSIFICATION_NOTES: Record<Recolorability, string> = {
   "recolorable-with-mask-support":
     "Icon uses USWDS's mask-image technique: recolorable via a plain `background-color` " +
     "override in any browser that supports CSS `mask` (this is the near-universal, evergreen-" +
-    "browser code path, gated by `@supports (mask: url(\"\"))` in the compiled CSS). Note the " +
+    'browser code path, gated by `@supports (mask: url(""))` in the compiled CSS). Note the ' +
     "*base* declaration outside that @supports block is still a static, non-recolorable image " +
     "— that only matters for browsers without mask support.",
 };
@@ -77,7 +77,9 @@ export const getIconRecolorabilityTool = {
       }),
     );
 
-    const findings = allMatches.flat().sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
+    const findings = allMatches
+      .flat()
+      .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 
     if (findings.length === 0) {
       return errorResult(
