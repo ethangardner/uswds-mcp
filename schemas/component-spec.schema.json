@@ -11,7 +11,7 @@
     },
     "package": {
       "type": "string",
-      "pattern": "^usa-[a-z0-9-]+$"
+      "pattern": "^_?usa-[a-z0-9-]+$"
     },
     "docs": {
       "type": "string",
@@ -143,6 +143,30 @@
           },
           "previousSibling": {
             "$ref": "#/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+          },
+          "requiredElements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "selector": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 1
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "selector",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
           },
           "requiredChildren": {
             "type": "array",

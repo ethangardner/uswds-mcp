@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "input-mask",
+  "package": "usa-input-mask",
+  "docs": "/components/input-mask/",
+  "sources": [
+    "packages/usa-input-mask/src/usa-input-mask.twig",
+    "packages/usa-input-mask/src/index.js",
+    "uswds-site/_components/input-mask/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/input-mask.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-masked",
+      "element": ["input"],
+      "id": "required",
+      "attributes": {
+        "placeholder": {
+          "required": true,
+          "reason": "USWDS JavaScript builds the mask from the placeholder (packages/usa-input-mask/src/index.js)."
+        }
+      }
+    }
+  }
+}

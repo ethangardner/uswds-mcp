@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "time-picker",
+  "package": "usa-time-picker",
+  "docs": "/components/time-picker/",
+  "sources": [
+    "packages/usa-time-picker/src/usa-time-picker.twig",
+    "packages/usa-time-picker/src/index.js",
+    "uswds-site/_components/time-picker/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/time-picker.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-time-picker",
+      "element": ["div"],
+      "description": "Wraps one <input class=\"usa-input\">. Write the source markup; USWDS JavaScript builds the rest.",
+      "requiredElements": [
+        {
+          "selector": "input",
+          "reason": "USWDS JavaScript throws \"is missing inner input\" without one (packages/usa-time-picker/src/index.js:63)."
+        }
+      ]
+    }
+  }
+}

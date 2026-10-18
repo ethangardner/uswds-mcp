@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "combo-box",
+  "package": "usa-combo-box",
+  "docs": "/components/combo-box/",
+  "sources": [
+    "packages/usa-combo-box/src/usa-combo-box.twig",
+    "packages/usa-combo-box/src/index.js",
+    "uswds-site/_components/combo-box/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/combo-box.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-combo-box",
+      "element": ["div"],
+      "description": "Wraps a <select class=\"usa-select\"> with a <label for> naming it. Write the source markup; USWDS JavaScript builds the rest.",
+      "requiredElements": [
+        {
+          "selector": "select",
+          "reason": "USWDS JavaScript throws \"is missing inner select\" without one (packages/usa-combo-box/src/index.js:168)."
+        }
+      ]
+    }
+  }
+}

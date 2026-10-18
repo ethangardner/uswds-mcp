@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "validation",
+  "package": "usa-validation",
+  "docs": "/components/validation/",
+  "sources": [
+    "packages/usa-validation/src/usa-validation.twig",
+    "packages/usa-validation/src/index.js",
+    "uswds-site/_components/validation/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-checklist",
+      "element": ["ul"],
+      "description": "USWDS JavaScript reads it from the parent of an input with data-validation-element.",
+      "requiredChildren": ["item"]
+    },
+    "item": {
+      "class": "usa-checklist__item",
+      "element": ["li"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}
