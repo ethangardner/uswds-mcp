@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "breadcrumb",
+  "package": "usa-breadcrumb",
+  "docs": "/components/breadcrumb/",
+  "sources": [
+    "packages/usa-breadcrumb/src/usa-breadcrumb.twig",
+    "uswds-site/_components/breadcrumb/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/breadcrumb.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-breadcrumb",
+      "element": ["nav"],
+      "landmark": {
+        "element": "nav",
+        "accessibleName": "required"
+      },
+      "description": "Name it, e.g. aria-label=\"Breadcrumbs\". --wrap is deprecated."
+    },
+    "list": {
+      "class": "usa-breadcrumb__list",
+      "element": ["ol"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "listItem": {
+      "class": "usa-breadcrumb__list-item",
+      "element": ["li"],
+      "description": "The last item is the current page: no link, and aria-current=\"page\" on the <li>.",
+      "parent": {
+        "part": "list",
+        "direct": true
+      }
+    },
+    "link": {
+      "class": "usa-breadcrumb__link",
+      "element": ["a"],
+      "attributes": {
+        "href": {
+          "required": true
+        }
+      },
+      "parent": {
+        "part": "listItem",
+        "direct": true
+      }
+    }
+  }
+}

@@ -4,15 +4,127 @@
   "package": "usa-nav",
   "docs": "/components/header/",
   "sources": [
-    "packages/usa-header/src/usa-header.twig",
-    "packages/usa-header/src/usa-header--extended/usa-header--extended.twig"
+    "packages/usa-nav/src/usa-nav__primary/usa-nav__primary.twig",
+    "packages/usa-nav/src/usa-nav__primary/_primary-menu-macro.twig",
+    "packages/usa-nav/src/usa-nav__secondary/usa-nav__secondary.twig",
+    "packages/usa-header/src/usa-header--extended/usa-header--extended.twig",
+    "packages/usa-header/src/index.js",
+    "uswds-site/_data/accessibility-tests/header.yml"
   ],
   "parts": {
     "root": {
       "class": "usa-nav",
       "element": ["nav"],
-      "description": "The header's primary navigation landmark. Name it, e.g. aria-label=\"Primary navigation\". The nav's inner parts are specified with the navigation components.",
-      "landmark": { "element": "nav", "accessibleName": "required" }
+      "description": "The header's primary navigation landmark. Name it, e.g. aria-label=\"Primary navigation\". Mark the current section with usa-current.",
+      "landmark": {
+        "element": "nav",
+        "accessibleName": "required"
+      }
+    },
+    "inner": {
+      "class": "usa-nav__inner",
+      "element": ["div"],
+      "description": "Extended header only.",
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "close": {
+      "class": "usa-nav__close",
+      "element": ["button"],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "primary": {
+      "class": "usa-nav__primary",
+      "element": ["ul"],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "primaryItem": {
+      "class": "usa-nav__primary-item",
+      "element": ["li"],
+      "parent": {
+        "part": "primary",
+        "direct": true
+      }
+    },
+    "link": {
+      "class": "usa-nav__link",
+      "element": ["button"],
+      "description": "Opens a submenu; also carries usa-accordion__button.",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        }
+      },
+      "aria": {
+        "aria-expanded": {
+          "required": true,
+          "values": ["false", "true"]
+        },
+        "aria-controls": {
+          "required": true,
+          "idref": "submenu"
+        }
+      },
+      "parent": {
+        "part": "primaryItem",
+        "direct": true
+      }
+    },
+    "submenu": {
+      "class": "usa-nav__submenu",
+      "element": ["ul", "div"],
+      "id": "required",
+      "description": "A <ul>, or a <div class=\"usa-nav__submenu usa-megamenu\"> for a megamenu.",
+      "parent": {
+        "part": "primaryItem",
+        "direct": true
+      }
+    },
+    "submenuItem": {
+      "class": "usa-nav__submenu-item",
+      "element": ["li"],
+      "parent": {
+        "part": "submenu",
+        "direct": false
+      }
+    },
+    "secondary": {
+      "class": "usa-nav__secondary",
+      "element": ["div"],
+      "description": "Extended header only."
+    },
+    "secondaryLinks": {
+      "class": "usa-nav__secondary-links",
+      "element": ["ul"],
+      "parent": {
+        "part": "secondary",
+        "direct": true
+      }
+    },
+    "secondaryItem": {
+      "class": "usa-nav__secondary-item",
+      "element": ["li"],
+      "parent": {
+        "part": "secondaryLinks",
+        "direct": true
+      }
     }
   }
 }

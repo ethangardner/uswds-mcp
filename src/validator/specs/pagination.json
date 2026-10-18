@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "pagination",
+  "package": "usa-pagination",
+  "docs": "/components/pagination/",
+  "sources": [
+    "packages/usa-pagination/src/usa-pagination.twig",
+    "uswds-site/_components/pagination/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/pagination.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-pagination",
+      "element": ["nav"],
+      "landmark": {
+        "element": "nav",
+        "accessibleName": "required"
+      },
+      "description": "Name it, e.g. aria-label=\"Pagination\"."
+    },
+    "list": {
+      "class": "usa-pagination__list",
+      "element": ["ul"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "item": {
+      "class": "usa-pagination__item",
+      "element": ["li"],
+      "parent": {
+        "part": "list",
+        "direct": true
+      }
+    },
+    "button": {
+      "class": "usa-pagination__button",
+      "element": ["a"],
+      "description": "A page number. The current page also has usa-current and aria-current=\"page\".",
+      "attributes": {
+        "href": {
+          "required": true
+        }
+      },
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "reason": "Name the page, e.g. aria-label=\"Page 10\"; a bare number is ambiguous."
+        }
+      },
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "link": {
+      "class": "usa-pagination__link",
+      "element": ["a"],
+      "description": "Previous and next links.",
+      "attributes": {
+        "href": {
+          "required": true
+        }
+      },
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "reason": "Name the target, e.g. aria-label=\"Previous page\"."
+        }
+      },
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    }
+  }
+}
