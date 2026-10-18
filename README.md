@@ -24,6 +24,34 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `get_icon_recolorability` | Classify a component's icons as CSS-recolorable (mask-image) or not (static background-image)                      |
 | `validate_markup`         | Check markup against USWDS; returns a deterministic report with line/column messages (`structuredContent`)         |
 
+## Validate markup from the command line
+
+`uswds-validate` runs the same checks as the `validate_markup` tool, for Claude Code hooks and CI.
+After `npm run build`:
+
+```sh
+node dist/cli/uswds-validate.js page.html "src/**/*.html"
+cat snippet.html | node dist/cli/uswds-validate.js -
+```
+
+A file containing `<html` is checked as a whole document; anything else as a fragment. Override
+with `--fragment` or `--no-fragment`. Exit codes: `0` no errors, `1` errors (or more warnings than
+`--max-warnings <n>`), `2` a usage or I/O error. Run with `--help` for every option.
+
+Reporters (`--reporter`):
+
+- `stylish` (default): one line per message, then a summary. Color only on a TTY, and never when
+  `NO_COLOR` is set.
+
+  ```text
+  page.html:2:8  error  Duplicate ID "a"  no-dup-id
+
+  1 problem (1 error, 0 warnings)
+  ```
+
+- `json`: `[{ "file": "page.html", "report": Report }]`, sorted by path. Each `report` matches
+  [`schemas/validation-report.schema.json`](schemas/validation-report.schema.json).
+
 ## Setup
 
 ```bash
