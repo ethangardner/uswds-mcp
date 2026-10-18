@@ -19,6 +19,7 @@ branch doesn't matter: the generator extracts `packages/` at the ref with `git a
 
 ```sh
 npm run generate:reference -- --ref v3.14.0   # omit --ref for the latest stable tag
+npm run generate:reference -- --ref v3.13.0   # older refs sit side by side
 ```
 
 The generator also downloads `@uswds/uswds@<version>` from npm, verifies the tarball against the

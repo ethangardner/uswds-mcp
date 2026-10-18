@@ -28,6 +28,8 @@ Options:
   --fragment, --no-fragment Treat input as a snippet or a whole document
                             (default: a document if it contains "<html")
   --reporter stylish|json   Output format (default: stylish)
+  --uswds-version <ref>     USWDS version to validate against, e.g. v3.13.0 (default: the
+                            newest version with committed data)
   --max-warnings <n>        Exit 1 when there are more than n warnings
   --help                    Show this help
   --version                 Show the version
@@ -50,6 +52,7 @@ function parse(argv: string[]) {
       fragment: { type: "boolean" },
       reporter: { type: "string", default: "stylish" },
       "max-warnings": { type: "string" },
+      "uswds-version": { type: "string" },
       help: { type: "boolean" },
       version: { type: "boolean" },
     },
@@ -153,7 +156,11 @@ export async function main(
       const fragment = args.fragment ?? !/<html[\s>]/i.test(source);
       const format = args.format as "auto" | "html" | "lit";
       const filename = file === STDIN ? undefined : file;
-      results.push({ file, report: await validate(source, { format, fragment, filename }) });
+      const uswdsVersion = args["uswds-version"];
+      results.push({
+        file,
+        report: await validate(source, { format, fragment, filename, uswdsVersion }),
+      });
     }
 
     const color = Boolean(io.stdout.isTTY) && io.env.NO_COLOR === undefined;

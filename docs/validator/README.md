@@ -47,6 +47,17 @@ as a document.
 - **`auto`** (the CLI and MCP default): `.html` is html, `.ts`/`.js`/`.mjs` is lit; input without a
   file name is sniffed, and an info message says when the format was assumed.
 
+## USWDS versions
+
+Reference data is committed for each supported version (`src/validator/data/<ref>/`; currently
+v3.13.0 and v3.14.0). Validate a project pinned to an older USWDS against its own version:
+`uswdsVersion: "v3.13.0"` (library and MCP tool) or `--uswds-version v3.13.0` (CLI). The default
+is the newest committed version, never the local uswds clone's tags, so results match on every
+machine. An unknown version is an error listing the available ones (CLI exit 2, MCP `isError`).
+
+Component specs are shared across versions. Lifecycle status comes from uswds-site, which isn't
+versioned per USWDS release, so it reflects the current site for every version.
+
 ## Severities and exit codes
 
 | Severity  | Meaning                                                                                |

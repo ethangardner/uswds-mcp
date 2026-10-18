@@ -8,7 +8,7 @@ import { classTokens } from "./bem-structure.js";
  * modal wrapper, state classes like `usa-combo-box--pristine`). A warning, not an error: a
  * pasted DOM snapshot can be intentional, but agents should write source markup.
  */
-export class JsGeneratedMarkup extends Rule<UswdsContext> {
+export class JsGeneratedMarkup extends Rule<UswdsContext, { ref?: string }> {
   documentation(): RuleDocumentation {
     return {
       description:
@@ -20,7 +20,7 @@ export class JsGeneratedMarkup extends Rule<UswdsContext> {
   }
 
   setup(): void {
-    const { classes, examples } = loadReferenceData().jsGenerated;
+    const { classes, examples } = loadReferenceData(this.options.ref).jsGenerated;
     this.on("dom:ready", ({ document }) => {
       for (const el of document.querySelectorAll("[class]")) {
         for (const { item, location } of classTokens(el)) {

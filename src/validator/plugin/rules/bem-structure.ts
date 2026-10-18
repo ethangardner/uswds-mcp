@@ -11,6 +11,8 @@ export interface BemStructureOptions {
    * its own while computing `bemExceptions` for a ref that has no data yet.
    */
   classes?: { all: string[]; bemExceptions: Record<string, BemException> };
+  /** USWDS ref whose reference data to use; defaults to the newest committed ref. */
+  ref?: string;
 }
 
 /** Where USWDS's own renders use a class against BEM structure. */
@@ -119,7 +121,8 @@ export class BemStructure extends Rule<BemContext, BemStructureOptions> {
   }
 
   setup(): void {
-    const { all, bemExceptions } = this.options.classes ?? loadReferenceData().classes;
+    const { all, bemExceptions } =
+      this.options.classes ?? loadReferenceData(this.options.ref).classes;
     const known = new Set(all);
     const skip = (cls: string, el: HtmlElement) =>
       !known.has(cls) ||

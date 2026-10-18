@@ -1,11 +1,14 @@
 import { DOMTokenList, Rule, type AttributeEvent, type RuleDocumentation } from "html-validate";
 import { loadReferenceData } from "../../data.js";
+import { loadDeprecations } from "../../specs/deprecations.js";
 import { blockOf, componentForBlock, type UswdsContext } from "../context.js";
 import { isDynamic } from "../dynamic.js";
 
 interface Options {
   /** What to do with classes that don't start with `usa-`. */
   unknownClasses: "ignore" | "warn";
+  /** USWDS ref whose vocabulary to check against; defaults to the newest committed ref. */
+  ref?: string;
 }
 
 /** Edit distance, for did-you-mean suggestions. */
@@ -80,7 +83,7 @@ export class ClassKnown extends Rule<UswdsContext, Options> {
   }
 
   static schema() {
-    return { unknownClasses: { enum: ["ignore", "warn"] } };
+    return { unknownClasses: { enum: ["ignore", "warn"] }, ref: { type: "string" } };
   }
 
   documentation(): RuleDocumentation {
@@ -98,8 +101,11 @@ export class ClassKnown extends Rule<UswdsContext, Options> {
   }
 
   setup(): void {
-    const { classes } = loadReferenceData();
-    const known = new Set(classes.all);
+    const { classes } = loadReferenceData(this.options.ref);
+    // Deprecated classes can outlive their CSS (usa-breadcrumb--wrap is kept as a no-op);
+    // uswds/deprecated reports them, so they aren't unknown.
+    const deprecated = loadDeprecations().flatMap((d) => (d.class ? [d.class] : []));
+    const known = new Set([...classes.all, ...deprecated]);
     const utilities = new Set(classes.utilities);
     const enabled = enabledPrefixes(classes.utilities);
     this.on("attr", (event: AttributeEvent) => {

@@ -22,6 +22,12 @@ export interface ValidateOptions {
   /** The input's path, used by `format: "auto"` to pick a frontend by extension. */
   filename?: string;
   /**
+   * USWDS version to validate against, e.g. "v3.13.0". Defaults to the newest committed ref, so
+   * results don't depend on the local uswds clone.
+   * @throws If no reference data is committed for it; the message lists the available refs.
+   */
+  uswdsVersion?: string;
+  /**
    * `true` (default): the source is a snippet that sits inside a page, such as one component.
    * No doctype or `<html>` is expected. `false`: the source is a whole document and must start
    * with a doctype (`missing-doctype`). Either way, html-validate doesn't check the permitted
@@ -44,7 +50,27 @@ const DOCUMENT_RULES: RuleConfig = {
 
 const validators = new Map<string, HtmlValidate>();
 
-function validatorFor(fragment: boolean, rules: RuleConfig): HtmlValidate {
+/** Rules that read per-ref reference data and take a `ref` option. */
+const DATA_RULES = [
+  "uswds/class-known",
+  "uswds/bem-structure",
+  "uswds/js-generated-markup",
+  "uswds/deprecated",
+];
+
+/** Add `ref` to each data rule's options, keeping its severity and other options. */
+function withRef(rules: RuleConfig, ref: string): RuleConfig {
+  const preset = uswdsPlugin.configs!.recommended!.rules as RuleConfig;
+  const pinned = DATA_RULES.map((name) => {
+    const setting = rules[name] ?? preset[name];
+    const [severity, options] = Array.isArray(setting) ? setting : [setting, {}];
+    return [name, [severity, { ...(options as object), ref }]];
+  });
+  return { ...rules, ...Object.fromEntries(pinned) };
+}
+
+function validatorFor(fragment: boolean, overrides: RuleConfig, ref: string): HtmlValidate {
+  const rules = withRef({ ...(fragment ? {} : DOCUMENT_RULES), ...overrides }, ref);
   const key = JSON.stringify([fragment, rules]);
   let hv = validators.get(key);
   if (!hv) {
@@ -52,7 +78,7 @@ function validatorFor(fragment: boolean, rules: RuleConfig): HtmlValidate {
       new StaticConfigLoader({
         plugins: [uswdsPlugin],
         extends: ["html-validate:recommended", "uswds:recommended"],
-        rules: { ...(fragment ? {} : DOCUMENT_RULES), ...rules },
+        rules,
       }),
     );
     validators.set(key, hv);
@@ -123,12 +149,12 @@ function countBy(messages: Message[], severity: Severity): number {
  * @returns A report; `valid` is false when any message is an error.
  */
 export async function validate(source: string, options: ValidateOptions = {}): Promise<Report> {
-  const { fragment = true } = options;
+  const { fragment = true, uswdsVersion: ref } = options;
   if (options.format !== "auto") {
-    return validateWithRules(source, { format: options.format, fragment, rules: {} });
+    return validateWithRules(source, { format: options.format, fragment, rules: {}, ref });
   }
   const { format, assumed } = detectFormat(source, options.filename);
-  const report = await validateWithRules(source, { format, fragment, rules: {} });
+  const report = await validateWithRules(source, { format, fragment, rules: {}, ref });
   if (!assumed) return report;
   const note: Message = {
     ruleId: "uswds/format",
@@ -148,14 +174,17 @@ export async function validate(source: string, options: ValidateOptions = {}): P
  */
 export async function validateWithRules(
   source: string,
-  { format = "html", fragment, rules }: { format?: Format; fragment: boolean; rules: RuleConfig },
+  options: { format?: Format; fragment: boolean; rules: RuleConfig; ref?: string },
 ): Promise<Report> {
+  const { format = "html", fragment, rules } = options;
+  // Resolve (and validate) the ref up front, so an unknown version throws before any rule runs.
+  const { ref } = loadReferenceData(options.ref);
   let raw: HvMessage[];
   const diagnostics: Message[] = [];
   if (format === "lit") {
     // Imported lazily: it loads @babel/parser, which HTML validation never needs.
     const { litSources, LitParseError } = await import("./frontends/lit.js");
-    const hv = validatorFor(true, { ...LIT_RULES, ...rules });
+    const hv = validatorFor(true, { ...LIT_RULES, ...rules }, ref);
     try {
       const reports = await Promise.all(
         (await litSources(source, "inline.ts")).map((s) => hv.validateSource(s)),
@@ -174,14 +203,14 @@ export async function validateWithRules(
       });
     }
   } else {
-    const report = await validatorFor(fragment, rules).validateString(source, "inline.html");
+    const report = await validatorFor(fragment, rules, ref).validateString(source, "inline.html");
     raw = report.results[0]?.messages ?? [];
   }
   const messages = [...raw.map((m) => toMessage(source, m)), ...diagnostics].sort(compareMessages);
   const errors = countBy(messages, "error");
   return {
     valid: errors === 0,
-    uswdsVersion: loadReferenceData().ref,
+    uswdsVersion: ref,
     format,
     summary: { errors, warnings: countBy(messages, "warning"), info: countBy(messages, "info") },
     messages,

@@ -65,6 +65,14 @@ list a class as a part if the constraints hold wherever that class appears. For 
 input group spec can't claim `usa-input` as a part with an `usa-input-group` parent, because most
 `usa-input`s have no group.
 
+### Across USWDS versions
+
+Specs are shared by every committed ref, and the golden suite runs each ref's renders against
+them. Version-specific vocabulary (a modifier added in 3.14.0) lives in each ref's generated
+data, not in specs. If a spec claim ever differs between refs, add `since`/`until` fields to the
+schema for that claim rather than forking the spec file. At v3.13.0 and v3.14.0 no spec field
+differs: both golden suites pass with the same specs.
+
 ## Authoring a spec
 
 1. **Read the template**: `packages/usa-<name>/src/*.twig` at the validator's ref (via the

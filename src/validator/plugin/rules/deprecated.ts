@@ -11,7 +11,7 @@ const NO_REPLACEMENT = " USWDS names no replacement.";
  * Warns on deprecated USWDS classes and attributes (curated in `specs/deprecated.json`, each
  * cited), and notes, as info, components whose lifecycle status is "use with caution".
  */
-export class Deprecated extends Rule<UswdsContext> {
+export class Deprecated extends Rule<UswdsContext, { ref?: string }> {
   documentation(): RuleDocumentation {
     return {
       description:
@@ -26,7 +26,7 @@ export class Deprecated extends Rule<UswdsContext> {
     const byClass = new Map(entries.filter((d) => d.class).map((d) => [d.class!, d]));
     const attributes = entries.filter((d) => d.attribute);
     // Root class of each "use with caution" package's spec, e.g. usa-masked for input mask.
-    const { lifecycle } = loadReferenceData();
+    const { lifecycle } = loadReferenceData(this.options.ref);
     const caution = new Map(
       loadSpecs()
         .filter((s) => lifecycle[s.package]?.status_minor === "use with caution")

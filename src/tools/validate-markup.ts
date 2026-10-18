@@ -13,6 +13,7 @@ const schema = z.object({
   markup: z.string(),
   format: z.enum(["auto", "html", "lit"]).default("auto"),
   fragment: z.boolean().default(true),
+  uswdsVersion: z.string().optional(),
 });
 
 export const validateMarkupTool = {
@@ -37,6 +38,11 @@ export const validateMarkupTool = {
         description:
           'Input format. "lit" checks the Lit html`` templates in JS/TS source, with positions in that file. "auto" (default) reads content that imports lit and uses an html`` tag as lit, and anything else as HTML.',
       },
+      uswdsVersion: {
+        type: "string",
+        description:
+          'USWDS version the project uses, e.g. "v3.13.0". Defaults to the newest version the validator has data for. An unknown version returns an error listing the available ones.',
+      },
       fragment: {
         type: "boolean",
         description:
@@ -54,8 +60,13 @@ export const validateMarkupTool = {
         parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
       );
     }
-    const { markup, fragment, format } = parsed.data;
-    const report = await validate(markup, { format, fragment });
+    const { markup, fragment, format, uswdsVersion } = parsed.data;
+    let report;
+    try {
+      report = await validate(markup, { format, fragment, uswdsVersion });
+    } catch (err) {
+      return errorResult(err instanceof Error ? err.message : String(err));
+    }
     return { ...jsonResult(report), structuredContent: report };
   },
 };
