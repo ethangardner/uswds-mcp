@@ -2,6 +2,7 @@ import type { Plugin, RuleConfig } from "html-validate";
 import { ClassKnown } from "./rules/class-known.js";
 import { BemStructure } from "./rules/bem-structure.js";
 import { ComponentStructure } from "./rules/component-structure.js";
+import { Idref } from "./rules/idref.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -31,6 +32,7 @@ const recommendedRules: RuleConfig = {
   "uswds/class-known": "error",
   "uswds/bem-structure": "error",
   "uswds/component-structure": "error",
+  "uswds/idref": "error",
 };
 
 /**
@@ -44,6 +46,7 @@ export const uswdsPlugin: Plugin = {
     "uswds/class-known": ClassKnown,
     "uswds/bem-structure": BemStructure,
     "uswds/component-structure": ComponentStructure,
+    "uswds/idref": Idref,
   },
   configs: {
     recommended: { rules: recommendedRules },
