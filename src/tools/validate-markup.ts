@@ -19,12 +19,14 @@ const schema = z.object({
 export const validateMarkupTool = {
   name: "validate_markup",
   description:
-    "Check HTML against USWDS: classes, roles, ARIA, ids, nesting, and semantics. Call this after " +
-    "writing any USWDS markup, and before showing it to the user. Fix every error first, then " +
-    "warnings. Each message has a line and column, and when available `expected` shows the " +
-    "correct markup, `docsUrl` links the guidance, and `source` names the USWDS template it comes " +
-    "from. Results are deterministic: the same markup always gives the same report, so re-run it " +
-    "after each fix until `valid` is true.",
+    "Check HTML against USWDS: classes, BEM structure, component anatomy, roles, ARIA, and id " +
+    "references. Call this after writing any USWDS markup, and before showing it to the user. Fix " +
+    "every error first, then warnings. Each message has a line and column, and when available " +
+    "`expected` shows the correct markup, `docsUrl` links the guidance, and `source` names the " +
+    "USWDS template it comes from. Results are deterministic: the same markup always gives the " +
+    "same report, so re-run it after each fix until `valid` is true. Custom elements (<usa-*> web " +
+    "components, <my-widget>) are skipped with an info message; validate the markup they render " +
+    "separately.",
   inputSchema: {
     type: "object" as const,
     properties: {

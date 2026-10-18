@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "schemas": "tsx scripts/emit-schemas.ts",
     "generate:reference": "tsx src/validator/generate/index.ts",
-    "postbuild": "tsx scripts/copy-data.ts"
+    "postbuild": "tsx scripts/copy-data.ts",
+    "docs:rules": "tsx scripts/docs-rules.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.31.0",

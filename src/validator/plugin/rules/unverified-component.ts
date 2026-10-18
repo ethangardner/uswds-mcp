@@ -11,7 +11,7 @@ export class UnverifiedComponent extends Rule<UswdsContext> {
       description:
         "Custom elements (tag names with a hyphen) are skipped: the markup they render isn't " +
         "validated. <usa-*> elements are USWDS web components (uswds-elements), which are out " +
-        "of scope; validate their rendered markup separately.",
+        "of scope; validate their rendered markup separately. Reported as info.",
     };
   }
 
