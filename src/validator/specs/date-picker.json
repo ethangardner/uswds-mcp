@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "date-picker",
+  "package": "usa-date-picker",
+  "docs": "/components/date-picker/",
+  "sources": [
+    "packages/usa-date-picker/src/usa-date-picker.twig",
+    "packages/usa-date-picker/src/index.js",
+    "uswds-site/_components/date-picker/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/date-picker.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-date-picker",
+      "element": ["div"],
+      "description": "Wraps one <input class=\"usa-input\" type=\"text\">. Write the source markup; USWDS JavaScript builds the rest.",
+      "requiredElements": [
+        {
+          "selector": "input",
+          "reason": "USWDS JavaScript throws \"is missing inner input\" without one (packages/usa-date-picker/src/index.js:905)."
+        }
+      ]
+    }
+  }
+}

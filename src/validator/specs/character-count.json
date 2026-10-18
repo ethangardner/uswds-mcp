@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "character-count",
+  "package": "usa-character-count",
+  "docs": "/components/character-count/",
+  "sources": [
+    "packages/usa-character-count/src/usa-character-count.twig",
+    "packages/usa-character-count/src/index.js",
+    "uswds-site/_components/character-count/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/character-count.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-character-count",
+      "element": ["div"],
+      "requiredChildren": ["field", "message"]
+    },
+    "field": {
+      "class": "usa-character-count__field",
+      "element": ["input", "textarea"],
+      "id": "required",
+      "attributes": {
+        "maxlength": {
+          "required": true,
+          "reason": "USWDS JavaScript counts against maxlength."
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": false
+      },
+      "description": "USWDS JavaScript throws if it isn't inside .usa-character-count (index.js:37)."
+    },
+    "message": {
+      "class": "usa-character-count__message",
+      "element": ["span", "div"],
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": false
+      },
+      "description": "USWDS JavaScript throws without it (index.js:47); reference its id from the field's aria-describedby."
+    }
+  }
+}

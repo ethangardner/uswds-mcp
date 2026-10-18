@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "date-range-picker",
+  "package": "usa-date-range-picker",
+  "docs": "/components/date-range-picker/",
+  "sources": [
+    "packages/usa-date-range-picker/src/usa-date-range-picker.twig",
+    "packages/usa-date-range-picker/src/index.js",
+    "uswds-site/_components/date-range-picker/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/date-range-picker.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-date-range-picker",
+      "element": ["div"],
+      "description": "Wraps two date pickers, start then end. Write the source markup; USWDS JavaScript builds the rest.",
+      "requiredElements": [
+        {
+          "selector": ".usa-date-picker",
+          "min": 2,
+          "reason": "USWDS JavaScript throws without two .usa-date-picker elements (packages/usa-date-range-picker/src/index.js:118)."
+        }
+      ]
+    }
+  }
+}

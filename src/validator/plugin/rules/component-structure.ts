@@ -220,6 +220,14 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       }
     }
 
+    for (const { selector, min, reason } of part.requiredElements ?? []) {
+      const found = el.querySelectorAll(selector).length;
+      if (found < min) {
+        const what = min > 1 ? `${min} "${selector}" elements` : `a "${selector}"`;
+        report(`"${part.class}" must contain ${what}. ${reason}`);
+      }
+    }
+
     for (const child of part.requiredChildren ?? []) {
       const childClass = spec.parts[child].class;
       if (!el.querySelector(`.${childClass}`)) {

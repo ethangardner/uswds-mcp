@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "file-input",
+  "package": "usa-file-input",
+  "docs": "/components/file-input/",
+  "sources": [
+    "packages/usa-file-input/src/usa-file-input.twig",
+    "packages/usa-file-input/src/index.js",
+    "uswds-site/_components/file-input/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/file-input.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-file-input",
+      "element": ["input"],
+      "id": "required",
+      "description": "Goes on the <input type=\"file\"> itself. Write the source markup; USWDS JavaScript builds the rest.",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["file"]
+        }
+      }
+    }
+  }
+}

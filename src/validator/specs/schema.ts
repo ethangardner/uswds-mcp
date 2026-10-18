@@ -55,6 +55,21 @@ export const PartSchema = z
      * sibling selectors (`.usa-checkbox__input + .usa-checkbox__label`).
      */
     previousSibling: PART_NAME.optional(),
+    /**
+     * Descendants matched by CSS selector rather than by part, for elements USWDS JavaScript finds
+     * by tag (`querySelector("select")`) and throws without. `reason` should cite the throw.
+     */
+    requiredElements: z
+      .array(
+        z
+          .object({
+            selector: z.string(),
+            min: z.number().int().min(1).default(1),
+            reason: z.string(),
+          })
+          .strict(),
+      )
+      .optional(),
     /** Parts that must appear somewhere inside this one. */
     requiredChildren: z.array(PART_NAME).optional(),
     /**
@@ -70,7 +85,8 @@ export const ComponentSpecSchema = z
   .object({
     $schema: z.string().optional(),
     component: z.string().regex(/^[a-z][a-z0-9-]*$/),
-    package: z.string().regex(/^usa-[a-z0-9-]+$/),
+    // Partial packages are prefixed with "_" (_usa-password).
+    package: z.string().regex(/^_?usa-[a-z0-9-]+$/),
     /** Path on designsystem.digital.gov, e.g. "/components/accordion/". */
     docs: z.string().startsWith("/"),
     /** USWDS templates and guidance this spec was derived from; the first is cited in messages. */

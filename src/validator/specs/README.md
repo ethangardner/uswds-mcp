@@ -69,7 +69,7 @@ input group spec can't claim `usa-input` as a part with an `usa-input-group` par
 1. **Read the template**: `packages/usa-<name>/src/*.twig` at the validator's ref (via the
    `get_component_source` MCP tool or `git show <ref>:<path>` in a uswds clone), and its content
    JSON variants. Only describe markup an author writes: markup that USWDS JavaScript generates
-   (`packages/usa-<name>/src/index.js`) belongs to `uswds/js-generated-markup` (#48).
+   (`packages/usa-<name>/src/index.js`) is not authored, so it is not specified.
 2. **Read the guidance**: uswds-site `_components/<slug>/guidance/accessibility.md` and
    `_data/accessibility-tests/<slug>.yml`. Every ARIA or semantics claim needs one of these, or
    the template, in `sources`.
