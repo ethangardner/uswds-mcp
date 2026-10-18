@@ -12,7 +12,11 @@ export type Mutation =
         /** Remove `usa-X` from an element that also has `usa-X--mod`. */
         | "removeBaseKeepModifier"
         /** Remove block class `usa-X` from an element; its `usa-X__e` descendants lose it. */
-        | "dropBlockParent";
+        | "dropBlockParent"
+        /** Point an id-referencing attribute (`aria-controls`, `for`, …) at a missing id. */
+        | "breakIdref"
+        /** Give the second element with an id the first element's id. */
+        | "duplicateId";
     }
   /** Rename the element carrying class `cls` (open and close tags) to `to`. */
   | { nth?: number; type: "swapElement"; cls: string; to: string }
@@ -91,6 +95,32 @@ const splice = (html: string, [start, end]: [number, number], text = "") =>
 export function mutate(html: string, mutation: Mutation): Mutated | null {
   const tokens = usaClassTokens(html);
   switch (mutation.type) {
+    case "breakIdref": {
+      const refs = [
+        ...html.matchAll(
+          /\s(aria-(?:controls|describedby|labelledby)|for|headers|list)="([^"\s]+)[^"]*"/g,
+        ),
+      ];
+      const ref = refs[mutation.nth ?? 0];
+      if (!ref) return null;
+      const at = ref.index + ref[0].indexOf('"') + 1;
+      return {
+        html: splice(html, [at, at + ref[2].length], `${ref[2]}-missing`),
+        line: lineAt(html, ref.index + 1),
+        description: `${ref[1]}="${ref[2]}" → "${ref[2]}-missing"`,
+      };
+    }
+    case "duplicateId": {
+      const ids = [...html.matchAll(/\sid="([^"]+)"/g)];
+      const [first, second] = [ids[mutation.nth ?? 0], ids[(mutation.nth ?? 0) + 1]];
+      if (!first || !second) return null;
+      const at = second.index + second[0].indexOf('"') + 1;
+      return {
+        html: splice(html, [at, at + second[1].length], first[1]),
+        line: lineAt(html, second.index + 1),
+        description: `id="${second[1]}" → id="${first[1]}"`,
+      };
+    }
     case "swapElement": {
       const el = findElement(html, mutation.cls, mutation.nth);
       if (!el?.close) return null;

@@ -1,0 +1,126 @@
+import { describe, it, expect } from "vitest";
+import { validate } from "../../index.js";
+import { expectRule } from "../../test-helpers/expect.js";
+import { goldenCases } from "../../test-helpers/golden.js";
+import { mutate, type Mutation } from "../../test-helpers/mutate.js";
+
+const RULE = "uswds/idref";
+const doc = (body: string) =>
+  `<!doctype html><html lang="en"><head><title>T</title></head><body>${body}</body></html>`;
+const idrefs = async (html: string, fragment: boolean) =>
+  (await validate(fragment ? html : doc(html), { fragment })).messages.filter(
+    (m) => m.ruleId === RULE,
+  );
+
+describe(RULE, () => {
+  describe.each([
+    ["aria-controls", '<button type="button" aria-controls="t">x</button>'],
+    ["aria-describedby", '<input type="text" aria-label="x" aria-describedby="t">'],
+    ["aria-labelledby", '<div role="region" aria-labelledby="t">x</div>'],
+    ["aria-owns", '<div role="listbox" aria-label="x" aria-owns="t"></div>'],
+    ["aria-details", '<button type="button" aria-details="t">x</button>'],
+    [
+      "aria-errormessage",
+      '<input type="text" aria-label="x" aria-invalid="true" aria-errormessage="t">',
+    ],
+    [
+      "aria-activedescendant",
+      '<div role="listbox" tabindex="0" aria-label="x" aria-activedescendant="t"></div>',
+    ],
+    ["for", '<label for="t">x</label>'],
+    ["headers", '<table><tr><th id="h">H</th></tr><tr><td headers="t">x</td></tr></table>'],
+    ["list", '<input type="text" aria-label="x" list="t">'],
+    ["form", '<button type="submit" form="t">x</button>'],
+    ["href", '<a href="#t">x</a>'],
+  ])("%s", (attr, html) => {
+    const target = '<div id="t">target</div><div id="a">other</div>';
+
+    it("passes when the target exists", async () => {
+      expect(await idrefs(`${html}${target}`, false)).toEqual([]);
+    });
+
+    it.each([
+      { fragment: false, severity: "error" },
+      { fragment: true, severity: "warning" },
+    ])("reports a missing target (fragment: $fragment) as $severity", async (c) => {
+      const messages = await idrefs(html, c.fragment);
+
+      expect(messages).toEqual([
+        expect.objectContaining({
+          severity: c.severity,
+          message: expect.stringContaining(`${attr}`),
+        }),
+      ]);
+    });
+  });
+
+  it.each(['<a href="#">x</a>', '<a href="#top">x</a>', '<a href="/page#x">x</a>'])(
+    "ignores %s",
+    async (html) => {
+      expect(await idrefs(html, false)).toEqual([]);
+    },
+  );
+
+  it("checks each id in a list", async () => {
+    const html = '<div id="a"></div><button type="button" aria-controls="a b">x</button>';
+
+    expect(await idrefs(html, false)).toEqual([
+      expect.objectContaining({ message: expect.stringContaining('id "b"') }),
+    ]);
+  });
+
+  it("only checks for on label and output", async () => {
+    expect(await idrefs('<p for="t">x</p>', false)).toEqual([]);
+  });
+
+  it("names the missing id and says where it must exist in fragment mode", async () => {
+    const [message] = await idrefs('<label for="email">Email</label>', true);
+
+    expect(message.message).toBe(
+      'for="email" points at id "email", which isn\'t in this fragment. Make sure it exists on the page.',
+    );
+  });
+
+  it("resolves ids within the same <template> scope", async () => {
+    const html = '<div id="t"></div><template><label for="t">x</label></template>';
+
+    expect(await idrefs(html, false)).toEqual([expect.objectContaining({ severity: "error" })]);
+  });
+
+  it("reports a spec-declared reference that points at the wrong part", async () => {
+    const html =
+      '<div class="usa-accordion"><h4 class="usa-accordion__heading">' +
+      '<button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="x">T</button>' +
+      '</h4><div id="a1" class="usa-accordion__content">C</div><p id="x">not content</p></div>';
+
+    expect(await idrefs(html, true)).toEqual([
+      expect.objectContaining({
+        severity: "error",
+        component: "accordion",
+        part: "button",
+        message:
+          '"usa-accordion__button" aria-controls must point at a "usa-accordion__content", but "x" is a <p>.',
+      }),
+    ]);
+  });
+});
+
+describe.each<[Mutation["type"], string]>([
+  ["breakIdref", RULE],
+  ["duplicateId", "no-dup-id"],
+])("mutation suite: %s → %s", (type, ruleId) => {
+  const rows = goldenCases()
+    .map(({ id, html }) => ({ id, mutated: mutate(html, { type }) }))
+    .filter((r) => r.mutated);
+  let detected = 0;
+
+  it.each(rows)("$id: $mutated.description fires on its line", async ({ mutated }) => {
+    expectRule(await validate(mutated!.html), ruleId, { line: mutated!.line });
+    detected++;
+  });
+
+  it("reports the detection rate", () => {
+    console.log(`${ruleId} ${type} mutation detection: ${detected}/${rows.length}`);
+    expect(rows.length).toBeGreaterThan(10);
+  });
+});
