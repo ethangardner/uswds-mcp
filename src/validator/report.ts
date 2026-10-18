@@ -27,7 +27,7 @@ export const MessageSchema = z.object({
 export const ReportSchema = z.object({
   valid: z.boolean().describe("True when there are no errors. Warnings and info don't count."),
   uswdsVersion: z.string().describe('USWDS ref the markup was checked against, e.g. "v3.14.0".'),
-  format: z.enum(["html"]),
+  format: z.enum(["html", "lit"]),
   summary: z.object({
     errors: z.number().int().nonnegative(),
     warnings: z.number().int().nonnegative(),
@@ -39,3 +39,4 @@ export const ReportSchema = z.object({
 export type Severity = z.infer<typeof SeveritySchema>;
 export type Message = z.infer<typeof MessageSchema>;
 export type Report = z.infer<typeof ReportSchema>;
+export type Format = Report["format"];

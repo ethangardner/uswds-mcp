@@ -1,6 +1,7 @@
 import { DOMTokenList, Rule, type AttributeEvent, type RuleDocumentation } from "html-validate";
 import { loadReferenceData } from "../../data.js";
 import { blockOf, componentForBlock, type UswdsContext } from "../context.js";
+import { isDynamic } from "../dynamic.js";
 
 interface Options {
   /** What to do with classes that don't start with `usa-`. */
@@ -105,6 +106,7 @@ export class ClassKnown extends Rule<UswdsContext, Options> {
       if (event.key.toLowerCase() !== "class" || !event.valueLocation) return;
       const tokens = new DOMTokenList(event.value, event.valueLocation);
       for (const { item, location } of tokens.iterator()) {
+        if (isDynamic(item)) continue;
         if (item.startsWith("usa-")) {
           if (known.has(item)) continue;
           const expected = suggest(item, classes.all);

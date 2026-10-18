@@ -1,6 +1,7 @@
 import { Rule, type HtmlElement, type RuleDocumentation } from "html-validate";
 import type { AttributeRule, ComponentSpec, Part } from "../../specs/schema.js";
 import type { UswdsContext } from "../context.js";
+import { isDynamic } from "../dynamic.js";
 import { partContext, partsOf, type PartMatch } from "../parts.js";
 
 interface Options {
@@ -183,7 +184,12 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       } else if (rule.required && !el.hasAttribute(attr) && !wraps(el, rule.unlessContains)) {
         const example = rule.values ? `${attr}="${rule.values[0]}"` : `"${attr}"`;
         report(`${cls} is missing the required attribute ${example}.${why}`);
-      } else if (rule.values && el.hasAttribute(attr) && !rule.values.includes(value)) {
+      } else if (
+        rule.values &&
+        el.hasAttribute(attr) &&
+        !isDynamic(value) &&
+        !rule.values.includes(value)
+      ) {
         report(
           `${cls} has ${attr}="${value}"; use ${rule.values.map((v) => `${attr}="${v}"`).join(" or ")}.`,
         );

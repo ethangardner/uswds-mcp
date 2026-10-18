@@ -22,6 +22,10 @@ beforeAll(async () => {
   await mkdir(path.join(dir, "(group)"));
   await writeFile(path.join(dir, "(group)", "page.htm"), '<p id="a">x</p><p id="a">y</p>');
   await writeFile(
+    path.join(dir, "thing.ts"),
+    'import { html } from "lit";\nexport const t = html`<p class="usa-zzz">x</p>`;\n',
+  );
+  await writeFile(
     path.join(dir, "doc.html"),
     '<!doctype html><html lang="en"><head><title>T</title></head><body></body></html>\n',
   );
@@ -145,6 +149,13 @@ describe("uswds-validate", () => {
       validate: (s, o) => (seen.push(o?.fragment ?? true), realValidate(s, o)),
     });
     expect(seen).toEqual([fragment]);
+  });
+
+  it("validates a Lit file end to end with --format lit", async () => {
+    const { code, stdout } = await run(["--format", "lit", at("thing.ts")]);
+
+    expect(code).toBe(1);
+    expect(stdout).toContain(`${at("thing.ts")}:2:33  error  "usa-zzz" is not a USWDS class.`);
   });
 
   it.each([["--help"], ["--version"]])("prints %s and exits 0", async (flag) => {

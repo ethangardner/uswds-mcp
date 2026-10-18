@@ -11,8 +11,8 @@ const outputSchema = JSON.parse(
 
 const schema = z.object({
   markup: z.string(),
-  // "auto" resolves to "html" until the Lit frontend lands.
-  format: z.enum(["auto", "html"]).default("auto"),
+  // "auto" resolves to "html" until #55 adds detection.
+  format: z.enum(["auto", "html", "lit"]).default("auto"),
   fragment: z.boolean().default(true),
 });
 
@@ -31,9 +31,9 @@ export const validateMarkupTool = {
       markup: { type: "string", description: "The markup to check." },
       format: {
         type: "string",
-        enum: ["auto", "html"],
+        enum: ["auto", "html", "lit"],
         description:
-          'Input format. "auto" (default) currently validates as HTML; HTML is the only supported format.',
+          'Input format. "lit" checks the Lit html`` templates in JS/TS source, with positions in that file. "auto" (default) currently validates as HTML.',
       },
       fragment: {
         type: "boolean",
@@ -52,8 +52,8 @@ export const validateMarkupTool = {
         parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
       );
     }
-    const { markup, fragment } = parsed.data;
-    const report = await validate(markup, { format: "html", fragment });
+    const { markup, fragment, format } = parsed.data;
+    const report = await validate(markup, { format: format === "lit" ? "lit" : "html", fragment });
     return { ...jsonResult(report), structuredContent: report };
   },
 };

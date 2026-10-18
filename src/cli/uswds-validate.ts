@@ -22,7 +22,8 @@ const HELP = `Usage: uswds-validate [options] [files or globs...]
 Checks markup against USWDS. With no files, or with "-", reads stdin.
 
 Options:
-  --format auto|html        Input format (default: auto, from the file extension)
+  --format auto|html|lit    Input format (default: auto, from the file extension). lit checks
+                            the Lit html templates in a JS/TS file
   --fragment, --no-fragment Treat input as a snippet or a whole document
                             (default: a document if it contains "<html")
   --reporter stylish|json   Output format (default: stylish)
@@ -49,8 +50,8 @@ function parse(argv: string[]) {
       version: { type: "boolean" },
     },
   });
-  if (!["auto", "html"].includes(values.format)) {
-    throw new UsageError(`--format must be auto or html, got "${values.format}"`);
+  if (!["auto", "html", "lit"].includes(values.format)) {
+    throw new UsageError(`--format must be auto, html, or lit, got "${values.format}"`);
   }
   if (!["stylish", "json"].includes(values.reporter)) {
     throw new UsageError(`--reporter must be stylish or json, got "${values.reporter}"`);
@@ -146,7 +147,8 @@ export async function main(
     for (const file of await expandInputs(args.inputs)) {
       const source = file === STDIN ? await readAll(io.stdin) : await fs.readFile(file, "utf8");
       const fragment = args.fragment ?? !/<html[\s>]/i.test(source);
-      results.push({ file, report: await validate(source, { format: "html", fragment }) });
+      const format = args.format === "lit" ? "lit" : "html";
+      results.push({ file, report: await validate(source, { format, fragment }) });
     }
 
     const color = Boolean(io.stdout.isTTY) && io.env.NO_COLOR === undefined;

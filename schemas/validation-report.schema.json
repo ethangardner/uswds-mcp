@@ -13,7 +13,8 @@
     "format": {
       "type": "string",
       "enum": [
-        "html"
+        "html",
+        "lit"
       ]
     },
     "summary": {

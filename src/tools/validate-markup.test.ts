@@ -30,6 +30,16 @@ describe("validate_markup", () => {
     });
   });
 
+  it("validates Lit source with positions in the file", async () => {
+    const markup = 'import { html } from "lit";\nexport const t = html`<p class="usa-zzz">x</p>`;';
+    const result = await call({ markup, format: "lit" });
+
+    expect(result.structuredContent).toMatchObject({
+      format: "lit",
+      messages: [expect.objectContaining({ ruleId: "uswds/class-known", line: 2, column: 33 })],
+    });
+  });
+
   it.each([{}, { markup: 3 }, { markup: "<p>x</p>", format: "jsx" }])(
     "returns isError for bad arguments %j",
     async (args) => {

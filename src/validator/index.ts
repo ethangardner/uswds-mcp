@@ -7,12 +7,17 @@ import {
 import { uswdsPlugin } from "./plugin/index.js";
 import type { UswdsContext } from "./plugin/context.js";
 import { loadReferenceData } from "./data.js";
-import type { Message, Report, Severity } from "./report.js";
+import type { Format, Message, Report, Severity } from "./report.js";
 
-export type { Message, Report, Severity } from "./report.js";
+export type { Format, Message, Report, Severity } from "./report.js";
 
 export interface ValidateOptions {
-  format?: "html";
+  /**
+   * `"html"` (default): markup. `"lit"`: a JS/TS file whose Lit `html` templates are each
+   * validated as a fragment, with positions in the file. Expressions are dynamic values that no
+   * rule errors on.
+   */
+  format?: Format;
   /**
    * `true` (default): the source is a snippet that sits inside a page, such as one component.
    * No doctype or `<html>` is expected. `false`: the source is a whole document and must start
@@ -21,6 +26,9 @@ export interface ValidateOptions {
    */
   fragment?: boolean;
 }
+
+/** Lit writes `attr=${x}` without quotes; the placeholder value would trip attr-quotes. */
+const LIT_RULES: RuleConfig = { "attr-quotes": "off" };
 
 /** Rule settings for whole documents (`fragment: false`); fragments use the preset as is. */
 const DOCUMENT_RULES: RuleConfig = {
@@ -112,7 +120,8 @@ function countBy(messages: Message[], severity: Severity): number {
  * @returns A report; `valid` is false when any message is an error.
  */
 export function validate(source: string, options: ValidateOptions = {}): Promise<Report> {
-  return validateWithRules(source, { fragment: options.fragment ?? true, rules: {} });
+  const { format = "html", fragment = true } = options;
+  return validateWithRules(source, { format, fragment, rules: {} });
 }
 
 /**
@@ -122,17 +131,27 @@ export function validate(source: string, options: ValidateOptions = {}): Promise
  */
 export async function validateWithRules(
   source: string,
-  { fragment, rules }: { fragment: boolean; rules: RuleConfig },
+  { format = "html", fragment, rules }: { format?: Format; fragment: boolean; rules: RuleConfig },
 ): Promise<Report> {
-  const report = await validatorFor(fragment, rules).validateString(source, "inline.html");
-  const messages = (report.results[0]?.messages ?? [])
-    .map((m) => toMessage(source, m))
-    .sort(compareMessages);
+  let raw: HvMessage[];
+  if (format === "lit") {
+    // Imported lazily: it loads @babel/parser, which HTML validation never needs.
+    const { litSources } = await import("./frontends/lit.js");
+    const hv = validatorFor(true, { ...LIT_RULES, ...rules });
+    const reports = await Promise.all(
+      (await litSources(source, "inline.ts")).map((s) => hv.validateSource(s)),
+    );
+    raw = reports.flatMap((r) => r.results.flatMap((res) => res.messages));
+  } else {
+    const report = await validatorFor(fragment, rules).validateString(source, "inline.html");
+    raw = report.results[0]?.messages ?? [];
+  }
+  const messages = raw.map((m) => toMessage(source, m)).sort(compareMessages);
   const errors = countBy(messages, "error");
   return {
     valid: errors === 0,
     uswdsVersion: loadReferenceData().ref,
-    format: "html",
+    format,
     summary: { errors, warnings: countBy(messages, "warning"), info: countBy(messages, "info") },
     messages,
   };

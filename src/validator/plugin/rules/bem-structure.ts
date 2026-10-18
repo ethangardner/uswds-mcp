@@ -1,6 +1,7 @@
 import { DOMTokenList, Rule, type HtmlElement, type RuleDocumentation } from "html-validate";
 import { loadReferenceData } from "../../data.js";
 import { blockOf, componentForBlock, type UswdsContext } from "../context.js";
+import { isDynamic } from "../dynamic.js";
 
 export interface BemStructureOptions {
   /** A fragment's root elements may sit inside a block outside the snippet: warn, don't error. */
@@ -22,11 +23,14 @@ export interface BemException {
 
 export type BemContext = UswdsContext & { cls: string; parents: string[] };
 
-/** Class tokens of an element with their source locations. */
+/** Class tokens of an element with their source locations, minus dynamic ones. */
 export function classTokens(el: HtmlElement) {
   const attr = el.getAttribute("class");
   if (!attr || typeof attr.value !== "string" || !attr.valueLocation) return [];
-  return [...new DOMTokenList(attr.value, attr.valueLocation).iterator()];
+  // A token built from a Lit expression (`usa-button--${variant}`) is unknown, not wrong.
+  return [...new DOMTokenList(attr.value, attr.valueLocation).iterator()].filter(
+    (t) => !isDynamic(t.item),
+  );
 }
 
 const isRoot = (el: HtmlElement) => !el.parent || el.parent.isRootElement();
