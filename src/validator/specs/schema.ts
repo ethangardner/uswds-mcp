@@ -20,6 +20,8 @@ export const AttributeRuleSchema = z
     idref: PART_NAME.optional(),
     /** Why, in a sentence agents can act on, e.g. "USWDS JavaScript sets it." */
     reason: z.string().optional(),
+    /** Apply the rule only on these tags, for parts allowed on several (`<button>` or `<a>`). */
+    elements: z.array(TAG).min(1).optional(),
   })
   .strict();
 
@@ -33,7 +35,12 @@ export const PartSchema = z
     aria: z.record(z.string().regex(/^aria-[a-z]+$/), AttributeRuleSchema).optional(),
     /** Enforced by uswds/role-contract (#46). */
     role: z
-      .object({ required: z.string().optional(), forbidden: z.array(z.string()).optional() })
+      .object({
+        required: z.string().optional(),
+        /** Roles the guidance permits; any other explicit role is reported. */
+        allowed: z.array(z.string()).optional(),
+        forbidden: z.array(z.string()).optional(),
+      })
       .strict()
       .optional(),
     id: z.enum(["required", "optional"]).optional(),

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "header",
+  "package": "usa-header",
+  "docs": "/components/header/",
+  "sources": [
+    "packages/usa-header/src/usa-header.twig",
+    "packages/usa-header/src/usa-header--extended/usa-header--extended.twig",
+    "packages/usa-header/src/_includes/usa-navbar.twig",
+    "uswds-site/_components/header/accessibility-tests.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-header",
+      "element": ["header"],
+      "description": "Variants: --basic (with usa-nav-container), --extended, --basic usa-header--megamenu. Navigation parts are specified by the nav component. Requires uswds-init.js to avoid a flash of the mobile menu.",
+      "landmark": { "element": "header", "accessibleName": "optional" },
+      "requiredChildren": ["navbar"]
+    },
+    "navContainer": {
+      "class": "usa-nav-container",
+      "element": ["div"],
+      "description": "Basic header only.",
+      "parent": { "part": "root", "direct": true }
+    },
+    "navbar": {
+      "class": "usa-navbar",
+      "element": ["div"],
+      "parent": { "part": "root", "direct": false }
+    },
+    "menuButton": {
+      "class": "usa-menu-btn",
+      "element": ["button"],
+      "description": "Opens the mobile navigation; USWDS JavaScript wires it up.",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        }
+      },
+      "parent": { "part": "navbar", "direct": true }
+    }
+  }
+}

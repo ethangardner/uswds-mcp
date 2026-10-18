@@ -472,6 +472,14 @@
       "reason": "Upstream: role=\"button\" on <button> in the language selector"
     },
     {
+      "file": "usa-language-selector/usa-language-selector--header",
+      "ruleId": "uswds/component-structure",
+      "lines": [
+        85
+      ],
+      "reason": "Upstream: <button class=\"usa-menu-btn\"> without type (same defect as no-implicit-button-type on this line)"
+    },
+    {
       "file": "usa-language-selector/usa-language-selector--three-or-more",
       "ruleId": "attribute-allowed-values",
       "lines": [

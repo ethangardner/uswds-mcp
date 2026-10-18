@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "banner",
+  "package": "usa-banner",
+  "docs": "/components/banner/",
+  "sources": [
+    "packages/usa-banner/src/usa-banner.twig",
+    "packages/usa-banner/src/index.js",
+    "uswds-site/_data/accessibility-tests/banner.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-banner",
+      "element": ["section"],
+      "description": "Name the section, e.g. aria-label=\"Official website of the United States government\".",
+      "landmark": { "element": "section", "accessibleName": "required" },
+      "requiredChildren": ["header", "button", "content"]
+    },
+    "header": {
+      "class": "usa-banner__header",
+      "element": ["header"],
+      "parent": { "part": "root", "direct": false }
+    },
+    "inner": {
+      "class": "usa-banner__inner",
+      "element": ["div"],
+      "parent": { "part": "header", "direct": true }
+    },
+    "button": {
+      "class": "usa-banner__button",
+      "element": ["button"],
+      "description": "Also carries usa-accordion__button. USWDS JavaScript toggles it via [aria-controls] inside .usa-banner__header.",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        }
+      },
+      "aria": {
+        "aria-expanded": { "required": true, "values": ["false", "true"] },
+        "aria-controls": { "required": true, "idref": "content" }
+      },
+      "parent": { "part": "header", "direct": false }
+    },
+    "buttonText": {
+      "class": "usa-banner__button-text",
+      "element": ["span"],
+      "parent": { "part": "button", "direct": true }
+    },
+    "content": {
+      "class": "usa-banner__content",
+      "element": ["div"],
+      "id": "required",
+      "attributes": {
+        "hidden": {
+          "forbidden": true,
+          "reason": "USWDS JavaScript sets hidden from the button's aria-expanded, so content stays reachable when JavaScript doesn't load."
+        }
+      },
+      "parent": { "part": "root", "direct": false }
+    },
+    "guidance": {
+      "class": "usa-banner__guidance",
+      "element": ["div"],
+      "description": "The .gov and https explanations.",
+      "parent": { "part": "content", "direct": false }
+    }
+  }
+}
