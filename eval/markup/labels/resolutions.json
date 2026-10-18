@@ -1,0 +1,82 @@
+[
+  {
+    "sample": "h08-header-extended",
+    "line": 42,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets flex: 1 1 auto on mobile and the submenu link padding and first/last-column padding resets on desktop; desktop:grid-col-3 gets none of that."
+  },
+  {
+    "sample": "h08-header-extended",
+    "line": 50,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets flex: 1 1 auto on mobile and the submenu link padding and first/last-column padding resets on desktop; desktop:grid-col-3 gets none of that."
+  },
+  {
+    "sample": "h08-header-extended",
+    "line": 58,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets flex: 1 1 auto on mobile and the submenu link padding and first/last-column padding resets on desktop; desktop:grid-col-3 gets none of that."
+  },
+  {
+    "sample": "h08-header-extended",
+    "line": 66,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets flex: 1 1 auto on mobile and the submenu link padding and first/last-column padding resets on desktop; desktop:grid-col-3 gets none of that."
+  },
+  {
+    "sample": "h23-step-indicator",
+    "line": 11,
+    "category": "aria",
+    "source": "A",
+    "decision": "drop",
+    "reason": "Dropped. USWDS removed this aria-label as unnecessary (uswds 3e254964b), and a name on a role-less div is ignored by assistive technology, so nothing a user perceives changes. The guide was clarified so ARIA counts only when it changes what assistive technology gets."
+  },
+  {
+    "sample": "l08-step-indicator",
+    "line": 38,
+    "category": "aria",
+    "source": "A",
+    "decision": "drop",
+    "reason": "Dropped. USWDS removed this aria-label as unnecessary (uswds 3e254964b), and a name on a role-less div is ignored by assistive technology, so nothing a user perceives changes. The guide was clarified so ARIA counts only when it changes what assistive technology gets."
+  },
+  {
+    "sample": "l10-form-validation",
+    "line": 82,
+    "category": "bem",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. usa-label--error is a usa-label modifier with no usa-label base; on the legend it changes the font weight and margin compared with the reference usa-legend."
+  },
+  {
+    "sample": "h27-page-landing",
+    "line": 211,
+    "category": "structure",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. .usa-footer--slim .usa-footer__contact-info sets display: inline-block (_usa-footer.scss), so on the grid-row wrapper it disables the flex row; the slim template nests usa-footer__contact-info inside each grid-col-auto. h25 puts the class on the column divs, where inline-block is ignored on flex items, so h25 is not labeled."
+  },
+  {
+    "sample": "l05-date-picker",
+    "line": 49,
+    "category": "aria",
+    "source": "B",
+    "decision": "drop",
+    "reason": "Dropped. Date picker JS clones the input (index.js:929) before removing the internal id, so the visible input keeps the id and <label for> still names it. Missing aria-labelledby changes nothing. h15 has the same pattern and neither pass labeled it."
+  },
+  {
+    "sample": "l09-table",
+    "line": 157,
+    "category": "structure",
+    "source": "B",
+    "decision": "drop",
+    "reason": "Dropped. The component announces sort changes itself through this.announcement, so where the region sits relative to <table> doesn't change what users hear. The root cause, reimplementing table JS, is already labeled js-generated at line 107."
+  }
+]

@@ -1,0 +1,192 @@
+{
+  "h01-accordion": [],
+  "h02-accordion-bordered": [],
+  "h03-alert-error": [],
+  "h04-alert-variants": [],
+  "h05-buttons": [],
+  "h06-banner": [],
+  "h07-header-basic": [],
+  "h08-header-extended": [
+    {
+      "line": 42,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 50,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 58,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 66,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 90,
+      "category": "structure",
+      "description": "Small search submit button has only sr-only text and no usa-search__submit-icon image, so it renders as an empty button.",
+      "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+    }
+  ],
+  "h09-card-group": [],
+  "h10-text-input-error": [],
+  "h11-checkbox-tile": [],
+  "h12-radio": [],
+  "h13-select": [],
+  "h14-combo-box": [],
+  "h15-date-picker": [],
+  "h16-modal": [],
+  "h17-side-nav": [],
+  "h18-breadcrumb": [],
+  "h19-pagination": [
+    {
+      "line": 27,
+      "category": "role",
+      "description": "Pagination overflow item has role=\"presentation\", which removes it from the list; the template uses aria-label on the list item instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    },
+    {
+      "line": 39,
+      "category": "role",
+      "description": "Pagination overflow item has role=\"presentation\", which removes it from the list; the template uses aria-label on the list item instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "h20-table-sortable": [
+    {
+      "line": 53,
+      "category": "structure",
+      "description": "Sort announcement region sits after the scrollable container, but table JS reads table.nextElementSibling, so sort changes are never announced.",
+      "expected": "</table>\n<div class=\"usa-sr-only usa-table__announcement-region\" aria-live=\"polite\"></div>\n</div>"
+    }
+  ],
+  "h21-footer-big": [
+    {
+      "line": 118,
+      "category": "class",
+      "description": "usa-social-link--facebook doesn't exist in v3.14.0 (it was a v2 background-icon modifier), so the link renders with no icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/facebook.svg\" alt=\"facebook\"></a>"
+    },
+    {
+      "line": 123,
+      "category": "class",
+      "description": "usa-social-link--x doesn't exist in v3.14.0 (it was a v2 background-icon modifier), so the link renders with no icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/x.svg\" alt=\"x\"></a>"
+    },
+    {
+      "line": 128,
+      "category": "class",
+      "description": "usa-social-link--youtube doesn't exist in v3.14.0 (it was a v2 background-icon modifier), so the link renders with no icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/youtube.svg\" alt=\"youtube\"></a>"
+    },
+    {
+      "line": 133,
+      "category": "class",
+      "description": "usa-social-link--instagram doesn't exist in v3.14.0 (it was a v2 background-icon modifier), so the link renders with no icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/instagram.svg\" alt=\"instagram\"></a>"
+    },
+    {
+      "line": 138,
+      "category": "class",
+      "description": "usa-social-link--rss doesn't exist in v3.14.0 (it was a v2 background-icon modifier), so the link renders with no icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/rss_feed.svg\" alt=\"rss\"></a>"
+    }
+  ],
+  "h22-identifier": [],
+  "h23-step-indicator": [],
+  "h24-summary-box": [],
+  "h25-page-signup": [
+    {
+      "line": 178,
+      "category": "landmark",
+      "description": "usa-identifier__identity is a <div> with aria-label instead of a labeled <section>, so the agency description region is lost and the label is ignored.",
+      "expected": "<section class=\"usa-identifier__identity\" aria-label=\"Agency description\">"
+    }
+  ],
+  "h26-page-signin": [
+    {
+      "line": 57,
+      "category": "structure",
+      "description": "Show-password toggle is an <a href=\"javascript:void(0)\"> instead of <button type=\"button\"> with data-show-text and data-hide-text.",
+      "expected": "<button type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
+    }
+  ],
+  "h27-page-landing": [
+    {
+      "line": 211,
+      "category": "structure",
+      "description": "In the slim footer, usa-footer__contact-info is on the grid-row wrapper instead of on its own div inside each grid-col-auto column. The slim footer's display: inline-block on .usa-footer__contact-info overrides the row's flex layout and drops the contact padding from the links.",
+      "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005550100\">(800) 555-0100</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div>"
+    }
+  ],
+  "h28-address-form": [],
+  "h29-page-search-results": [
+    {
+      "line": 38,
+      "category": "structure",
+      "description": "Small search submit button has only sr-only text and no usa-search__submit-icon image, so it renders as an empty button.",
+      "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+    },
+    {
+      "line": 143,
+      "category": "role",
+      "description": "Pagination overflow item has role=\"presentation\", which removes it from the list; the template uses aria-label on the list item instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "h30-character-count-file-input": [],
+  "l01-accordion": [],
+  "l02-alert": [],
+  "l03-modal": [],
+  "l04-combo-box": [],
+  "l05-date-picker": [],
+  "l06-header": [],
+  "l07-pagination": [
+    {
+      "line": 112,
+      "category": "role",
+      "description": "Pagination overflow item has role=\"presentation\", which removes it from the list; the template uses aria-label on the list item instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "l08-step-indicator": [
+    {
+      "line": 44,
+      "category": "class",
+      "description": "usa-step-indicator__segment--pending doesn't exist; upcoming segments have no modifier.",
+      "expected": "<li class=\"usa-step-indicator__segment\">"
+    }
+  ],
+  "l09-table": [
+    {
+      "line": 107,
+      "category": "js-generated",
+      "description": "Hand-writes the usa-table__header__button sort button and icon that USWDS table JS generates for [data-sortable] headers; with uswds.js loaded, headers get a second button.",
+      "expected": "<th data-sortable scope=\"col\" role=\"columnheader\">${col.label}</th>"
+    },
+    {
+      "line": 156,
+      "category": "class",
+      "description": "usa-table-container doesn't exist; only usa-table-container--scrollable does.",
+      "expected": "${table}"
+    }
+  ],
+  "l10-form-validation": [
+    {
+      "line": 82,
+      "category": "bem",
+      "description": "usa-label--error is applied to a <legend> without its usa-label base class.",
+      "expected": "<legend class=\"usa-legend\">"
+    }
+  ]
+}

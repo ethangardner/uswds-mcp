@@ -82,7 +82,10 @@ function generate(p) {
       const written = path.join(cwd, file);
       if (!fs.existsSync(written)) return reject(new Error(`${p.id}: ${file} was not written`));
       fs.copyFileSync(written, path.join(samplesDir, file));
-      const events = buf.split("\n").filter(Boolean).map((l) => JSON.parse(l));
+      const events = buf
+        .split("\n")
+        .filter(Boolean)
+        .map((l) => JSON.parse(l));
       const result = events.find((e) => e.type === "result");
       resolve({
         file,
