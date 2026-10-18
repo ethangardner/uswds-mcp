@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mailing address</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css" />
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form usa-form--large">
+        <fieldset class="usa-fieldset">
+          <legend class="usa-legend usa-legend--large">Mailing address</legend>
+          <p>Required fields are marked with an asterisk (<abbr title="required" class="usa-hint usa-hint--required">*</abbr>).</p>
+
+          <label class="usa-label" for="mailing-address-1">Street address <span class="usa-hint usa-hint--required">*</span></label>
+          <input class="usa-input" id="mailing-address-1" name="mailing-address-1" type="text" autocomplete="address-line1" required />
+
+          <label class="usa-label" for="mailing-address-2">Street address line 2 <span class="usa-hint">(optional)</span></label>
+          <input class="usa-input" id="mailing-address-2" name="mailing-address-2" type="text" autocomplete="address-line2" />
+
+          <div class="grid-row grid-gap-2">
+            <div class="mobile-lg:grid-col-8">
+              <label class="usa-label" for="city">City <span class="usa-hint usa-hint--required">*</span></label>
+              <input class="usa-input" id="city" name="city" type="text" autocomplete="address-level2" required />
+            </div>
+            <div class="mobile-lg:grid-col-4">
+              <label class="usa-label" for="state">State, territory, or military post <span class="usa-hint usa-hint--required">*</span></label>
+              <select class="usa-select" id="state" name="state" autocomplete="address-level1" required>
+                <option value="">- Select -</option>
+                <option value="AL">AL - Alabama</option>
+                <option value="AK">AK - Alaska</option>
+                <option value="AZ">AZ - Arizona</option>
+                <option value="AR">AR - Arkansas</option>
+                <option value="CA">CA - California</option>
+                <option value="CO">CO - Colorado</option>
+                <option value="CT">CT - Connecticut</option>
+                <option value="DE">DE - Delaware</option>
+                <option value="DC">DC - District of Columbia</option>
+                <option value="FL">FL - Florida</option>
+                <option value="GA">GA - Georgia</option>
+                <option value="HI">HI - Hawaii</option>
+                <option value="ID">ID - Idaho</option>
+                <option value="IL">IL - Illinois</option>
+                <option value="IN">IN - Indiana</option>
+                <option value="IA">IA - Iowa</option>
+                <option value="KS">KS - Kansas</option>
+                <option value="KY">KY - Kentucky</option>
+                <option value="LA">LA - Louisiana</option>
+                <option value="ME">ME - Maine</option>
+                <option value="MD">MD - Maryland</option>
+                <option value="MA">MA - Massachusetts</option>
+                <option value="MI">MI - Michigan</option>
+                <option value="MN">MN - Minnesota</option>
+                <option value="MS">MS - Mississippi</option>
+                <option value="MO">MO - Missouri</option>
+                <option value="MT">MT - Montana</option>
+                <option value="NE">NE - Nebraska</option>
+                <option value="NV">NV - Nevada</option>
+                <option value="NH">NH - New Hampshire</option>
+                <option value="NJ">NJ - New Jersey</option>
+                <option value="NM">NM - New Mexico</option>
+                <option value="NY">NY - New York</option>
+                <option value="NC">NC - North Carolina</option>
+                <option value="ND">ND - North Dakota</option>
+                <option value="OH">OH - Ohio</option>
+                <option value="OK">OK - Oklahoma</option>
+                <option value="OR">OR - Oregon</option>
+                <option value="PA">PA - Pennsylvania</option>
+                <option value="RI">RI - Rhode Island</option>
+                <option value="SC">SC - South Carolina</option>
+                <option value="SD">SD - South Dakota</option>
+                <option value="TN">TN - Tennessee</option>
+                <option value="TX">TX - Texas</option>
+                <option value="UT">UT - Utah</option>
+                <option value="VT">VT - Vermont</option>
+                <option value="VA">VA - Virginia</option>
+                <option value="WA">WA - Washington</option>
+                <option value="WV">WV - West Virginia</option>
+                <option value="WI">WI - Wisconsin</option>
+                <option value="WY">WY - Wyoming</option>
+                <option value="AS">AS - American Samoa</option>
+                <option value="GU">GU - Guam</option>
+                <option value="MP">MP - Northern Mariana Islands</option>
+                <option value="PR">PR - Puerto Rico</option>
+                <option value="VI">VI - U.S. Virgin Islands</option>
+                <option value="AA">AA - Armed Forces Americas</option>
+                <option value="AE">AE - Armed Forces Africa, Canada, Europe, Middle East</option>
+                <option value="AP">AP - Armed Forces Pacific</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="usa-label" for="zip">ZIP code <span class="usa-hint usa-hint--required">*</span></label>
+          <span class="usa-hint" id="zip-hint">Five digits, or ZIP+4 (for example, 12345 or 12345-6789)</span>
+          <input class="usa-input usa-input--medium" id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" aria-describedby="zip-hint" required />
+        </fieldset>
+      </form>
+    </main>
+  </body>
+</html>

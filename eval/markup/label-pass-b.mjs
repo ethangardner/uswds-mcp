@@ -17,14 +17,16 @@ import {
 
 const MODEL = "claude-opus-5-5";
 const here = path.dirname(new URL(import.meta.url).pathname);
-const outFile = path.join(here, "labels/pass-b.json");
+const validated = process.env.EVAL_SET === "validated";
+const samplesName = validated ? "samples-validated" : "samples";
+const outFile = path.join(here, validated ? "labels-validated" : "labels", "pass-b.json");
 
 const [transcriptDir, ...only] = process.argv.slice(2);
 if (!transcriptDir) throw new Error("usage: label-pass-b.mjs <transcript-dir> [id ...]");
 
 const readme = fs.readFileSync(path.join(here, "README.md"), "utf8");
 const guide = readme.slice(readme.indexOf("## Labeling guide"), readme.indexOf("## Process"));
-const index = JSON.parse(fs.readFileSync(path.join(here, "samples/index.json"), "utf8"));
+const index = JSON.parse(fs.readFileSync(path.join(here, samplesName, "index.json"), "utf8"));
 const ids = Object.keys(index).filter((id) => !only.length || only.includes(id));
 const mcpConfig = writeMcpConfig(transcriptDir);
 
@@ -36,7 +38,7 @@ const mcpConfig = writeMcpConfig(transcriptDir);
  */
 function promptFor(id) {
   const { file, prompt } = index[id];
-  const source = fs.readFileSync(path.join(here, "samples", file), "utf8");
+  const source = fs.readFileSync(path.join(here, samplesName, file), "utf8");
   const numbered = source
     .split("\n")
     .map((l, i) => `${String(i + 1).padStart(4)}| ${l}`)
@@ -73,7 +75,7 @@ function label(id) {
   const args = [
     ...isolatedClaudeArgs(promptFor(id), MODEL, mcpConfig),
     "--disallowedTools",
-    "Bash,WebFetch,WebSearch,Agent,Write,Edit",
+    "Bash,WebFetch,WebSearch,Agent,Write,Edit,mcp__uswds-mcp__validate_markup",
     "--output-format",
     "json",
   ];

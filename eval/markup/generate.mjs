@@ -1,8 +1,12 @@
 // Generates one eval sample per prompt with headless Claude Code, using only the
-// uswds-mcp server (no validator exists yet). Not runtime code: run by hand, once
-// per baseline. See README.md#generating-samples.
+// uswds-mcp server. Not runtime code: run by hand, once per measured set. See
+// README.md#generating-samples.
 //
-// Usage: node eval/markup/generate.mjs <transcript-dir> [id ...]
+// EVAL_SET=validated puts the validator in the loop: the run's project settings install
+// capped-hook.mjs as a PostToolUse hook on Write|Edit, and samples go to samples-validated/.
+// The uswds-mcp server it uses (dist/server.js) has the validate_markup tool.
+//
+// Usage: [EVAL_SET=validated] node eval/markup/generate.mjs <transcript-dir> [id ...]
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -18,7 +22,8 @@ import {
 
 const MODEL = "claude-sonnet-5-5";
 const here = path.dirname(new URL(import.meta.url).pathname);
-const samplesDir = path.join(here, "samples");
+const validated = process.env.EVAL_SET === "validated";
+const samplesDir = path.join(here, validated ? "samples-validated" : "samples");
 const indexFile = path.join(samplesDir, "index.json");
 
 const [transcriptDir, ...only] = process.argv.slice(2);
@@ -61,6 +66,14 @@ function generate(p) {
   const file = `${p.id}.${p.format === "lit" ? "ts" : "html"}`;
   const fullPrompt = p.prompt + SUFFIX[p.format](file);
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), `markup-eval-${p.id}-`));
+  if (validated) {
+    const hook = { type: "command", command: `node ${path.join(here, "capped-hook.mjs")}` };
+    fs.mkdirSync(path.join(cwd, ".claude"));
+    fs.writeFileSync(
+      path.join(cwd, ".claude", "settings.json"),
+      JSON.stringify({ hooks: { PostToolUse: [{ matcher: "Write|Edit", hooks: [hook] }] } }),
+    );
+  }
   const args = [
     ...isolatedClaudeArgs(fullPrompt, MODEL, mcpConfig),
     "--permission-mode",
@@ -87,6 +100,10 @@ function generate(p) {
       if (!result) throw new Error("transcript has no result event");
       // Copy last, so a bad transcript never overwrites a labeled sample.
       fs.copyFileSync(written, path.join(samplesDir, file));
+      const hookFile = path.join(cwd, ".uswds-hook-runs.json");
+      const hookRuns = fs.existsSync(hookFile)
+        ? JSON.parse(fs.readFileSync(hookFile, "utf8"))[file]
+        : undefined;
       return {
         file,
         format: p.format,
@@ -98,6 +115,9 @@ function generate(p) {
         numTurns: result.num_turns,
         durationMs: result.duration_ms,
         costUsd: result.total_cost_usd,
+        ...(validated
+          ? { validatorInLoop: true, hookRuns: hookRuns ?? { runs: 0, failures: 0 } }
+          : {}),
       };
     },
   });
