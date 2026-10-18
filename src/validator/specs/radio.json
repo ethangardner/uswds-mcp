@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "radio-buttons",
+  "package": "usa-radio",
+  "docs": "/components/radio-buttons/",
+  "sources": [
+    "packages/usa-radio/src/usa-radio.twig",
+    "packages/usa-radio/src/usa-radio--tile.twig",
+    "uswds-site/_components/radio-buttons/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/radio-buttons.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-radio",
+      "element": ["div"],
+      "description": "One radio. Group related ones in a <fieldset> with a <legend>; a single radio doesn't need one.",
+      "requiredChildren": ["input", "label"]
+    },
+    "input": {
+      "class": "usa-radio__input",
+      "element": ["input"],
+      "id": "required",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["radio"]
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "description": "Add --tile for the tile variant. Visually hidden by USWDS CSS; the label draws the control."
+    },
+    "label": {
+      "class": "usa-radio__label",
+      "element": ["label"],
+      "attributes": {
+        "for": {
+          "required": true,
+          "idref": "input",
+          "reason": "The label must name its input; USWDS uses for/id, not nesting."
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "previousSibling": "input"
+    }
+  }
+}

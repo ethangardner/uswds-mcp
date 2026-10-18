@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "form",
+  "package": "usa-fieldset",
+  "docs": "/components/form/",
+  "sources": [
+    "packages/usa-input/src/usa-input--showcase.twig",
+    "packages/usa-memorable-date/src/usa-memorable-date.twig",
+    "uswds-site/_components/form/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-fieldset",
+      "element": ["fieldset"],
+      "description": "Groups related fields; its first child should be a <legend class=\"usa-legend\">."
+    }
+  }
+}

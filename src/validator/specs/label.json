@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "form",
+  "package": "usa-label",
+  "docs": "/components/form/",
+  "sources": [
+    "packages/usa-input/src/usa-input--showcase.twig",
+    "packages/usa-input/src/usa-input.twig",
+    "uswds-site/_components/text-input/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-label",
+      "element": ["label"],
+      "attributes": {
+        "for": {
+          "required": true,
+          "reason": "USWDS labels sit beside their field and name it by id."
+        }
+      }
+    }
+  }
+}

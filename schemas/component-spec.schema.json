@@ -134,6 +134,9 @@
             ],
             "additionalProperties": false
           },
+          "previousSibling": {
+            "$ref": "#/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+          },
           "requiredChildren": {
             "type": "array",
             "items": {

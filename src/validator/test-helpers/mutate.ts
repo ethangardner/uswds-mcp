@@ -127,8 +127,11 @@ export function mutate(html: string, mutation: Mutation): Mutated | null {
     }
     case "swapElement": {
       const el = findElement(html, mutation.cls, mutation.nth);
-      if (!el?.close) return null;
-      const closed = splice(html, el.close, `</${mutation.to}>`);
+      if (!el) return null;
+      // A void element (<input>) has no close tag; close the replacement right after it.
+      const closed = el.close
+        ? splice(html, el.close, `</${mutation.to}>`)
+        : splice(html, [el.open[1], el.open[1]], `</${mutation.to}>`);
       return {
         html: splice(closed, [el.open[0] + 1, el.open[0] + 1 + el.name.length], mutation.to),
         line: lineAt(html, el.open[0]),

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "text-input",
+  "package": "usa-textarea",
+  "docs": "/components/text-input/",
+  "sources": [
+    "packages/usa-input/src/usa-input--showcase.twig",
+    "packages/usa-textarea/src/styles/_usa-textarea.scss",
+    "uswds-site/_components/text-input/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-textarea",
+      "element": ["textarea"],
+      "id": "required",
+      "description": "Pair with <label class=\"usa-label\" for=\"\u2026\">."
+    }
+  }
+}

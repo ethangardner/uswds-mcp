@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "checkbox",
+  "package": "usa-checkbox",
+  "docs": "/components/checkbox/",
+  "sources": [
+    "packages/usa-checkbox/src/usa-checkbox.twig",
+    "packages/usa-checkbox/src/usa-checkbox--tile.twig",
+    "uswds-site/_components/checkbox/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/checkbox.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-checkbox",
+      "element": ["div"],
+      "description": "One checkbox. Group related ones in a <fieldset> with a <legend>; a single checkbox doesn't need one.",
+      "requiredChildren": ["input", "label"]
+    },
+    "input": {
+      "class": "usa-checkbox__input",
+      "element": ["input"],
+      "id": "required",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["checkbox"]
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "description": "Add --tile for the tile variant. Visually hidden by USWDS CSS; the label draws the control."
+    },
+    "label": {
+      "class": "usa-checkbox__label",
+      "element": ["label"],
+      "attributes": {
+        "for": {
+          "required": true,
+          "idref": "input",
+          "reason": "The label must name its input; USWDS uses for/id, not nesting."
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "previousSibling": "input"
+    }
+  }
+}

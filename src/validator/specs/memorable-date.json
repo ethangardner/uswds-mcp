@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "memorable-date",
+  "package": "usa-memorable-date",
+  "docs": "/components/memorable-date/",
+  "sources": [
+    "packages/usa-memorable-date/src/usa-memorable-date.twig",
+    "uswds-site/_components/memorable-date/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/memorable-date.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-memorable-date",
+      "element": ["div"],
+      "description": "Sits in a <fieldset> with a <legend>; holds month, day, and year form groups.",
+      "requiredChildren": ["month", "day", "year"]
+    },
+    "month": {
+      "class": "usa-form-group--month",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "day": {
+      "class": "usa-form-group--day",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "year": {
+      "class": "usa-form-group--year",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

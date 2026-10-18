@@ -57,6 +57,13 @@ header nav is `ul.usa-nav__primary.usa-accordion`. List the other component's cl
 `composedBy`, and the element is checked against that component's spec instead. Find these by
 grepping the golden renders for the part's class.
 
+### A part matches its class everywhere
+
+Rules find parts by class across the whole document, not only inside the component's root. Only
+list a class as a part if the constraints hold wherever that class appears. For example, the
+input group spec can't claim `usa-input` as a part with an `usa-input-group` parent, because most
+`usa-input`s have no group.
+
 ## Authoring a spec
 
 1. **Read the template**: `packages/usa-<name>/src/*.twig` at the validator's ref (via the
