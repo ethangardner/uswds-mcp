@@ -20,7 +20,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account",
@@ -28,7 +28,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account",
@@ -37,7 +37,7 @@
         88,
         102
       ],
-      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+      "reason": "html-validate's autocomplete-password flags the template's password fields, which don't set autocomplete. The rule stays on for agent markup"
     },
     {
       "file": "templates/usa-create-account",
@@ -57,7 +57,7 @@
         181,
         350
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account",
@@ -65,7 +65,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account",
@@ -73,7 +73,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account",
@@ -82,7 +82,7 @@
         1,
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -90,7 +90,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -98,7 +98,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -107,7 +107,7 @@
         88,
         102
       ],
-      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+      "reason": "html-validate's autocomplete-password flags the template's password fields, which don't set autocomplete. The rule stays on for agent markup"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -127,7 +127,7 @@
         181,
         347
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -135,7 +135,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -143,7 +143,7 @@
       "lines": [
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-create-account~lang-es",
@@ -152,7 +152,7 @@
         1,
         126
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-docs",
@@ -161,7 +161,7 @@
         161,
         221
       ],
-      "reason": "Upstream: two <nav aria-label=\"Secondary navigation\"> in the docs page template"
+      "reason": "html-validate's unique-landmark flags the docs page template's two <nav aria-label=\"Secondary navigation\">"
     },
     {
       "file": "templates/usa-password-reset-form",
@@ -170,7 +170,7 @@
         15,
         18
       ],
-      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+      "reason": "html-validate's autocomplete-password flags the template's password fields, which don't set autocomplete. The rule stays on for agent markup"
     },
     {
       "file": "templates/usa-password-reset-form",
@@ -178,7 +178,7 @@
       "lines": [
         2
       ],
-      "reason": "Upstream: <legend> directly under <form> without a <fieldset>"
+      "reason": "html-validate's element-permitted-content flags the template's <legend> directly under <form>"
     },
     {
       "file": "templates/usa-sign-in",
@@ -186,7 +186,7 @@
       "lines": [
         94
       ],
-      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+      "reason": "html-validate's autocomplete-password flags the template's password fields, which don't set autocomplete. The rule stays on for agent markup"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -194,7 +194,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -202,7 +202,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -220,7 +220,7 @@
         172,
         341
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -228,7 +228,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -236,7 +236,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -245,7 +245,7 @@
         1,
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
@@ -253,7 +253,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
@@ -261,7 +261,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
@@ -279,7 +279,7 @@
         172,
         338
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
@@ -287,7 +287,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
@@ -295,7 +295,7 @@
       "lines": [
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
@@ -304,7 +304,7 @@
         1,
         118
       ],
-      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+      "reason": "The template's placeholder copy `<Here’s space for…>` (templates/usa-sign-in/includes/_value-props.twig) is parsed by html-validate as an element when rendered outside the USWDS build; the following messages on this file follow from that parse"
     },
     {
       "file": "templates/usa-sign-in-form",
@@ -312,7 +312,7 @@
       "lines": [
         21
       ],
-      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+      "reason": "html-validate's autocomplete-password flags the template's password fields, which don't set autocomplete. The rule stays on for agent markup"
     },
     {
       "file": "templates/usa-sign-in~lang-es",
@@ -320,7 +320,7 @@
       "lines": [
         94
       ],
-      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+      "reason": "html-validate's autocomplete-password flags the template's password fields, which don't set autocomplete. The rule stays on for agent markup"
     },
     {
       "file": "usa-breadcrumb/usa-breadcrumb--metadata",
@@ -331,7 +331,7 @@
         19,
         23
       ],
-      "reason": "Built-in false positive: RDFa <meta property> is allowed in flow content"
+      "reason": "html-validate's element-permitted-content flags the template's RDFa <meta property> inside <li>; RDFa allows <meta property> in flow content"
     },
     {
       "file": "usa-button/usa-button--links",
@@ -339,7 +339,7 @@
       "lines": [
         1
       ],
-      "reason": "Data gap: the links variant data renders an empty <a class=\"usa-button\">"
+      "reason": "The links variant's content data renders an <a class=\"usa-button\"> with no text, which html-validate's wcag/h30 flags"
     },
     {
       "file": "usa-button/usa-button~unstyled",
@@ -347,7 +347,7 @@
       "lines": [
         38
       ],
-      "reason": "Upstream: usa-button.twig passes usa-button--unstyled as both modifier and extra class"
+      "reason": "html-validate's no-dup-class flags usa-button--unstyled appearing twice; usa-button.twig's unstyled demo passes it as both the modifier and the extra class"
     },
     {
       "file": "usa-embed-container/usa-embed-container",
@@ -355,7 +355,7 @@
       "lines": [
         2
       ],
-      "reason": "Upstream: frameborder on the embed <iframe>"
+      "reason": "html-validate's no-deprecated-attr flags frameborder on the template's embed <iframe>"
     },
     {
       "file": "usa-footer/usa-footer--big",
@@ -363,7 +363,7 @@
       "lines": [
         102
       ],
-      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
+      "reason": "The content data doesn't set the optional signup label id, so the template renders id=\"\", which html-validate flags"
     },
     {
       "file": "usa-footer/usa-footer--big",
@@ -371,7 +371,7 @@
       "lines": [
         102
       ],
-      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
+      "reason": "The content data doesn't set the optional signup label id, so the template renders id=\"\", which html-validate flags"
     },
     {
       "file": "usa-header/usa-header--extended",
@@ -379,7 +379,7 @@
       "lines": [
         18
       ],
-      "reason": "Data gap: the extended header data gives the usa-nav__close image alt=\"\""
+      "reason": "The extended header content data sets alt=\"\" on the usa-nav__close image, which html-validate's text-content flags"
     },
     {
       "file": "usa-header/usa-header--extended-megamenu",
@@ -387,7 +387,7 @@
       "lines": [
         18
       ],
-      "reason": "Data gap: the extended header data gives the usa-nav__close image alt=\"\""
+      "reason": "The extended header content data sets alt=\"\" on the usa-nav__close image, which html-validate's text-content flags"
     },
     {
       "file": "usa-language-selector/usa-language-selector",
@@ -395,7 +395,7 @@
       "lines": [
         2
       ],
-      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+      "reason": "html-validate's no-redundant-role flags role=\"button\" on the template's language selector <button>"
     },
     {
       "file": "usa-language-selector/usa-language-selector--header",
@@ -404,7 +404,7 @@
         20,
         210
       ],
-      "reason": "Upstream: hidden=\"true\" on the language submenu; hidden is a boolean attribute"
+      "reason": "html-validate's attribute-allowed-values flags hidden=\"true\" on the template's language submenu (it expects the boolean form)"
     },
     {
       "file": "usa-language-selector/usa-language-selector--header",
@@ -412,7 +412,7 @@
       "lines": [
         85
       ],
-      "reason": "Upstream: <button class=\"usa-menu-btn\"> without type. Stays on for agents"
+      "reason": "html-validate's no-implicit-button-type flags the template's <button class=\"usa-menu-btn\">, which has no type. The rule stays on for agent markup"
     },
     {
       "file": "usa-language-selector/usa-language-selector--header",
@@ -421,7 +421,7 @@
         17,
         207
       ],
-      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+      "reason": "html-validate's no-redundant-role flags role=\"button\" on the template's language selector <button>"
     },
     {
       "file": "usa-language-selector/usa-language-selector--header",
@@ -429,7 +429,7 @@
       "lines": [
         85
       ],
-      "reason": "Upstream: <button class=\"usa-menu-btn\"> without type (same defect as no-implicit-button-type on this line)"
+      "reason": "The template's <button class=\"usa-menu-btn\"> has no type, which the header spec requires (the same element html-validate's no-implicit-button-type flags on this line)"
     },
     {
       "file": "usa-language-selector/usa-language-selector--three-or-more",
@@ -437,7 +437,7 @@
       "lines": [
         7
       ],
-      "reason": "Upstream: hidden=\"true\" on the language submenu; hidden is a boolean attribute"
+      "reason": "html-validate's attribute-allowed-values flags hidden=\"true\" on the template's language submenu (it expects the boolean form)"
     },
     {
       "file": "usa-language-selector/usa-language-selector--three-or-more",
@@ -445,7 +445,7 @@
       "lines": [
         4
       ],
-      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+      "reason": "html-validate's no-redundant-role flags role=\"button\" on the template's language selector <button>"
     },
     {
       "file": "usa-language-selector/usa-language-selector--unstyled",
@@ -453,7 +453,7 @@
       "lines": [
         7
       ],
-      "reason": "Upstream: hidden=\"true\" on the language submenu; hidden is a boolean attribute"
+      "reason": "html-validate's attribute-allowed-values flags hidden=\"true\" on the template's language submenu (it expects the boolean form)"
     },
     {
       "file": "usa-language-selector/usa-language-selector--unstyled",
@@ -461,7 +461,7 @@
       "lines": [
         4
       ],
-      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+      "reason": "html-validate's no-redundant-role flags role=\"button\" on the template's language selector <button>"
     },
     {
       "file": "usa-radio/usa-radio",
@@ -469,7 +469,7 @@
       "lines": [
         2
       ],
-      "reason": "Upstream: class=\"usa-legend usa-legend\" in usa-radio.twig"
+      "reason": "html-validate's no-dup-class flags class=\"usa-legend usa-legend\" in usa-radio.twig"
     },
     {
       "file": "usa-range/usa-range",
@@ -478,7 +478,7 @@
         8,
         9
       ],
-      "reason": "Data gap: usa-range has no content JSON, so min and max render empty"
+      "reason": "usa-range has no content JSON, so the golden render has empty min and max, which html-validate flags"
     }
   ]
 }

@@ -10,7 +10,7 @@ repo alone. See [ADR 0001](../../../docs/adr/0001-markup-validator.md).
 | `<ref>/golden/index.json`      | `{ ref, commit, entries: [{ id, package, template, contentFile, variant, kind, sha256 }], failures }` | `npm run generate:reference` |
 | `<ref>/meta.json`              | `{ ref, commit }`                                                                     | `npm run generate:reference` |
 | `<ref>/classes.json`           | `usa-*` class vocabulary: `blocks` (BEM elements/modifiers per block), sorted `all`, per-class `sources` (`scss`, `golden`, `css`), `unresolved` interpolated selectors for a human to check, and `utilities` from the compiled CSS with `utilitySource` provenance | `npm run generate:reference` |
-| `<ref>/golden-policy.json`     | Golden suite policy: excluded demo pages and known upstream issues, each with a reason | Hand-reviewed               |
+| `<ref>/golden-policy.json`     | Golden suite policy: excluded demo pages and excused messages, each with a reason | Hand-reviewed               |
 
 ## Regenerating
 
@@ -47,10 +47,12 @@ Without a clone (CI), the drift check is skipped; the weekly job (#62) covers it
 Every golden render must produce zero errors (`src/validator/golden.test.ts`), except:
 
 - **`excluded`**: documentation demo pages that aren't components.
-- **`knownIssues`**: `{ file, ruleId, lines, reason }` for real upstream defects or data gaps. Only
-  those messages on those lines are excused, so a new regression still fails. The test also fails
-  when a listed issue stops occurring, so the list can't go stale.
+- **`knownIssues`**: `{ file, ruleId, lines, reason }` for messages a rule reports on USWDS's own
+  reference markup: a built-in html-validate rule disagreeing with a template choice, or a render
+  whose content data leaves an optional value unset. The reason states what the rule flags, not a
+  judgment of the template. Only those messages on those lines are excused, so a new regression
+  still fails. The test also fails when a listed issue stops occurring, so the list can't go stale.
 
 When a regeneration changes golden output, re-run `npm test`. Treat each new failure as either a
-validator false positive (fix the rule) or a confirmed upstream issue (add it here, with a reason
-checked against the template).
+validator false positive (fix the rule) or a template choice the rule disagrees with (add it here,
+with a reason that states what the rule flags).

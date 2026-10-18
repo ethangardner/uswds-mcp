@@ -8,7 +8,7 @@ import type { Message } from "../report.js";
 export interface GoldenPolicy {
   /** Demo pages that aren't components; they're left out of the golden suite. */
   excluded: Array<{ id: string; reason: string }>;
-  /** Messages excused on specific lines because they're real upstream defects or data gaps. */
+  /** Messages excused on specific lines: what a rule reports on USWDS's own reference markup. */
   knownIssues: Array<{ file: string; ruleId: string; lines: number[]; reason: string }>;
 }
 
