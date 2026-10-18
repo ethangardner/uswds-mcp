@@ -1,10 +1,8 @@
 import { Rule, type HtmlElement, type RuleDocumentation } from "html-validate";
-import { loadSpecs } from "../../specs/index.js";
-import type { ComponentSpec } from "../../specs/schema.js";
 import type { UswdsContext } from "../context.js";
 import { isDynamic } from "../dynamic.js";
 import { DocumentScope, type IdScope } from "../id-scope.js";
-import { classTokens } from "./bem-structure.js";
+import { partContext, partsOf } from "../parts.js";
 
 interface Options {
   /** In a fragment, a target may be elsewhere on the page: warn instead of error. */
@@ -64,20 +62,6 @@ export class Idref extends Rule<UswdsContext, Options> {
   }
 
   setup(): void {
-    const specRefs = new Map<
-      string,
-      Array<{ spec: ComponentSpec; part: string; attr: string; target: string }>
-    >();
-    for (const spec of loadSpecs()) {
-      for (const [part, def] of Object.entries(spec.parts)) {
-        for (const [attr, rule] of Object.entries({ ...def.attributes, ...def.aria })) {
-          if (!rule.idref) continue;
-          const refs = specRefs.get(def.class) ?? [];
-          specRefs.set(def.class, [...refs, { spec, part, attr, target: rule.idref }]);
-        }
-      }
-    }
-
     this.on("dom:ready", ({ document }) => {
       const scopeFor = DocumentScope.forDocument(document);
       for (const el of document.querySelectorAll("*")) {
@@ -89,7 +73,7 @@ export class Idref extends Rule<UswdsContext, Options> {
             if (!scope.resolve(id)) this.reportMissing(el, attr, id);
           }
         }
-        this.checkSpecRefs(el, scope, specRefs);
+        this.checkSpecRefs(el, scope);
       }
     });
   }
@@ -105,35 +89,23 @@ export class Idref extends Rule<UswdsContext, Options> {
     }
   }
 
-  private checkSpecRefs(
-    el: HtmlElement,
-    scope: IdScope,
-    specRefs: Map<
-      string,
-      Array<{ spec: ComponentSpec; part: string; attr: string; target: string }>
-    >,
-  ): void {
-    const classes = classTokens(el).map((t) => t.item);
-    for (const ref of classes.flatMap((c) => specRefs.get(c) ?? [])) {
-      const def = ref.spec.parts[ref.part];
-      if (def.composedBy?.some((c) => classes.includes(c))) continue;
-      const value = el.getAttributeValue(ref.attr);
-      if (value === null || isDynamic(value)) continue;
-      const targetClass = ref.spec.parts[ref.target].class;
-      for (const id of value.split(/\s+/).filter(Boolean)) {
-        const target = scope.resolve(id);
-        if (!target || target.classList.contains(targetClass)) continue;
-        this.report(
-          el,
-          `"${def.class}" ${ref.attr} must point at a "${targetClass}", but "${id}" is a <${target.tagName}>.`,
-          el.getAttribute(ref.attr)?.valueLocation ?? null,
-          {
-            component: ref.spec.component,
-            part: ref.part,
-            docsUrl: `https://designsystem.digital.gov${ref.spec.docs}`,
-            source: ref.spec.sources[0],
-          },
-        );
+  private checkSpecRefs(el: HtmlElement, scope: IdScope): void {
+    for (const match of partsOf(el)) {
+      const refs = Object.entries({ ...match.part.attributes, ...match.part.aria });
+      for (const [attr, rule] of refs) {
+        const value = rule.idref ? el.getAttributeValue(attr) : null;
+        if (value === null || isDynamic(value)) continue;
+        const targetClass = match.spec.parts[rule.idref!].class;
+        for (const id of value.split(/\s+/).filter(Boolean)) {
+          const target = scope.resolve(id);
+          if (!target || target.classList.contains(targetClass)) continue;
+          this.report(
+            el,
+            `"${match.part.class}" ${attr} must point at a "${targetClass}", but "${id}" is a <${target.tagName}>.`,
+            el.getAttribute(attr)?.valueLocation ?? null,
+            partContext(match),
+          );
+        }
       }
     }
   }

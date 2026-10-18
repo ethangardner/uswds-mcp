@@ -1,15 +1,12 @@
 import { Rule, type HtmlElement, type RuleDocumentation } from "html-validate";
-import { loadSpecs } from "../../specs/index.js";
-import type { AttributeRule, ComponentSpec, Part } from "../../specs/schema.js";
+import type { AttributeRule, Part } from "../../specs/schema.js";
 import type { UswdsContext } from "../context.js";
-import { classTokens } from "./bem-structure.js";
+import { partContext, partsOf, type PartMatch } from "../parts.js";
 
 interface Options {
   /** In a fragment, a root-level part whose parent is missing gets a warning, not an error. */
   fragment: boolean;
 }
-
-const DOCS_BASE = "https://designsystem.digital.gov";
 
 /** Whether an attribute rule covers `tag`; rules without `elements` cover every allowed tag. */
 const appliesTo = (rule: AttributeRule, tag: string) =>
@@ -137,35 +134,16 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
   }
 
   setup(): void {
-    const parts = new Map<string, Array<{ spec: ComponentSpec; name: string; part: Part }>>();
-    for (const spec of loadSpecs()) {
-      for (const [name, part] of Object.entries(spec.parts)) {
-        parts.set(part.class, [...(parts.get(part.class) ?? []), { spec, name, part }]);
-      }
-    }
-
     this.on("dom:ready", ({ document }) => {
       for (const el of document.querySelectorAll("[class]")) {
-        const classes = classTokens(el).map((t) => t.item);
-        for (const match of classes.flatMap((c) => parts.get(c) ?? [])) {
-          if (match.part.composedBy?.some((c) => classes.includes(c))) continue;
-          this.checkPart(el, match);
-        }
+        for (const match of partsOf(el)) this.checkPart(el, match);
       }
     });
   }
 
-  private checkPart(
-    el: HtmlElement,
-    { spec, name, part }: { spec: ComponentSpec; name: string; part: Part },
-  ) {
-    const context: UswdsContext = {
-      component: spec.component,
-      part: name,
-      docsUrl: `${DOCS_BASE}${spec.docs}`,
-      source: spec.sources[0],
-      expected: partSnippet(part),
-    };
+  private checkPart(el: HtmlElement, match: PartMatch) {
+    const { spec, part } = match;
+    const context: UswdsContext = { ...partContext(match), expected: partSnippet(part) };
     const report = (message: string, extra: UswdsContext = {}) =>
       this.report(el, message, null, { ...context, ...extra });
     const cls = `"${part.class}"`;

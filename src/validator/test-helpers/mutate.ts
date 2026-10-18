@@ -23,7 +23,11 @@ export type Mutation =
   /** Unwrap the element carrying `cls`, keeping its children; `line` is that of `child`. */
   | { nth?: number; type: "dropParent"; cls: string; child: string }
   /** Remove attribute `attr` from the element carrying `cls`. */
-  | { nth?: number; type: "removeAttribute"; cls: string; attr: string };
+  | { nth?: number; type: "removeAttribute"; cls: string; attr: string }
+  /** Set (or add) `attr="value"` on the element carrying `cls`. */
+  | { nth?: number; type: "setAttribute"; cls: string; attr: string; value: string }
+  /** Add `role="…"` to the element carrying `cls`. */
+  | { nth?: number; type: "addRole"; cls: string; role: string };
 
 export interface Mutated {
   html: string;
@@ -142,6 +146,28 @@ export function mutate(html: string, mutation: Mutation): Mutated | null {
         html: unwrapped,
         line: lineAt(unwrapped, el.open[0] + child.open[0]),
         description: `unwrap ${mutation.cls} around ${mutation.child}`,
+      };
+    }
+    case "addRole":
+      return mutate(html, {
+        ...mutation,
+        type: "setAttribute",
+        attr: "role",
+        value: mutation.role,
+      });
+    case "setAttribute": {
+      const el = findElement(html, mutation.cls, mutation.nth);
+      if (!el) return null;
+      const tag = html.slice(...el.open);
+      const existing = tag.match(new RegExp(`\\s${mutation.attr}(="[^"]*")?(?=[\\s/>])`));
+      const text = ` ${mutation.attr}="${mutation.value}"`;
+      const range: [number, number] = existing
+        ? [el.open[0] + existing.index!, el.open[0] + existing.index! + existing[0].length]
+        : [el.open[0] + 1 + el.name.length, el.open[0] + 1 + el.name.length];
+      return {
+        html: splice(html, range, text),
+        line: lineAt(html, el.open[0]),
+        description: `${mutation.cls}:${text.trim()}`,
       };
     }
     case "removeAttribute": {
