@@ -21,6 +21,8 @@ export interface ClassVocabulary {
   utilities: string[];
   /** The npm package the compiled CSS came from. */
   utilitySource?: { package: string; version: string; integrity: string };
+  /** Classes golden renders use against BEM structure, with the golden ids that show it. */
+  bemExceptions?: Record<string, string[]>;
 }
 
 type Source = BlockVocabulary["sources"][number];

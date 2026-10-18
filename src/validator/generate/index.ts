@@ -7,6 +7,7 @@ import { getSourceRef, materializeTree, resolveCommit } from "../../lib/git-sour
 import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
 import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
 import { fetchCompiledCss } from "./compiled-css.js";
+import { computeBemExceptions } from "./bem-exceptions.js";
 
 /** Committed reference data lives in `src/validator/data/<ref>/`, regardless of src or dist. */
 export const DATA_DIR = path.resolve(
@@ -44,13 +45,15 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
     const golden = await renderGolden({ root: tree, ref, commit, dataMap: USWDS_DATA_MAP });
     // Refs are vX.Y.Z tags; the npm package is published as X.Y.Z.
     const compiled = await fetchCompiledCss(ref.replace(/^v/, ""));
+    const vocabulary = extractClassVocabulary({
+      scss: await readScss(tree),
+      html: [...golden.files.values()],
+      css: extractCssClasses(compiled.css),
+    });
     const classes = {
-      ...extractClassVocabulary({
-        scss: await readScss(tree),
-        html: [...golden.files.values()],
-        css: extractCssClasses(compiled.css),
-      }),
+      ...vocabulary,
       utilitySource: compiled.source,
+      bemExceptions: await computeBemExceptions(golden.files, vocabulary.all),
     };
 
     const dir = path.join(outRoot, ref);

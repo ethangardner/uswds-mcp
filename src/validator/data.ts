@@ -13,7 +13,7 @@ export interface ReferenceData {
   ref: string;
   /** Commit the ref resolved to when the data was generated. */
   commit: string;
-  classes: ClassVocabulary;
+  classes: ClassVocabulary & Required<Pick<ClassVocabulary, "bemExceptions">>;
 }
 
 let refsCache: string[] | undefined;

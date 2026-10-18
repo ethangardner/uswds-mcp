@@ -22,6 +22,12 @@ export interface ValidateOptions {
   fragment?: boolean;
 }
 
+/** Rule settings for whole documents (`fragment: false`); fragments use the preset as is. */
+const DOCUMENT_RULES: RuleConfig = {
+  "missing-doctype": "error",
+  "uswds/bem-structure": ["error", { fragment: false }],
+};
+
 const validators = new Map<string, HtmlValidate>();
 
 function validatorFor(fragment: boolean, rules: RuleConfig): HtmlValidate {
@@ -32,7 +38,7 @@ function validatorFor(fragment: boolean, rules: RuleConfig): HtmlValidate {
       new StaticConfigLoader({
         plugins: [uswdsPlugin],
         extends: ["html-validate:recommended", "uswds:recommended"],
-        rules: { ...(fragment ? {} : { "missing-doctype": "error" }), ...rules },
+        rules: { ...(fragment ? {} : DOCUMENT_RULES), ...rules },
       }),
     );
     validators.set(key, hv);
