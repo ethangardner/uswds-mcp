@@ -96,16 +96,16 @@ export class Idref extends Rule<UswdsContext, Options> {
         const value = rule.idref ? el.getAttributeValue(attr) : null;
         if (value === null || isDynamic(value)) continue;
         const targetClass = match.spec.parts[rule.idref!].class;
-        for (const id of value.split(/\s+/).filter(Boolean)) {
-          const target = scope.resolve(id);
-          if (!target || target.classList.contains(targetClass)) continue;
-          this.report(
-            el,
-            `"${match.part.class}" ${attr} must point at a "${targetClass}", but "${id}" is a <${target.tagName}>.`,
-            el.getAttribute(attr)?.valueLocation ?? null,
-            partContext(match),
-          );
-        }
+        // A list (aria-describedby="hint error") needs one id that is the part, not all of them.
+        const targets = value.split(/\s+/).flatMap((id) => scope.resolve(id) ?? []);
+        if (!targets.length || targets.some((t) => t.classList.contains(targetClass))) continue;
+        const found = targets.map((t) => `a <${t.tagName}>`).join(", ");
+        this.report(
+          el,
+          `"${match.part.class}" ${attr} must point at a "${targetClass}", but "${value}" is ${found}.`,
+          el.getAttribute(attr)?.valueLocation ?? null,
+          partContext(match),
+        );
       }
     }
   }

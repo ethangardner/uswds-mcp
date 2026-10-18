@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "form",
+  "package": "usa-form",
+  "docs": "/components/form/",
+  "sources": [
+    "packages/templates/usa-address-form.twig",
+    "packages/templates/usa-name-form.twig",
+    "uswds-site/_components/form/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-form",
+      "element": ["form"],
+      "description": "Add --large for wider fields."
+    }
+  }
+}

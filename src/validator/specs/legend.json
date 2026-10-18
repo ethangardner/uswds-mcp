@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "form",
+  "package": "usa-legend",
+  "docs": "/components/form/",
+  "sources": [
+    "packages/usa-memorable-date/src/usa-memorable-date.twig",
+    "packages/usa-checkbox/src/usa-checkbox.twig",
+    "uswds-site/_components/form/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-legend",
+      "element": ["legend"],
+      "description": "Add --large for a page-level legend."
+    }
+  }
+}

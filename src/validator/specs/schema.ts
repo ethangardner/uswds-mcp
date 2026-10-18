@@ -48,6 +48,11 @@ export const PartSchema = z
       .object({ part: PART_NAME, direct: z.boolean().default(true) })
       .strict()
       .optional(),
+    /**
+     * The part that must be this element's previous element sibling, for markup USWDS styles with
+     * sibling selectors (`.usa-checkbox__input + .usa-checkbox__label`).
+     */
+    previousSibling: PART_NAME.optional(),
     /** Parts that must appear somewhere inside this one. */
     requiredChildren: z.array(PART_NAME).optional(),
     /** Enforced by uswds/landmark-semantics (#47). */
@@ -93,6 +98,7 @@ export const ComponentSpecSchema = z
         });
       }
       check(part.parent?.part, ["parts", name, "parent", "part"]);
+      check(part.previousSibling, ["parts", name, "previousSibling"]);
       part.requiredChildren?.forEach((c, i) => check(c, ["parts", name, "requiredChildren", i]));
       for (const group of ["attributes", "aria"] as const) {
         for (const [attr, rule] of Object.entries(part[group] ?? {})) {

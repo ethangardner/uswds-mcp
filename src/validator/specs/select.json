@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "select",
+  "package": "usa-select",
+  "docs": "/components/select/",
+  "sources": [
+    "packages/usa-select/src/usa-select.twig",
+    "uswds-site/_components/select/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/select.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-select",
+      "element": ["select"],
+      "id": "required",
+      "description": "Pair with <label class=\"usa-label\" for=\"\u2026\">."
+    }
+  }
+}

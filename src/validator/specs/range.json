@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "range-slider",
+  "package": "usa-range",
+  "docs": "/components/range-slider/",
+  "sources": [
+    "packages/usa-range/src/usa-range.twig",
+    "uswds-site/_components/range-slider/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/range-slider.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-range",
+      "element": ["input"],
+      "id": "required",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["range"]
+        }
+      }
+    }
+  }
+}

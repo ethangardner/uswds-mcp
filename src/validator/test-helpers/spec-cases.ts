@@ -29,7 +29,8 @@ export function specFor(pkg: string): ComponentSpec {
  * Mutations derived from a spec, one row per (golden render × break) that applies:
  * - `swapElement` for every part, to a tag the part doesn't allow;
  * - `dropParent` for every part with a parent, unwrapping the parent;
- * - `removeAttribute` for every required attribute.
+ * - `removeAttribute` for every required id and required attribute (attributes scoped to some
+ *   `elements` are skipped, since the first match may be another tag).
  * Each row names the rule that should fire on `mutated.line`: `uswds/component-structure`, or
  * `uswds/landmark-semantics` for an element swap on a landmark part.
  */
@@ -44,7 +45,7 @@ export function specMutationCases(
       {
         type: "swapElement" as const,
         cls: part.class,
-        to: part.element.includes("div") ? "span" : "div",
+        to: ["div", "span", "p", "section"].find((t) => !part.element.includes(t))!,
         ruleId: swapRule(part.landmark),
       },
       ...(part.parent
@@ -56,8 +57,11 @@ export function specMutationCases(
             },
           ]
         : []),
+      ...(part.id === "required"
+        ? [{ type: "removeAttribute" as const, cls: part.class, attr: "id" }]
+        : []),
       ...Object.entries(part.attributes ?? {})
-        .filter(([, rule]) => rule.required)
+        .filter(([, rule]) => rule.required && !rule.elements)
         .map(([attr]) => ({ type: "removeAttribute" as const, cls: part.class, attr })),
     ],
   );

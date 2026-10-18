@@ -195,6 +195,15 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       }
     }
 
+    if (part.previousSibling) {
+      const sibling = spec.parts[part.previousSibling];
+      if (!el.previousSibling?.classList.contains(sibling.class)) {
+        report(`${cls} must come right after its "${sibling.class}".`, {
+          expected: `${partSnippet(sibling)}\n${partSnippet(part)}`,
+        });
+      }
+    }
+
     for (const child of part.requiredChildren ?? []) {
       const childClass = spec.parts[child].class;
       if (!el.querySelector(`.${childClass}`)) {

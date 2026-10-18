@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "input-prefix-suffix",
+  "package": "usa-input-prefix-suffix",
+  "docs": "/components/input-prefix-suffix/",
+  "sources": [
+    "packages/usa-input-prefix-suffix/src/usa-input-prefix.twig",
+    "packages/usa-input-prefix-suffix/src/usa-input-suffix.twig",
+    "uswds-site/_components/input-prefix-suffix/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/input-prefix-suffix.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-input-group",
+      "element": ["div"],
+      "description": "Wraps one <input class=\"usa-input\"> and a prefix and/or suffix."
+    },
+    "prefix": {
+      "class": "usa-input-prefix",
+      "element": ["div"],
+      "aria": {
+        "aria-hidden": {
+          "required": true,
+          "values": ["true"],
+          "reason": "The prefix is decorative; the label must say what it means."
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "suffix": {
+      "class": "usa-input-suffix",
+      "element": ["div"],
+      "aria": {
+        "aria-hidden": {
+          "required": true,
+          "values": ["true"],
+          "reason": "The suffix is decorative; the label must say what it means."
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}
