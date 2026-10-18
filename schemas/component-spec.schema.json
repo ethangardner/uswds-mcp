@@ -69,6 +69,13 @@
                 },
                 "reason": {
                   "type": "string"
+                },
+                "elements": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/parts/additionalProperties/properties/element/items"
+                  },
+                  "minItems": 1
                 }
               },
               "additionalProperties": false
@@ -88,6 +95,12 @@
             "properties": {
               "required": {
                 "type": "string"
+              },
+              "allowed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "forbidden": {
                 "type": "array",

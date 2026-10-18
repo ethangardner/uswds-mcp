@@ -168,7 +168,9 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       report(`${cls} must be a ${tagList(part.element)}, not a <${el.tagName}>.`);
     }
 
-    for (const [attr, rule] of rightTag ? Object.entries(part.attributes ?? {}) : []) {
+    const attributes = rightTag ? Object.entries(part.attributes ?? {}) : [];
+    for (const [attr, rule] of attributes) {
+      if (rule.elements && !rule.elements.includes(el.tagName)) continue;
       // A valueless attribute (`<button type>`) has a null value but is present, so it counts as "".
       const value = el.getAttributeValue(attr) ?? "";
       const why = rule.reason ? ` ${rule.reason}` : "";

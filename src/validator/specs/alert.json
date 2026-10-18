@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "alert",
+  "package": "usa-alert",
+  "docs": "/components/alert/",
+  "sources": [
+    "packages/usa-alert/src/usa-alert.twig",
+    "uswds-site/_components/alert/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/alert.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-alert",
+      "element": ["div"],
+      "description": "Variant modifiers: --info, --warning, --error, --success, --emergency, --slim, --no-icon.",
+      "role": { "allowed": ["alert", "status", "region"] },
+      "requiredChildren": ["body"]
+    },
+    "body": {
+      "class": "usa-alert__body",
+      "element": ["div"],
+      "parent": { "part": "root", "direct": true }
+    },
+    "heading": {
+      "class": "usa-alert__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "description": "Optional. Start with a word that names the alert type.",
+      "parent": { "part": "body", "direct": true }
+    },
+    "text": {
+      "class": "usa-alert__text",
+      "element": ["p"],
+      "parent": { "part": "body", "direct": true }
+    }
+  }
+}

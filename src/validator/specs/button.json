@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "button",
+  "package": "usa-button",
+  "docs": "/components/button/",
+  "sources": [
+    "packages/usa-button/src/usa-button.twig",
+    "uswds-site/_components/button/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/button.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-button",
+      "element": ["button", "a", "input"],
+      "description": "Variant modifiers: --secondary, --accent-cool, --accent-warm, --base, --outline, --inverse, --big, --unstyled. Use <a> only for navigation; screen readers treat links and buttons differently.",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button", "submit", "reset"],
+          "elements": ["button", "input"],
+          "reason": "A <button> without type submits any surrounding form."
+        },
+        "href": {
+          "required": true,
+          "elements": ["a"],
+          "reason": "A link styled as a button needs href to be focusable and announced as a link."
+        }
+      }
+    }
+  }
+}
