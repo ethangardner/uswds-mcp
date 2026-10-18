@@ -34,3 +34,20 @@ jobs:
 - A glob that matches nothing exits 2, so a mistyped pattern fails the job instead of passing it.
 - Drop `--max-warnings 0` to fail only on errors. `--reporter json` prints a machine-readable
   report for other tools.
+
+## Annotate pull requests with code scanning
+
+Upload SARIF so findings appear as annotations on the PR diff. Add `security-events: write` to the
+job's permissions, then replace the last step with:
+
+```yaml
+- run: node .uswds-mcp/dist/cli/uswds-validate.js --reporter sarif "src/**/*.html" > uswds.sarif
+  continue-on-error: true # let the upload run; the code scanning check reports the failures
+- uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+  with:
+    sarif_file: uswds.sarif
+    category: uswds-validate
+```
+
+Code scanning is free for public repositories. Private repositories need GitHub Advanced
+Security.

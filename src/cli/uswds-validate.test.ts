@@ -3,10 +3,9 @@ import { mkdtempSync } from "node:fs";
 import { writeFile, rm, mkdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { Readable } from "node:stream";
-import { main, type Io } from "./uswds-validate.js";
 import { validate as realValidate } from "../validator/index.js";
 import { ReportSchema } from "../validator/report.js";
+import { runCli } from "../validator/test-helpers/run-cli.js";
 
 // Created at load time: the it.each tables below build paths during test collection.
 const dir = mkdtempSync(path.join(tmpdir(), "uswds-validate-"));
@@ -33,22 +32,7 @@ beforeAll(async () => {
 
 afterAll(() => rm(dir, { recursive: true, force: true }));
 
-/** Run the CLI in-process and capture its streams. */
-async function run(
-  argv: string[],
-  { stdin = "" as string | Buffer[], validate = realValidate } = {},
-) {
-  let stdout = "";
-  let stderr = "";
-  const io: Io = {
-    stdin: Readable.from(typeof stdin === "string" ? [stdin] : stdin),
-    stdout: { write: (s: string) => void (stdout += s), isTTY: false },
-    stderr: { write: (s: string) => void (stderr += s) },
-    env: {},
-  };
-  const code = await main(argv, io, validate);
-  return { code, stdout, stderr };
-}
+const run = runCli;
 
 const at = (file: string) => path.join(dir, file);
 

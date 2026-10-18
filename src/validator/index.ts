@@ -217,3 +217,22 @@ export async function validateWithRules(
     messages,
   };
 }
+
+const CATALOG = "https://github.com/ethangardner/uswds-mcp/blob/main/docs/validator/rules.md";
+
+/**
+ * A rule's description and help URL, for reporters. Built-in rules link html-validate's docs;
+ * `uswds/*` rules link their entry in the generated rule catalog (docs/validator/rules.md).
+ *
+ * @returns null for an unknown rule.
+ */
+export async function ruleDocumentation(
+  ruleId: string,
+): Promise<{ description: string; url: string } | null> {
+  const doc = await validatorFor(true, {}, loadReferenceData().ref).getContextualDocumentation({
+    ruleId,
+  });
+  if (!doc) return null;
+  const anchor = ruleId.replace(/[^a-z0-9-]/g, "");
+  return { description: doc.description, url: doc.url ?? `${CATALOG}#${anchor}` };
+}

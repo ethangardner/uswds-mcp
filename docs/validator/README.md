@@ -66,7 +66,8 @@ versioned per USWDS release, so it reflects the current site for every version.
 | `warning` | Probably wrong, but it may be intentional or depend on the page (fragment references). |
 | `info`    | Something wasn't checked, or a note (skipped custom element, assumed format).          |
 
-CLI exit codes: `0` no errors (and warnings within `--max-warnings`), `1` errors or too many
+The CLI's `--reporter` is `stylish` (default), `json`, or `sarif` (SARIF 2.1.0, for code
+scanning). CLI exit codes: `0` no errors (and warnings within `--max-warnings`), `1` errors or too many
 warnings, `2` a usage or I/O error.
 
 ## Reading a message

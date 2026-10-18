@@ -27,7 +27,9 @@ Options:
                             message says when the format was assumed
   --fragment, --no-fragment Treat input as a snippet or a whole document
                             (default: a document if it contains "<html")
-  --reporter stylish|json   Output format (default: stylish)
+  --reporter stylish|json|sarif
+                            Output format (default: stylish). sarif is SARIF 2.1.0, for GitHub
+                            code scanning
   --uswds-version <ref>     USWDS version to validate against, e.g. v3.13.0 (default: the
                             newest version with committed data)
   --max-warnings <n>        Exit 1 when there are more than n warnings
@@ -60,8 +62,8 @@ function parse(argv: string[]) {
   if (!["auto", "html", "lit"].includes(values.format)) {
     throw new UsageError(`--format must be auto, html, or lit, got "${values.format}"`);
   }
-  if (!["stylish", "json"].includes(values.reporter)) {
-    throw new UsageError(`--reporter must be stylish or json, got "${values.reporter}"`);
+  if (!["stylish", "json", "sarif"].includes(values.reporter)) {
+    throw new UsageError(`--reporter must be stylish, json, or sarif, got "${values.reporter}"`);
   }
   const maxWarnings = values["max-warnings"];
   if (maxWarnings !== undefined && !/^\d+$/.test(maxWarnings)) {
@@ -123,6 +125,22 @@ function stylish(results: Array<{ file: string; report: Report }>, color: boolea
   return [...lines, "", paint(errors ? 31 : 33, summary)].join("\n") + "\n";
 }
 
+/** Render results in the chosen reporter's format. */
+async function render(
+  reporter: string,
+  results: Array<{ file: string; report: Report }>,
+  color: boolean,
+) {
+  if (reporter === "stylish") return stylish(results, color);
+  if (reporter === "json") return JSON.stringify(results, null, 2) + "\n";
+  const { toSarif } = await import("./sarif.js");
+  const uswdsVersion = results[0]?.report.uswdsVersion ?? "";
+  return (
+    JSON.stringify(await toSarif(results, { version: packageVersion(), uswdsVersion }), null, 2) +
+    "\n"
+  );
+}
+
 function packageVersion(): string {
   const pkg = new URL("../../package.json", import.meta.url);
   return JSON.parse(readFileSync(pkg, "utf8")).version;
@@ -164,9 +182,7 @@ export async function main(
     }
 
     const color = Boolean(io.stdout.isTTY) && io.env.NO_COLOR === undefined;
-    io.stdout.write(
-      args.reporter === "json" ? JSON.stringify(results, null, 2) + "\n" : stylish(results, color),
-    );
+    io.stdout.write(await render(args.reporter, results, color));
     const warnings = results.reduce((n, r) => n + r.report.summary.warnings, 0);
     return results.some((r) => !r.report.valid) || warnings > args.maxWarnings ? 1 : 0;
   } catch (err) {

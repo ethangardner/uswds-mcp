@@ -52,6 +52,11 @@ Reporters (`--reporter`):
 - `json`: `[{ "file": "page.html", "report": Report }]`, sorted by path. Each `report` matches
   [`schemas/validation-report.schema.json`](schemas/validation-report.schema.json).
 
+- `sarif`: one [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/) log, for GitHub code
+  scanning and SARIF viewers. Levels map `error`/`warning`/`info` to `error`/`warning`/`note`;
+  uris are relative to the working directory (`stdin` for stdin); `expected` is appended to each
+  message. Deterministic like `json`. See [docs/validator/ci.md](docs/validator/ci.md).
+
 ## Setup
 
 ```bash
