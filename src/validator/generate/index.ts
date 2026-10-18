@@ -9,6 +9,9 @@ import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js
 import { fetchCompiledCss } from "./compiled-css.js";
 import { computeBemExceptions } from "./bem-exceptions.js";
 import { extractJsGenerated } from "./js-generated.js";
+import { buildLifecycle } from "./lifecycle.js";
+import { LIFECYCLE_FILE } from "../../config.js";
+import docs from "../plugin/docs.json" with { type: "json" };
 
 /** Committed reference data lives in `src/validator/data/<ref>/`, regardless of src or dist. */
 export const DATA_DIR = path.resolve(
@@ -88,12 +91,19 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
       examples: defaultRenders(golden),
     });
 
+    // Lifecycle status lives in uswds-site, which isn't versioned by USWDS ref.
+    const slugToPackage = Object.fromEntries(
+      Object.entries(docs).map(([pkg, slug]) => [slug, pkg]),
+    );
+    const lifecycle = buildLifecycle(await fs.readFile(LIFECYCLE_FILE, "utf8"), slugToPackage);
+
     const dir = path.join(outRoot, ref);
     const written = await writeGolden(path.join(dir, "golden"), golden);
     if (written) {
       await writeJson(path.join(dir, "meta.json"), { ref, commit });
       await writeJson(path.join(dir, "classes.json"), classes);
       await writeJson(path.join(dir, "js-generated.json"), jsGenerated);
+      await writeJson(path.join(dir, "lifecycle.json"), lifecycle);
     } else {
       console.error(`${ref}: render failures, kept the existing reference files`);
     }

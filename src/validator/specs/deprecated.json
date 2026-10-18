@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schemas/deprecated.schema.json",
+  "deprecations": [
+    {
+      "class": "usa-breadcrumb--wrap",
+      "since": "3.14.0",
+      "replacement": "Remove it: breadcrumbs wrap by default. For the single-line, truncated bar use class=\"usa-breadcrumb usa-breadcrumb--truncate\".",
+      "source": "packages/usa-breadcrumb/src/styles/_usa-breadcrumb.scss:201"
+    },
+    {
+      "class": "usa-checklist",
+      "since": "3.12.0",
+      "source": "uswds-site/_components/validation/validation.md:33"
+    },
+    {
+      "attribute": "xlink:href",
+      "since": "3.11.0",
+      "replacement": "href=\"…\"",
+      "source": "packages/uswds-core/src/styles/_notifications.scss:202"
+    }
+  ]
+}

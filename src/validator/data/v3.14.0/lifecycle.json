@@ -1,0 +1,272 @@
+{
+  "usa-accordion": {
+    "name": "Accordion",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/accordion/"
+  },
+  "usa-alert": {
+    "name": "Alert",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/alert/"
+  },
+  "usa-banner": {
+    "name": "Banner",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/banner/"
+  },
+  "usa-breadcrumb": {
+    "name": "Breadcrumb",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/breadcrumb/"
+  },
+  "usa-button": {
+    "name": "Button",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/button/"
+  },
+  "usa-button-group": {
+    "name": "Button group",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/button-group/"
+  },
+  "usa-card": {
+    "name": "Card",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/card/"
+  },
+  "usa-character-count": {
+    "name": "Character count",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/character-count/"
+  },
+  "usa-checkbox": {
+    "name": "Checkbox",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/checkbox/"
+  },
+  "usa-collection": {
+    "name": "Collection",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/collection"
+  },
+  "usa-combo-box": {
+    "name": "Combo box",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/combo-box/"
+  },
+  "usa-date-picker": {
+    "name": "Date picker",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/date-picker/"
+  },
+  "usa-date-range-picker": {
+    "name": "Date range picker",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/date-range-picker/"
+  },
+  "usa-file-input": {
+    "name": "File input",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/file-input/"
+  },
+  "usa-footer": {
+    "name": "Footer",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/footer/"
+  },
+  "usa-form": {
+    "name": "Form",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/form/"
+  },
+  "usa-icon": {
+    "name": "Icon",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/icon/"
+  },
+  "usa-icon-list": {
+    "name": "Icon list",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/icon-list/"
+  },
+  "usa-identifier": {
+    "name": "Identifier",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/identifier/"
+  },
+  "usa-in-page-navigation": {
+    "name": "In-page navigation",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/in-page-navigation/"
+  },
+  "usa-input": {
+    "name": "Text input",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/text-input/"
+  },
+  "usa-input-mask": {
+    "name": "Input mask",
+    "status_major": "released",
+    "status_minor": "use with caution",
+    "url": "https://designsystem.digital.gov/components/input-mask/"
+  },
+  "usa-input-prefix-suffix": {
+    "name": "Input prefix or suffix",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/input-prefix-suffix/"
+  },
+  "usa-language-selector": {
+    "name": "Language selector",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/language-selector/"
+  },
+  "usa-link": {
+    "name": "Link",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/link/"
+  },
+  "usa-list": {
+    "name": "List",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/list/"
+  },
+  "usa-memorable-date": {
+    "name": "Memorable date",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/memorable-date/"
+  },
+  "usa-modal": {
+    "name": "Modal",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/modal/"
+  },
+  "usa-nav": {
+    "name": "Header",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/header/"
+  },
+  "usa-pagination": {
+    "name": "Pagination",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/pagination/"
+  },
+  "usa-process-list": {
+    "name": "Process list",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/process-list/"
+  },
+  "usa-prose": {
+    "name": "Prose",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/prose/"
+  },
+  "usa-radio": {
+    "name": "Radio buttons",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/radio-buttons/"
+  },
+  "usa-range": {
+    "name": "Range slider",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/range-slider/"
+  },
+  "usa-search": {
+    "name": "Search",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/search/"
+  },
+  "usa-select": {
+    "name": "Select",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/select/"
+  },
+  "usa-site-alert": {
+    "name": "Site alert",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/site-alert/"
+  },
+  "usa-step-indicator": {
+    "name": "Step indicator",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/step-indicator/"
+  },
+  "usa-summary-box": {
+    "name": "Summary box",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/summary-box/"
+  },
+  "usa-table": {
+    "name": "Table",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/table/"
+  },
+  "usa-tag": {
+    "name": "Tag",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/tag"
+  },
+  "usa-time-picker": {
+    "name": "Time picker",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/time-picker/"
+  },
+  "usa-tooltip": {
+    "name": "Tooltip",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/tooltip"
+  },
+  "usa-typography": {
+    "name": "Typography",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/typography"
+  },
+  "usa-validation": {
+    "name": "Validation",
+    "status_major": "released",
+    "status_minor": "stable",
+    "url": "https://designsystem.digital.gov/components/validation"
+  }
+}

@@ -9,10 +9,20 @@ describe("emitted JSON Schemas", () => {
   });
 });
 
+it("deprecated.json points $schema at the emitted deprecations schema", () => {
+  const file = path.resolve(SCHEMAS_DIR, "../src/validator/specs/deprecated.json");
+
+  expect(JSON.parse(fs.readFileSync(file, "utf8")).$schema).toBe(
+    "../../../schemas/deprecated.schema.json",
+  );
+});
+
 describe("component spec files", () => {
   it("each point $schema at the emitted spec schema", async () => {
     const specsDir = path.resolve(SCHEMAS_DIR, "../src/validator/specs");
-    const files = fs.readdirSync(specsDir).filter((f) => f.endsWith(".json"));
+    const files = fs
+      .readdirSync(specsDir)
+      .filter((f) => f.endsWith(".json") && f !== "deprecated.json");
 
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {

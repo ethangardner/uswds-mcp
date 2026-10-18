@@ -8,6 +8,7 @@ import { RoleContract } from "./rules/role-contract.js";
 import { LandmarkSemantics } from "./rules/landmark-semantics.js";
 import { JsGeneratedMarkup } from "./rules/js-generated-markup.js";
 import { UnverifiedComponent } from "./rules/unverified-component.js";
+import { Deprecated } from "./rules/deprecated.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -43,6 +44,7 @@ const recommendedRules: RuleConfig = {
   "uswds/landmark-semantics": "error",
   "uswds/js-generated-markup": "warn",
   "uswds/unverified-component": "warn",
+  "uswds/deprecated": "warn",
 };
 
 /**
@@ -62,6 +64,7 @@ export const uswdsPlugin: Plugin = {
     "uswds/landmark-semantics": LandmarkSemantics,
     "uswds/js-generated-markup": JsGeneratedMarkup,
     "uswds/unverified-component": UnverifiedComponent,
+    "uswds/deprecated": Deprecated,
   },
   configs: {
     recommended: { rules: recommendedRules },

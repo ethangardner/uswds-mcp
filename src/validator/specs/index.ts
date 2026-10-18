@@ -16,7 +16,8 @@ let cached: ComponentSpec[] | undefined;
 export function loadSpecs(): ComponentSpec[] {
   cached ??= fs
     .readdirSync(SPECS_DIR)
-    .filter((f) => f.endsWith(".json"))
+    // deprecated.json shares the directory but has its own schema (deprecations.ts).
+    .filter((f) => f.endsWith(".json") && f !== "deprecated.json")
     .sort()
     .map((f) => parseSpec(JSON.parse(fs.readFileSync(path.join(SPECS_DIR, f), "utf8")), f));
   return cached;

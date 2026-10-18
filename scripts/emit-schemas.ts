@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { ReportSchema } from "../src/validator/report.js";
 import { ComponentSpecSchema } from "../src/validator/specs/schema.js";
+import { DeprecationsFileSchema } from "../src/validator/specs/deprecations.js";
 
 export const SCHEMAS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../schemas");
 
@@ -23,6 +24,7 @@ export function emitSchemas(): Record<string, string> {
       title: "ComponentSpec",
       ...zodToJsonSchema(ComponentSpecSchema),
     },
+    "deprecated.schema.json": { title: "Deprecations", ...zodToJsonSchema(DeprecationsFileSchema) },
   };
   return Object.fromEntries(
     Object.entries(schemas).map(([file, schema]) => [file, JSON.stringify(schema, null, 2) + "\n"]),

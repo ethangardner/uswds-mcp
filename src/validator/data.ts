@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ClassVocabulary } from "./generate/class-vocabulary.js";
 import type { JsGenerated } from "./generate/js-generated.js";
+import type { LifecycleStatus } from "./generate/lifecycle.js";
 
 /**
  * Committed reference data, next to this module: `src/validator/data/` under tsx and vitest,
@@ -17,6 +18,8 @@ export interface ReferenceData {
   classes: ClassVocabulary & Required<Pick<ClassVocabulary, "bemExceptions">>;
   /** Classes USWDS JavaScript creates at runtime, and the source markup to write instead. */
   jsGenerated: JsGenerated;
+  /** uswds-site lifecycle status per package (`usa-input-mask` → "use with caution"). */
+  lifecycle: Record<string, LifecycleStatus>;
 }
 
 let refsCache: string[] | undefined;
@@ -61,6 +64,7 @@ export function loadReferenceData(ref?: string): ReferenceData {
       commit: meta.commit,
       classes: readJson(wanted, "classes.json"),
       jsGenerated: readJson(wanted, "js-generated.json"),
+      lifecycle: readJson(wanted, "lifecycle.json"),
     };
     cache.set(wanted, data);
   }

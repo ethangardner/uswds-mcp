@@ -5,7 +5,7 @@ import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { USWDS_SOURCE_ROOT } from "../config.js";
+import { LIFECYCLE_FILE, USWDS_SOURCE_ROOT } from "../config.js";
 import { availableRefs, loadReferenceData, DATA_DIR } from "./data.js";
 import { generateReference } from "./generate/index.js";
 import type { GoldenIndex } from "./generate/render-golden.js";
@@ -111,10 +111,10 @@ describe("compiled CSS cross-check", () => {
   });
 });
 
-const hasClone = existsSync(path.join(USWDS_SOURCE_ROOT, ".git"));
+const hasClone = existsSync(path.join(USWDS_SOURCE_ROOT, ".git")) && existsSync(LIFECYCLE_FILE);
 
 describe.skipIf(!hasClone)(
-  `drift (skipped without a uswds clone at USWDS_SOURCE_ROOT; the weekly job in #62 covers CI)`,
+  `drift (skipped without a uswds clone at USWDS_SOURCE_ROOT and uswds-site; the weekly job in #62 covers CI)`,
   () => {
     it("regenerates the newest committed ref byte for byte", async () => {
       const ref = availableRefs().at(-1)!;
