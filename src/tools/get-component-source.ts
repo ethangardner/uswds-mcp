@@ -55,7 +55,8 @@ export const getComponentSourceTool = {
   description:
     "Get the USWDS source code (SCSS, JS, Twig templates) for a component's package, pinned to the latest " +
     "stable release. Call without `file` to discover available source files grouped by category (styles, " +
-    "scripts, templates, examples, tests, stories); call again with `file` to fetch one file's content.",
+    "scripts, templates, examples, tests, stories); call again with `file` to fetch one file's content." +
+    " The Twig templates are the reference markup; validate markup you write with validate_markup.",
   inputSchema: {
     type: "object" as const,
     properties: {
