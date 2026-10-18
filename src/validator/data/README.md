@@ -9,7 +9,7 @@ repo alone. See [ADR 0001](../../../docs/adr/0001-markup-validator.md).
 | `<ref>/golden/<pkg>/<id>.html` | Golden renders: each USWDS Twig template rendered with each content JSON variant     | `npm run generate:reference` |
 | `<ref>/golden/index.json`      | `{ ref, commit, entries: [{ id, package, template, contentFile, variant, kind, sha256 }], failures }` | `npm run generate:reference` |
 | `<ref>/meta.json`              | `{ ref, commit }`                                                                     | `npm run generate:reference` |
-| `<ref>/classes.json`           | `usa-*` class vocabulary: `blocks` (BEM elements/modifiers per block, with sources), sorted `all`, and `unresolved` interpolated selectors for a human to check | `npm run generate:reference` |
+| `<ref>/classes.json`           | `usa-*` class vocabulary: `blocks` (BEM elements/modifiers per block), sorted `all`, per-class `sources` (`scss`, `golden`, `css`), `unresolved` interpolated selectors for a human to check, and `utilities` from the compiled CSS with `utilitySource` provenance | `npm run generate:reference` |
 | `<ref>/golden-policy.json`     | Golden suite policy: excluded demo pages and known upstream issues, each with a reason | Hand-reviewed               |
 
 ## Regenerating
@@ -20,6 +20,11 @@ branch doesn't matter: the generator extracts `packages/` at the ref with `git a
 ```sh
 npm run generate:reference -- --ref v3.14.0   # omit --ref for the latest stable tag
 ```
+
+The generator also downloads `@uswds/uswds@<version>` from npm, verifies the tarball against the
+registry's `dist.integrity` (sha512), and reads `dist/css/uswds.css`: the ground truth for which
+classes exist under default theme settings. Verified tarballs are cached in
+`node_modules/.cache/uswds-mcp/`, so later runs work offline.
 
 Output is byte-identical across runs (no timestamps), so `git diff` shows only real upstream
 changes. The command exits 1 if any template fails to render; failures are listed in

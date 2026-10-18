@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractClassVocabulary } from "./class-vocabulary.js";
+import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
 
 const scss = `
 // .usa-commented-out { }
@@ -22,6 +22,7 @@ const vocabulary = () =>
   extractClassVocabulary({
     scss: [{ file: "packages/usa-x/src/styles/_x.scss", text: scss }],
     html: ['<div class="usa-js-hook usa-accordion  grid-row">', "<p class='usa-card'>"],
+    css: ["usa-alert--info", "usa-accordion", "margin-top-2", "tablet:grid-col-6"],
   });
 
 describe("extractClassVocabulary", () => {
@@ -30,8 +31,15 @@ describe("extractClassVocabulary", () => {
       elements: ["button", "content", "heading"],
       modifiers: ["bordered"],
       elementModifiers: {},
-      sources: ["golden", "scss"],
+      sources: ["css", "golden", "scss"],
     });
+  });
+
+  it("adds compiled-CSS usa-* classes and keeps other compiled classes as utilities", () => {
+    const { blocks, utilities } = vocabulary();
+
+    expect(blocks["usa-alert"]).toMatchObject({ modifiers: ["info"], sources: ["css"] });
+    expect(utilities).toEqual(["margin-top-2", "tablet:grid-col-6"]);
   });
 
   it("records element modifiers under their element", () => {
@@ -97,11 +105,33 @@ describe("extractClassVocabulary", () => {
       "usa-accordion__button",
       "usa-accordion__content",
       "usa-accordion__heading",
+      "usa-alert--info",
       "usa-card",
       "usa-card--flag",
       "usa-card__media--exdent",
       "usa-focus",
       "usa-js-hook",
+    ]);
+  });
+});
+
+describe("extractCssClasses", () => {
+  it("unescapes prefixes and ignores attribute selectors, strings, and declarations", () => {
+    const css = `
+      /* .commented { } */
+      .margin-top-2{margin-top:1rem}
+      @media all and (min-width:40em){.tablet\\:grid-col-6{width:50%}}
+      .hover\\:bg-black:hover{background:url("../img/x.svg")}
+      a[href$=".pdf"],.usa-link--external::after{content:".x"}
+      .grid-col-1\\/2{flex:0}
+    `;
+
+    expect(extractCssClasses(css)).toEqual([
+      "grid-col-1/2",
+      "hover:bg-black",
+      "margin-top-2",
+      "tablet:grid-col-6",
+      "usa-link--external",
     ]);
   });
 });

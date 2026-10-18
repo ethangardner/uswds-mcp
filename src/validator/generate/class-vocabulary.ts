@@ -3,15 +3,24 @@ export interface BlockVocabulary {
   modifiers: string[];
   /** Modifiers of an element, e.g. `usa-card__media--exdent` → `{ media: ["exdent"] }`. */
   elementModifiers: Record<string, string[]>;
-  sources: Array<"scss" | "golden">;
+  sources: Array<"css" | "golden" | "scss">;
 }
 
 export interface ClassVocabulary {
   blocks: Record<string, BlockVocabulary>;
   /** Every known `usa-*` class, sorted. */
   all: string[];
+  /** Where each class in `all` was found. */
+  sources: Record<string, BlockVocabulary["sources"]>;
   /** Selectors that can't be resolved statically, for a human to check. */
   unresolved: Array<{ file: string; line: number; selector: string }>;
+  /**
+   * Every non-`usa-*` class in the published compiled CSS, sorted, with responsive and state
+   * prefixes (`tablet:`, `hover:`). Mostly utilities, plus a few JS state classes (`is-*`).
+   */
+  utilities: string[];
+  /** The npm package the compiled CSS came from. */
+  utilitySource?: { package: string; version: string; integrity: string };
 }
 
 type Source = BlockVocabulary["sources"][number];
@@ -65,7 +74,7 @@ function splitSelectorList(selector: string): string[] {
  * An interpolation (`#{`) with no closing `}` ends the walk; `onMalformed` gets its line and the
  * text from the opener to the end of the file.
  */
-function walkSelectors(
+export function walkSelectors(
   text: string,
   visit: (selector: string, line: number, parents: string[] | null) => string[] | null,
   onMalformed: (line: number, rest: string) => void,
@@ -151,6 +160,23 @@ function scssClasses(
 }
 
 /**
+ * Every class named in a compiled CSS file's selectors, unescaped (`tablet\\:grid-col-6` →
+ * `tablet:grid-col-6`) and sorted. Declarations, strings, and attribute selectors
+ * (`[href$=".pdf"]`) are skipped, so file extensions and values aren't mistaken for classes.
+ */
+export function extractCssClasses(css: string): string[] {
+  const classes = new Set<string>();
+  walkSelectors(css, (selector) => {
+    const bare = selector.replace(/\[[^\]]*\]/g, "").replace(/"[^"]*"|'[^']*'/g, "");
+    for (const m of bare.matchAll(/\.(-?[_a-zA-Z](?:[\w-]|\\.)*)/g)) {
+      classes.add(m[1].replace(/\\(.)/g, "$1"));
+    }
+    return [];
+  });
+  return [...classes].sort();
+}
+
+/**
  * Collect the `usa-*` class vocabulary from SCSS selectors and from class attributes in golden
  * renders, grouped by BEM block.
  *
@@ -160,10 +186,13 @@ function scssClasses(
  *
  * @param input.scss - SCSS files with repo-relative paths.
  * @param input.html - Golden render markup.
+ * @param input.css - Classes from the published compiled CSS ({@link extractCssClasses}). Its
+ *   `usa-*` classes fill in what interpolated SCSS selectors hide; the rest become `utilities`.
  */
 export function extractClassVocabulary(input: {
   scss: Array<{ file: string; text: string }>;
   html: string[];
+  css?: string[];
 }): ClassVocabulary {
   const sources = new Map<string, Set<Source>>();
   const add = (source: Source) => (cls: string) => {
@@ -180,6 +209,9 @@ export function extractClassVocabulary(input: {
         .forEach(add("golden"));
     }
   }
+
+  const css = input.css ?? [];
+  css.filter((c) => c.startsWith("usa-")).forEach(add("css"));
 
   const blocks: Record<string, BlockVocabulary> = {};
   const all = [...sources.keys()].sort();
@@ -205,5 +237,11 @@ export function extractClassVocabulary(input: {
   }
   const uniqueUnresolved = [...new Map(unresolved.map((u) => [JSON.stringify(u), u])).values()];
   uniqueUnresolved.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
-  return { blocks, all, unresolved: uniqueUnresolved };
+  return {
+    blocks,
+    all,
+    sources: Object.fromEntries(all.map((c) => [c, [...sources.get(c)!].sort()])),
+    unresolved: uniqueUnresolved,
+    utilities: css.filter((c) => !c.startsWith("usa-")).sort(),
+  };
 }

@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { getSourceRef, materializeTree, resolveCommit } from "../../lib/git-source.js";
 import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
-import { extractClassVocabulary } from "./class-vocabulary.js";
+import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
+import { fetchCompiledCss } from "./compiled-css.js";
 
 /** Committed reference data lives in `src/validator/data/<ref>/`, regardless of src or dist. */
 export const DATA_DIR = path.resolve(
@@ -41,10 +42,17 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
     await materializeTree(ref, ["packages"], tree);
     const commit = await resolveCommit(ref);
     const golden = await renderGolden({ root: tree, ref, commit, dataMap: USWDS_DATA_MAP });
-    const classes = extractClassVocabulary({
-      scss: await readScss(tree),
-      html: [...golden.files.values()],
-    });
+    // Refs are vX.Y.Z tags; the npm package is published as X.Y.Z.
+    const compiled = await fetchCompiledCss(ref.replace(/^v/, ""));
+    const classes = {
+      ...extractClassVocabulary({
+        scss: await readScss(tree),
+        html: [...golden.files.values()],
+        css: extractCssClasses(compiled.css),
+      }),
+      utilitySource: compiled.source,
+    };
+
     const dir = path.join(outRoot, ref);
     const written = await writeGolden(path.join(dir, "golden"), golden);
     if (written) {
@@ -57,6 +65,7 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
       renders: golden.index.entries.length,
       failures: golden.index.failures.length,
       classes: classes.all.length,
+      utilities: classes.utilities.length,
       unresolved: classes.unresolved.length,
     };
   } finally {
@@ -70,7 +79,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = await generateReference(ref);
   console.log(
     `${ref}: ${result.renders} golden renders, ${result.failures} failures, ` +
-      `${result.classes} classes, ${result.unresolved} unresolved selectors`,
+      `${result.classes} classes, ${result.utilities} utilities, ` +
+      `${result.unresolved} unresolved selectors`,
   );
   if (result.failures) process.exitCode = 1;
 }

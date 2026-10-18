@@ -102,6 +102,28 @@ describe(RULE, () => {
     expect(report.messages).toEqual(messages);
   });
 
+  it.each([
+    { cls: "margin-top-2", message: undefined },
+    { cls: "tablet:padding-x-4", message: undefined },
+    { cls: "hover:text-underline", message: undefined },
+    { cls: "my-card", message: undefined },
+    {
+      cls: "margin-top-12",
+      message: '"margin-top-12" is not a USWDS utility class. Did you mean "margin-top-10"?',
+    },
+    {
+      cls: "tablet:padding-x-04",
+      message:
+        '"tablet:padding-x-04" is not a USWDS utility class. Did you mean "tablet:padding-x-05"?',
+    },
+  ])("treats utility-like class $cls", async ({ cls, message }) => {
+    const report = await validate(`<p class="${cls}">x</p>`);
+
+    expect(report.messages).toEqual(
+      message ? [expect.objectContaining({ ruleId: RULE, severity: "warning", message })] : [],
+    );
+  });
+
   it("documents itself", async () => {
     const { uswdsPlugin } = await import("../index.js");
     const Rule = uswdsPlugin.rules![RULE]!;

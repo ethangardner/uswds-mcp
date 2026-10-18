@@ -57,6 +57,60 @@ describe.each(availableRefs())("committed data for %s", (ref) => {
   });
 });
 
+describe("compiled CSS cross-check", () => {
+  const { ref, classes } = loadReferenceData();
+  const has = (cls: string, source: string) => classes.sources[cls].includes(source as never);
+  const blockOf = (selector: string) => selector.match(/usa-[a-z0-9-]+?(?=__|--|#|\s|$)/)?.[0];
+  // Built by `&-item` in uswds-core's nav-list mixin, whose parent the SCSS scan can't know.
+  const fromNavListMixin = ["usa-in-page-nav__list__item", "usa-sidenav__sublist-item"];
+
+  it("records the compiled CSS provenance", () => {
+    expect(classes.utilitySource).toMatchObject({
+      package: "@uswds/uswds",
+      version: ref.slice(1),
+      integrity: expect.stringMatching(/^sha512-/),
+    });
+    expect(classes.utilities.length).toBeGreaterThan(1000);
+  });
+
+  it("finds every CSS-only usa-* class in a block whose SCSS selector was interpolated", () => {
+    const interpolated = new Set(classes.unresolved.map((u) => blockOf(u.selector)));
+    const cssOnly = classes.all.filter((c) => !has(c, "scss") && !has(c, "golden"));
+
+    expect(cssOnly.length).toBeGreaterThan(0);
+    const unexplained = cssOnly.filter(
+      (c) => !interpolated.has(c.split(/__|--/)[0]) && !fromNavListMixin.includes(c),
+    );
+    expect(unexplained).toEqual([]);
+  });
+
+  it("lists every vocabulary class missing from the compiled CSS, for review", () => {
+    // JS hooks, demo-page classes, and template classes styled only through [class*=] or parent
+    // selectors. Reviewed for v3.14.0; a change here means the SCSS scan or a template changed.
+    expect(classes.all.filter((c) => !has(c, "css"))).toEqual([
+      "usa-accordion--multiselectable",
+      "usa-alert--no-heading",
+      "usa-character-count",
+      "usa-character-count__field",
+      "usa-character-count__message",
+      "usa-color-text-visited",
+      "usa-date-picker",
+      "usa-date-range-picker",
+      "usa-form-group--select",
+      "usa-heading-alt",
+      "usa-line-length-example",
+      "usa-nav-link",
+      "usa-pagination__link-text",
+      "usa-pagination__page-no",
+      "usa-site-alert--no-heading",
+      "usa-step-indicator__heading-counter",
+      "usa-step-indicator__heading-text",
+      "usa-summary-box__body",
+      "usa-table__announcement-region",
+    ]);
+  });
+});
+
 const hasClone = existsSync(path.join(USWDS_SOURCE_ROOT, ".git"));
 
 describe.skipIf(!hasClone)(
