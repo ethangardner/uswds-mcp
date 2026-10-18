@@ -49,7 +49,11 @@ describe("validate", () => {
   it.each([
     ["trailing whitespace", '<p class="usa-intro">x</p>   '],
     ["self-closed void element", '<img src="a.png" alt="A"/>'],
-    ["region role on a summary box", '<div class="usa-summary-box" role="region">x</div>'],
+    [
+      "region role on a summary box",
+      '<div class="usa-summary-box" role="region" aria-labelledby="h"><div class="usa-summary-box__body">' +
+        '<h3 class="usa-summary-box__heading" id="h">Key</h3></div></div>',
+    ],
     ["redundant img role on an img", '<img src="a.svg" role="img" alt="Logo">'],
     [
       "checkbox group sharing a name",

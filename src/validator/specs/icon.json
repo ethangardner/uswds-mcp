@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "icon",
+  "package": "usa-icon",
+  "docs": "/components/icon/",
+  "sources": [
+    "packages/usa-icon/src/usa-icon.twig",
+    "uswds-site/_components/icon/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/icon.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-icon",
+      "element": ["svg"],
+      "role": {
+        "required": "img"
+      },
+      "description": "Decorative: aria-hidden=\"true\" role=\"img\". Meaningful: drop aria-hidden and add aria-labelledby pointing at a <title id> inside the SVG. Contains <use href=\"\u2026/sprite.svg#name\">.",
+      "aria": {
+        "aria-hidden": {
+          "values": ["true"]
+        }
+      }
+    }
+  }
+}

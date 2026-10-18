@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "hero",
+  "package": "usa-hero",
+  "docs": "/components/packages/",
+  "sources": ["packages/usa-hero/src/usa-hero.twig"],
+  "parts": {
+    "root": {
+      "class": "usa-hero",
+      "element": ["section"],
+      "description": "Name it, e.g. aria-label=\"Introduction\"."
+    },
+    "callout": {
+      "class": "usa-hero__callout",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "heading": {
+      "class": "usa-hero__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "parent": {
+        "part": "callout",
+        "direct": true
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "tag",
+  "package": "usa-tag",
+  "docs": "/components/tag/",
+  "sources": [
+    "packages/usa-tag/src/usa-tag.twig",
+    "uswds-site/_components/tag/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/tag.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-tag",
+      "element": ["span", "li"],
+      "description": "Variant: --big."
+    }
+  }
+}

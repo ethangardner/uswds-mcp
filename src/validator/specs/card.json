@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "card",
+  "package": "usa-card",
+  "docs": "/components/card/",
+  "sources": [
+    "packages/usa-card/src/usa-card.twig",
+    "uswds-site/_components/card/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/card.yml"
+  ],
+  "parts": {
+    "group": {
+      "class": "usa-card-group",
+      "element": ["ul"],
+      "description": "Lists cards; each card is an <li>."
+    },
+    "root": {
+      "class": "usa-card",
+      "element": ["li", "div"],
+      "description": "Variants: --flag, --media-right, --header-first. An <li> inside .usa-card-group.",
+      "requiredChildren": ["container"]
+    },
+    "container": {
+      "class": "usa-card__container",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "header": {
+      "class": "usa-card__header",
+      "element": ["div"],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-card__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "parent": {
+        "part": "header",
+        "direct": true
+      },
+      "description": "Use the heading level that fits the outline."
+    },
+    "media": {
+      "class": "usa-card__media",
+      "element": ["div"],
+      "parent": {
+        "part": "container",
+        "direct": true
+      },
+      "description": "Modifiers: --inset, --exdent."
+    },
+    "img": {
+      "class": "usa-card__img",
+      "element": ["div"],
+      "parent": {
+        "part": "media",
+        "direct": true
+      }
+    },
+    "body": {
+      "class": "usa-card__body",
+      "element": ["div"],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "footer": {
+      "class": "usa-card__footer",
+      "element": ["div"],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    }
+  }
+}

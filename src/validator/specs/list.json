@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "list",
+  "package": "usa-list",
+  "docs": "/components/list/",
+  "sources": [
+    "packages/usa-list/src/usa-list.twig",
+    "uswds-site/_components/list/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/list.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-list",
+      "element": ["ul", "ol"],
+      "description": "Variant: --unstyled."
+    }
+  }
+}

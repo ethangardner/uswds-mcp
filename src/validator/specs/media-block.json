@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "media-block",
+  "package": "usa-media-block",
+  "docs": "/components/packages/",
+  "sources": ["packages/usa-media-block/src/usa-media-block.twig"],
+  "parts": {
+    "root": {
+      "class": "usa-media-block",
+      "element": ["div"]
+    },
+    "img": {
+      "class": "usa-media-block__img",
+      "element": ["img"],
+      "attributes": {
+        "alt": {
+          "required": true
+        }
+      }
+    },
+    "body": {
+      "class": "usa-media-block__body",
+      "element": ["div"],
+      "description": "Also used inside the banner's guidance without a .usa-media-block parent."
+    }
+  }
+}

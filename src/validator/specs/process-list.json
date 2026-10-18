@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "process-list",
+  "package": "usa-process-list",
+  "docs": "/components/process-list/",
+  "sources": [
+    "packages/usa-process-list/src/usa-process-list.twig",
+    "uswds-site/_components/process-list/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/process-list.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-process-list",
+      "element": ["ol"]
+    },
+    "item": {
+      "class": "usa-process-list__item",
+      "element": ["li"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-process-list__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6", "p"],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    }
+  }
+}
