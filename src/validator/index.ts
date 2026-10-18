@@ -1,5 +1,11 @@
-import { HtmlValidate, StaticConfigLoader, type Message as HvMessage } from "html-validate";
+import {
+  HtmlValidate,
+  StaticConfigLoader,
+  type Message as HvMessage,
+  type RuleConfig,
+} from "html-validate";
 import { uswdsPlugin } from "./plugin/index.js";
+import type { UswdsContext } from "./plugin/context.js";
 import { loadReferenceData } from "./data.js";
 import type { Message, Report, Severity } from "./report.js";
 
@@ -16,22 +22,25 @@ export interface ValidateOptions {
   fragment?: boolean;
 }
 
-const validators = new Map<boolean, HtmlValidate>();
+const validators = new Map<string, HtmlValidate>();
 
-function validatorFor(fragment: boolean): HtmlValidate {
-  let hv = validators.get(fragment);
+function validatorFor(fragment: boolean, rules: RuleConfig): HtmlValidate {
+  const key = JSON.stringify([fragment, rules]);
+  let hv = validators.get(key);
   if (!hv) {
     hv = new HtmlValidate(
       new StaticConfigLoader({
         plugins: [uswdsPlugin],
         extends: ["html-validate:recommended", "uswds:recommended"],
-        rules: fragment ? {} : { "missing-doctype": "error" },
+        rules: { ...(fragment ? {} : { "missing-doctype": "error" }), ...rules },
       }),
     );
-    validators.set(fragment, hv);
+    validators.set(key, hv);
   }
   return hv;
 }
+
+const CONTEXT_FIELDS = ["component", "part", "expected", "docsUrl", "source"] as const;
 
 /** Line and column (both 1-based) of `offset` in `source`. */
 function positionAt(source: string, offset: number): { line: number; column: number } {
@@ -42,15 +51,18 @@ function positionAt(source: string, offset: number): { line: number; column: num
 
 function toMessage(source: string, m: HvMessage): Message {
   const end = positionAt(source, m.offset + m.size);
+  const context: UswdsContext = m.ruleId.startsWith("uswds/") ? (m.context ?? {}) : {};
+  const extras = CONTEXT_FIELDS.filter((k) => context[k] !== undefined).map((k) => [k, context[k]]);
   return {
     ruleId: m.ruleId,
-    severity: m.severity === 2 ? "error" : "warning",
+    severity: context.severity ?? (m.severity === 2 ? "error" : "warning"),
     message: m.message,
     line: m.line,
     column: m.column,
     endLine: end.line,
     endColumn: end.column,
     ...(m.selector ? { selector: m.selector } : {}),
+    ...Object.fromEntries(extras),
   };
 }
 
@@ -90,9 +102,20 @@ function countBy(messages: Message[], severity: Severity): number {
  * @param options - Input format and whether `source` is a fragment (default) or whole document.
  * @returns A report; `valid` is false when any message is an error.
  */
-export async function validate(source: string, options: ValidateOptions = {}): Promise<Report> {
-  const { fragment = true } = options;
-  const report = await validatorFor(fragment).validateString(source, "inline.html");
+export function validate(source: string, options: ValidateOptions = {}): Promise<Report> {
+  return validateWithRules(source, { fragment: options.fragment ?? true, rules: {} });
+}
+
+/**
+ * {@link validate} with rule overrides layered on `uswds:recommended`.
+ *
+ * @internal For tests that exercise rule options; not part of the public API.
+ */
+export async function validateWithRules(
+  source: string,
+  { fragment, rules }: { fragment: boolean; rules: RuleConfig },
+): Promise<Report> {
+  const report = await validatorFor(fragment, rules).validateString(source, "inline.html");
   const messages = (report.results[0]?.messages ?? [])
     .map((m) => toMessage(source, m))
     .sort(compareMessages);

@@ -1,4 +1,5 @@
 import type { Plugin, RuleConfig } from "html-validate";
+import { ClassKnown } from "./rules/class-known.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -25,15 +26,19 @@ const recommendedRules: RuleConfig = {
   "prefer-native-element": ["error", { exclude: ["region"] }],
   // Checkbox groups share a name.
   "form-dup-name": ["error", { shared: ["radio", "checkbox", "button", "reset", "submit"] }],
+  "uswds/class-known": "error",
 };
 
 /**
  * The `uswds` html-validate plugin. `uswds:recommended` tunes html-validate's built-ins for
- * USWDS markup; later sub-issues add the `uswds/*` rules here. Extend it after
+ * USWDS markup and enables the `uswds/*` rules. Extend it after
  * `html-validate:recommended`: html-validate doesn't resolve `extends` inside a plugin preset.
  */
 export const uswdsPlugin: Plugin = {
   name: "uswds",
+  rules: {
+    "uswds/class-known": ClassKnown,
+  },
   configs: {
     recommended: { rules: recommendedRules },
   },
