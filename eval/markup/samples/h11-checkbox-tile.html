@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How did you hear about us?</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.min.css" />
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form">
+        <fieldset class="usa-fieldset">
+          <legend class="usa-legend usa-legend--large">How did you hear about us?</legend>
+          <span class="usa-hint" id="hear-hint">Select all that apply.</span>
+
+          <div class="usa-checkbox">
+            <input
+              class="usa-checkbox__input usa-checkbox__input--tile"
+              id="hear-search"
+              type="checkbox"
+              name="hear-about-us"
+              value="search"
+              aria-describedby="hear-hint"
+            />
+            <label class="usa-checkbox__label" for="hear-search">Online search</label>
+          </div>
+
+          <div class="usa-checkbox">
+            <input
+              class="usa-checkbox__input usa-checkbox__input--tile"
+              id="hear-friend"
+              type="checkbox"
+              name="hear-about-us"
+              value="friend"
+            />
+            <label class="usa-checkbox__label" for="hear-friend">
+              Friend or family
+              <span class="usa-checkbox__label-description">
+                Someone you know recommended us to you.
+              </span>
+            </label>
+          </div>
+
+          <div class="usa-checkbox">
+            <input
+              class="usa-checkbox__input usa-checkbox__input--tile"
+              id="hear-social"
+              type="checkbox"
+              name="hear-about-us"
+              value="social-media"
+            />
+            <label class="usa-checkbox__label" for="hear-social">Social media</label>
+          </div>
+
+          <div class="usa-checkbox">
+            <input
+              class="usa-checkbox__input usa-checkbox__input--tile"
+              id="hear-other"
+              type="checkbox"
+              name="hear-about-us"
+              value="other"
+            />
+            <label class="usa-checkbox__label" for="hear-other">Other</label>
+          </div>
+        </fieldset>
+      </form>
+    </main>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

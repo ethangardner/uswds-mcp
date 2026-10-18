@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tax filing status</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form">
+        <fieldset class="usa-fieldset">
+          <legend class="usa-legend usa-legend--large">Select your tax filing status</legend>
+          <span class="usa-hint" id="filing-status-hint">Select only one.</span>
+
+          <div class="usa-radio">
+            <input
+              class="usa-radio__input"
+              id="filing-status-single"
+              type="radio"
+              name="filing-status"
+              value="single"
+              aria-describedby="filing-status-hint"
+            >
+            <label class="usa-radio__label" for="filing-status-single">Single</label>
+          </div>
+          <div class="usa-radio">
+            <input
+              class="usa-radio__input"
+              id="filing-status-mfj"
+              type="radio"
+              name="filing-status"
+              value="married-filing-jointly"
+            >
+            <label class="usa-radio__label" for="filing-status-mfj">Married filing jointly</label>
+          </div>
+          <div class="usa-radio">
+            <input
+              class="usa-radio__input"
+              id="filing-status-mfs"
+              type="radio"
+              name="filing-status"
+              value="married-filing-separately"
+            >
+            <label class="usa-radio__label" for="filing-status-mfs">Married filing separately</label>
+          </div>
+          <div class="usa-radio">
+            <input
+              class="usa-radio__input"
+              id="filing-status-hoh"
+              type="radio"
+              name="filing-status"
+              value="head-of-household"
+            >
+            <label class="usa-radio__label" for="filing-status-hoh">Head of household</label>
+          </div>
+        </fieldset>
+      </form>
+    </main>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

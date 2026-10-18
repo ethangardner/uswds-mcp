@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extended Header with Megamenu | USWDS</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.min.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+    <div class="usa-overlay"></div>
+    <header class="usa-header usa-header--extended">
+      <div class="usa-navbar">
+        <div class="usa-logo" id="extended-mega-logo">
+          <em class="usa-logo__text">
+            <a href="/" title="Project Title">Project Title</a>
+          </em>
+        </div>
+        <button type="button" class="usa-menu-btn">Menu</button>
+      </div>
+      <nav aria-label="Primary navigation" class="usa-nav">
+        <div class="usa-nav__inner">
+          <button type="button" class="usa-nav__close" aria-label="Close">
+            <svg class="usa-icon" aria-hidden="true" focusable="false" role="img">
+              <use href="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/sprite.svg#close"></use>
+            </svg>
+          </button>
+          <ul class="usa-nav__primary usa-accordion">
+            <li class="usa-nav__primary-item">
+              <button
+                type="button"
+                class="usa-accordion__button usa-nav__link"
+                aria-expanded="false"
+                aria-controls="extended-mega-nav-section-services"
+              >
+                <span>Services</span>
+              </button>
+              <div id="extended-mega-nav-section-services" class="usa-nav__submenu usa-megamenu" hidden>
+                <div class="grid-row grid-gap-4">
+                  <div class="desktop:grid-col-3">
+                    <ul class="usa-nav__submenu-list">
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Benefits</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Health care</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Housing assistance</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Food assistance</span></a></li>
+                    </ul>
+                  </div>
+                  <div class="desktop:grid-col-3">
+                    <ul class="usa-nav__submenu-list">
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Taxes</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Business licenses</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Grants and loans</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Permits</span></a></li>
+                    </ul>
+                  </div>
+                  <div class="desktop:grid-col-3">
+                    <ul class="usa-nav__submenu-list">
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Education</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Student aid</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Job training</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Veterans services</span></a></li>
+                    </ul>
+                  </div>
+                  <div class="desktop:grid-col-3">
+                    <ul class="usa-nav__submenu-list">
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Immigration</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Passports and travel</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>Disaster relief</span></a></li>
+                      <li class="usa-nav__submenu-item"><a href="#"><span>All services</span></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="usa-nav__primary-item">
+              <a class="usa-nav__link" href="/about"><span>About</span></a>
+            </li>
+          </ul>
+          <div class="usa-nav__secondary">
+            <ul class="usa-nav__secondary-links">
+              <li class="usa-nav__secondary-item"><a href="#">Contact us</a></li>
+              <li class="usa-nav__secondary-item"><a href="#">Log in</a></li>
+              <li class="usa-nav__secondary-item"><a href="#">Español</a></li>
+            </ul>
+            <form class="usa-search usa-search--small" role="search" action="/search">
+              <label class="usa-sr-only" for="extended-mega-search-field">Search</label>
+              <input class="usa-input" id="extended-mega-search-field" type="search" name="q" />
+              <button class="usa-button" type="submit">
+                <span class="usa-sr-only">Search</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <div class="grid-container padding-y-4">
+        <h1>Page content</h1>
+      </div>
+    </main>
+
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

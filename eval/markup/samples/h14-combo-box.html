@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Country of citizenship</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.min.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form" action="#" method="post">
+        <fieldset class="usa-fieldset">
+          <legend class="usa-legend usa-legend--large">Citizenship</legend>
+
+          <label class="usa-label" for="citizenship">Country of citizenship</label>
+          <div class="usa-hint" id="citizenship-hint">Start typing a country name, then choose from the list.</div>
+          <div class="usa-combo-box">
+            <select
+              class="usa-select"
+              id="citizenship"
+              name="citizenship"
+              aria-describedby="citizenship-hint"
+              required
+            >
+              <option value="">Select a country</option>
+              <option value="BR">Brazil</option>
+              <option value="CA">Canada</option>
+              <option value="CN">China</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="IN">India</option>
+              <option value="JP">Japan</option>
+              <option value="MX">Mexico</option>
+              <option value="NG">Nigeria</option>
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+            </select>
+          </div>
+
+          <button class="usa-button margin-top-3" type="submit">Continue</button>
+        </fieldset>
+      </form>
+    </main>
+
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

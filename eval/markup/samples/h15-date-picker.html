@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date of birth</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css" />
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form">
+        <div class="usa-form-group">
+          <label class="usa-label" id="dob-label" for="dob">Date of birth</label>
+          <div class="usa-hint" id="dob-hint">mm/dd/yyyy</div>
+          <!-- data-max-date (YYYY-MM-DD) blocks future dates; it is refreshed to today by the script below. -->
+          <div class="usa-date-picker" id="dob-picker" data-max-date="2026-10-17">
+            <input
+              class="usa-input"
+              id="dob"
+              name="dob"
+              type="text"
+              aria-describedby="dob-hint"
+              autocomplete="bday"
+              required
+            />
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      // Set the latest selectable date to today (local time) before USWDS initializes.
+      (function () {
+        var d = new Date();
+        var pad = function (n) { return String(n).padStart(2, "0"); };
+        document
+          .getElementById("dob-picker")
+          .setAttribute("data-max-date", d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()));
+      })();
+    </script>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>
