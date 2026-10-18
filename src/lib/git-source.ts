@@ -1,6 +1,7 @@
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { rm } from "node:fs/promises";
 import { USWDS_SOURCE_ROOT, USWDS_SOURCE_REF_OVERRIDE } from "../config.js";
 
 const execFileAsync = promisify(execFile);
@@ -150,4 +151,26 @@ export async function searchSource(
         text: rest.slice(lineEnd + 1),
       };
     });
+}
+
+/** Resolve any ref (tag, branch, or commit) in the USWDS source repo to a commit SHA. */
+export async function resolveCommit(ref: string): Promise<string> {
+  return (await git(["rev-parse", `${ref}^{commit}`])).trim();
+}
+
+/**
+ * Extract `relPaths` at `ref` into `dest` (`git archive | tar -x`), so tools that need a real
+ * file tree, such as twig's filesystem loader with its relative includes, can read it.
+ * `dest` must exist; it should be an empty temp directory.
+ */
+export async function materializeTree(
+  ref: string,
+  relPaths: string[],
+  dest: string,
+): Promise<void> {
+  relPaths.forEach(assertRelativePath);
+  const archive = path.join(dest, ".archive.tar");
+  await git(["archive", "--format=tar", "-o", archive, ref, "--", ...relPaths]);
+  await execFileAsync("tar", ["-xf", archive, "-C", dest]);
+  await rm(archive);
 }

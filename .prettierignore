@@ -6,3 +6,6 @@ eval/markup/samples/
 
 # Emitted by `npm run schemas`; a test compares them byte-for-byte with fresh output.
 schemas/
+
+# Generated reference data; golden files must keep their exact bytes and positions.
+src/validator/data/

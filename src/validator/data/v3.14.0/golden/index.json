@@ -1,0 +1,1726 @@
+{
+  "ref": "v3.14.0",
+  "commit": "92391c3b1bf536d15fe85846c16c2c0937049b16",
+  "entries": [
+    {
+      "id": "_usa-password/usa-password",
+      "package": "_usa-password",
+      "template": "packages/_usa-password/src/usa-password.twig",
+      "contentFile": "packages/_usa-password/src/usa-password.json",
+      "variant": "usa-password",
+      "kind": "fragment",
+      "sha256": "49bb220d019859d25bbd1445a63439a2eb448eb28d586b65d93faf5fa0d45317"
+    },
+    {
+      "id": "templates/usa-address-form",
+      "package": "templates",
+      "template": "packages/templates/usa-address-form.twig",
+      "contentFile": null,
+      "variant": "usa-address-form",
+      "kind": "fragment",
+      "sha256": "a81dbd0c6dc27703fb1d5c777c2737f438f2d0f2245eb8c4a8d35cf87b1d4cca"
+    },
+    {
+      "id": "templates/usa-create-account",
+      "package": "templates",
+      "template": "packages/templates/usa-create-account/usa-create-account.twig",
+      "contentFile": "packages/templates/usa-create-account/usa-create-account.json",
+      "variant": "usa-create-account",
+      "kind": "page",
+      "sha256": "90fcdb5eb8319e4b092c645d0eb2a709291f6ddbd78145c1d17c09eac8fef309"
+    },
+    {
+      "id": "templates/usa-create-account~lang-es",
+      "package": "templates",
+      "template": "packages/templates/usa-create-account/usa-create-account.twig",
+      "contentFile": "packages/templates/usa-create-account/usa-create-account~lang-es.json",
+      "variant": "usa-create-account~lang-es",
+      "kind": "page",
+      "sha256": "b872ac16caefe57a584722ad65f2977217a966ae20d925e39dabb3271f4cf934"
+    },
+    {
+      "id": "templates/usa-docs",
+      "package": "templates",
+      "template": "packages/templates/usa-documentation/usa-docs.twig",
+      "contentFile": "packages/templates/usa-documentation/usa-docs.json",
+      "variant": "usa-docs",
+      "kind": "page",
+      "sha256": "4725fc44e924cb0bdbbcdd8b44a191ab6ad0354fc5de45926fb440c4e909face"
+    },
+    {
+      "id": "templates/usa-error",
+      "package": "templates",
+      "template": "packages/templates/usa-error/usa-error.twig",
+      "contentFile": "packages/templates/usa-error/usa-error.json",
+      "variant": "usa-error",
+      "kind": "page",
+      "sha256": "061129b3cd01db40c70fd830499f616940e81e4608b770bd18aec99f6de6bd62"
+    },
+    {
+      "id": "templates/usa-error~lang-es",
+      "package": "templates",
+      "template": "packages/templates/usa-error/usa-error.twig",
+      "contentFile": "packages/templates/usa-error/usa-error~lang-es.json",
+      "variant": "usa-error~lang-es",
+      "kind": "page",
+      "sha256": "45d35113fffaba8fa298fbd2c81bf501303f0f53ccf4d224f7096b1bf6113fb7"
+    },
+    {
+      "id": "templates/usa-landing",
+      "package": "templates",
+      "template": "packages/templates/usa-landing/usa-landing.twig",
+      "contentFile": "packages/templates/usa-landing/usa-landing.json",
+      "variant": "usa-landing",
+      "kind": "page",
+      "sha256": "495413426ccf8801a8b1b78f03422f341df74cb9fb9fe0eb7db1b1df31cf37bb"
+    },
+    {
+      "id": "templates/usa-name-form",
+      "package": "templates",
+      "template": "packages/templates/usa-name-form.twig",
+      "contentFile": null,
+      "variant": "usa-name-form",
+      "kind": "fragment",
+      "sha256": "7f9161108ef58e0600b67b5664501f8bd49e28d377ebfbda69e3ebdc1a5446db"
+    },
+    {
+      "id": "templates/usa-password-reset-form",
+      "package": "templates",
+      "template": "packages/templates/usa-password-reset-form.twig",
+      "contentFile": null,
+      "variant": "usa-password-reset-form",
+      "kind": "fragment",
+      "sha256": "c6a70eef3aa470b959875cffee6c9fb515651b31e9dfe613248575e61763fb22"
+    },
+    {
+      "id": "templates/usa-sign-in",
+      "package": "templates",
+      "template": "packages/templates/usa-sign-in/usa-sign-in.twig",
+      "contentFile": "packages/templates/usa-sign-in/usa-sign-in.json",
+      "variant": "usa-sign-in",
+      "kind": "page",
+      "sha256": "ed86e74798c59d6e3bb94e961c8706e01263248c6f88e651da14c5aee67f5fa0"
+    },
+    {
+      "id": "templates/usa-sign-in--multiple",
+      "package": "templates",
+      "template": "packages/templates/usa-sign-in/usa-sign-in--multiple/usa-sign-in--multiple.twig",
+      "contentFile": "packages/templates/usa-sign-in/usa-sign-in--multiple/usa-sign-in--multiple.json",
+      "variant": "usa-sign-in--multiple",
+      "kind": "page",
+      "sha256": "68d3653ed41aed465d3c1e60f182d275ce62c54742949d8f99d88d089063610c"
+    },
+    {
+      "id": "templates/usa-sign-in--multiple~lang-es",
+      "package": "templates",
+      "template": "packages/templates/usa-sign-in/usa-sign-in--multiple/usa-sign-in--multiple.twig",
+      "contentFile": "packages/templates/usa-sign-in/usa-sign-in--multiple/usa-sign-in--multiple~lang-es.json",
+      "variant": "usa-sign-in--multiple~lang-es",
+      "kind": "page",
+      "sha256": "97bfa5f9db216c722b479e72721ae6796a65e2af4c307ec7808b349dd51b7a00"
+    },
+    {
+      "id": "templates/usa-sign-in-form",
+      "package": "templates",
+      "template": "packages/templates/usa-sign-in/usa-sign-in-form/usa-sign-in-form.twig",
+      "contentFile": null,
+      "variant": "usa-sign-in-form",
+      "kind": "fragment",
+      "sha256": "5b1c4289812bdc540789abd674212b7a6a6d8a52b41e987946b52da20346b32a"
+    },
+    {
+      "id": "templates/usa-sign-in~lang-es",
+      "package": "templates",
+      "template": "packages/templates/usa-sign-in/usa-sign-in.twig",
+      "contentFile": "packages/templates/usa-sign-in/usa-sign-in~lang-es.json",
+      "variant": "usa-sign-in~lang-es",
+      "kind": "page",
+      "sha256": "919a6f5b7d6ce5122a2eff15dc37e87901374bc978a008f133b96a34e3930b79"
+    },
+    {
+      "id": "usa-accordion/usa-accordion",
+      "package": "usa-accordion",
+      "template": "packages/usa-accordion/src/usa-accordion.twig",
+      "contentFile": "packages/usa-accordion/src/content/usa-accordion.json",
+      "variant": "usa-accordion",
+      "kind": "fragment",
+      "sha256": "3523c7f15ebd434afe07091acd8de28a6458e19a1aed2d2b8c1b8d90a59edac5"
+    },
+    {
+      "id": "usa-accordion/usa-accordion~bordered",
+      "package": "usa-accordion",
+      "template": "packages/usa-accordion/src/usa-accordion.twig",
+      "contentFile": "packages/usa-accordion/src/content/usa-accordion~bordered.json",
+      "variant": "usa-accordion~bordered",
+      "kind": "fragment",
+      "sha256": "93ff5685707e7bd2a615b8cae37916d3e79ba7c37017d43da25649543c68b0a3"
+    },
+    {
+      "id": "usa-accordion/usa-accordion~icon-end",
+      "package": "usa-accordion",
+      "template": "packages/usa-accordion/src/usa-accordion.twig",
+      "contentFile": "packages/usa-accordion/src/content/usa-accordion~icon-end.json",
+      "variant": "usa-accordion~icon-end",
+      "kind": "fragment",
+      "sha256": "81b06981c8b8cff9b85ea4aad3da50a7074e6b774cd9efe9bbbdc4c9f4ef8d48"
+    },
+    {
+      "id": "usa-accordion/usa-accordion~icon-start",
+      "package": "usa-accordion",
+      "template": "packages/usa-accordion/src/usa-accordion.twig",
+      "contentFile": "packages/usa-accordion/src/content/usa-accordion~icon-start.json",
+      "variant": "usa-accordion~icon-start",
+      "kind": "fragment",
+      "sha256": "5f6283839ff747c54e4238387e17ac1ca257f6430e92d09f276a75779b5ba755"
+    },
+    {
+      "id": "usa-accordion/usa-accordion~multiselectable",
+      "package": "usa-accordion",
+      "template": "packages/usa-accordion/src/usa-accordion.twig",
+      "contentFile": "packages/usa-accordion/src/content/usa-accordion~multiselectable.json",
+      "variant": "usa-accordion~multiselectable",
+      "kind": "fragment",
+      "sha256": "a539e10aa1c64b0ac365b6706b915134e46647d618e5b95d72c3a5307511b171"
+    },
+    {
+      "id": "usa-add-aspect/usa-add-aspect",
+      "package": "usa-add-aspect",
+      "template": "packages/usa-add-aspect/src/usa-add-aspect.twig",
+      "contentFile": null,
+      "variant": "usa-add-aspect",
+      "kind": "fragment",
+      "sha256": "0a9ef6da467e8db1386704ad06ff8bc2ee8c146744cd84d0965318c146de4073"
+    },
+    {
+      "id": "usa-alert/usa-alert",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert.json",
+      "variant": "usa-alert",
+      "kind": "fragment",
+      "sha256": "343ab2ee75a0b437d4652d570c019085daa729f85b2f0be96c99685834f9f37b"
+    },
+    {
+      "id": "usa-alert/usa-alert~emergency",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~emergency.json",
+      "variant": "usa-alert~emergency",
+      "kind": "fragment",
+      "sha256": "5e3b5d74e85ffccb920ff1f00898e89d46b28c67b1db41746ec3fd5f8e77b290"
+    },
+    {
+      "id": "usa-alert/usa-alert~error",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~error.json",
+      "variant": "usa-alert~error",
+      "kind": "fragment",
+      "sha256": "94a99552a98258cb9d8875c3d70c1566bffecaa60bdbc831ba2a64642050727f"
+    },
+    {
+      "id": "usa-alert/usa-alert~info",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~info.json",
+      "variant": "usa-alert~info",
+      "kind": "fragment",
+      "sha256": "b10ebd0b474037e1d6b5bcba4338bac22f0b4c2c03eaf48ef7a953264c766dbb"
+    },
+    {
+      "id": "usa-alert/usa-alert~no-header",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~no-header.json",
+      "variant": "usa-alert~no-header",
+      "kind": "fragment",
+      "sha256": "db0148040f8b6d0e25575f4860fbeb4110949ae1bc1cdabf7eb5c0e0fe2bb779"
+    },
+    {
+      "id": "usa-alert/usa-alert~no-icon",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~no-icon.json",
+      "variant": "usa-alert~no-icon",
+      "kind": "fragment",
+      "sha256": "d2482fb9709fb2c63d5db26ce77f7e4f70f41cb6b1c9ef8287aa78c8cdf6f2fe"
+    },
+    {
+      "id": "usa-alert/usa-alert~slim",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~slim.json",
+      "variant": "usa-alert~slim",
+      "kind": "fragment",
+      "sha256": "3852bf5040a90ce01690b63ee84c9b050a1b01152a1bcbd10054f3214cbe063c"
+    },
+    {
+      "id": "usa-alert/usa-alert~success",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~success.json",
+      "variant": "usa-alert~success",
+      "kind": "fragment",
+      "sha256": "a05e16886b57c3149c8092263f0367eb08f86631b0be3fe74edfeb7592aa4466"
+    },
+    {
+      "id": "usa-alert/usa-alert~warning",
+      "package": "usa-alert",
+      "template": "packages/usa-alert/src/usa-alert.twig",
+      "contentFile": "packages/usa-alert/src/content/usa-alert~warning.json",
+      "variant": "usa-alert~warning",
+      "kind": "fragment",
+      "sha256": "53c07630403a1372b2d38bfd2c59396ff3ba97f999cd1d14fcff8c18e0ecd018"
+    },
+    {
+      "id": "usa-banner/usa-banner",
+      "package": "usa-banner",
+      "template": "packages/usa-banner/src/usa-banner.twig",
+      "contentFile": "packages/usa-banner/src/content/usa-banner.json",
+      "variant": "usa-banner",
+      "kind": "fragment",
+      "sha256": "cca80369fd121f8e4bdb03be1634a1674fc842e2cf6bc952b6b79d5e52d2852d"
+    },
+    {
+      "id": "usa-banner/usa-banner~lang-es",
+      "package": "usa-banner",
+      "template": "packages/usa-banner/src/usa-banner.twig",
+      "contentFile": "packages/usa-banner/src/content/usa-banner~lang-es.json",
+      "variant": "usa-banner~lang-es",
+      "kind": "fragment",
+      "sha256": "a0b170425d90aa4de0d9a975c3ee99d979726c50d9b8cc42667ea0d73646f3d9"
+    },
+    {
+      "id": "usa-banner/usa-banner~mil",
+      "package": "usa-banner",
+      "template": "packages/usa-banner/src/usa-banner.twig",
+      "contentFile": "packages/usa-banner/src/content/usa-banner~mil.json",
+      "variant": "usa-banner~mil",
+      "kind": "fragment",
+      "sha256": "8898c46fe76faea88d3c430f9e23afcf35ccdc5d2ddbc8740beaf44da544bfde"
+    },
+    {
+      "id": "usa-banner/usa-banner~mil-lang-es",
+      "package": "usa-banner",
+      "template": "packages/usa-banner/src/usa-banner.twig",
+      "contentFile": "packages/usa-banner/src/content/usa-banner~mil-lang-es.json",
+      "variant": "usa-banner~mil-lang-es",
+      "kind": "fragment",
+      "sha256": "d2f9a891d4f9da3e0228030d8e4452694942ffe983edb7edc16ac610440e29a9"
+    },
+    {
+      "id": "usa-breadcrumb/usa-breadcrumb",
+      "package": "usa-breadcrumb",
+      "template": "packages/usa-breadcrumb/src/usa-breadcrumb.twig",
+      "contentFile": "packages/usa-breadcrumb/src/content/usa-breadcrumb.json",
+      "variant": "usa-breadcrumb",
+      "kind": "fragment",
+      "sha256": "083556fe1e8698a8f995712917ca5f99d1dfee016f08435956edecbbb928ce4e"
+    },
+    {
+      "id": "usa-breadcrumb/usa-breadcrumb--metadata",
+      "package": "usa-breadcrumb",
+      "template": "packages/usa-breadcrumb/src/metadata/usa-breadcrumb--metadata.twig",
+      "contentFile": null,
+      "variant": "usa-breadcrumb--metadata",
+      "kind": "fragment",
+      "sha256": "3ce0f25beb1203c3c23a676afecaba98c9cd2ca9c5fc2aae40756a656dcadb68"
+    },
+    {
+      "id": "usa-breadcrumb/usa-breadcrumb--truncate",
+      "package": "usa-breadcrumb",
+      "template": "packages/usa-breadcrumb/src/usa-breadcrumb.twig",
+      "contentFile": "packages/usa-breadcrumb/src/content/usa-breadcrumb--truncate.json",
+      "variant": "usa-breadcrumb--truncate",
+      "kind": "fragment",
+      "sha256": "a24f96b1e2b9ce79fda97e0b2b48e56ae381c5d217b901bb721a045bde0a86bf"
+    },
+    {
+      "id": "usa-button-group/usa-button-group",
+      "package": "usa-button-group",
+      "template": "packages/usa-button-group/src/usa-button-group.twig",
+      "contentFile": "packages/usa-button-group/src/content/usa-button-group.json",
+      "variant": "usa-button-group",
+      "kind": "fragment",
+      "sha256": "531fac4c9fcc3d5fc5e9cce42ff7f0b111f19d188e4715da7d8d088b40fabb7a"
+    },
+    {
+      "id": "usa-button-group/usa-button-group~segmented",
+      "package": "usa-button-group",
+      "template": "packages/usa-button-group/src/usa-button-group.twig",
+      "contentFile": "packages/usa-button-group/src/content/usa-button-group~segmented.json",
+      "variant": "usa-button-group~segmented",
+      "kind": "fragment",
+      "sha256": "0ec3e5afd5d4fea732b3c91d724c64d0d0503528736038154a88ee6ab262a478"
+    },
+    {
+      "id": "usa-button/usa-button",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button.json",
+      "variant": "usa-button",
+      "kind": "fragment",
+      "sha256": "ce421196791fcaad04e6d8938f26b5449888d02985f80e2197723dc09ac7e463"
+    },
+    {
+      "id": "usa-button/usa-button--links",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button--links/usa-button--links.twig",
+      "contentFile": null,
+      "variant": "usa-button--links",
+      "kind": "fragment",
+      "sha256": "60c2de9367436eacc7c0ec3e06295dc8b68d17dcf56ad20c4cd8ffed3725fc22"
+    },
+    {
+      "id": "usa-button/usa-button~accent-cool",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~accent-cool.json",
+      "variant": "usa-button~accent-cool",
+      "kind": "fragment",
+      "sha256": "0f33363777250c9f3e1a70be7708b01b5bc3d8f7ea60cec8344b6bbf8db8c3a3"
+    },
+    {
+      "id": "usa-button/usa-button~accent-warm",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~accent-warm.json",
+      "variant": "usa-button~accent-warm",
+      "kind": "fragment",
+      "sha256": "72e086f4707523c3b9a2a4110a2fbc7e71609cb6dc5f9262fc388ad6bd5e9018"
+    },
+    {
+      "id": "usa-button/usa-button~base",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~base.json",
+      "variant": "usa-button~base",
+      "kind": "fragment",
+      "sha256": "f1084089d021da982d9e68a49d1cc11c1d26da10d4fac2a5ab5a0ca0c9048f5b"
+    },
+    {
+      "id": "usa-button/usa-button~big",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~big.json",
+      "variant": "usa-button~big",
+      "kind": "fragment",
+      "sha256": "88785181bbae353f4b9e5884fbbfba9cd62a7339b55d9fbd536447094ceded28"
+    },
+    {
+      "id": "usa-button/usa-button~outline",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~outline.json",
+      "variant": "usa-button~outline",
+      "kind": "fragment",
+      "sha256": "38c2414c38e79d018d84acc26ada8c67d693b00db38eb745c3da831583eb560a"
+    },
+    {
+      "id": "usa-button/usa-button~outline-inverse",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~outline-inverse.json",
+      "variant": "usa-button~outline-inverse",
+      "kind": "fragment",
+      "sha256": "5581484566ef237654640cf1a03e1b47ead508eec8131b18c5a2aacd7fd4282c"
+    },
+    {
+      "id": "usa-button/usa-button~secondary",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~secondary.json",
+      "variant": "usa-button~secondary",
+      "kind": "fragment",
+      "sha256": "847932af8bc8a991393012f63c8f23a0121e26edf87d0644e84d298e98764040"
+    },
+    {
+      "id": "usa-button/usa-button~unstyled",
+      "package": "usa-button",
+      "template": "packages/usa-button/src/usa-button.twig",
+      "contentFile": "packages/usa-button/src/content/usa-button~unstyled.json",
+      "variant": "usa-button~unstyled",
+      "kind": "fragment",
+      "sha256": "3ea8ff0e08caf3065bc7b3c18c044a5eb924ee669f466618546cb03854f92fbf"
+    },
+    {
+      "id": "usa-card/usa-card",
+      "package": "usa-card",
+      "template": "packages/usa-card/src/usa-card.twig",
+      "contentFile": "packages/usa-card/src/content/usa-card.json",
+      "variant": "usa-card",
+      "kind": "fragment",
+      "sha256": "5ba646de8351243f9f416d15dff9308846aed24afdb782df977f637dff72169c"
+    },
+    {
+      "id": "usa-card/usa-card~flag",
+      "package": "usa-card",
+      "template": "packages/usa-card/src/usa-card.twig",
+      "contentFile": "packages/usa-card/src/content/usa-card~flag.json",
+      "variant": "usa-card~flag",
+      "kind": "fragment",
+      "sha256": "f1ebcf860d1015ceeb82ead53505d8fd8aa64f9dec3e29ce8930b9a0c3c7fa88"
+    },
+    {
+      "id": "usa-card/usa-card~media",
+      "package": "usa-card",
+      "template": "packages/usa-card/src/usa-card.twig",
+      "contentFile": "packages/usa-card/src/content/usa-card~media.json",
+      "variant": "usa-card~media",
+      "kind": "fragment",
+      "sha256": "4bf6791d22811dde79d2ee2a9a536eff01a480e64d4c890106f5b3f975567807"
+    },
+    {
+      "id": "usa-card/usa-card~standard",
+      "package": "usa-card",
+      "template": "packages/usa-card/src/usa-card.twig",
+      "contentFile": "packages/usa-card/src/content/usa-card~standard.json",
+      "variant": "usa-card~standard",
+      "kind": "fragment",
+      "sha256": "4f88abdae6560767d539c01552541a016368af8c5df412e140dfbbd24528dfec"
+    },
+    {
+      "id": "usa-character-count/usa-character-count",
+      "package": "usa-character-count",
+      "template": "packages/usa-character-count/src/usa-character-count.twig",
+      "contentFile": null,
+      "variant": "usa-character-count",
+      "kind": "fragment",
+      "sha256": "992b5ba0951928eb79557d8dfd544483dc90fa46db3a7de2bdaa8d6ddd48208e"
+    },
+    {
+      "id": "usa-checkbox/usa-checkbox",
+      "package": "usa-checkbox",
+      "template": "packages/usa-checkbox/src/usa-checkbox.twig",
+      "contentFile": null,
+      "variant": "usa-checkbox",
+      "kind": "fragment",
+      "sha256": "70b11952609bc17bac426e29bc227155bed017d9b178519aebf16311edfd0e5c"
+    },
+    {
+      "id": "usa-checkbox/usa-checkbox--tile",
+      "package": "usa-checkbox",
+      "template": "packages/usa-checkbox/src/usa-checkbox--tile.twig",
+      "contentFile": null,
+      "variant": "usa-checkbox--tile",
+      "kind": "fragment",
+      "sha256": "eb00e388f631c00f68ec1637d99f296e6985591d17533b8b1eb9c7d391c0f59d"
+    },
+    {
+      "id": "usa-checklist/usa-checklist",
+      "package": "usa-checklist",
+      "template": "packages/usa-checklist/src/usa-checklist.twig",
+      "contentFile": null,
+      "variant": "usa-checklist",
+      "kind": "fragment",
+      "sha256": "8e4200bf42f01f6553dedf3366abcd069ed6dac6ab6cbe5b01d4a51fba0a3894"
+    },
+    {
+      "id": "usa-collection/usa-collection",
+      "package": "usa-collection",
+      "template": "packages/usa-collection/src/usa-collection.twig",
+      "contentFile": null,
+      "variant": "usa-collection",
+      "kind": "fragment",
+      "sha256": "de5acc0738da03144b112bf80cf7191ae95561f01e45878e5ba997570daaa994"
+    },
+    {
+      "id": "usa-collection/usa-collection--fancy-date",
+      "package": "usa-collection",
+      "template": "packages/usa-collection/src/usa-collection--fancy-date.twig",
+      "contentFile": null,
+      "variant": "usa-collection--fancy-date",
+      "kind": "fragment",
+      "sha256": "300232f5a278a6b8acd276fa1386817dff2b74ce5007469b0843fc377c022324"
+    },
+    {
+      "id": "usa-collection/usa-collection--media",
+      "package": "usa-collection",
+      "template": "packages/usa-collection/src/usa-collection--media.twig",
+      "contentFile": null,
+      "variant": "usa-collection--media",
+      "kind": "fragment",
+      "sha256": "e9b080eddd1b611fa8bf1f49ddc356c79fbed1a151cd15102035070eb4a87458"
+    },
+    {
+      "id": "usa-collection/usa-collection--only-headers",
+      "package": "usa-collection",
+      "template": "packages/usa-collection/src/usa-collection--only-headers.twig",
+      "contentFile": null,
+      "variant": "usa-collection--only-headers",
+      "kind": "fragment",
+      "sha256": "bf8e1f48e1579d11f4e8ad7217ee983bea5ecef819e1e46ee4da79fba1ae5872"
+    },
+    {
+      "id": "usa-combo-box/usa-combo-box",
+      "package": "usa-combo-box",
+      "template": "packages/usa-combo-box/src/usa-combo-box.twig",
+      "contentFile": "packages/usa-combo-box/src/usa-combo-box.json",
+      "variant": "usa-combo-box",
+      "kind": "fragment",
+      "sha256": "69c58dfbed49716ff943c5197e921fd6a624cc190c831f035857d6c77ebe0d37"
+    },
+    {
+      "id": "usa-date-picker/usa-date-picker",
+      "package": "usa-date-picker",
+      "template": "packages/usa-date-picker/src/usa-date-picker.twig",
+      "contentFile": null,
+      "variant": "usa-date-picker",
+      "kind": "fragment",
+      "sha256": "c94ccc482e774a47d1c6e00862cba73eb4ac04fc3f30c3128607d327a3472f78"
+    },
+    {
+      "id": "usa-date-range-picker/usa-date-range-picker",
+      "package": "usa-date-range-picker",
+      "template": "packages/usa-date-range-picker/src/usa-date-range-picker.twig",
+      "contentFile": null,
+      "variant": "usa-date-range-picker",
+      "kind": "fragment",
+      "sha256": "8b16e91e428ced2e6007ad414a233290b2cfafe3613eb0a7c19d583df1029f98"
+    },
+    {
+      "id": "usa-embed-container/usa-embed-container",
+      "package": "usa-embed-container",
+      "template": "packages/usa-embed-container/src/usa-embed-container.twig",
+      "contentFile": null,
+      "variant": "usa-embed-container",
+      "kind": "fragment",
+      "sha256": "1089e33e1b8782766e41446fddabec7a8535d2af70409293411c70e4af6c9bd3"
+    },
+    {
+      "id": "usa-file-input/usa-file-input",
+      "package": "usa-file-input",
+      "template": "packages/usa-file-input/src/usa-file-input.twig",
+      "contentFile": "packages/usa-file-input/src/content/usa-file-input.json",
+      "variant": "usa-file-input",
+      "kind": "fragment",
+      "sha256": "82e9ce400408d84520570036dc3a3d83dc260b5137967d46780761780d645163"
+    },
+    {
+      "id": "usa-file-input/usa-file-input~error",
+      "package": "usa-file-input",
+      "template": "packages/usa-file-input/src/usa-file-input.twig",
+      "contentFile": "packages/usa-file-input/src/content/usa-file-input~error.json",
+      "variant": "usa-file-input~error",
+      "kind": "fragment",
+      "sha256": "85adb10057e39c90e92d358200e49686c0048c83f52bac028345fb9751836a16"
+    },
+    {
+      "id": "usa-file-input/usa-file-input~multiple",
+      "package": "usa-file-input",
+      "template": "packages/usa-file-input/src/usa-file-input.twig",
+      "contentFile": "packages/usa-file-input/src/content/usa-file-input~multiple.json",
+      "variant": "usa-file-input~multiple",
+      "kind": "fragment",
+      "sha256": "925af2f86093ecca3116e7004163d8dd92cdb51705cbef4a376ce4d5b7a78084"
+    },
+    {
+      "id": "usa-file-input/usa-file-input~specific",
+      "package": "usa-file-input",
+      "template": "packages/usa-file-input/src/usa-file-input.twig",
+      "contentFile": "packages/usa-file-input/src/content/usa-file-input~specific.json",
+      "variant": "usa-file-input~specific",
+      "kind": "fragment",
+      "sha256": "10eda9a0e4563920391b555413f129a9f3de928f26f149ae79a0c3e3d12d7fcc"
+    },
+    {
+      "id": "usa-file-input/usa-file-input~wildcard",
+      "package": "usa-file-input",
+      "template": "packages/usa-file-input/src/usa-file-input.twig",
+      "contentFile": "packages/usa-file-input/src/content/usa-file-input~wildcard.json",
+      "variant": "usa-file-input~wildcard",
+      "kind": "fragment",
+      "sha256": "342ffec2564729786eef7a32af312c0d75e941935e8af7b59604ee901a1654ce"
+    },
+    {
+      "id": "usa-fonts/usa-fonts",
+      "package": "usa-fonts",
+      "template": "packages/usa-fonts/src/usa-fonts.twig",
+      "contentFile": "packages/usa-fonts/src/usa-fonts.json",
+      "variant": "usa-fonts",
+      "kind": "fragment",
+      "sha256": "875e419e70bdd827b2577a481dbe55f67ef7e4e970a53e676c8a06f56ca53076"
+    },
+    {
+      "id": "usa-footer/usa-footer",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/usa-footer.twig",
+      "contentFile": "packages/usa-footer/src/usa-footer.json",
+      "variant": "usa-footer",
+      "kind": "fragment",
+      "sha256": "c06018847a1c34b7f745cd7282eb04738ac46255a839a8ea36648577b54d9337"
+    },
+    {
+      "id": "usa-footer/usa-footer--big",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/usa-footer--big/usa-footer--big.twig",
+      "contentFile": "packages/usa-footer/src/usa-footer--big/usa-footer--big.json",
+      "variant": "usa-footer--big",
+      "kind": "fragment",
+      "sha256": "af537e345628a3980e533cf13cc2a13d66328583413c388c62f5ade20987424c"
+    },
+    {
+      "id": "usa-footer/usa-footer--slim",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/usa-footer--slim/usa-footer--slim.twig",
+      "contentFile": "packages/usa-footer/src/usa-footer--slim/usa-footer--slim.json",
+      "variant": "usa-footer--slim",
+      "kind": "fragment",
+      "sha256": "01d2a05db70d8e840fc08fa305adc75d45917524b488400002129814dde25856"
+    },
+    {
+      "id": "usa-footer/usa-footer-nav-primary",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/_includes/usa-footer-nav-primary.twig",
+      "contentFile": null,
+      "variant": "usa-footer-nav-primary",
+      "kind": "fragment",
+      "sha256": "27c3930883e590ecc11c97915da34fcf01b52a7e93f22603512df7ad18b4e11a"
+    },
+    {
+      "id": "usa-footer/usa-footer-nav-primary--big",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/_includes/usa-footer-nav-primary--big.twig",
+      "contentFile": null,
+      "variant": "usa-footer-nav-primary--big",
+      "kind": "fragment",
+      "sha256": "146e9ec28100f5bb300fc0c0136ac7aead5f20f9b8d0027d67097034302a9188"
+    },
+    {
+      "id": "usa-footer/usa-signup",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/_includes/usa-signup.twig",
+      "contentFile": null,
+      "variant": "usa-signup",
+      "kind": "fragment",
+      "sha256": "ceff51094bc880d0ce24654879c2653136ab3da0284b0df97e84850dc599740d"
+    },
+    {
+      "id": "usa-footer/usa-social-nav",
+      "package": "usa-footer",
+      "template": "packages/usa-footer/src/_includes/usa-social-nav.twig",
+      "contentFile": null,
+      "variant": "usa-social-nav",
+      "kind": "fragment",
+      "sha256": "65c1bdc63c94781bb0c27c30a10b9cde8ac9584e954d4c7d623323aa96ff77a4"
+    },
+    {
+      "id": "usa-graphic-list/usa-graphic-list",
+      "package": "usa-graphic-list",
+      "template": "packages/usa-graphic-list/src/usa-graphic-list.twig",
+      "contentFile": "packages/usa-graphic-list/src/usa-graphic-list.json",
+      "variant": "usa-graphic-list",
+      "kind": "fragment",
+      "sha256": "26351da4d6563bad638f9338c50e6598ca5fdfed911b5fe8b38f75df59493c29"
+    },
+    {
+      "id": "usa-header/usa-header",
+      "package": "usa-header",
+      "template": "packages/usa-header/src/usa-header.twig",
+      "contentFile": "packages/usa-header/src/usa-header.json",
+      "variant": "usa-header",
+      "kind": "fragment",
+      "sha256": "7b29bf13733500c083d64bc91670593b3b4ff5915a0564f1d62913de8f06275b"
+    },
+    {
+      "id": "usa-header/usa-header--extended",
+      "package": "usa-header",
+      "template": "packages/usa-header/src/usa-header--extended/usa-header--extended.twig",
+      "contentFile": "packages/usa-header/src/usa-header--extended/usa-header--extended.json",
+      "variant": "usa-header--extended",
+      "kind": "fragment",
+      "sha256": "36ffd0617aca754596fcab08a0fdf9979ea113d94f4fd9c6aa87bbf7702e685a"
+    },
+    {
+      "id": "usa-header/usa-header--extended-megamenu",
+      "package": "usa-header",
+      "template": "packages/usa-header/src/usa-header--extended/usa-header--extended.twig",
+      "contentFile": "packages/usa-header/src/usa-header--extended/usa-header--extended-megamenu.json",
+      "variant": "usa-header--extended-megamenu",
+      "kind": "fragment",
+      "sha256": "e0f475897a1027189f7d314b4bb74809cf2ef88ee4c2910ed1477626f437deac"
+    },
+    {
+      "id": "usa-header/usa-header~megamenu",
+      "package": "usa-header",
+      "template": "packages/usa-header/src/usa-header.twig",
+      "contentFile": "packages/usa-header/src/usa-header~megamenu.json",
+      "variant": "usa-header~megamenu",
+      "kind": "fragment",
+      "sha256": "38aab8e023653f898b057deb8a2ad6038fbcbaae51cdf4a22119efc121535268"
+    },
+    {
+      "id": "usa-header/usa-navbar",
+      "package": "usa-header",
+      "template": "packages/usa-header/src/_includes/usa-navbar.twig",
+      "contentFile": null,
+      "variant": "usa-navbar",
+      "kind": "fragment",
+      "sha256": "dd5624962c4d8894c54eec73f4acc2e71efd43978d5a856503842bbcea2e4c20"
+    },
+    {
+      "id": "usa-hero/usa-hero",
+      "package": "usa-hero",
+      "template": "packages/usa-hero/src/usa-hero.twig",
+      "contentFile": "packages/usa-hero/src/usa-hero.json",
+      "variant": "usa-hero",
+      "kind": "fragment",
+      "sha256": "67008d766a7ab916775f0590c7e7721c1cd26e1a108de3617e776f6ad92e36ad"
+    },
+    {
+      "id": "usa-icon-list/usa-icon-list",
+      "package": "usa-icon-list",
+      "template": "packages/usa-icon-list/src/usa-icon-list.twig",
+      "contentFile": "packages/usa-icon-list/src/content/usa-icon-list.json",
+      "variant": "usa-icon-list",
+      "kind": "fragment",
+      "sha256": "4670a1c13c5afc1f04b85972298efbb61b1c52cf89bb38cb9da709887b4598b7"
+    },
+    {
+      "id": "usa-icon-list/usa-icon-list~custom-size",
+      "package": "usa-icon-list",
+      "template": "packages/usa-icon-list/src/usa-icon-list.twig",
+      "contentFile": "packages/usa-icon-list/src/content/usa-icon-list~custom-size.json",
+      "variant": "usa-icon-list~custom-size",
+      "kind": "fragment",
+      "sha256": "76843847687297b6dae325cd75012cb82617b9d64f9d08da9fdadd0a1c577a22"
+    },
+    {
+      "id": "usa-icon-list/usa-icon-list~custom-size-rich",
+      "package": "usa-icon-list",
+      "template": "packages/usa-icon-list/src/usa-icon-list.twig",
+      "contentFile": "packages/usa-icon-list/src/content/usa-icon-list~custom-size-rich.json",
+      "variant": "usa-icon-list~custom-size-rich",
+      "kind": "fragment",
+      "sha256": "d9cbd92dbd7a50801b64bac582c6e92a7d56554d8411a712988540de76a2131f"
+    },
+    {
+      "id": "usa-icon-list/usa-icon-list~rich-content",
+      "package": "usa-icon-list",
+      "template": "packages/usa-icon-list/src/usa-icon-list.twig",
+      "contentFile": "packages/usa-icon-list/src/content/usa-icon-list~rich-content.json",
+      "variant": "usa-icon-list~rich-content",
+      "kind": "fragment",
+      "sha256": "9cad98a698e4495e3a90f6f46eec2219c0b771e3ede0ba572d0ff2fef9038163"
+    },
+    {
+      "id": "usa-icon-list/usa-icon-list~simple-content",
+      "package": "usa-icon-list",
+      "template": "packages/usa-icon-list/src/usa-icon-list.twig",
+      "contentFile": "packages/usa-icon-list/src/content/usa-icon-list~simple-content.json",
+      "variant": "usa-icon-list~simple-content",
+      "kind": "fragment",
+      "sha256": "6d77e4cc77fe3e64ee66014b33698a4712da5cc41cdbd24bae4554b9c61f7731"
+    },
+    {
+      "id": "usa-icon/usa-icon",
+      "package": "usa-icon",
+      "template": "packages/usa-icon/src/usa-icon.twig",
+      "contentFile": "packages/usa-icon/src/usa-icon.json",
+      "variant": "usa-icon",
+      "kind": "fragment",
+      "sha256": "0735344ff30470c03085e2ab2718a44a74f8ed9e9573bc9595f1dc132a46cfdb"
+    },
+    {
+      "id": "usa-icon/usa-icon--sizes",
+      "package": "usa-icon",
+      "template": "packages/usa-icon/src/usa-icon--sizes/usa-icon--sizes.twig",
+      "contentFile": "packages/usa-icon/src/usa-icon--sizes/usa-icon--sizes.json",
+      "variant": "usa-icon--sizes",
+      "kind": "fragment",
+      "sha256": "a63251ccaa5663e6f045612c89ad6079f675ea0947adb1118b5656a7ab2451cd"
+    },
+    {
+      "id": "usa-identifier/usa-identifier",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier.json",
+      "variant": "usa-identifier",
+      "kind": "fragment",
+      "sha256": "5cac745431e0acc566adf112fcb7869cd4d1749171450901d4102f5f9165aa2d"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~lang-es",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~lang-es.json",
+      "variant": "usa-identifier~lang-es",
+      "kind": "fragment",
+      "sha256": "8b476e8947a10af34c550c5e124a34bb3467960b15e03aa2ef93756028bd2c81"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~multiple-logos",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~multiple-logos.json",
+      "variant": "usa-identifier~multiple-logos",
+      "kind": "fragment",
+      "sha256": "2fb92abc2def02b1125956d3e7e95753ec115dcb5d08327ddb598d15448c8ae8"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~multiple-logos-lang-es",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~multiple-logos-lang-es.json",
+      "variant": "usa-identifier~multiple-logos-lang-es",
+      "kind": "fragment",
+      "sha256": "fc9600a6666e421483f4a2ea1b023d9a08b1e574a2291386251ceec204902810"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~no-logos",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~no-logos.json",
+      "variant": "usa-identifier~no-logos",
+      "kind": "fragment",
+      "sha256": "d7e76c8d44ee17aef2257cefd96ae3ebd40345e5ac9013d042fe627c4e721da7"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~no-logos-lang-es",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~no-logos-lang-es.json",
+      "variant": "usa-identifier~no-logos-lang-es",
+      "kind": "fragment",
+      "sha256": "8e2070535f2cb0ab0c790621e8d2754615eb5437375d6077dbc815d375e6d3a1"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~taxpayer-disclaimer",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~taxpayer-disclaimer.json",
+      "variant": "usa-identifier~taxpayer-disclaimer",
+      "kind": "fragment",
+      "sha256": "267e083d6897c39f0e39a8bd3dd34047bab660f484bd44b8a07d71f1c6886681"
+    },
+    {
+      "id": "usa-identifier/usa-identifier~taxpayer-disclaimer-lang-es",
+      "package": "usa-identifier",
+      "template": "packages/usa-identifier/src/usa-identifier.twig",
+      "contentFile": "packages/usa-identifier/src/content/usa-identifier~taxpayer-disclaimer-lang-es.json",
+      "variant": "usa-identifier~taxpayer-disclaimer-lang-es",
+      "kind": "fragment",
+      "sha256": "665537ba8de6ae5e537beb460eddfe0bcc44aa0a906adff2e72625fdf750a369"
+    },
+    {
+      "id": "usa-in-page-navigation/usa-in-page-navigation",
+      "package": "usa-in-page-navigation",
+      "template": "packages/usa-in-page-navigation/src/usa-in-page-navigation.twig",
+      "contentFile": "packages/usa-in-page-navigation/src/usa-in-page-navigation.json",
+      "variant": "usa-in-page-navigation",
+      "kind": "fragment",
+      "sha256": "8ce94efb4b43b7385d949b3c1d7abd41e28accc24bafb2875e15ef491433f934"
+    },
+    {
+      "id": "usa-input-mask/usa-input-mask-alphanumeric",
+      "package": "usa-input-mask",
+      "template": "packages/usa-input-mask/src/usa-input-mask.twig",
+      "contentFile": "packages/usa-input-mask/src/content/usa-input-mask-alphanumeric.json",
+      "variant": "usa-input-mask-alphanumeric",
+      "kind": "fragment",
+      "sha256": "494aba0d3472048f28cb9eab08549ca30a3aceee4fa2459f5412ed44083ee507"
+    },
+    {
+      "id": "usa-input-mask/usa-input-mask-phone",
+      "package": "usa-input-mask",
+      "template": "packages/usa-input-mask/src/usa-input-mask.twig",
+      "contentFile": "packages/usa-input-mask/src/content/usa-input-mask-phone.json",
+      "variant": "usa-input-mask-phone",
+      "kind": "fragment",
+      "sha256": "e86570b6de7641e46d7c4afb1e0d4134f9c0a9c745a2534f38197c95b4fbecb7"
+    },
+    {
+      "id": "usa-input-mask/usa-input-mask-ssn",
+      "package": "usa-input-mask",
+      "template": "packages/usa-input-mask/src/usa-input-mask.twig",
+      "contentFile": "packages/usa-input-mask/src/content/usa-input-mask-ssn.json",
+      "variant": "usa-input-mask-ssn",
+      "kind": "fragment",
+      "sha256": "56c0a071a1f1286338c5ec157982407e0b5c98e3095621631d08f325deaf0caa"
+    },
+    {
+      "id": "usa-input-mask/usa-input-mask-zip",
+      "package": "usa-input-mask",
+      "template": "packages/usa-input-mask/src/usa-input-mask.twig",
+      "contentFile": "packages/usa-input-mask/src/content/usa-input-mask-zip.json",
+      "variant": "usa-input-mask-zip",
+      "kind": "fragment",
+      "sha256": "c04e681cbfeddc2b168d253244aa090927785058540aee5afb6d25b99890ed95"
+    },
+    {
+      "id": "usa-input-prefix-suffix/usa-input-prefix",
+      "package": "usa-input-prefix-suffix",
+      "template": "packages/usa-input-prefix-suffix/src/usa-input-prefix.twig",
+      "contentFile": null,
+      "variant": "usa-input-prefix",
+      "kind": "fragment",
+      "sha256": "9d7f2347ccb6cb2234da76ed2fc89487fde818aab0a3465ecc1c3524c55a843a"
+    },
+    {
+      "id": "usa-input-prefix-suffix/usa-input-suffix",
+      "package": "usa-input-prefix-suffix",
+      "template": "packages/usa-input-prefix-suffix/src/usa-input-suffix.twig",
+      "contentFile": null,
+      "variant": "usa-input-suffix",
+      "kind": "fragment",
+      "sha256": "ff08d1f23458045a6616a803d585120c30c8593f84d2d6f62844172e0fb52021"
+    },
+    {
+      "id": "usa-input/usa-input",
+      "package": "usa-input",
+      "template": "packages/usa-input/src/usa-input.twig",
+      "contentFile": null,
+      "variant": "usa-input",
+      "kind": "fragment",
+      "sha256": "a302c4961597c88d09bfb1ef755d4f0b89b83fb94fe06ac35627bec49291034f"
+    },
+    {
+      "id": "usa-input/usa-input--showcase",
+      "package": "usa-input",
+      "template": "packages/usa-input/src/usa-input--showcase.twig",
+      "contentFile": null,
+      "variant": "usa-input--showcase",
+      "kind": "fragment",
+      "sha256": "af5598359c4f8fd79cb61dbf5537be66026aa49aa3a777eca7bf6f501383ae3e"
+    },
+    {
+      "id": "usa-language-selector/usa-language-selector",
+      "package": "usa-language-selector",
+      "template": "packages/usa-language-selector/src/usa-language-selector.twig",
+      "contentFile": "packages/usa-language-selector/src/usa-language-selector.json",
+      "variant": "usa-language-selector",
+      "kind": "fragment",
+      "sha256": "cff170cd62140515d7de9882eea57286cb0a6b9624e458b2845f436dbb75910b"
+    },
+    {
+      "id": "usa-language-selector/usa-language-selector--header",
+      "package": "usa-language-selector",
+      "template": "packages/usa-language-selector/src/usa-language-selector--header/usa-language-selector--header.twig",
+      "contentFile": "packages/usa-language-selector/src/usa-language-selector--header/usa-language-selector--header.json",
+      "variant": "usa-language-selector--header",
+      "kind": "fragment",
+      "sha256": "b7a6011f7b74dbe271bbf2843536ef5c292af6b61a726808e25a3fc6a9ea0dd1"
+    },
+    {
+      "id": "usa-language-selector/usa-language-selector--three-or-more",
+      "package": "usa-language-selector",
+      "template": "packages/usa-language-selector/src/usa-language-selector--three-or-more/usa-language-selector--three-or-more.twig",
+      "contentFile": "packages/usa-language-selector/src/usa-language-selector--three-or-more/usa-language-selector--three-or-more.json",
+      "variant": "usa-language-selector--three-or-more",
+      "kind": "fragment",
+      "sha256": "50c0788c1a3eb8a497f9337661dd13dc8c7ae8e06f3018d597a2b8ee086f240b"
+    },
+    {
+      "id": "usa-language-selector/usa-language-selector--unstyled",
+      "package": "usa-language-selector",
+      "template": "packages/usa-language-selector/src/usa-language-selector--unstyled/usa-language-selector--unstyled.twig",
+      "contentFile": "packages/usa-language-selector/src/usa-language-selector--unstyled/usa-language-selector--unstyled.json",
+      "variant": "usa-language-selector--unstyled",
+      "kind": "fragment",
+      "sha256": "9ceb32964f36a5a1b1064342cb15b37510d1be6c452f8006da386fc115a28dc7"
+    },
+    {
+      "id": "usa-link/usa-link",
+      "package": "usa-link",
+      "template": "packages/usa-link/src/usa-link.twig",
+      "contentFile": null,
+      "variant": "usa-link",
+      "kind": "fragment",
+      "sha256": "21d9ddbb04bb29444ef65d4696d26b67220edf763a00c50e5eb93cd9d3adc296"
+    },
+    {
+      "id": "usa-list/usa-list",
+      "package": "usa-list",
+      "template": "packages/usa-list/src/usa-list.twig",
+      "contentFile": null,
+      "variant": "usa-list",
+      "kind": "fragment",
+      "sha256": "d8c3bdf190571178d465ebc1e65230abb69a04a63a5ce3a60a7038d6856d9e09"
+    },
+    {
+      "id": "usa-media-block/usa-media-block",
+      "package": "usa-media-block",
+      "template": "packages/usa-media-block/src/usa-media-block.twig",
+      "contentFile": "packages/usa-media-block/src/usa-media-block.json",
+      "variant": "usa-media-block",
+      "kind": "fragment",
+      "sha256": "50c0b060f98b96a633e0ffe0122ecef4f2ab7273d005b8d027c7757ea89e8adc"
+    },
+    {
+      "id": "usa-memorable-date/usa-memorable-date",
+      "package": "usa-memorable-date",
+      "template": "packages/usa-memorable-date/src/usa-memorable-date.twig",
+      "contentFile": null,
+      "variant": "usa-memorable-date",
+      "kind": "fragment",
+      "sha256": "51cd2acd4433e865e08d4daebd8512b2ece9991422ae55af6b6110140c7d6a59"
+    },
+    {
+      "id": "usa-modal/usa-modal",
+      "package": "usa-modal",
+      "template": "packages/usa-modal/src/usa-modal.twig",
+      "contentFile": "packages/usa-modal/src/content/usa-modal.json",
+      "variant": "usa-modal",
+      "kind": "fragment",
+      "sha256": "2b3d01ca074585d66f5b8f0b8f48a41adb080b49a3e31750afd3c930783bc65a"
+    },
+    {
+      "id": "usa-modal/usa-modal~forced-action",
+      "package": "usa-modal",
+      "template": "packages/usa-modal/src/usa-modal.twig",
+      "contentFile": "packages/usa-modal/src/content/usa-modal~forced-action.json",
+      "variant": "usa-modal~forced-action",
+      "kind": "fragment",
+      "sha256": "3b4fa7b7008e2684a5d8b935463b9df9693cb2e29d5c33e452f0784d8979c066"
+    },
+    {
+      "id": "usa-modal/usa-modal~large",
+      "package": "usa-modal",
+      "template": "packages/usa-modal/src/usa-modal.twig",
+      "contentFile": "packages/usa-modal/src/content/usa-modal~large.json",
+      "variant": "usa-modal~large",
+      "kind": "fragment",
+      "sha256": "32ac370914da714f10795761fc0cb4972d24415ba5f40d65a817f1be45f232a6"
+    },
+    {
+      "id": "usa-nav/usa-nav__primary",
+      "package": "usa-nav",
+      "template": "packages/usa-nav/src/usa-nav__primary/usa-nav__primary.twig",
+      "contentFile": "packages/usa-nav/src/usa-nav__primary/usa-nav__primary.json",
+      "variant": "usa-nav__primary",
+      "kind": "fragment",
+      "sha256": "9e65ff9a2bd7236e5134902b4c6da1406b526ff14b554b386dfff8ad1b48df4c"
+    },
+    {
+      "id": "usa-nav/usa-nav__secondary",
+      "package": "usa-nav",
+      "template": "packages/usa-nav/src/usa-nav__secondary/usa-nav__secondary.twig",
+      "contentFile": "packages/usa-nav/src/usa-nav__secondary/usa-nav__secondary.json",
+      "variant": "usa-nav__secondary",
+      "kind": "fragment",
+      "sha256": "fb5f697475cc2011dc038c2eb60190eff3bc69c072eb6f1ba71281a18e667ce2"
+    },
+    {
+      "id": "usa-pagination/usa-pagination",
+      "package": "usa-pagination",
+      "template": "packages/usa-pagination/src/usa-pagination.twig",
+      "contentFile": "packages/usa-pagination/src/content/usa-pagination.json",
+      "variant": "usa-pagination",
+      "kind": "fragment",
+      "sha256": "f15a2841322c7f6ffc7d2f5fa77dc6c92726b7739f8bb07d17b196974ef1e343"
+    },
+    {
+      "id": "usa-pagination/usa-pagination~lang-es",
+      "package": "usa-pagination",
+      "template": "packages/usa-pagination/src/usa-pagination.twig",
+      "contentFile": "packages/usa-pagination/src/content/usa-pagination~lang-es.json",
+      "variant": "usa-pagination~lang-es",
+      "kind": "fragment",
+      "sha256": "e7f1b43e197a014f7e828ba3fea1f8e773a6dc4ab15a0171dd909661b05b9b46"
+    },
+    {
+      "id": "usa-pagination/usa-pagination~unbounded",
+      "package": "usa-pagination",
+      "template": "packages/usa-pagination/src/usa-pagination.twig",
+      "contentFile": "packages/usa-pagination/src/content/usa-pagination~unbounded.json",
+      "variant": "usa-pagination~unbounded",
+      "kind": "fragment",
+      "sha256": "8d5f8b625eab53181457a137291def4c714df2129d68a637e66a909742f842e8"
+    },
+    {
+      "id": "usa-pagination/usa-pagination~unbounded-lang-es",
+      "package": "usa-pagination",
+      "template": "packages/usa-pagination/src/usa-pagination.twig",
+      "contentFile": "packages/usa-pagination/src/content/usa-pagination~unbounded-lang-es.json",
+      "variant": "usa-pagination~unbounded-lang-es",
+      "kind": "fragment",
+      "sha256": "173e51aa27099c9d81989b875346fb8c2d17d302ec013a38344d8ee82fe85780"
+    },
+    {
+      "id": "usa-process-list/usa-process-list",
+      "package": "usa-process-list",
+      "template": "packages/usa-process-list/src/usa-process-list.twig",
+      "contentFile": null,
+      "variant": "usa-process-list",
+      "kind": "fragment",
+      "sha256": "4cc3d9d26b152e4a81c0fb75da132e5dbfcca0e6fd1915ae3d8a77666ec71dfc"
+    },
+    {
+      "id": "usa-process-list/usa-process-list--custom-sizing",
+      "package": "usa-process-list",
+      "template": "packages/usa-process-list/src/usa-process-list--custom-sizing.twig",
+      "contentFile": null,
+      "variant": "usa-process-list--custom-sizing",
+      "kind": "fragment",
+      "sha256": "24ed2ea3fc451a5201eaa288622aedfc3fabd1fe882d95b7dadb7a90b6000946"
+    },
+    {
+      "id": "usa-process-list/usa-process-list--no-text",
+      "package": "usa-process-list",
+      "template": "packages/usa-process-list/src/usa-process-list--no-text.twig",
+      "contentFile": null,
+      "variant": "usa-process-list--no-text",
+      "kind": "fragment",
+      "sha256": "ed8ba12d1586476cbeafa881f0d942f2812463df560b4f8c265ac232770f2f26"
+    },
+    {
+      "id": "usa-prose/usa-prose",
+      "package": "usa-prose",
+      "template": "packages/usa-prose/src/usa-prose.twig",
+      "contentFile": null,
+      "variant": "usa-prose",
+      "kind": "fragment",
+      "sha256": "f1ca1d35166f8538e71e0de58178d54866598d434e2c39910374419069d1197d"
+    },
+    {
+      "id": "usa-radio/usa-radio",
+      "package": "usa-radio",
+      "template": "packages/usa-radio/src/usa-radio.twig",
+      "contentFile": null,
+      "variant": "usa-radio",
+      "kind": "fragment",
+      "sha256": "b8781cfed4a8b8651ec4ed2d6c9cb55bdff026a828d65acde86685e5624f802d"
+    },
+    {
+      "id": "usa-radio/usa-radio--tile",
+      "package": "usa-radio",
+      "template": "packages/usa-radio/src/usa-radio--tile.twig",
+      "contentFile": null,
+      "variant": "usa-radio--tile",
+      "kind": "fragment",
+      "sha256": "bba932f493b1bff8d119fe4d1ecc278c39f5ec92fc392a57b8260baa0a81b773"
+    },
+    {
+      "id": "usa-range/usa-range",
+      "package": "usa-range",
+      "template": "packages/usa-range/src/usa-range.twig",
+      "contentFile": null,
+      "variant": "usa-range",
+      "kind": "fragment",
+      "sha256": "62fe3fff7e93b32bed329196ab37130339d49c7579330980e12c41761425a54f"
+    },
+    {
+      "id": "usa-search/usa-search",
+      "package": "usa-search",
+      "template": "packages/usa-search/src/usa-search.twig",
+      "contentFile": "packages/usa-search/src/content/usa-search.json",
+      "variant": "usa-search",
+      "kind": "fragment",
+      "sha256": "048a385dbe99bd2b24319b0b7edcd4e2dfcd45d13311fa28559e05f32d692a98"
+    },
+    {
+      "id": "usa-search/usa-search~big",
+      "package": "usa-search",
+      "template": "packages/usa-search/src/usa-search.twig",
+      "contentFile": "packages/usa-search/src/content/usa-search~big.json",
+      "variant": "usa-search~big",
+      "kind": "fragment",
+      "sha256": "c11017c18b5fc49712c2e98b14af1eeeffa4952940e55bb19d5d5190958a4868"
+    },
+    {
+      "id": "usa-search/usa-search~big-lang-es",
+      "package": "usa-search",
+      "template": "packages/usa-search/src/usa-search.twig",
+      "contentFile": "packages/usa-search/src/content/usa-search~big-lang-es.json",
+      "variant": "usa-search~big-lang-es",
+      "kind": "fragment",
+      "sha256": "53ca9b7f7cfc7dd457f86a8d6b606bdb8758826ee0c4a4e98565a418864f04d1"
+    },
+    {
+      "id": "usa-search/usa-search~lang-es",
+      "package": "usa-search",
+      "template": "packages/usa-search/src/usa-search.twig",
+      "contentFile": "packages/usa-search/src/content/usa-search~lang-es.json",
+      "variant": "usa-search~lang-es",
+      "kind": "fragment",
+      "sha256": "a86885af756f3836f9bb20f4eb2dfc4a72ab5cf4234f39aecb2ff607f2d10ca1"
+    },
+    {
+      "id": "usa-search/usa-search~small",
+      "package": "usa-search",
+      "template": "packages/usa-search/src/usa-search.twig",
+      "contentFile": "packages/usa-search/src/content/usa-search~small.json",
+      "variant": "usa-search~small",
+      "kind": "fragment",
+      "sha256": "d2b7eedc8a24fc3afb7dbe5a5e1eee440069a3a749a9cb95c159a770510f699c"
+    },
+    {
+      "id": "usa-search/usa-search~small-lang-es",
+      "package": "usa-search",
+      "template": "packages/usa-search/src/usa-search.twig",
+      "contentFile": "packages/usa-search/src/content/usa-search~small-lang-es.json",
+      "variant": "usa-search~small-lang-es",
+      "kind": "fragment",
+      "sha256": "bedfec72af1d007195b1d0d6ad406f4aa9ddeefcb8db780eeff5168d50fcc1eb"
+    },
+    {
+      "id": "usa-section/usa-section",
+      "package": "usa-section",
+      "template": "packages/usa-section/src/usa-section.twig",
+      "contentFile": "packages/usa-section/src/content/usa-section.json",
+      "variant": "usa-section",
+      "kind": "fragment",
+      "sha256": "d27c5f5fb719fc65e4eff4d51b92a8bff0bda625af6e83723e625f7cb844df78"
+    },
+    {
+      "id": "usa-section/usa-section~dark",
+      "package": "usa-section",
+      "template": "packages/usa-section/src/usa-section.twig",
+      "contentFile": "packages/usa-section/src/content/usa-section~dark.json",
+      "variant": "usa-section~dark",
+      "kind": "fragment",
+      "sha256": "7be31cec51eb00770301245dd32031f51741b82708895ea897c991356807f5ba"
+    },
+    {
+      "id": "usa-section/usa-section~light",
+      "package": "usa-section",
+      "template": "packages/usa-section/src/usa-section.twig",
+      "contentFile": "packages/usa-section/src/content/usa-section~light.json",
+      "variant": "usa-section~light",
+      "kind": "fragment",
+      "sha256": "ab982759618392240e0777861bb8dd66366dddd2f93a09910342d4c71bd1cd4a"
+    },
+    {
+      "id": "usa-select/usa-select",
+      "package": "usa-select",
+      "template": "packages/usa-select/src/usa-select.twig",
+      "contentFile": null,
+      "variant": "usa-select",
+      "kind": "fragment",
+      "sha256": "c989e8c7d9487f9230b900b436868b99d2704b6c647685ab4f6e515e2ef172a5"
+    },
+    {
+      "id": "usa-sidenav/usa-sidenav",
+      "package": "usa-sidenav",
+      "template": "packages/usa-sidenav/src/usa-sidenav.twig",
+      "contentFile": "packages/usa-sidenav/src/usa-sidenav.json",
+      "variant": "usa-sidenav",
+      "kind": "fragment",
+      "sha256": "32136cb99d6f8e4d95376f336e656512e3f415bc301456af4be802cbad29cd86"
+    },
+    {
+      "id": "usa-sidenav/usa-sidenav~one-level",
+      "package": "usa-sidenav",
+      "template": "packages/usa-sidenav/src/usa-sidenav.twig",
+      "contentFile": "packages/usa-sidenav/src/usa-sidenav~one-level.json",
+      "variant": "usa-sidenav~one-level",
+      "kind": "fragment",
+      "sha256": "fadef080cbcc89ac3dc4ed30d3ed7dbcb0ebbfed6250d5c9d0b6493099bb4977"
+    },
+    {
+      "id": "usa-sidenav/usa-sidenav~three-levels",
+      "package": "usa-sidenav",
+      "template": "packages/usa-sidenav/src/usa-sidenav.twig",
+      "contentFile": "packages/usa-sidenav/src/usa-sidenav~three-levels.json",
+      "variant": "usa-sidenav~three-levels",
+      "kind": "fragment",
+      "sha256": "b58163b0f9798cd494bf7a0e6addff5d43b50ea69f9482f71dc2eebe482df223"
+    },
+    {
+      "id": "usa-sidenav/usa-sidenav~two-levels",
+      "package": "usa-sidenav",
+      "template": "packages/usa-sidenav/src/usa-sidenav.twig",
+      "contentFile": "packages/usa-sidenav/src/usa-sidenav~two-levels.json",
+      "variant": "usa-sidenav~two-levels",
+      "kind": "fragment",
+      "sha256": "fcadbcb9e9828ad56e44dc3e1460268c37821f6003821a4f292c57c99a348b25"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert.json",
+      "variant": "usa-site-alert",
+      "kind": "fragment",
+      "sha256": "8e1d7afae2e492909c5ac6ce2424f4b5b1ae51744c05ad035a946326797b0fd9"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert~emergency",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert~emergency.json",
+      "variant": "usa-site-alert~emergency",
+      "kind": "fragment",
+      "sha256": "86e5b2144857118b374aa652bc6fa1b87cc4246d257a6c3ac1ccfe5394529583"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert~emergency-list",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert~emergency-list.json",
+      "variant": "usa-site-alert~emergency-list",
+      "kind": "fragment",
+      "sha256": "976fe2b8c9fe301a917937b95376d044c5b8403733cd673bc733e10827122f24"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert~emergency-no-header",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert~emergency-no-header.json",
+      "variant": "usa-site-alert~emergency-no-header",
+      "kind": "fragment",
+      "sha256": "397d10cdaf37e3fd865f0ea76fe9a7e19f7ce2f7face884ed4f5ef3ab3bd3838"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert~emergency-no-icon",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert~emergency-no-icon.json",
+      "variant": "usa-site-alert~emergency-no-icon",
+      "kind": "fragment",
+      "sha256": "c8bcdc355cc5dcd69fe40377300e1f8cdbc7b8c7b9b6c4350d29ab1217120823"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert~emergency-slim",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert~emergency-slim.json",
+      "variant": "usa-site-alert~emergency-slim",
+      "kind": "fragment",
+      "sha256": "e874074254ed3a6e541a9bb254d57f7625c409779780d85f2183eeb94a55cbf2"
+    },
+    {
+      "id": "usa-site-alert/usa-site-alert~info",
+      "package": "usa-site-alert",
+      "template": "packages/usa-site-alert/src/usa-site-alert.twig",
+      "contentFile": "packages/usa-site-alert/src/content/usa-site-alert~info.json",
+      "variant": "usa-site-alert~info",
+      "kind": "fragment",
+      "sha256": "5e480e24a7489d661bb39c63f6711c5fc927208878189fdd58eae32ef3c2a218"
+    },
+    {
+      "id": "usa-site-title/usa-site-title",
+      "package": "usa-site-title",
+      "template": "packages/usa-site-title/src/usa-site-title.twig",
+      "contentFile": "packages/usa-site-title/src/usa-site-title.json",
+      "variant": "usa-site-title",
+      "kind": "fragment",
+      "sha256": "bdf51ad9e0488cc60107b5742f536fe6b37a67cf419a3c2e389218d341061d21"
+    },
+    {
+      "id": "usa-skipnav/usa-skipnav",
+      "package": "usa-skipnav",
+      "template": "packages/usa-skipnav/src/usa-skipnav.twig",
+      "contentFile": "packages/usa-skipnav/src/usa-skipnav.json",
+      "variant": "usa-skipnav",
+      "kind": "fragment",
+      "sha256": "2516534bebfd3ca9cc65a91bd673bcea413cedf716d924b261d6e595361f599c"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator.json",
+      "variant": "usa-step-indicator",
+      "kind": "fragment",
+      "sha256": "47b5658aabd2d47bd353bb05cde02c5b28b33a8055c74056c929d1975e8798f8"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~center",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~center.json",
+      "variant": "usa-step-indicator~center",
+      "kind": "fragment",
+      "sha256": "74701f1017e04ec20edf5ce80d061f674ccdf654a00aef3352fa08043fc9360f"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~center-counters",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~center-counters.json",
+      "variant": "usa-step-indicator~center-counters",
+      "kind": "fragment",
+      "sha256": "bf6343a41972681accd1a2cb6673acc58990792a8df70f42f41c67f92a21d158"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~center-counters-sm",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~center-counters-sm.json",
+      "variant": "usa-step-indicator~center-counters-sm",
+      "kind": "fragment",
+      "sha256": "82a4233592d74fee201b1d49497ae68743077909db66a74192237385e53e77df"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~center-no-labels",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~center-no-labels.json",
+      "variant": "usa-step-indicator~center-no-labels",
+      "kind": "fragment",
+      "sha256": "4b9aea6caab81eb07df6dc019d83ed37a25ee38dcb332dcc11e7330d521a6c16"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~counters",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~counters.json",
+      "variant": "usa-step-indicator~counters",
+      "kind": "fragment",
+      "sha256": "1d31ea93baca8967ed79c688e97e2c853013abac466bfa53e474c6f1806da534"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~counters-sm",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~counters-sm.json",
+      "variant": "usa-step-indicator~counters-sm",
+      "kind": "fragment",
+      "sha256": "390c2eff3155bf81a72f2d1074f0f7856e2c3474c070311e201b139ec01f6e38"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~no-labels",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~no-labels.json",
+      "variant": "usa-step-indicator~no-labels",
+      "kind": "fragment",
+      "sha256": "dc3bb161650aee5c8847be2829cebdaea44277fdd18dda85c144d3177f7f6882"
+    },
+    {
+      "id": "usa-step-indicator/usa-step-indicator~short",
+      "package": "usa-step-indicator",
+      "template": "packages/usa-step-indicator/src/usa-step-indicator.twig",
+      "contentFile": "packages/usa-step-indicator/src/content/usa-step-indicator~short.json",
+      "variant": "usa-step-indicator~short",
+      "kind": "fragment",
+      "sha256": "5f3c3ec96be2f712c6fe78a66928f8039c5b5e117e7aa0f57f6b97a12283c230"
+    },
+    {
+      "id": "usa-summary-box/usa-summary-box",
+      "package": "usa-summary-box",
+      "template": "packages/usa-summary-box/src/usa-summary-box.twig",
+      "contentFile": null,
+      "variant": "usa-summary-box",
+      "kind": "fragment",
+      "sha256": "1f4bd06730f6b2752c989d64fd7eddf496225fac22d87909f7843926003a295e"
+    },
+    {
+      "id": "usa-table/usa-table",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table.twig",
+      "contentFile": "packages/usa-table/src/usa-table.json",
+      "variant": "usa-table",
+      "kind": "fragment",
+      "sha256": "88eb4142c5e8a1b2e6303d8f7776225c34d4fd0a14ecc079e7d577e94d111a58"
+    },
+    {
+      "id": "usa-table/usa-table--scrollable",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable.twig",
+      "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable.json",
+      "variant": "usa-table--scrollable",
+      "kind": "fragment",
+      "sha256": "3f5f8156e4b92c226be5dd6da19da7565442be2445e13e5399729714224959e4"
+    },
+    {
+      "id": "usa-table/usa-table--scrollable~compact",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable.twig",
+      "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable~compact.json",
+      "variant": "usa-table--scrollable~compact",
+      "kind": "fragment",
+      "sha256": "6b59c4f461bac52c1ee0f5928ed513329ec2adb462c398195a8b88a941ef2d51"
+    },
+    {
+      "id": "usa-table/usa-table--scrollable~compact-striped",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable.twig",
+      "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable~compact-striped.json",
+      "variant": "usa-table--scrollable~compact-striped",
+      "kind": "fragment",
+      "sha256": "adf33e62d0a7d86423bc2105c030c4c505e90846f7f5683a5d7457b25a1aec69"
+    },
+    {
+      "id": "usa-table/usa-table--scrollable~striped",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable.twig",
+      "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable~striped.json",
+      "variant": "usa-table--scrollable~striped",
+      "kind": "fragment",
+      "sha256": "22afcbd0678bfa893dbeaee2f366723a4088df19aa47e4249d99ca8c0fae3297"
+    },
+    {
+      "id": "usa-table/usa-table--sortable",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--sortable/usa-table--sortable.twig",
+      "contentFile": "packages/usa-table/src/usa-table--sortable/usa-table--sortable.json",
+      "variant": "usa-table--sortable",
+      "kind": "fragment",
+      "sha256": "62571b3070a1416e9739a88fe41e417630b20f825c507cc50635f0d63500f16d"
+    },
+    {
+      "id": "usa-table/usa-table--stacked",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--stacked/usa-table--stacked.twig",
+      "contentFile": "packages/usa-table/src/usa-table--stacked/usa-table--stacked.json",
+      "variant": "usa-table--stacked",
+      "kind": "fragment",
+      "sha256": "0cc992eac70596db7830b83279fe4d346a8f77b02ff95571a51abe10eec9c3ae"
+    },
+    {
+      "id": "usa-table/usa-table--stacked~borderless",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--stacked/usa-table--stacked.twig",
+      "contentFile": "packages/usa-table/src/usa-table--stacked/usa-table--stacked~borderless.json",
+      "variant": "usa-table--stacked~borderless",
+      "kind": "fragment",
+      "sha256": "b6c038f1e372e6d03f120f4a917a0e0ac538334c43c907e90f5d7bb6dd41d894"
+    },
+    {
+      "id": "usa-table/usa-table--stacked~header",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--stacked/usa-table--stacked.twig",
+      "contentFile": "packages/usa-table/src/usa-table--stacked/usa-table--stacked~header.json",
+      "variant": "usa-table--stacked~header",
+      "kind": "fragment",
+      "sha256": "d5c018562c9678ae6844918b75338308216b533a1b6ecbc304bc5a58e1f525b7"
+    },
+    {
+      "id": "usa-table/usa-table--stacked~header-borderless",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table--stacked/usa-table--stacked.twig",
+      "contentFile": "packages/usa-table/src/usa-table--stacked/usa-table--stacked~header-borderless.json",
+      "variant": "usa-table--stacked~header-borderless",
+      "kind": "fragment",
+      "sha256": "d3ec37d257159fac4f4ddaaab36b236dd869312208d84f8dbbe583e46af87fc4"
+    },
+    {
+      "id": "usa-table/usa-table~borderless",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table.twig",
+      "contentFile": "packages/usa-table/src/usa-table~borderless.json",
+      "variant": "usa-table~borderless",
+      "kind": "fragment",
+      "sha256": "43f7a8c9d1a1c37edc244a233395ea20c7f9e4df4221111f19330c9d2b7f4c0f"
+    },
+    {
+      "id": "usa-table/usa-table~stickyheader",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table.twig",
+      "contentFile": "packages/usa-table/src/usa-table~stickyheader.json",
+      "variant": "usa-table~stickyheader",
+      "kind": "fragment",
+      "sha256": "16caef318742870468e503007715a24cf87f78e072e004a6e9a7e7b6fcd68495"
+    },
+    {
+      "id": "usa-table/usa-table~striped",
+      "package": "usa-table",
+      "template": "packages/usa-table/src/usa-table.twig",
+      "contentFile": "packages/usa-table/src/usa-table~striped.json",
+      "variant": "usa-table~striped",
+      "kind": "fragment",
+      "sha256": "50f1f87a9dcaf11240f065f9ffefb9513ae26666204b3ccf05fe310687ede986"
+    },
+    {
+      "id": "usa-tag/usa-tag",
+      "package": "usa-tag",
+      "template": "packages/usa-tag/src/usa-tag.twig",
+      "contentFile": "packages/usa-tag/src/content/usa-tag.json",
+      "variant": "usa-tag",
+      "kind": "fragment",
+      "sha256": "9c26fc0f84c2a24d7ab393a817d85d62a4091080cb05c88ec10b62fb02a3ccf1"
+    },
+    {
+      "id": "usa-tag/usa-tag~big",
+      "package": "usa-tag",
+      "template": "packages/usa-tag/src/usa-tag.twig",
+      "contentFile": "packages/usa-tag/src/content/usa-tag~big.json",
+      "variant": "usa-tag~big",
+      "kind": "fragment",
+      "sha256": "1c11e0ac3c6151303d03a446ca66f0ed02164f200b08ff763facf06ac6caf39e"
+    },
+    {
+      "id": "usa-time-picker/usa-time-picker",
+      "package": "usa-time-picker",
+      "template": "packages/usa-time-picker/src/usa-time-picker.twig",
+      "contentFile": null,
+      "variant": "usa-time-picker",
+      "kind": "fragment",
+      "sha256": "5b0f505a771e0458bf332381be36dea1e45e12c8aa2ea8d951f221cf76396486"
+    },
+    {
+      "id": "usa-tooltip/usa-tooltip",
+      "package": "usa-tooltip",
+      "template": "packages/usa-tooltip/src/usa-tooltip.twig",
+      "contentFile": null,
+      "variant": "usa-tooltip",
+      "kind": "fragment",
+      "sha256": "a7a318d4c3eaabb090700a13e17ce41134aba56965bf0c12aff252a4877228f0"
+    },
+    {
+      "id": "usa-tooltip/usa-tooltip--utilities",
+      "package": "usa-tooltip",
+      "template": "packages/usa-tooltip/src/usa-tooltip--utilities.twig",
+      "contentFile": null,
+      "variant": "usa-tooltip--utilities",
+      "kind": "fragment",
+      "sha256": "51aec6a745500d04afa88543a7f293f6c4e035503a7829db29d4f761788f01e1"
+    },
+    {
+      "id": "usa-type-line-length/usa-type-line-length",
+      "package": "usa-type-line-length",
+      "template": "packages/usa-type-line-length/src/usa-type-line-length.twig",
+      "contentFile": null,
+      "variant": "usa-type-line-length",
+      "kind": "fragment",
+      "sha256": "eaa6301b8a33474204172cb3c98cc3f375439ceb6f3ff5828a69f6c843c9b975"
+    },
+    {
+      "id": "usa-type-setting/usa-type-setting",
+      "package": "usa-type-setting",
+      "template": "packages/usa-type-setting/src/usa-type-setting.twig",
+      "contentFile": null,
+      "variant": "usa-type-setting",
+      "kind": "fragment",
+      "sha256": "f1ca1d35166f8538e71e0de58178d54866598d434e2c39910374419069d1197d"
+    },
+    {
+      "id": "usa-type-setting/usa-type-setting--headings",
+      "package": "usa-type-setting",
+      "template": "packages/usa-type-setting/src/usa-type-setting--headings.twig",
+      "contentFile": null,
+      "variant": "usa-type-setting--headings",
+      "kind": "fragment",
+      "sha256": "fb884901c3e1816a507f7ac41df3ae8daea0664252bcf6f7bb1166c69172df7f"
+    },
+    {
+      "id": "usa-type-setting/usa-type-setting--line-length",
+      "package": "usa-type-setting",
+      "template": "packages/usa-type-setting/src/usa-type-setting--line-length.twig",
+      "contentFile": null,
+      "variant": "usa-type-setting--line-length",
+      "kind": "fragment",
+      "sha256": "eaa6301b8a33474204172cb3c98cc3f375439ceb6f3ff5828a69f6c843c9b975"
+    },
+    {
+      "id": "usa-type-spacing/usa-type-spacing",
+      "package": "usa-type-spacing",
+      "template": "packages/usa-type-spacing/src/usa-type-spacing.twig",
+      "contentFile": null,
+      "variant": "usa-type-spacing",
+      "kind": "fragment",
+      "sha256": "d76e80ee3c3fb985eaadfdd65558d561fcff08b5b433607b6cec3d546beacef1"
+    },
+    {
+      "id": "usa-validation/usa-validation",
+      "package": "usa-validation",
+      "template": "packages/usa-validation/src/usa-validation.twig",
+      "contentFile": null,
+      "variant": "usa-validation",
+      "kind": "fragment",
+      "sha256": "4d7125be0a183173dce144e266f3d0c91acdebead7a1c5b28907cee3880d0cf8"
+    },
+    {
+      "id": "usa-validation/usa-validation--textarea",
+      "package": "usa-validation",
+      "template": "packages/usa-validation/src/usa-validation--textarea.twig",
+      "contentFile": null,
+      "variant": "usa-validation--textarea",
+      "kind": "fragment",
+      "sha256": "fc5d437a16fc4cacfdf5abf29dba1c3e3ac2b943413fb31acc2e59ec33fc2af5"
+    }
+  ],
+  "failures": []
+}

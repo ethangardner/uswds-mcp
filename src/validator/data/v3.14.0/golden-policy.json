@@ -1,0 +1,642 @@
+{
+  "excluded": [
+    {
+      "id": "usa-icon/usa-icon",
+      "reason": "Icon browser demo page (onclick, 243 duplicated classes, 486 inline styles), not a component"
+    },
+    {
+      "id": "usa-icon/usa-icon--sizes",
+      "reason": "Icon size demo table, not a component"
+    },
+    {
+      "id": "usa-fonts/usa-fonts",
+      "reason": "Font specimen demo page (uses <tt>), not a component"
+    }
+  ],
+  "knownIssues": [
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "attr-case",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "attr-spacing",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "autocomplete-password",
+      "lines": [
+        88,
+        102
+      ],
+      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "close-order",
+      "lines": [
+        65,
+        67,
+        121,
+        122,
+        126,
+        161,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        350
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "element-case",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "element-name",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "input-attributes",
+      "lines": [
+        84
+      ],
+      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
+    },
+    {
+      "file": "templates/usa-create-account",
+      "ruleId": "no-implicit-close",
+      "lines": [
+        1,
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "attr-case",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "attr-spacing",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "autocomplete-password",
+      "lines": [
+        88,
+        102
+      ],
+      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "close-order",
+      "lines": [
+        65,
+        67,
+        121,
+        122,
+        126,
+        161,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        347
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "element-case",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "element-name",
+      "lines": [
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "input-attributes",
+      "lines": [
+        84
+      ],
+      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
+    },
+    {
+      "file": "templates/usa-create-account~lang-es",
+      "ruleId": "no-implicit-close",
+      "lines": [
+        1,
+        126
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-docs",
+      "ruleId": "unique-landmark",
+      "lines": [
+        161,
+        221
+      ],
+      "reason": "Upstream: two <nav aria-label=\"Secondary navigation\"> in the docs page template"
+    },
+    {
+      "file": "templates/usa-password-reset-form",
+      "ruleId": "autocomplete-password",
+      "lines": [
+        15,
+        18
+      ],
+      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+    },
+    {
+      "file": "templates/usa-password-reset-form",
+      "ruleId": "element-permitted-content",
+      "lines": [
+        2
+      ],
+      "reason": "Upstream: <legend> directly under <form> without a <fieldset>"
+    },
+    {
+      "file": "templates/usa-sign-in",
+      "ruleId": "autocomplete-password",
+      "lines": [
+        94
+      ],
+      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+    },
+    {
+      "file": "templates/usa-sign-in",
+      "ruleId": "input-attributes",
+      "lines": [
+        86
+      ],
+      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple",
+      "ruleId": "attr-case",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple",
+      "ruleId": "attr-spacing",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple",
+      "ruleId": "close-order",
+      "lines": [
+        65,
+        67,
+        114,
+        118,
+        153,
+        168,
+        169,
+        170,
+        171,
+        172,
+        341
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple",
+      "ruleId": "element-case",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple",
+      "ruleId": "element-name",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple",
+      "ruleId": "no-implicit-close",
+      "lines": [
+        1,
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "attr-case",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "attr-spacing",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "close-order",
+      "lines": [
+        65,
+        67,
+        114,
+        118,
+        153,
+        168,
+        169,
+        170,
+        171,
+        172,
+        338
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "element-case",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "element-name",
+      "lines": [
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "empty-heading",
+      "lines": [
+        69
+      ],
+      "reason": "Data gap: the Spanish variant has no heading string"
+    },
+    {
+      "file": "templates/usa-sign-in--multiple~lang-es",
+      "ruleId": "no-implicit-close",
+      "lines": [
+        1,
+        118
+      ],
+      "reason": "Upstream placeholder copy `<Here’s space for…>` in templates/usa-sign-in/includes/_value-props.twig is rendered raw and parsed as an element; every message on this file from that point is a cascade of it"
+    },
+    {
+      "file": "templates/usa-sign-in-form",
+      "ruleId": "autocomplete-password",
+      "lines": [
+        21
+      ],
+      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+    },
+    {
+      "file": "templates/usa-sign-in-form",
+      "ruleId": "input-attributes",
+      "lines": [
+        13
+      ],
+      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
+    },
+    {
+      "file": "templates/usa-sign-in~lang-es",
+      "ruleId": "autocomplete-password",
+      "lines": [
+        94
+      ],
+      "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
+    },
+    {
+      "file": "templates/usa-sign-in~lang-es",
+      "ruleId": "input-attributes",
+      "lines": [
+        86
+      ],
+      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
+    },
+    {
+      "file": "usa-breadcrumb/usa-breadcrumb--metadata",
+      "ruleId": "element-permitted-content",
+      "lines": [
+        7,
+        13,
+        19,
+        23
+      ],
+      "reason": "Built-in false positive: RDFa <meta property> is allowed in flow content"
+    },
+    {
+      "file": "usa-button/usa-button--links",
+      "ruleId": "wcag/h30",
+      "lines": [
+        1
+      ],
+      "reason": "Data gap: the links variant data renders an empty <a class=\"usa-button\">"
+    },
+    {
+      "file": "usa-button/usa-button~unstyled",
+      "ruleId": "no-dup-class",
+      "lines": [
+        38
+      ],
+      "reason": "Upstream: usa-button.twig passes usa-button--unstyled as both modifier and extra class"
+    },
+    {
+      "file": "usa-embed-container/usa-embed-container",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        1
+      ],
+      "reason": "Upstream: aria-label on the role-less .usa-embed-container <div>"
+    },
+    {
+      "file": "usa-embed-container/usa-embed-container",
+      "ruleId": "no-deprecated-attr",
+      "lines": [
+        2
+      ],
+      "reason": "Upstream: frameborder on the embed <iframe>"
+    },
+    {
+      "file": "usa-footer/usa-footer--big",
+      "ruleId": "attribute-allowed-values",
+      "lines": [
+        102
+      ],
+      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
+    },
+    {
+      "file": "usa-footer/usa-footer--big",
+      "ruleId": "valid-id",
+      "lines": [
+        102
+      ],
+      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
+    },
+    {
+      "file": "usa-footer/usa-signup",
+      "ruleId": "attribute-allowed-values",
+      "lines": [
+        4
+      ],
+      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
+    },
+    {
+      "file": "usa-footer/usa-signup",
+      "ruleId": "valid-id",
+      "lines": [
+        4
+      ],
+      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
+    },
+    {
+      "file": "usa-header/usa-header--extended",
+      "ruleId": "text-content",
+      "lines": [
+        18
+      ],
+      "reason": "Data gap: the extended header data gives the usa-nav__close image alt=\"\""
+    },
+    {
+      "file": "usa-header/usa-header--extended-megamenu",
+      "ruleId": "text-content",
+      "lines": [
+        18
+      ],
+      "reason": "Data gap: the extended header data gives the usa-nav__close image alt=\"\""
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector",
+      "ruleId": "no-redundant-role",
+      "lines": [
+        2
+      ],
+      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--header",
+      "ruleId": "attribute-allowed-values",
+      "lines": [
+        20,
+        210
+      ],
+      "reason": "Upstream: hidden=\"true\" on the language submenu; hidden is a boolean attribute"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--header",
+      "ruleId": "no-implicit-button-type",
+      "lines": [
+        85
+      ],
+      "reason": "Upstream: <button class=\"usa-menu-btn\"> without type. Stays on for agents"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--header",
+      "ruleId": "no-redundant-role",
+      "lines": [
+        17,
+        207
+      ],
+      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--three-or-more",
+      "ruleId": "attribute-allowed-values",
+      "lines": [
+        7
+      ],
+      "reason": "Upstream: hidden=\"true\" on the language submenu; hidden is a boolean attribute"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--three-or-more",
+      "ruleId": "no-redundant-role",
+      "lines": [
+        4
+      ],
+      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--unstyled",
+      "ruleId": "attribute-allowed-values",
+      "lines": [
+        7
+      ],
+      "reason": "Upstream: hidden=\"true\" on the language submenu; hidden is a boolean attribute"
+    },
+    {
+      "file": "usa-language-selector/usa-language-selector--unstyled",
+      "ruleId": "no-redundant-role",
+      "lines": [
+        4
+      ],
+      "reason": "Upstream: role=\"button\" on <button> in the language selector"
+    },
+    {
+      "file": "usa-modal/usa-modal",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        3
+      ],
+      "reason": "Pre-JS source markup: USWDS JS adds role=\"dialog\" to the modal wrapper (packages/usa-modal/src/index.js), which makes aria-labelledby valid"
+    },
+    {
+      "file": "usa-modal/usa-modal~forced-action",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        3
+      ],
+      "reason": "Pre-JS source markup: USWDS JS adds role=\"dialog\" to the modal wrapper (packages/usa-modal/src/index.js), which makes aria-labelledby valid"
+    },
+    {
+      "file": "usa-modal/usa-modal~large",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        3
+      ],
+      "reason": "Pre-JS source markup: USWDS JS adds role=\"dialog\" to the modal wrapper (packages/usa-modal/src/index.js), which makes aria-labelledby valid"
+    },
+    {
+      "file": "usa-pagination/usa-pagination",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        31,
+        70
+      ],
+      "reason": "Upstream: aria-label on the pagination overflow <li>"
+    },
+    {
+      "file": "usa-pagination/usa-pagination~lang-es",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        31,
+        70
+      ],
+      "reason": "Upstream: aria-label on the pagination overflow <li>"
+    },
+    {
+      "file": "usa-pagination/usa-pagination~unbounded",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        31,
+        81
+      ],
+      "reason": "Upstream: aria-label on the pagination overflow <li>"
+    },
+    {
+      "file": "usa-pagination/usa-pagination~unbounded-lang-es",
+      "ruleId": "aria-label-misuse",
+      "lines": [
+        31,
+        81
+      ],
+      "reason": "Upstream: aria-label on the pagination overflow <li>"
+    },
+    {
+      "file": "usa-radio/usa-radio",
+      "ruleId": "no-dup-class",
+      "lines": [
+        2
+      ],
+      "reason": "Upstream: class=\"usa-legend usa-legend\" in usa-radio.twig"
+    },
+    {
+      "file": "usa-range/usa-range",
+      "ruleId": "attribute-allowed-values",
+      "lines": [
+        8,
+        9
+      ],
+      "reason": "Data gap: usa-range has no content JSON, so min and max render empty"
+    },
+    {
+      "file": "usa-table/usa-table--sortable",
+      "ruleId": "no-redundant-role",
+      "lines": [
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        31,
+        40,
+        49,
+        58,
+        67,
+        76,
+        97,
+        100,
+        103,
+        106,
+        109,
+        112,
+        115,
+        168,
+        171,
+        174,
+        177,
+        180,
+        183,
+        186
+      ],
+      "reason": "Upstream: explicit columnheader/rowheader roles on <th> in the sortable table"
+    }
+  ]
+}
