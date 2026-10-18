@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { ReportSchema } from "../src/validator/report.js";
+import { ComponentSpecSchema } from "../src/validator/specs/schema.js";
 
 export const SCHEMAS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../schemas");
 
@@ -17,6 +18,10 @@ export function emitSchemas(): Record<string, string> {
     "validation-report.schema.json": {
       title: "ValidationReport",
       ...zodToJsonSchema(ReportSchema),
+    },
+    "component-spec.schema.json": {
+      title: "ComponentSpec",
+      ...zodToJsonSchema(ComponentSpecSchema),
     },
   };
   return Object.fromEntries(

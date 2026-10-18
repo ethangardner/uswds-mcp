@@ -1,0 +1,177 @@
+{
+  "title": "ComponentSpec",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "package": {
+      "type": "string",
+      "pattern": "^usa-[a-z0-9-]+$"
+    },
+    "docs": {
+      "type": "string",
+      "pattern": "^\\/"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "class": {
+            "type": "string",
+            "pattern": "^usa-[a-z0-9_-]+$"
+          },
+          "element": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "description": "Allowed tags; the first is used in `expected`."
+          },
+          "description": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "forbidden": {
+                  "type": "boolean"
+                },
+                "idref": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-zA-Z0-9]*$"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "aria": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/properties/parts/additionalProperties/properties/attributes/additionalProperties"
+            },
+            "propertyNames": {
+              "pattern": "^aria-[a-z]+$"
+            }
+          },
+          "role": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "string"
+              },
+              "forbidden": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "id": {
+            "type": "string",
+            "enum": [
+              "required",
+              "optional"
+            ]
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "part": {
+                "$ref": "#/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+              },
+              "direct": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "required": [
+              "part"
+            ],
+            "additionalProperties": false
+          },
+          "requiredChildren": {
+            "type": "array",
+            "items": {
+              "$ref": "#/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+            }
+          },
+          "landmark": {
+            "type": "object",
+            "properties": {
+              "element": {
+                "$ref": "#/properties/parts/additionalProperties/properties/element/items"
+              },
+              "accessibleName": {
+                "type": "string",
+                "enum": [
+                  "required",
+                  "optional"
+                ]
+              }
+            },
+            "required": [
+              "element",
+              "accessibleName"
+            ],
+            "additionalProperties": false
+          },
+          "composedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "class",
+          "element"
+        ],
+        "additionalProperties": false
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][a-zA-Z0-9]*$"
+      }
+    }
+  },
+  "required": [
+    "component",
+    "package",
+    "docs",
+    "sources",
+    "parts"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

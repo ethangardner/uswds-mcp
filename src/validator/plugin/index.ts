@@ -1,6 +1,7 @@
 import type { Plugin, RuleConfig } from "html-validate";
 import { ClassKnown } from "./rules/class-known.js";
 import { BemStructure } from "./rules/bem-structure.js";
+import { ComponentStructure } from "./rules/component-structure.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -29,6 +30,7 @@ const recommendedRules: RuleConfig = {
   "form-dup-name": ["error", { shared: ["radio", "checkbox", "button", "reset", "submit"] }],
   "uswds/class-known": "error",
   "uswds/bem-structure": "error",
+  "uswds/component-structure": "error",
 };
 
 /**
@@ -41,6 +43,7 @@ export const uswdsPlugin: Plugin = {
   rules: {
     "uswds/class-known": ClassKnown,
     "uswds/bem-structure": BemStructure,
+    "uswds/component-structure": ComponentStructure,
   },
   configs: {
     recommended: { rules: recommendedRules },

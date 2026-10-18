@@ -26,6 +26,7 @@ export interface ValidateOptions {
 const DOCUMENT_RULES: RuleConfig = {
   "missing-doctype": "error",
   "uswds/bem-structure": ["error", { fragment: false }],
+  "uswds/component-structure": ["error", { fragment: false }],
 };
 
 const validators = new Map<string, HtmlValidate>();
