@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ClassVocabulary } from "./generate/class-vocabulary.js";
+import type { JsGenerated } from "./generate/js-generated.js";
 
 /**
  * Committed reference data, next to this module: `src/validator/data/` under tsx and vitest,
@@ -14,6 +15,8 @@ export interface ReferenceData {
   /** Commit the ref resolved to when the data was generated. */
   commit: string;
   classes: ClassVocabulary & Required<Pick<ClassVocabulary, "bemExceptions">>;
+  /** Classes USWDS JavaScript creates at runtime, and the source markup to write instead. */
+  jsGenerated: JsGenerated;
 }
 
 let refsCache: string[] | undefined;
@@ -53,7 +56,12 @@ export function loadReferenceData(ref?: string): ReferenceData {
   let data = cache.get(wanted);
   if (!data) {
     const meta = readJson(wanted, "meta.json");
-    data = { ref: meta.ref, commit: meta.commit, classes: readJson(wanted, "classes.json") };
+    data = {
+      ref: meta.ref,
+      commit: meta.commit,
+      classes: readJson(wanted, "classes.json"),
+      jsGenerated: readJson(wanted, "js-generated.json"),
+    };
     cache.set(wanted, data);
   }
   return data;

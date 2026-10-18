@@ -6,6 +6,7 @@ import { Idref } from "./rules/idref.js";
 import { AriaContract } from "./rules/aria-contract.js";
 import { RoleContract } from "./rules/role-contract.js";
 import { LandmarkSemantics } from "./rules/landmark-semantics.js";
+import { JsGeneratedMarkup } from "./rules/js-generated-markup.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -39,6 +40,7 @@ const recommendedRules: RuleConfig = {
   "uswds/aria-contract": "error",
   "uswds/role-contract": "error",
   "uswds/landmark-semantics": "error",
+  "uswds/js-generated-markup": "warn",
 };
 
 /**
@@ -56,6 +58,7 @@ export const uswdsPlugin: Plugin = {
     "uswds/aria-contract": AriaContract,
     "uswds/role-contract": RoleContract,
     "uswds/landmark-semantics": LandmarkSemantics,
+    "uswds/js-generated-markup": JsGeneratedMarkup,
   },
   configs: {
     recommended: { rules: recommendedRules },

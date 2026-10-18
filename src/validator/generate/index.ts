@@ -8,6 +8,7 @@ import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
 import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
 import { fetchCompiledCss } from "./compiled-css.js";
 import { computeBemExceptions } from "./bem-exceptions.js";
+import { extractJsGenerated } from "./js-generated.js";
 
 /** Committed reference data lives in `src/validator/data/<ref>/`, regardless of src or dist. */
 export const DATA_DIR = path.resolve(
@@ -28,6 +29,29 @@ async function readScss(root: string) {
       text: await fs.readFile(path.join(root, "packages", f), "utf8"),
     })),
   );
+}
+
+/** Each package's `src/index.js`, the entry point of its USWDS JavaScript. */
+async function readPackageJs(root: string) {
+  const packages = (await fs.readdir(path.join(root, "packages"))).sort();
+  const found = await Promise.all(
+    packages.map(async (name) => {
+      const file = `packages/${name}/src/index.js`;
+      const text = await fs.readFile(path.join(root, file), "utf8").catch(() => null);
+      return text === null ? [] : [{ name, file, text }];
+    }),
+  );
+  return found.flat();
+}
+
+/** The default golden render of each package: `<pkg>/<pkg>`, else its first render. */
+function defaultRenders(golden: Awaited<ReturnType<typeof renderGolden>>) {
+  const byPackage: Record<string, string> = {};
+  for (const e of golden.index.entries) {
+    const html = golden.files.get(`${e.id}.html`)!;
+    if (!byPackage[e.package] || e.variant === e.package) byPackage[e.package] = html;
+  }
+  return byPackage;
 }
 
 /**
@@ -56,11 +80,20 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
       bemExceptions: await computeBemExceptions(golden.files, vocabulary.all),
     };
 
+    const jsGenerated = extractJsGenerated({
+      packages: await readPackageJs(tree),
+      authored: new Set(
+        Object.keys(vocabulary.sources).filter((c) => vocabulary.sources[c].includes("golden")),
+      ),
+      examples: defaultRenders(golden),
+    });
+
     const dir = path.join(outRoot, ref);
     const written = await writeGolden(path.join(dir, "golden"), golden);
     if (written) {
       await writeJson(path.join(dir, "meta.json"), { ref, commit });
       await writeJson(path.join(dir, "classes.json"), classes);
+      await writeJson(path.join(dir, "js-generated.json"), jsGenerated);
     } else {
       console.error(`${ref}: render failures, kept the existing reference files`);
     }
@@ -70,6 +103,7 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
       classes: classes.all.length,
       utilities: classes.utilities.length,
       unresolved: classes.unresolved.length,
+      jsGenerated: Object.keys(jsGenerated.classes).length,
     };
   } finally {
     await fs.rm(tree, { recursive: true, force: true });
@@ -83,7 +117,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log(
     `${ref}: ${result.renders} golden renders, ${result.failures} failures, ` +
       `${result.classes} classes, ${result.utilities} utilities, ` +
-      `${result.unresolved} unresolved selectors`,
+      `${result.unresolved} unresolved selectors, ${result.jsGenerated} JS-generated classes`,
   );
   if (result.failures) process.exitCode = 1;
 }

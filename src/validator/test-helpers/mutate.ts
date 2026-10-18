@@ -27,7 +27,9 @@ export type Mutation =
   /** Set (or add) `attr="value"` on the element carrying `cls`. */
   | { nth?: number; type: "setAttribute"; cls: string; attr: string; value: string }
   /** Add `role="…"` to the element carrying `cls`. */
-  | { nth?: number; type: "addRole"; cls: string; role: string };
+  | { nth?: number; type: "addRole"; cls: string; role: string }
+  /** Insert `markup` (e.g. a JS-generated `<input>`) on its own line just inside `cls`. */
+  | { nth?: number; type: "addJsOnlyMarkup"; cls: string; markup: string };
 
 export interface Mutated {
   html: string;
@@ -146,6 +148,15 @@ export function mutate(html: string, mutation: Mutation): Mutated | null {
         html: unwrapped,
         line: lineAt(unwrapped, el.open[0] + child.open[0]),
         description: `unwrap ${mutation.cls} around ${mutation.child}`,
+      };
+    }
+    case "addJsOnlyMarkup": {
+      const el = findElement(html, mutation.cls, mutation.nth);
+      if (!el) return null;
+      return {
+        html: splice(html, [el.open[1], el.open[1]], `\n${mutation.markup}\n`),
+        line: lineAt(html, el.open[1]) + 1,
+        description: `insert ${mutation.markup} into ${mutation.cls}`,
       };
     }
     case "addRole":
