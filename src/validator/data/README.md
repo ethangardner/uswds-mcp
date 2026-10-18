@@ -20,6 +20,7 @@ branch doesn't matter: the generator extracts `packages/` at the ref with `git a
 ```sh
 npm run generate:reference -- --ref v3.14.0   # omit --ref for the latest stable tag
 npm run generate:reference -- --ref v3.13.0   # older refs sit side by side
+npm run generate:reference -- --ref v3.14.0 --compare v3.13.0   # also writes drift.json/drift.md
 ```
 
 The generator also downloads `@uswds/uswds@<version>` from npm, verifies the tarball against the
@@ -32,6 +33,13 @@ changes. The command exits 1 if any template fails to render; failures are liste
 `golden/index.json`, never dropped. It throws if a content JSON file is neither paired with a
 template by name (`<name>.json`, `<name>~<v>.json`, `<name>--<v>.json`) nor listed in
 `USWDS_DATA_MAP` in `src/validator/generate/render-golden.ts`; pair or ignore it there.
+
+## Drift reports
+
+`--compare <old ref>` also writes `<ref>/drift.json` and `drift.md`: renders, classes, and
+JS-generated classes added, removed, or changed; the specs to review (any spec citing a file that
+changed between the refs, or whose package's renders changed); and the golden and spec-mutation
+suites run against the new ref. `drift.md` is written to be pasted into a regeneration PR.
 
 ## Runtime loading and drift
 

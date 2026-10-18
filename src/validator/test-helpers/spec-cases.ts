@@ -8,11 +8,12 @@ import { mutate, type Mutated, type Mutation } from "./mutate.js";
  * markup. A package whose renders never contain its root part (usa-nav's `<nav>` only renders
  * inside the header) falls back to every golden render that does.
  */
-export function specGoldenCases(pkg: string): GoldenCase[] {
+export function specGoldenCases(pkg: string, ref?: string): GoldenCase[] {
   const spec = specFor(pkg);
-  const own = goldenCases().filter((g) => g.id.startsWith(`${spec.package}/`));
+  const all = goldenCases(ref);
+  const own = all.filter((g) => g.id.startsWith(`${spec.package}/`));
   const root = new RegExp(`class="(?:[^"]*\\s)?${Object.values(spec.parts)[0].class}[\\s"]`);
-  return own.some((g) => root.test(g.html)) ? own : goldenCases().filter((g) => root.test(g.html));
+  return own.some((g) => root.test(g.html)) ? own : all.filter((g) => root.test(g.html));
 }
 
 /**
@@ -36,6 +37,7 @@ export function specFor(pkg: string): ComponentSpec {
  */
 export function specMutationCases(
   pkg: string,
+  ref?: string,
 ): Array<{ id: string; mutation: Mutation; mutated: Mutated; ruleId: string }> {
   const spec = specFor(pkg);
   const swapRule = (landmark: unknown) =>
@@ -65,7 +67,7 @@ export function specMutationCases(
         .map(([attr]) => ({ type: "removeAttribute" as const, cls: part.class, attr })),
     ],
   );
-  return specGoldenCases(pkg).flatMap(({ id, html }) =>
+  return specGoldenCases(pkg, ref).flatMap(({ id, html }) =>
     mutations.flatMap((mutation) => {
       const mutated = mutate(html, mutation);
       const ruleId = mutation.ruleId ?? "uswds/component-structure";

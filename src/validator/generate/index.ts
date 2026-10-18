@@ -3,7 +3,13 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { getSourceRef, materializeTree, resolveCommit } from "../../lib/git-source.js";
+import {
+  changedFiles,
+  getSourceRef,
+  materializeTree,
+  resolveCommit,
+} from "../../lib/git-source.js";
+import { computeDrift, renderDriftMarkdown } from "./drift.js";
 import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
 import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
 import { fetchCompiledCss } from "./compiled-css.js";
@@ -120,8 +126,42 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
   }
 }
 
+const readJson = async (file: string) => JSON.parse(await fs.readFile(file, "utf8"));
+
+/** Snapshot of a committed ref, for the drift report. */
+async function snapshot(ref: string, outRoot: string) {
+  const dir = path.join(outRoot, ref);
+  return {
+    ref,
+    golden: (await readJson(path.join(dir, "golden", "index.json"))).entries,
+    classes: (await readJson(path.join(dir, "classes.json"))).all,
+    jsGenerated: Object.keys((await readJson(path.join(dir, "js-generated.json"))).classes),
+  };
+}
+
+/**
+ * Write `<to>/drift.json` and `drift.md`: what changed since `from`, which specs to review, and
+ * the golden and mutation suites run against `to`. Both refs' data must already be generated.
+ */
+export async function writeDrift(from: string, to: string, outRoot = DATA_DIR) {
+  const { loadSpecs } = await import("../specs/index.js");
+  const { runDriftSuites } = await import("./drift-suites.js");
+  const drift = computeDrift({
+    from: await snapshot(from, outRoot),
+    to: await snapshot(to, outRoot),
+    changedFiles: await changedFiles(from, to, "packages"),
+    specs: loadSpecs().map((s) => ({ package: s.package, sources: s.sources })),
+    suites: await runDriftSuites(to),
+  });
+  await writeJson(path.join(outRoot, to, "drift.json"), drift);
+  await fs.writeFile(path.join(outRoot, to, "drift.md"), renderDriftMarkdown(drift));
+  return drift;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { ref: { type: "string" } } });
+  const { values } = parseArgs({
+    options: { ref: { type: "string" }, compare: { type: "string" } },
+  });
   const ref = values.ref ?? (await getSourceRef());
   const result = await generateReference(ref);
   console.log(
@@ -129,5 +169,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       `${result.classes} classes, ${result.utilities} utilities, ` +
       `${result.unresolved} unresolved selectors, ${result.jsGenerated} JS-generated classes`,
   );
+  if (values.compare) {
+    const drift = await writeDrift(values.compare, ref);
+    console.log(`drift vs ${values.compare}: ${drift.specs.review.length} specs to review`);
+  }
   if (result.failures) process.exitCode = 1;
 }

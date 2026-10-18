@@ -174,3 +174,10 @@ export async function materializeTree(
   await execFileAsync("tar", ["-xf", archive, "-C", dest]);
   await rm(archive);
 }
+
+/** Paths under `relPath` that differ between two refs (`git diff --name-only`), sorted. */
+export async function changedFiles(from: string, to: string, relPath: string): Promise<string[]> {
+  assertRelativePath(relPath);
+  const out = await git(["diff", "--name-only", from, to, "--", relPath]);
+  return out.split("\n").filter(Boolean).sort();
+}

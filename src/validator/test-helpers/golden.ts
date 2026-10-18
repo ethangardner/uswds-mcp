@@ -21,8 +21,12 @@ export interface GoldenCase {
 const readJson = <T>(...parts: string[]): T =>
   JSON.parse(fs.readFileSync(path.join(DATA_DIR, ...parts), "utf8"));
 
-/** The golden suite policy for a ref (default: the newest committed ref). */
+/** The golden suite policy for a ref (default: the newest committed ref); empty if none. */
 export function goldenPolicy(ref = refs().at(-1)!): GoldenPolicy {
+  // A freshly generated ref has no reviewed policy yet: nothing is excused.
+  if (!fs.existsSync(path.join(DATA_DIR, ref, "golden-policy.json"))) {
+    return { excluded: [], knownIssues: [] };
+  }
   return readJson(ref, "golden-policy.json");
 }
 
