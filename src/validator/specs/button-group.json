@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "button-group",
+  "package": "usa-button-group",
+  "docs": "/components/button-group/",
+  "sources": [
+    "packages/usa-button-group/src/usa-button-group.twig",
+    "uswds-site/_components/button-group/accessibility-tests.md",
+    "uswds-site/_data/accessibility-tests/button-group.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-button-group",
+      "element": ["ul"],
+      "description": "Variant: --segmented. Each button is in an <li class=\"usa-button-group__item\">."
+    },
+    "item": {
+      "class": "usa-button-group__item",
+      "element": ["li"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

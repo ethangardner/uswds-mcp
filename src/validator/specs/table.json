@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "table",
+  "package": "usa-table",
+  "docs": "/components/table/",
+  "sources": [
+    "packages/usa-table/src/usa-table.twig",
+    "packages/usa-table/src/usa-table--sortable/usa-table--sortable.twig",
+    "packages/usa-table/src/index.js",
+    "uswds-site/_components/table/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/table.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-table",
+      "element": ["table"],
+      "description": "Variants: --borderless, --compact, --striped, --stacked, --stacked-header, --sticky-header. For a sortable table, mark <th data-sortable>; USWDS JavaScript adds the sort buttons. Wrap a scrollable table in <div class=\"usa-table-container--scrollable\" tabindex=\"0\">."
+    },
+    "announcementRegion": {
+      "class": "usa-table__announcement-region",
+      "element": ["div"],
+      "description": "Sortable tables only: USWDS JavaScript announces sort changes here.",
+      "aria": {
+        "aria-live": {
+          "required": true,
+          "values": ["polite"]
+        }
+      }
+    }
+  }
+}

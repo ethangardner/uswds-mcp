@@ -1,0 +1,94 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "collection",
+  "package": "usa-collection",
+  "docs": "/components/collection/",
+  "sources": [
+    "packages/usa-collection/src/usa-collection.twig",
+    "uswds-site/_components/collection/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/collection.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-collection",
+      "element": ["ul"],
+      "description": "Variant: --condensed."
+    },
+    "item": {
+      "class": "usa-collection__item",
+      "element": ["li"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "img": {
+      "class": "usa-collection__img",
+      "element": ["img"],
+      "parent": {
+        "part": "item",
+        "direct": true
+      },
+      "attributes": {
+        "alt": {
+          "required": true
+        }
+      }
+    },
+    "calendarDate": {
+      "class": "usa-collection__calendar-date",
+      "element": ["div"],
+      "parent": {
+        "part": "item",
+        "direct": true
+      },
+      "description": "Wraps a <time datetime> with month and day spans."
+    },
+    "body": {
+      "class": "usa-collection__body",
+      "element": ["div"],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-collection__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "description": {
+      "class": "usa-collection__description",
+      "element": ["p"],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "meta": {
+      "class": "usa-collection__meta",
+      "element": ["ul"],
+      "parent": {
+        "part": "body",
+        "direct": true
+      },
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "reason": "Name the metadata list, e.g. aria-label=\"More information\"."
+        }
+      }
+    },
+    "metaItem": {
+      "class": "usa-collection__meta-item",
+      "element": ["li"],
+      "parent": {
+        "part": "meta",
+        "direct": true
+      }
+    }
+  }
+}

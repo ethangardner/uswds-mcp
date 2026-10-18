@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "step-indicator",
+  "package": "usa-step-indicator",
+  "docs": "/components/step-indicator/",
+  "sources": [
+    "packages/usa-step-indicator/src/usa-step-indicator.twig",
+    "uswds-site/_components/step-indicator/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/step-indicator.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-step-indicator",
+      "element": ["div"],
+      "description": "Variants: --center, --counters, --counters-sm, --no-labels.",
+      "requiredChildren": ["segments", "header"]
+    },
+    "segments": {
+      "class": "usa-step-indicator__segments",
+      "element": ["ol"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "description": "aria-hidden=\"true\" in the --no-labels variant, since the heading carries the status."
+    },
+    "segment": {
+      "class": "usa-step-indicator__segment",
+      "element": ["li"],
+      "parent": {
+        "part": "segments",
+        "direct": true
+      },
+      "description": "Labels end with visually hidden \"completed\" or \"not completed\" text."
+    },
+    "currentSegment": {
+      "class": "usa-step-indicator__segment--current",
+      "element": ["li"],
+      "parent": {
+        "part": "segments",
+        "direct": true
+      },
+      "aria": {
+        "aria-current": {
+          "values": ["true"]
+        }
+      },
+      "description": "aria-current=\"true\" when labels are shown."
+    },
+    "header": {
+      "class": "usa-step-indicator__header",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-step-indicator__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "parent": {
+        "part": "header",
+        "direct": true
+      },
+      "description": "Starts with visually hidden \"Step\", then current and total step counts."
+    }
+  }
+}

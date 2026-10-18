@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "link",
+  "package": "usa-link",
+  "docs": "/components/link/",
+  "sources": [
+    "uswds-site/_components/link/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/link.yml",
+    "packages/usa-link/src/styles/_usa-link.scss"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-link",
+      "element": ["a"],
+      "description": "Variants: --alt, --external (add rel=\"noreferrer\" or similar for external sites).",
+      "attributes": {
+        "href": {
+          "required": true,
+          "reason": "A link without href isn't focusable or announced as a link."
+        }
+      }
+    }
+  }
+}

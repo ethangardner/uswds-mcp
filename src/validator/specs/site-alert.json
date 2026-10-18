@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "site-alert",
+  "package": "usa-site-alert",
+  "docs": "/components/site-alert/",
+  "sources": [
+    "packages/usa-site-alert/src/usa-site-alert.twig",
+    "uswds-site/_components/site-alert/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/site-alert.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-site-alert",
+      "element": ["section"],
+      "landmark": {
+        "element": "section",
+        "accessibleName": "required"
+      },
+      "description": "Variants: --info, --emergency, --slim, --no-icon. Name it, e.g. aria-label=\"Site alert\".",
+      "requiredElements": [
+        {
+          "selector": ".usa-alert",
+          "reason": "A site alert wraps a usa-alert (usa-site-alert.twig)."
+        }
+      ]
+    }
+  }
+}

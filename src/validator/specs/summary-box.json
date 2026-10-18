@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "summary-box",
+  "package": "usa-summary-box",
+  "docs": "/components/summary-box/",
+  "sources": [
+    "packages/usa-summary-box/src/usa-summary-box.twig",
+    "uswds-site/_components/summary-box/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/summary-box.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-summary-box",
+      "element": ["div"],
+      "role": {
+        "required": "region"
+      },
+      "aria": {
+        "aria-labelledby": {
+          "required": true,
+          "idref": "heading",
+          "reason": "The region is named by its heading."
+        }
+      },
+      "requiredChildren": ["body"]
+    },
+    "body": {
+      "class": "usa-summary-box__body",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-summary-box__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "parent": {
+        "part": "body",
+        "direct": true
+      },
+      "id": "required"
+    },
+    "text": {
+      "class": "usa-summary-box__text",
+      "element": ["div"],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    }
+  }
+}
