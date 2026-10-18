@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "section",
+  "package": "usa-section",
+  "docs": "/components/packages/",
+  "sources": ["packages/usa-section/src/usa-section.twig"],
+  "parts": {
+    "root": {
+      "class": "usa-section",
+      "element": ["section", "div"],
+      "description": "Variants: --light, --dark."
+    }
+  }
+}

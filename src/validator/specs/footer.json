@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "footer",
+  "package": "usa-footer",
+  "docs": "/components/footer/",
+  "sources": [
+    "packages/usa-footer/src/usa-footer.twig",
+    "packages/usa-footer/src/usa-footer--big/usa-footer--big.twig",
+    "packages/usa-footer/src/usa-footer--slim/usa-footer--slim.twig",
+    "packages/usa-footer/src/index.js",
+    "uswds-site/_components/footer/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/footer.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-footer",
+      "element": ["footer"],
+      "description": "Variants: --big, --slim. --big collapses its link sections on mobile with USWDS JavaScript."
+    },
+    "returnToTop": {
+      "class": "usa-footer__return-to-top",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "primarySection": {
+      "class": "usa-footer__primary-section",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "nav": {
+      "class": "usa-footer__nav",
+      "element": ["nav"],
+      "description": "Name it, e.g. aria-label=\"Footer navigation\"."
+    },
+    "primaryContent": {
+      "class": "usa-footer__primary-content",
+      "element": ["li", "section"]
+    },
+    "primaryLink": {
+      "class": "usa-footer__primary-link",
+      "element": ["a", "h1", "h2", "h3", "h4", "h5", "h6"],
+      "description": "A link, or in --big a heading over each link list.",
+      "parent": {
+        "part": "primaryContent",
+        "direct": true
+      }
+    },
+    "secondarySection": {
+      "class": "usa-footer__secondary-section",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "address": {
+      "class": "usa-footer__address",
+      "element": ["address"]
+    },
+    "logoImg": {
+      "class": "usa-footer__logo-img",
+      "element": ["img"],
+      "attributes": {
+        "alt": {
+          "required": true
+        }
+      }
+    }
+  }
+}

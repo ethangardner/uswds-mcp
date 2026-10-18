@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "tooltip",
+  "package": "usa-tooltip",
+  "docs": "/components/tooltip/",
+  "sources": [
+    "packages/usa-tooltip/src/usa-tooltip.twig",
+    "packages/usa-tooltip/src/index.js",
+    "uswds-site/_components/tooltip/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/tooltip.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-tooltip",
+      "element": ["button"],
+      "description": "The trigger. USWDS JavaScript builds the tooltip from title and positions it from data-position (top, bottom, left, right).",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        },
+        "title": {
+          "required": true,
+          "reason": "The tooltip text comes from title, which also works if JavaScript doesn't load (index.js:315)."
+        },
+        "data-position": {
+          "values": ["top", "bottom", "left", "right"]
+        }
+      }
+    }
+  }
+}
