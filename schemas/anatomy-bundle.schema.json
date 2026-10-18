@@ -1,0 +1,347 @@
+{
+  "title": "AnatomyBundle",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "uswdsVersion": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "package": {
+      "type": "string"
+    },
+    "docsUrl": {
+      "type": "string"
+    },
+    "spec": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "$schema": {
+              "type": "string"
+            },
+            "generated": {
+              "type": "boolean"
+            },
+            "component": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "package": {
+              "type": "string",
+              "pattern": "^_?usa-[a-z0-9-]+$"
+            },
+            "docs": {
+              "type": "string",
+              "pattern": "^\\/"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "parts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "class": {
+                    "type": "string",
+                    "pattern": "^usa-[a-z0-9_-]+$"
+                  },
+                  "element": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "description": "Allowed tags; the first is used in `expected`."
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "required": {
+                          "type": "boolean"
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "minItems": 1
+                        },
+                        "forbidden": {
+                          "type": "boolean"
+                        },
+                        "idref": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-zA-Z0-9]*$"
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "elements": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/element/items"
+                          },
+                          "minItems": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "aria": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/attributes/additionalProperties"
+                    },
+                    "propertyNames": {
+                      "pattern": "^aria-[a-z]+$"
+                    }
+                  },
+                  "role": {
+                    "type": "object",
+                    "properties": {
+                      "required": {
+                        "type": "string"
+                      },
+                      "allowed": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "forbidden": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "id": {
+                    "type": "string",
+                    "enum": [
+                      "required",
+                      "optional"
+                    ]
+                  },
+                  "parent": {
+                    "type": "object",
+                    "properties": {
+                      "part": {
+                        "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+                      },
+                      "direct": {
+                        "type": "boolean",
+                        "default": true
+                      }
+                    },
+                    "required": [
+                      "part"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "previousSibling": {
+                    "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+                  },
+                  "requiredElements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "selector": {
+                          "type": "string"
+                        },
+                        "min": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "default": 1
+                        },
+                        "reason": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "selector",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "requiredChildren": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/attributes/additionalProperties/properties/idref"
+                    }
+                  },
+                  "landmark": {
+                    "type": "object",
+                    "properties": {
+                      "element": {
+                        "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/element/items"
+                      },
+                      "accessibleName": {
+                        "type": "string",
+                        "enum": [
+                          "required",
+                          "optional"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "element",
+                      "accessibleName"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "composedBy": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "class",
+                  "element"
+                ],
+                "additionalProperties": false
+              },
+              "propertyNames": {
+                "pattern": "^[a-z][a-zA-Z0-9]*$"
+              }
+            }
+          },
+          "required": [
+            "component",
+            "package",
+            "docs",
+            "sources",
+            "parts"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "contentFile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "template": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "page",
+              "fragment"
+            ]
+          },
+          "html": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "variant",
+          "contentFile",
+          "template",
+          "kind",
+          "html"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "classes": {
+      "type": "object",
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elementModifiers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "elements",
+        "modifiers",
+        "elementModifiers"
+      ],
+      "additionalProperties": false
+    },
+    "jsGenerated": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "uswdsVersion",
+    "component",
+    "package",
+    "docsUrl",
+    "spec",
+    "variants",
+    "classes",
+    "jsGenerated",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

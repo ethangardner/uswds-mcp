@@ -11,6 +11,7 @@ import { detectFormat } from "./frontends/detect.js";
 import type { Format, Message, Report, Severity } from "./report.js";
 
 export type { Format, Message, Report, Severity } from "./report.js";
+export { getAnatomy, anatomyIndex, type AnatomyBundle } from "./anatomy.js";
 
 export interface ValidateOptions {
   /**

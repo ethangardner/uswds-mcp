@@ -21,7 +21,8 @@
     "generate:reference": "tsx src/validator/generate/index.ts",
     "postbuild": "tsx scripts/copy-data.ts",
     "docs:rules": "tsx scripts/docs-rules.ts",
-    "specs:diff": "tsx scripts/specs-diff.ts"
+    "specs:diff": "tsx scripts/specs-diff.ts",
+    "export:anatomy": "tsx scripts/export-anatomy.ts"
   },
   "dependencies": {
     "@babel/parser": "8.0.6",

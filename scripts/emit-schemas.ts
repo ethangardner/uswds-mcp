@@ -5,6 +5,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import { ReportSchema } from "../src/validator/report.js";
 import { ComponentSpecSchema } from "../src/validator/specs/schema.js";
 import { DeprecationsFileSchema } from "../src/validator/specs/deprecations.js";
+import { AnatomyBundleSchema } from "../src/validator/anatomy.js";
 
 export const SCHEMAS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../schemas");
 
@@ -23,6 +24,10 @@ export function emitSchemas(): Record<string, string> {
     "component-spec.schema.json": {
       title: "ComponentSpec",
       ...zodToJsonSchema(ComponentSpecSchema),
+    },
+    "anatomy-bundle.schema.json": {
+      title: "AnatomyBundle",
+      ...zodToJsonSchema(AnatomyBundleSchema),
     },
     "deprecated.schema.json": { title: "Deprecations", ...zodToJsonSchema(DeprecationsFileSchema) },
   };
