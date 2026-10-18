@@ -251,5 +251,8 @@
       "total": 1331,
       "missed": []
     }
-  }
+  },
+  "candidatesChanged": [
+    "usa-range"
+  ]
 }

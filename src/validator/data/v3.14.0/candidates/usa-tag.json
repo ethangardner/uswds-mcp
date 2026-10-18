@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "tag",
+  "package": "usa-tag",
+  "docs": "/components/tag/",
+  "sources": [
+    "packages/usa-tag/src/usa-tag.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-tag",
+      "element": [
+        "span"
+      ]
+    }
+  }
+}

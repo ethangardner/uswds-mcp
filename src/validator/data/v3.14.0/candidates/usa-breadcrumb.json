@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "breadcrumb",
+  "package": "usa-breadcrumb",
+  "docs": "/components/breadcrumb/",
+  "sources": [
+    "packages/usa-breadcrumb/src/metadata/usa-breadcrumb--metadata.twig",
+    "packages/usa-breadcrumb/src/usa-breadcrumb.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-breadcrumb",
+      "element": [
+        "nav"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Breadcrumbs",
+            "Breadcrumbs,,",
+            "Breadcrumbs,,,"
+          ]
+        }
+      }
+    },
+    "link": {
+      "class": "usa-breadcrumb__link",
+      "element": [
+        "a"
+      ],
+      "parent": {
+        "part": "listItem",
+        "direct": true
+      }
+    },
+    "list": {
+      "class": "usa-breadcrumb__list",
+      "element": [
+        "ol"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "listItem": {
+      "class": "usa-breadcrumb__list-item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "list",
+        "direct": true
+      }
+    }
+  }
+}

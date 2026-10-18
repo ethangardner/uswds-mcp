@@ -89,6 +89,8 @@ export const PartSchema = z
 export const ComponentSpecSchema = z
   .object({
     $schema: z.string().optional(),
+    /** True for candidates derived from golden renders (#61); committed specs are human-reviewed. */
+    generated: z.boolean().optional(),
     component: z.string().regex(/^[a-z][a-z0-9-]*$/),
     // Partial packages are prefixed with "_" (_usa-password).
     package: z.string().regex(/^_?usa-[a-z0-9-]+$/),

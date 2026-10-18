@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "alert",
+  "package": "usa-alert",
+  "docs": "/components/alert/",
+  "sources": [
+    "packages/usa-alert/src/usa-alert.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-alert",
+      "element": [
+        "div"
+      ]
+    },
+    "body": {
+      "class": "usa-alert__body",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-alert__heading",
+      "element": [
+        "h4"
+      ],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "text": {
+      "class": "usa-alert__text",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    }
+  }
+}

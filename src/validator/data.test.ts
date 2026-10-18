@@ -9,6 +9,7 @@ import { LIFECYCLE_FILE, USWDS_SOURCE_ROOT } from "../config.js";
 import { availableRefs, loadReferenceData, DATA_DIR } from "./data.js";
 import { generateReference } from "./generate/index.js";
 import type { GoldenIndex } from "./generate/render-golden.js";
+import { parseSpec } from "./specs/schema.js";
 
 describe("loadReferenceData", () => {
   it("defaults to the newest committed ref", () => {
@@ -44,6 +45,17 @@ describe("loadReferenceData", () => {
 });
 
 describe.each(availableRefs())("committed data for %s", (ref) => {
+  it("has candidate specs that are schema-valid and marked generated", async () => {
+    const dir = path.join(DATA_DIR, ref, "candidates");
+    const files = await fs.readdir(dir);
+
+    expect(files.length).toBeGreaterThan(30);
+    for (const file of files) {
+      const spec = parseSpec(JSON.parse(await fs.readFile(path.join(dir, file), "utf8")), file);
+      expect(spec.generated, file).toBe(true);
+    }
+  });
+
   it("has a sha256 in golden/index.json matching every golden file", async () => {
     const golden = path.join(DATA_DIR, ref, "golden");
     const index: GoldenIndex = JSON.parse(

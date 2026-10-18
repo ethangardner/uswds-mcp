@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "site-alert",
+  "package": "usa-site-alert",
+  "docs": "/components/site-alert/",
+  "sources": [
+    "packages/usa-site-alert/src/usa-site-alert.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-site-alert",
+      "element": [
+        "section"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Site alert",
+            "Site alert,",
+            "Site alert,,",
+            "Site alert,,,",
+            "Site alert,,,,",
+            "Site alert,,,,,",
+            "Site alert,,,,,,"
+          ]
+        }
+      }
+    }
+  }
+}

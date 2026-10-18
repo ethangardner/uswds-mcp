@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "media-block",
+  "package": "usa-media-block",
+  "docs": "/components/media-block/",
+  "sources": [
+    "packages/usa-media-block/src/usa-media-block.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-media-block",
+      "element": [
+        "div"
+      ]
+    },
+    "body": {
+      "class": "usa-media-block__body",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "img": {
+      "class": "usa-media-block__img",
+      "element": [
+        "img"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

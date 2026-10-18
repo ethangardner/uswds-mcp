@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "button-group",
+  "package": "usa-button-group",
+  "docs": "/components/button-group/",
+  "sources": [
+    "packages/usa-button-group/src/usa-button-group.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-button-group",
+      "element": [
+        "ul"
+      ]
+    },
+    "item": {
+      "class": "usa-button-group__item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

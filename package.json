@@ -20,7 +20,8 @@
     "schemas": "tsx scripts/emit-schemas.ts",
     "generate:reference": "tsx src/validator/generate/index.ts",
     "postbuild": "tsx scripts/copy-data.ts",
-    "docs:rules": "tsx scripts/docs-rules.ts"
+    "docs:rules": "tsx scripts/docs-rules.ts",
+    "specs:diff": "tsx scripts/specs-diff.ts"
   },
   "dependencies": {
     "@babel/parser": "8.0.6",

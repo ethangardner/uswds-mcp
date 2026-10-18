@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "prose",
+  "package": "usa-prose",
+  "docs": "/components/prose/",
+  "sources": [
+    "packages/usa-prose/src/usa-prose.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-prose",
+      "element": [
+        "section"
+      ]
+    }
+  }
+}

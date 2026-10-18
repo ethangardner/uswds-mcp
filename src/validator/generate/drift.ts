@@ -21,6 +21,8 @@ export interface DriftInput {
   changedFiles: string[];
   specs: Array<{ package: string; rootClass: string; sources: string[] }>;
   suites: SuiteResults;
+  /** Packages whose generated candidate spec changed; see `npm run specs:diff`. */
+  candidatesChanged?: string[];
 }
 
 /** A spec to review: the cited files that changed, and its package's renders that did. */
@@ -38,6 +40,7 @@ export interface Drift {
   jsGenerated: { added: string[]; removed: string[] };
   specs: { review: SpecReview[]; unchanged: string[] };
   suites: SuiteResults;
+  candidatesChanged: string[];
 }
 
 const minus = (a: string[], b: string[]) => {
@@ -74,7 +77,8 @@ function ownRenders(
  * or changed (a new content variant changes no cited template). Specs cite uswds-site files too,
  * but uswds-site isn't versioned per USWDS ref, so only `packages/` files count.
  */
-export function computeDrift({ from, to, changedFiles, specs, suites }: DriftInput): Drift {
+export function computeDrift(input: DriftInput): Drift {
+  const { from, to, changedFiles, specs, suites } = input;
   const oldSha = new Map(from.golden.map((e) => [e.id, e.sha256]));
   const ids = (snap: RefSnapshot) => snap.golden.map((e) => e.id);
   const renders = {
@@ -114,6 +118,7 @@ export function computeDrift({ from, to, changedFiles, specs, suites }: DriftInp
       unchanged: all.filter((s) => !needsReview(s)).map((s) => s.package),
     },
     suites,
+    candidatesChanged: [...(input.candidatesChanged ?? [])].sort(),
   };
 }
 
@@ -159,6 +164,12 @@ export function renderDriftMarkdown(d: Drift): string {
     "",
     `Spec mutations: ${mutations.detected}/${mutations.total} detected.`,
     ...mutations.missed.map((m) => `- missed: ${m}`),
+    "",
+    "## Candidates changed",
+    "",
+    d.candidatesChanged.length
+      ? `Generated candidate specs changed for ${code(d.candidatesChanged)}. Run \`npm run specs:diff <package>\` to compare them with the committed specs.`
+      : "None.",
     "",
     "## Golden renders",
     "",

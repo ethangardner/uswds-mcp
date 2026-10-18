@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "range-slider",
+  "package": "usa-range",
+  "docs": "/components/range-slider/",
+  "sources": [
+    "packages/usa-range/src/usa-range.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-range",
+      "element": [
+        "input"
+      ],
+      "attributes": {
+        "max": {
+          "required": true,
+          "values": [
+            ""
+          ]
+        },
+        "min": {
+          "required": true,
+          "values": [
+            ""
+          ]
+        },
+        "step": {
+          "required": true,
+          "values": [
+            ""
+          ]
+        },
+        "type": {
+          "required": true,
+          "values": [
+            "range"
+          ]
+        }
+      },
+      "aria": {
+        "aria-describedby": {
+          "required": true,
+          "values": [
+            "range-hint"
+          ]
+        }
+      },
+      "id": "required"
+    }
+  }
+}

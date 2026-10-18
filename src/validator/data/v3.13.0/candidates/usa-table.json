@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "table",
+  "package": "usa-table",
+  "docs": "/components/table/",
+  "sources": [
+    "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable.twig",
+    "packages/usa-table/src/usa-table--sortable/usa-table--sortable.twig",
+    "packages/usa-table/src/usa-table--stacked/usa-table--stacked.twig",
+    "packages/usa-table/src/usa-table.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-table",
+      "element": [
+        "table"
+      ]
+    },
+    "announcementRegion": {
+      "class": "usa-table__announcement-region",
+      "element": [
+        "div"
+      ],
+      "aria": {
+        "aria-live": {
+          "required": true,
+          "values": [
+            "polite"
+          ]
+        }
+      }
+    }
+  }
+}

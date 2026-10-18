@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "header",
+  "package": "usa-header",
+  "docs": "/components/header/",
+  "sources": [
+    "packages/usa-header/src/_includes/usa-navbar.twig",
+    "packages/usa-header/src/usa-header--extended/usa-header--extended.twig",
+    "packages/usa-header/src/usa-header.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-header",
+      "element": [
+        "header"
+      ]
+    }
+  }
+}

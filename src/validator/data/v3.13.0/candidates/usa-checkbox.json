@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "checkbox",
+  "package": "usa-checkbox",
+  "docs": "/components/checkbox/",
+  "sources": [
+    "packages/usa-checkbox/src/usa-checkbox--tile.twig",
+    "packages/usa-checkbox/src/usa-checkbox.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-checkbox",
+      "element": [
+        "div"
+      ]
+    },
+    "input": {
+      "class": "usa-checkbox__input",
+      "element": [
+        "input"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "checkbox"
+          ]
+        }
+      },
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "label": {
+      "class": "usa-checkbox__label",
+      "element": [
+        "label"
+      ],
+      "attributes": {
+        "for": {
+          "required": true,
+          "idref": "input"
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "labelDescription": {
+      "class": "usa-checkbox__label-description",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "label",
+        "direct": true
+      }
+    }
+  }
+}

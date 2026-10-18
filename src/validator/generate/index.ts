@@ -16,6 +16,7 @@ import { fetchCompiledCss } from "./compiled-css.js";
 import { computeBemExceptions } from "./bem-exceptions.js";
 import { extractJsGenerated } from "./js-generated.js";
 import { buildLifecycle } from "./lifecycle.js";
+import { candidateSpec } from "./candidates.js";
 import { LIFECYCLE_FILE } from "../../config.js";
 import docs from "../plugin/docs.json" with { type: "json" };
 
@@ -61,6 +62,43 @@ function defaultRenders(golden: Awaited<ReturnType<typeof renderGolden>>) {
     if (!byPackage[e.package] || e.variant === e.package) byPackage[e.package] = html;
   }
   return byPackage;
+}
+
+/**
+ * One candidate spec per component package (`candidates/<package>.json`), from all of its golden
+ * renders. Page templates aren't components and are skipped.
+ */
+async function writeCandidates(dir: string, golden: Awaited<ReturnType<typeof renderGolden>>) {
+  await fs.rm(dir, { recursive: true, force: true });
+  await fs.mkdir(dir, { recursive: true });
+  const packages = [...new Set(golden.index.entries.map((e) => e.package))].filter(
+    (p) => p !== "templates",
+  );
+  for (const pkg of packages.sort()) {
+    const renders = golden.index.entries
+      .filter((e) => e.package === pkg)
+      .map((e) => ({ template: e.template, html: golden.files.get(`${e.id}.html`)! }));
+    const spec = await candidateSpec(pkg, renders);
+    if (Object.keys(spec.parts).length) await writeJson(path.join(dir, `${pkg}.json`), spec);
+  }
+}
+
+/** Packages whose candidate spec differs between two refs (added, removed, or changed). */
+async function changedCandidates(from: string, to: string, outRoot: string): Promise<string[]> {
+  const read = async (ref: string) => {
+    const dir = path.join(outRoot, ref, "candidates");
+    const files = await fs.readdir(dir).catch(() => [] as string[]);
+    return new Map(
+      await Promise.all(
+        files.map(
+          async (f) =>
+            [f.replace(/\.json$/, ""), await fs.readFile(path.join(dir, f), "utf8")] as const,
+        ),
+      ),
+    );
+  };
+  const [a, b] = [await read(from), await read(to)];
+  return [...new Set([...a.keys(), ...b.keys()])].filter((p) => a.get(p) !== b.get(p)).sort();
 }
 
 /**
@@ -110,6 +148,7 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
       await writeJson(path.join(dir, "classes.json"), classes);
       await writeJson(path.join(dir, "js-generated.json"), jsGenerated);
       await writeJson(path.join(dir, "lifecycle.json"), lifecycle);
+      await writeCandidates(path.join(dir, "candidates"), golden);
     } else {
       console.error(`${ref}: render failures, kept the existing reference files`);
     }
@@ -163,6 +202,7 @@ export async function writeDrift(from: string, to: string, outRoot = DATA_DIR) {
       sources: s.sources,
     })),
     suites: await runDriftSuites(to),
+    candidatesChanged: await changedCandidates(from, to, outRoot),
   });
   await writeJson(path.join(outRoot, to, "drift.json"), drift);
   await fs.writeFile(path.join(outRoot, to, "drift.md"), renderDriftMarkdown(drift));

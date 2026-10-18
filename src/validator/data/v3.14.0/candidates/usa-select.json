@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "select",
+  "package": "usa-select",
+  "docs": "/components/select/",
+  "sources": [
+    "packages/usa-select/src/usa-select.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-select",
+      "element": [
+        "select"
+      ],
+      "id": "required"
+    }
+  }
+}

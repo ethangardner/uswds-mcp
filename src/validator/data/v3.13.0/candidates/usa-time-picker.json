@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "time-picker",
+  "package": "usa-time-picker",
+  "docs": "/components/time-picker/",
+  "sources": [
+    "packages/usa-time-picker/src/usa-time-picker.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-time-picker",
+      "element": [
+        "div"
+      ]
+    }
+  }
+}

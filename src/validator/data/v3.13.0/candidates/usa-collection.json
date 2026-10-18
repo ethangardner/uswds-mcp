@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "collection",
+  "package": "usa-collection",
+  "docs": "/components/collection/",
+  "sources": [
+    "packages/usa-collection/src/usa-collection--fancy-date.twig",
+    "packages/usa-collection/src/usa-collection--media.twig",
+    "packages/usa-collection/src/usa-collection--only-headers.twig",
+    "packages/usa-collection/src/usa-collection.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-collection",
+      "element": [
+        "ul"
+      ]
+    },
+    "body": {
+      "class": "usa-collection__body",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "calendarDate": {
+      "class": "usa-collection__calendar-date",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "calendarDateDay": {
+      "class": "usa-collection__calendar-date-day",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "calendarDate",
+        "direct": false
+      }
+    },
+    "calendarDateMonth": {
+      "class": "usa-collection__calendar-date-month",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "calendarDate",
+        "direct": false
+      }
+    },
+    "description": {
+      "class": "usa-collection__description",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-collection__heading",
+      "element": [
+        "h3"
+      ],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "img": {
+      "class": "usa-collection__img",
+      "element": [
+        "img"
+      ],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "item": {
+      "class": "usa-collection__item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "meta": {
+      "class": "usa-collection__meta",
+      "element": [
+        "ul"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "More information",
+            "Topics"
+          ]
+        }
+      },
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "metaItem": {
+      "class": "usa-collection__meta-item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "meta",
+        "direct": true
+      }
+    }
+  }
+}

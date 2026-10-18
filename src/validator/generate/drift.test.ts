@@ -79,6 +79,7 @@ describe("computeDrift", () => {
         unchanged: ["usa-tag"],
       },
       suites: input().suites,
+      candidatesChanged: [],
     });
   });
 
@@ -142,5 +143,8 @@ describe("renderDriftMarkdown", () => {
     expect(md).toContain("Golden suite: 2 passed, 1 failed");
     expect(md).toContain("`usa-card--new`");
     expect(md).toContain("9/10 detected");
+    expect(
+      renderDriftMarkdown(computeDrift({ ...input(), candidatesChanged: ["usa-card"] })),
+    ).toContain("Generated candidate specs changed for `usa-card`");
   });
 });

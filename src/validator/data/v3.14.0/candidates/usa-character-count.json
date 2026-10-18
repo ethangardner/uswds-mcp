@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "character-count",
+  "package": "usa-character-count",
+  "docs": "/components/character-count/",
+  "sources": [
+    "packages/usa-character-count/src/usa-character-count.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-character-count",
+      "element": [
+        "div"
+      ]
+    },
+    "field": {
+      "class": "usa-character-count__field",
+      "element": [
+        "input",
+        "textarea"
+      ],
+      "attributes": {
+        "maxlength": {
+          "required": true
+        }
+      },
+      "aria": {
+        "aria-describedby": {
+          "required": true,
+          "idref": "message"
+        }
+      },
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "message": {
+      "class": "usa-character-count__message",
+      "element": [
+        "span"
+      ],
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

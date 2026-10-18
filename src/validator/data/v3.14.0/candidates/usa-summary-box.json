@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "summary-box",
+  "package": "usa-summary-box",
+  "docs": "/components/summary-box/",
+  "sources": [
+    "packages/usa-summary-box/src/usa-summary-box.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-summary-box",
+      "element": [
+        "div"
+      ],
+      "attributes": {
+        "role": {
+          "required": true,
+          "values": [
+            "region"
+          ]
+        }
+      },
+      "aria": {
+        "aria-labelledby": {
+          "required": true,
+          "idref": "heading"
+        }
+      }
+    },
+    "body": {
+      "class": "usa-summary-box__body",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-summary-box__heading",
+      "element": [
+        "h3"
+      ],
+      "id": "required",
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    },
+    "link": {
+      "class": "usa-summary-box__link",
+      "element": [
+        "a"
+      ],
+      "parent": {
+        "part": "text",
+        "direct": false
+      }
+    },
+    "text": {
+      "class": "usa-summary-box__text",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "body",
+        "direct": true
+      }
+    }
+  }
+}

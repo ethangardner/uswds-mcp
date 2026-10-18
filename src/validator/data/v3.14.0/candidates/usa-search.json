@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "search",
+  "package": "usa-search",
+  "docs": "/components/search/",
+  "sources": [
+    "packages/usa-search/src/usa-search.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-search",
+      "element": [
+        "form"
+      ],
+      "attributes": {
+        "role": {
+          "required": true,
+          "values": [
+            "search"
+          ]
+        }
+      }
+    },
+    "submitIcon": {
+      "class": "usa-search__submit-icon",
+      "element": [
+        "img"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "submitText": {
+      "class": "usa-search__submit-text",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "section",
+  "package": "usa-section",
+  "docs": "/components/section/",
+  "sources": [
+    "packages/usa-section/src/usa-section.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-section",
+      "element": [
+        "section"
+      ]
+    }
+  }
+}

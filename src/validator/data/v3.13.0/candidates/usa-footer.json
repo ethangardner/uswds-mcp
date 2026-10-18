@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "footer",
+  "package": "usa-footer",
+  "docs": "/components/footer/",
+  "sources": [
+    "packages/usa-footer/src/_includes/usa-footer-nav-primary--big.twig",
+    "packages/usa-footer/src/_includes/usa-footer-nav-primary.twig",
+    "packages/usa-footer/src/_includes/usa-signup.twig",
+    "packages/usa-footer/src/_includes/usa-social-nav.twig",
+    "packages/usa-footer/src/usa-footer--big/usa-footer--big.twig",
+    "packages/usa-footer/src/usa-footer--slim/usa-footer--slim.twig",
+    "packages/usa-footer/src/usa-footer.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-footer",
+      "element": [
+        "footer"
+      ]
+    },
+    "address": {
+      "class": "usa-footer__address",
+      "element": [
+        "address"
+      ]
+    },
+    "contactHeading": {
+      "class": "usa-footer__contact-heading",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "contactLinks",
+        "direct": true
+      }
+    },
+    "contactInfo": {
+      "class": "usa-footer__contact-info",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "address",
+        "direct": false
+      }
+    },
+    "contactLinks": {
+      "class": "usa-footer__contact-links",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "secondarySection",
+        "direct": false
+      }
+    },
+    "logo": {
+      "class": "usa-footer__logo",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "secondarySection",
+        "direct": false
+      }
+    },
+    "logoHeading": {
+      "class": "usa-footer__logo-heading",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "logo",
+        "direct": false
+      }
+    },
+    "logoImg": {
+      "class": "usa-footer__logo-img",
+      "element": [
+        "img"
+      ],
+      "parent": {
+        "part": "logo",
+        "direct": false
+      }
+    },
+    "nav": {
+      "class": "usa-footer__nav",
+      "element": [
+        "nav"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Footer navigation",
+            "Footer navigation,",
+            "Footer navigation,,"
+          ]
+        }
+      }
+    },
+    "primaryContainer": {
+      "class": "usa-footer__primary-container",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "primarySection",
+        "direct": true
+      }
+    },
+    "primaryContent": {
+      "class": "usa-footer__primary-content",
+      "element": [
+        "li",
+        "section"
+      ],
+      "parent": {
+        "part": "nav",
+        "direct": false
+      }
+    },
+    "primaryLink": {
+      "class": "usa-footer__primary-link",
+      "element": [
+        "a",
+        "h4"
+      ],
+      "parent": {
+        "part": "primaryContent",
+        "direct": true
+      }
+    },
+    "primarySection": {
+      "class": "usa-footer__primary-section",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "returnToTop": {
+      "class": "usa-footer__return-to-top",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "secondaryLink": {
+      "class": "usa-footer__secondary-link",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "primaryContent",
+        "direct": false
+      }
+    },
+    "secondarySection": {
+      "class": "usa-footer__secondary-section",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "socialLinks": {
+      "class": "usa-footer__social-links",
+      "element": [
+        "div"
+      ]
+    }
+  }
+}

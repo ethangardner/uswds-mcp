@@ -1,0 +1,230 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "banner",
+  "package": "usa-banner",
+  "docs": "/components/banner/",
+  "sources": [
+    "packages/usa-banner/src/usa-banner.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-banner",
+      "element": [
+        "section"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Official website of the United States government",
+            "Official website of the United States government,",
+            "Un sitio oficial del Gobierno de Estados Unidos",
+            "Un sitio oficial del Gobierno de Estados Unidos,"
+          ]
+        }
+      }
+    },
+    "button": {
+      "class": "usa-banner__button",
+      "element": [
+        "button"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "button"
+          ]
+        }
+      },
+      "aria": {
+        "aria-controls": {
+          "required": true,
+          "idref": "content"
+        },
+        "aria-expanded": {
+          "required": true,
+          "values": [
+            "false"
+          ]
+        }
+      },
+      "parent": {
+        "part": "inner",
+        "direct": true
+      }
+    },
+    "buttonText": {
+      "class": "usa-banner__button-text",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "button",
+        "direct": true
+      }
+    },
+    "content": {
+      "class": "usa-banner__content",
+      "element": [
+        "div"
+      ],
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "guidance": {
+      "class": "usa-banner__guidance",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "content",
+        "direct": false
+      }
+    },
+    "header": {
+      "class": "usa-banner__header",
+      "element": [
+        "header"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "headerAction": {
+      "class": "usa-banner__header-action",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "inner",
+        "direct": false
+      }
+    },
+    "headerFlag": {
+      "class": "usa-banner__header-flag",
+      "element": [
+        "img"
+      ],
+      "aria": {
+        "aria-hidden": {
+          "required": true,
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "parent": {
+        "part": "inner",
+        "direct": false
+      }
+    },
+    "headerText": {
+      "class": "usa-banner__header-text",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "inner",
+        "direct": false
+      }
+    },
+    "icon": {
+      "class": "usa-banner__icon",
+      "element": [
+        "img"
+      ],
+      "attributes": {
+        "role": {
+          "required": true,
+          "values": [
+            "img"
+          ]
+        }
+      },
+      "aria": {
+        "aria-hidden": {
+          "required": true,
+          "values": [
+            "true"
+          ]
+        }
+      },
+      "parent": {
+        "part": "guidance",
+        "direct": true
+      }
+    },
+    "inner": {
+      "class": "usa-banner__inner",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "header",
+        "direct": true
+      }
+    },
+    "lockImage": {
+      "class": "usa-banner__lock-image",
+      "element": [
+        "svg"
+      ],
+      "attributes": {
+        "focusable": {
+          "required": true,
+          "values": [
+            "false"
+          ]
+        },
+        "height": {
+          "required": true,
+          "values": [
+            "64"
+          ]
+        },
+        "role": {
+          "required": true,
+          "values": [
+            "img"
+          ]
+        },
+        "viewbox": {
+          "required": true,
+          "values": [
+            "0 0 52 64"
+          ]
+        },
+        "width": {
+          "required": true,
+          "values": [
+            "52"
+          ]
+        },
+        "xmlns": {
+          "required": true,
+          "values": [
+            "http://www.w3.org/2000/svg"
+          ]
+        }
+      },
+      "aria": {
+        "aria-labelledby": {
+          "required": true,
+          "values": [
+            "banner-lock-description"
+          ]
+        }
+      },
+      "parent": {
+        "part": "guidance",
+        "direct": false
+      }
+    }
+  }
+}

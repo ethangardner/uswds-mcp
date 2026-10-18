@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "date-picker",
+  "package": "usa-date-picker",
+  "docs": "/components/date-picker/",
+  "sources": [
+    "packages/usa-date-picker/src/usa-date-picker.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-date-picker",
+      "element": [
+        "div"
+      ]
+    }
+  }
+}

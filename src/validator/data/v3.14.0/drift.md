@@ -33,6 +33,10 @@ Golden suite: 188 passed, 0 failed.
 
 Spec mutations: 1331/1331 detected.
 
+## Candidates changed
+
+Generated candidate specs changed for `usa-range`. Run `npm run specs:diff <package>` to compare them with the committed specs.
+
 ## Golden renders
 
 Added:

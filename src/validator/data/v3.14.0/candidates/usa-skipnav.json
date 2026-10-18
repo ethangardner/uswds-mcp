@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "skipnav",
+  "package": "usa-skipnav",
+  "docs": "/components/skipnav/",
+  "sources": [
+    "packages/usa-skipnav/src/usa-skipnav.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-skipnav",
+      "element": [
+        "a"
+      ]
+    }
+  }
+}

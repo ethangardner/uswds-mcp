@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "step-indicator",
+  "package": "usa-step-indicator",
+  "docs": "/components/step-indicator/",
+  "sources": [
+    "packages/usa-step-indicator/src/usa-step-indicator.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-step-indicator",
+      "element": [
+        "div"
+      ]
+    },
+    "currentStep": {
+      "class": "usa-step-indicator__current-step",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "headingCounter",
+        "direct": true
+      }
+    },
+    "header": {
+      "class": "usa-step-indicator__header",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-step-indicator__heading",
+      "element": [
+        "h4"
+      ],
+      "parent": {
+        "part": "header",
+        "direct": true
+      }
+    },
+    "headingCounter": {
+      "class": "usa-step-indicator__heading-counter",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "heading",
+        "direct": true
+      }
+    },
+    "headingText": {
+      "class": "usa-step-indicator__heading-text",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "heading",
+        "direct": true
+      }
+    },
+    "segment": {
+      "class": "usa-step-indicator__segment",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "segments",
+        "direct": true
+      }
+    },
+    "segmentLabel": {
+      "class": "usa-step-indicator__segment-label",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "segment",
+        "direct": true
+      }
+    },
+    "segments": {
+      "class": "usa-step-indicator__segments",
+      "element": [
+        "ol"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "totalSteps": {
+      "class": "usa-step-indicator__total-steps",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "headingCounter",
+        "direct": true
+      }
+    }
+  }
+}

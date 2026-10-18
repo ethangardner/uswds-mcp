@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "header",
+  "package": "usa-nav",
+  "docs": "/components/header/",
+  "sources": [
+    "packages/usa-nav/src/usa-nav__primary/usa-nav__primary.twig",
+    "packages/usa-nav/src/usa-nav__secondary/usa-nav__secondary.twig"
+  ],
+  "parts": {
+    "close": {
+      "class": "usa-nav__close",
+      "element": [
+        "button"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "button"
+          ]
+        }
+      }
+    },
+    "link": {
+      "class": "usa-nav__link",
+      "element": [
+        "button"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "button"
+          ]
+        }
+      },
+      "aria": {
+        "aria-controls": {
+          "required": true,
+          "idref": "submenu"
+        },
+        "aria-expanded": {
+          "required": true,
+          "values": [
+            "false"
+          ]
+        }
+      },
+      "parent": {
+        "part": "primaryItem",
+        "direct": true
+      }
+    },
+    "primary": {
+      "class": "usa-nav__primary",
+      "element": [
+        "ul"
+      ]
+    },
+    "primaryItem": {
+      "class": "usa-nav__primary-item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "primary",
+        "direct": true
+      }
+    },
+    "secondary": {
+      "class": "usa-nav__secondary",
+      "element": [
+        "div"
+      ]
+    },
+    "secondaryItem": {
+      "class": "usa-nav__secondary-item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "secondaryLinks",
+        "direct": true
+      }
+    },
+    "secondaryLinks": {
+      "class": "usa-nav__secondary-links",
+      "element": [
+        "ul"
+      ],
+      "parent": {
+        "part": "secondary",
+        "direct": true
+      }
+    },
+    "submenu": {
+      "class": "usa-nav__submenu",
+      "element": [
+        "ul"
+      ],
+      "id": "required",
+      "parent": {
+        "part": "primaryItem",
+        "direct": true
+      }
+    },
+    "submenuItem": {
+      "class": "usa-nav__submenu-item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "submenu",
+        "direct": true
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "text-input",
+  "package": "usa-input",
+  "docs": "/components/text-input/",
+  "sources": [
+    "packages/usa-input/src/usa-input--showcase.twig",
+    "packages/usa-input/src/usa-input.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-input",
+      "element": [
+        "input"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "text"
+          ]
+        }
+      },
+      "id": "required"
+    }
+  }
+}

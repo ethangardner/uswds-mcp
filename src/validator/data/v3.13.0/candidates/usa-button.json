@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "button",
+  "package": "usa-button",
+  "docs": "/components/button/",
+  "sources": [
+    "packages/usa-button/src/usa-button--links/usa-button--links.twig",
+    "packages/usa-button/src/usa-button.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-button",
+      "element": [
+        "a",
+        "button"
+      ]
+    }
+  }
+}

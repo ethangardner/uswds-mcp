@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "icon-list",
+  "package": "usa-icon-list",
+  "docs": "/components/icon-list/",
+  "sources": [
+    "packages/usa-icon-list/src/usa-icon-list.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-icon-list",
+      "element": [
+        "ul"
+      ]
+    },
+    "content": {
+      "class": "usa-icon-list__content",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "icon": {
+      "class": "usa-icon-list__icon",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "item": {
+      "class": "usa-icon-list__item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "title": {
+      "class": "usa-icon-list__title",
+      "element": [
+        "h3"
+      ],
+      "parent": {
+        "part": "content",
+        "direct": true
+      }
+    }
+  }
+}

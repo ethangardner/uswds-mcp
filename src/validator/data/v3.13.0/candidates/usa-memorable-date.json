@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "memorable-date",
+  "package": "usa-memorable-date",
+  "docs": "/components/memorable-date/",
+  "sources": [
+    "packages/usa-memorable-date/src/usa-memorable-date.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-memorable-date",
+      "element": [
+        "div"
+      ]
+    }
+  }
+}

@@ -29,7 +29,14 @@
         "part": "root",
         "direct": false
       },
-      "description": "USWDS JavaScript throws if it isn't inside .usa-character-count (index.js:37)."
+      "description": "USWDS JavaScript throws if it isn't inside .usa-character-count (index.js:37).",
+      "aria": {
+        "aria-describedby": {
+          "required": true,
+          "idref": "message",
+          "reason": "Include the message's id so screen readers announce the character count with the field."
+        }
+      }
     },
     "message": {
       "class": "usa-character-count__message",
