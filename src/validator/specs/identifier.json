@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "identifier",
+  "package": "usa-identifier",
+  "docs": "/components/identifier/",
+  "sources": [
+    "packages/usa-identifier/src/usa-identifier.twig",
+    "uswds-site/_components/identifier/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/identifier.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-identifier",
+      "element": ["div"],
+      "requiredChildren": ["masthead", "requiredLinks"]
+    },
+    "section": {
+      "class": "usa-identifier__section",
+      "element": ["section", "nav"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "masthead": {
+      "class": "usa-identifier__section--masthead",
+      "element": ["section"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "landmark": {
+        "element": "section",
+        "accessibleName": "required"
+      },
+      "description": "Name it, e.g. aria-label=\"Agency identifier\"."
+    },
+    "requiredLinks": {
+      "class": "usa-identifier__section--required-links",
+      "element": ["nav"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "landmark": {
+        "element": "nav",
+        "accessibleName": "required"
+      },
+      "description": "Name it, e.g. aria-label=\"Important links\"."
+    },
+    "usagov": {
+      "class": "usa-identifier__section--usagov",
+      "element": ["section"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      },
+      "landmark": {
+        "element": "section",
+        "accessibleName": "required"
+      },
+      "description": "Name it, e.g. aria-label=\"U.S. government information and services\"."
+    },
+    "container": {
+      "class": "usa-identifier__container",
+      "element": ["div"],
+      "parent": {
+        "part": "section",
+        "direct": true
+      }
+    },
+    "identity": {
+      "class": "usa-identifier__identity",
+      "element": ["section"],
+      "parent": {
+        "part": "container",
+        "direct": true
+      },
+      "landmark": {
+        "element": "section",
+        "accessibleName": "required"
+      }
+    },
+    "logo": {
+      "class": "usa-identifier__logo",
+      "element": ["a"],
+      "attributes": {
+        "href": {
+          "required": true
+        }
+      }
+    },
+    "logoImg": {
+      "class": "usa-identifier__logo-img",
+      "element": ["img"],
+      "parent": {
+        "part": "logo",
+        "direct": true
+      },
+      "attributes": {
+        "alt": {
+          "required": true
+        }
+      }
+    },
+    "requiredLinksList": {
+      "class": "usa-identifier__required-links-list",
+      "element": ["ul"],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "requiredLinksItem": {
+      "class": "usa-identifier__required-links-item",
+      "element": ["li"],
+      "parent": {
+        "part": "requiredLinksList",
+        "direct": true
+      }
+    },
+    "requiredLink": {
+      "class": "usa-identifier__required-link",
+      "element": ["a"],
+      "parent": {
+        "part": "requiredLinksItem",
+        "direct": true
+      },
+      "attributes": {
+        "href": {
+          "required": true
+        }
+      }
+    }
+  }
+}

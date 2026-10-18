@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "header",
+  "package": "usa-site-title",
+  "docs": "/components/header/",
+  "sources": ["packages/usa-site-title/src/usa-site-title.twig"],
+  "parts": {
+    "root": {
+      "class": "usa-logo",
+      "element": ["div"],
+      "description": "The site title in the header's navbar."
+    },
+    "text": {
+      "class": "usa-logo__text",
+      "element": ["em", "span"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

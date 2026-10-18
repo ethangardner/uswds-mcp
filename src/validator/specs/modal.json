@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "modal",
+  "package": "usa-modal",
+  "docs": "/components/modal/",
+  "sources": [
+    "packages/usa-modal/src/usa-modal.twig",
+    "packages/usa-modal/src/index.js",
+    "uswds-site/_components/modal/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/modal.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-modal",
+      "element": ["div"],
+      "id": "required",
+      "description": "Opened by an element with data-open-modal and aria-controls=\"<modal id>\" (usually <a href=\"#id\" class=\"usa-button\">). Add data-force-action for a forced-action modal. USWDS JavaScript wraps it and adds role=\"dialog\"; don't write the wrapper or overlay.",
+      "aria": {
+        "aria-labelledby": {
+          "required": true,
+          "idref": "heading",
+          "reason": "USWDS JavaScript names the dialog from aria-labelledby."
+        },
+        "aria-describedby": {
+          "required": true,
+          "reason": "Point it at the description's id so it's read when the dialog opens."
+        }
+      },
+      "requiredChildren": ["content"]
+    },
+    "content": {
+      "class": "usa-modal__content",
+      "element": ["div"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "main": {
+      "class": "usa-modal__main",
+      "element": ["div"],
+      "parent": {
+        "part": "content",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-modal__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "parent": {
+        "part": "main",
+        "direct": true
+      },
+      "id": "required"
+    },
+    "footer": {
+      "class": "usa-modal__footer",
+      "element": ["div"],
+      "parent": {
+        "part": "main",
+        "direct": true
+      }
+    },
+    "close": {
+      "class": "usa-modal__close",
+      "element": ["button"],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        },
+        "data-close-modal": {
+          "required": true,
+          "reason": "USWDS JavaScript closes the modal on [data-close-modal] (index.js:12)."
+        }
+      },
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "reason": "The close button is an icon; name it, e.g. aria-label=\"Close this window\"."
+        }
+      },
+      "parent": {
+        "part": "content",
+        "direct": true
+      }
+    }
+  }
+}
