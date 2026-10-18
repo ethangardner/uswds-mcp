@@ -7,6 +7,7 @@ import { AriaContract } from "./rules/aria-contract.js";
 import { RoleContract } from "./rules/role-contract.js";
 import { LandmarkSemantics } from "./rules/landmark-semantics.js";
 import { JsGeneratedMarkup } from "./rules/js-generated-markup.js";
+import { UnverifiedComponent } from "./rules/unverified-component.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -41,6 +42,7 @@ const recommendedRules: RuleConfig = {
   "uswds/role-contract": "error",
   "uswds/landmark-semantics": "error",
   "uswds/js-generated-markup": "warn",
+  "uswds/unverified-component": "warn",
 };
 
 /**
@@ -59,6 +61,7 @@ export const uswdsPlugin: Plugin = {
     "uswds/role-contract": RoleContract,
     "uswds/landmark-semantics": LandmarkSemantics,
     "uswds/js-generated-markup": JsGeneratedMarkup,
+    "uswds/unverified-component": UnverifiedComponent,
   },
   configs: {
     recommended: { rules: recommendedRules },

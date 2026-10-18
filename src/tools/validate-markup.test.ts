@@ -7,10 +7,9 @@ const store = {} as ContentStore;
 const call = (args: unknown) => validateMarkupTool.handler(args, store);
 
 describe("validate_markup", () => {
-  it("describes format auto as HTML rather than promising detection", () => {
+  it("describes what format auto picks, matching the detection rules", () => {
     const description = validateMarkupTool.inputSchema.properties.format.description;
-    expect(description).toMatch(/auto.*html/i);
-    expect(description).not.toMatch(/detect/i);
+    expect(description).toMatch(/"auto".*imports lit.*html`` tag.*lit.*anything else as HTML/is);
   });
 
   it("returns a valid report as structuredContent and JSON text", async () => {

@@ -11,7 +11,6 @@ const outputSchema = JSON.parse(
 
 const schema = z.object({
   markup: z.string(),
-  // "auto" resolves to "html" until #55 adds detection.
   format: z.enum(["auto", "html", "lit"]).default("auto"),
   fragment: z.boolean().default(true),
 });
@@ -24,7 +23,8 @@ export const validateMarkupTool = {
     "warnings. Each message has a line and column, and when available `expected` shows the " +
     "correct markup, `docsUrl` links the guidance, and `source` names the USWDS template it comes " +
     "from. Results are deterministic: the same markup always gives the same report, so re-run it " +
-    "after each fix until `valid` is true.",
+    "after each fix until `valid` is true. Custom elements (<usa-*> web components, <my-widget>) " +
+    "are skipped with an info message; validate the markup they render separately.",
   inputSchema: {
     type: "object" as const,
     properties: {
@@ -33,7 +33,7 @@ export const validateMarkupTool = {
         type: "string",
         enum: ["auto", "html", "lit"],
         description:
-          'Input format. "lit" checks the Lit html`` templates in JS/TS source, with positions in that file. "auto" (default) currently validates as HTML.',
+          'Input format. "lit" checks the Lit html`` templates in JS/TS source, with positions in that file. "auto" (default) reads content that imports lit and uses an html`` tag as lit, and anything else as HTML.',
       },
       fragment: {
         type: "boolean",
@@ -53,7 +53,7 @@ export const validateMarkupTool = {
       );
     }
     const { markup, fragment, format } = parsed.data;
-    const report = await validate(markup, { format: format === "lit" ? "lit" : "html", fragment });
+    const report = await validate(markup, { format, fragment });
     return { ...jsonResult(report), structuredContent: report };
   },
 };

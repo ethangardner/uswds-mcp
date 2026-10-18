@@ -7,6 +7,7 @@ import {
 import { uswdsPlugin } from "./plugin/index.js";
 import type { UswdsContext } from "./plugin/context.js";
 import { loadReferenceData } from "./data.js";
+import { detectFormat } from "./frontends/detect.js";
 import type { Format, Message, Report, Severity } from "./report.js";
 
 export type { Format, Message, Report, Severity } from "./report.js";
@@ -15,9 +16,11 @@ export interface ValidateOptions {
   /**
    * `"html"` (default): markup. `"lit"`: a JS/TS file whose Lit `html` templates are each
    * validated as a fragment, with positions in the file. Expressions are dynamic values that no
-   * rule errors on.
+   * rule errors on. `"auto"`: by `filename` extension, else by content; see `detectFormat`.
    */
-  format?: Format;
+  format?: Format | "auto";
+  /** The input's path, used by `format: "auto"` to pick a frontend by extension. */
+  filename?: string;
   /**
    * `true` (default): the source is a snippet that sits inside a page, such as one component.
    * No doctype or `<html>` is expected. `false`: the source is a whole document and must start
@@ -119,9 +122,23 @@ function countBy(messages: Message[], severity: Severity): number {
  * @param options - Input format and whether `source` is a fragment (default) or whole document.
  * @returns A report; `valid` is false when any message is an error.
  */
-export function validate(source: string, options: ValidateOptions = {}): Promise<Report> {
-  const { format = "html", fragment = true } = options;
-  return validateWithRules(source, { format, fragment, rules: {} });
+export async function validate(source: string, options: ValidateOptions = {}): Promise<Report> {
+  const { fragment = true } = options;
+  if (options.format !== "auto") {
+    return validateWithRules(source, { format: options.format, fragment, rules: {} });
+  }
+  const { format, assumed } = detectFormat(source, options.filename);
+  const report = await validateWithRules(source, { format, fragment, rules: {} });
+  if (!assumed) return report;
+  const note: Message = {
+    ruleId: "uswds/format",
+    severity: "info",
+    message: `Couldn't tell the input format; validated it as ${format}. Pass format "html" or "lit" to choose.`,
+    line: 1,
+    column: 1,
+  };
+  const messages = [note, ...report.messages].sort(compareMessages);
+  return { ...report, messages, summary: { ...report.summary, info: report.summary.info + 1 } };
 }
 
 /**

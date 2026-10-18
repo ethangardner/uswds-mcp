@@ -22,15 +22,18 @@ const HELP = `Usage: uswds-validate [options] [files or globs...]
 Checks markup against USWDS. With no files, or with "-", reads stdin.
 
 Options:
-  --format auto|html|lit    Input format (default: auto, which is html). Pass lit to check the
-                            Lit html templates in JS/TS/JSX files; it is never inferred from
-                            the file extension
+  --format auto|html|lit    Input format (default: auto). auto: .html/.htm is html; .ts/.js/.mjs
+                            is lit (its Lit html templates); stdin is sniffed, and an info
+                            message says when the format was assumed
   --fragment, --no-fragment Treat input as a snippet or a whole document
                             (default: a document if it contains "<html")
   --reporter stylish|json   Output format (default: stylish)
   --max-warnings <n>        Exit 1 when there are more than n warnings
   --help                    Show this help
   --version                 Show the version
+
+Custom elements (<usa-*>, <my-widget>) are skipped with an info message: their rendered
+markup isn't validated.
 
 Exit codes: 0 no errors, 1 errors or too many warnings, 2 usage or I/O error.
 `;
@@ -148,8 +151,9 @@ export async function main(
     for (const file of await expandInputs(args.inputs)) {
       const source = file === STDIN ? await readAll(io.stdin) : await fs.readFile(file, "utf8");
       const fragment = args.fragment ?? !/<html[\s>]/i.test(source);
-      const format = args.format === "lit" ? "lit" : "html";
-      results.push({ file, report: await validate(source, { format, fragment }) });
+      const format = args.format as "auto" | "html" | "lit";
+      const filename = file === STDIN ? undefined : file;
+      results.push({ file, report: await validate(source, { format, fragment, filename }) });
     }
 
     const color = Boolean(io.stdout.isTTY) && io.env.NO_COLOR === undefined;
