@@ -3,6 +3,8 @@ import { ClassKnown } from "./rules/class-known.js";
 import { BemStructure } from "./rules/bem-structure.js";
 import { ComponentStructure } from "./rules/component-structure.js";
 import { Idref } from "./rules/idref.js";
+import { AriaContract } from "./rules/aria-contract.js";
+import { RoleContract } from "./rules/role-contract.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -33,6 +35,8 @@ const recommendedRules: RuleConfig = {
   "uswds/bem-structure": "error",
   "uswds/component-structure": "error",
   "uswds/idref": "error",
+  "uswds/aria-contract": "error",
+  "uswds/role-contract": "error",
 };
 
 /**
@@ -47,6 +51,8 @@ export const uswdsPlugin: Plugin = {
     "uswds/bem-structure": BemStructure,
     "uswds/component-structure": ComponentStructure,
     "uswds/idref": Idref,
+    "uswds/aria-contract": AriaContract,
+    "uswds/role-contract": RoleContract,
   },
   configs: {
     recommended: { rules: recommendedRules },
