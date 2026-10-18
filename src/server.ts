@@ -2,7 +2,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { loadAllContent } from "./loaders/index.js";
-import { TOOLS } from "./tools/index.js";
+import { TOOLS, toListedTool } from "./tools/index.js";
 import { errorResult } from "./lib/tool-result.js";
 import { getSourceRef, resolveSourceCommit } from "./lib/git-source.js";
 
@@ -29,11 +29,7 @@ async function main() {
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: TOOLS.map((t) => ({
-      name: t.name,
-      description: t.description,
-      inputSchema: t.inputSchema,
-    })),
+    tools: TOOLS.map(toListedTool),
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request) => {

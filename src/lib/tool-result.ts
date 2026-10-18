@@ -4,6 +4,8 @@
 export type ToolResult = {
   content: Array<{ type: "text"; text: string }>;
   isError?: boolean;
+  /** Machine-readable result, matching the tool's `outputSchema`. */
+  structuredContent?: Record<string, unknown>;
 };
 
 export function jsonResult(data: unknown): ToolResult {

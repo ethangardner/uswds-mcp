@@ -22,6 +22,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `get_component_source`    | Get a component's SCSS/JS/Twig source, grouped by category                                                         |
 | `check_contrast`          | WCAG contrast ratio + AA/AAA pass/fail for two hex colors                                                          |
 | `get_icon_recolorability` | Classify a component's icons as CSS-recolorable (mask-image) or not (static background-image)                      |
+| `validate_markup`         | Check markup against USWDS; returns a deterministic report with line/column messages (`structuredContent`)         |
 
 ## Setup
 

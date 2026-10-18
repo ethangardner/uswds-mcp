@@ -12,7 +12,12 @@ export const SCHEMAS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.u
  */
 export function emitSchemas(): Record<string, string> {
   const schemas = {
-    "validation-report.schema.json": zodToJsonSchema(ReportSchema, "ValidationReport"),
+    // Inline rather than `$ref`-wrapped: MCP requires an outputSchema with `type: "object"` at
+    // its root, and validate_markup serves this file as its outputSchema.
+    "validation-report.schema.json": {
+      title: "ValidationReport",
+      ...zodToJsonSchema(ReportSchema),
+    },
   };
   return Object.fromEntries(
     Object.entries(schemas).map(([file, schema]) => [file, JSON.stringify(schema, null, 2) + "\n"]),
