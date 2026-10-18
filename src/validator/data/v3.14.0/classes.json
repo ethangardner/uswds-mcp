@@ -1,0 +1,1962 @@
+{
+  "blocks": {
+    "usa-accordion": {
+      "elements": [
+        "button",
+        "content",
+        "heading"
+      ],
+      "modifiers": [
+        "bordered",
+        "icon-end",
+        "icon-start",
+        "multiselectable"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-alert": {
+      "elements": [
+        "body",
+        "heading",
+        "text"
+      ],
+      "modifiers": [
+        "emergency",
+        "error",
+        "info",
+        "no-heading",
+        "no-icon",
+        "slim",
+        "success",
+        "validation",
+        "warning"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-banner": {
+      "elements": [
+        "button",
+        "button-text",
+        "content",
+        "guidance",
+        "header",
+        "header-action",
+        "header-flag",
+        "header-text",
+        "icon",
+        "inner",
+        "lock-image"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "header": [
+          "expanded"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-breadcrumb": {
+      "elements": [
+        "link",
+        "list",
+        "list-item"
+      ],
+      "modifiers": [
+        "truncate"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-button": {
+      "elements": [],
+      "modifiers": [
+        "accent-cool",
+        "accent-warm",
+        "active",
+        "base",
+        "big",
+        "disabled",
+        "hover",
+        "inverse",
+        "outline",
+        "outline-inverse",
+        "secondary",
+        "unstyled"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-button-group": {
+      "elements": [
+        "item"
+      ],
+      "modifiers": [
+        "segmented"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-card": {
+      "elements": [
+        "body",
+        "container",
+        "footer",
+        "header",
+        "heading",
+        "img",
+        "media"
+      ],
+      "modifiers": [
+        "flag",
+        "header-first",
+        "media-right"
+      ],
+      "elementModifiers": {
+        "body": [
+          "exdent"
+        ],
+        "footer": [
+          "exdent"
+        ],
+        "header": [
+          "exdent"
+        ],
+        "media": [
+          "exdent",
+          "inset",
+          "set-aspect"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-card-group": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-character-count": {
+      "elements": [
+        "field",
+        "message",
+        "status"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "status": [
+          "invalid"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-checkbox": {
+      "elements": [
+        "input",
+        "label",
+        "label-description"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "input": [
+          "tile"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-checklist": {
+      "elements": [
+        "item"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "item": [
+          "checked"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-col": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-collection": {
+      "elements": [
+        "body",
+        "calendar-date",
+        "calendar-date-day",
+        "calendar-date-month",
+        "description",
+        "heading",
+        "img",
+        "item",
+        "meta",
+        "meta-item"
+      ],
+      "modifiers": [
+        "condensed"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-color-text-visited": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden"
+      ]
+    },
+    "usa-combo-box": {
+      "elements": [
+        "clear-input",
+        "clear-input__wrapper",
+        "input",
+        "input-button-separator",
+        "list",
+        "list-option",
+        "toggle-list",
+        "toggle-list__wrapper"
+      ],
+      "modifiers": [
+        "pristine"
+      ],
+      "elementModifiers": {
+        "list-option": [
+          "focused",
+          "no-results",
+          "selected"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-content": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-current": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-dark-background": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-date-picker": {
+      "elements": [
+        "button",
+        "calendar",
+        "calendar__cell",
+        "calendar__date",
+        "calendar__day-of-week",
+        "calendar__month",
+        "calendar__month-label",
+        "calendar__month-picker",
+        "calendar__month-selection",
+        "calendar__next-month",
+        "calendar__next-year",
+        "calendar__next-year-chunk",
+        "calendar__previous-month",
+        "calendar__previous-year",
+        "calendar__previous-year-chunk",
+        "calendar__row",
+        "calendar__table",
+        "calendar__year",
+        "calendar__year-picker",
+        "calendar__year-selection",
+        "external-input",
+        "wrapper"
+      ],
+      "modifiers": [
+        "active",
+        "initialized"
+      ],
+      "elementModifiers": {
+        "calendar__cell": [
+          "center-items"
+        ],
+        "calendar__date": [
+          "focused",
+          "next-month",
+          "previous-month",
+          "range-date",
+          "range-date-end",
+          "range-date-start",
+          "selected",
+          "within-range"
+        ],
+        "calendar__month": [
+          "focused",
+          "selected"
+        ],
+        "calendar__year": [
+          "focused",
+          "selected"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-date-range-picker": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden"
+      ]
+    },
+    "usa-display": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-embed-container": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-error-message": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-fieldset": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-file-input": {
+      "elements": [
+        "accepted-files-message",
+        "box",
+        "choose",
+        "input",
+        "instructions",
+        "preview",
+        "preview-heading",
+        "preview-image",
+        "target"
+      ],
+      "modifiers": [
+        "disabled",
+        "drag"
+      ],
+      "elementModifiers": {
+        "preview-image": [
+          "excel",
+          "generic",
+          "pdf",
+          "video",
+          "word"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-focus": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-footer": {
+      "elements": [
+        "address",
+        "contact-heading",
+        "contact-info",
+        "contact-links",
+        "logo",
+        "logo-heading",
+        "logo-img",
+        "nav",
+        "primary-container",
+        "primary-content",
+        "primary-link",
+        "primary-section",
+        "return-to-top",
+        "secondary-link",
+        "secondary-section",
+        "social-links"
+      ],
+      "modifiers": [
+        "big",
+        "slim"
+      ],
+      "elementModifiers": {
+        "primary-content": [
+          "collapsible"
+        ],
+        "primary-link": [
+          "button"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-form": {
+      "elements": [
+        "note"
+      ],
+      "modifiers": [
+        "large"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-form-group": {
+      "elements": [],
+      "modifiers": [
+        "day",
+        "error",
+        "month",
+        "select",
+        "year"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-graphic-list": {
+      "elements": [
+        "heading",
+        "row"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-grid-full": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-header": {
+      "elements": [],
+      "modifiers": [
+        "basic",
+        "extended",
+        "megamenu"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-heading-alt": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden"
+      ]
+    },
+    "usa-hero": {
+      "elements": [
+        "callout",
+        "heading"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "heading": [
+          "alt"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-hint": {
+      "elements": [],
+      "modifiers": [
+        "required"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-icon": {
+      "elements": [],
+      "modifiers": [
+        "size-3",
+        "size-4",
+        "size-5",
+        "size-6",
+        "size-7",
+        "size-8",
+        "size-9"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-icon-list": {
+      "elements": [
+        "content",
+        "icon",
+        "item",
+        "title"
+      ],
+      "modifiers": [
+        "primary",
+        "size-lg"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-identifier": {
+      "elements": [
+        "container",
+        "identity",
+        "identity-disclaimer",
+        "identity-domain",
+        "logo",
+        "logo-img",
+        "logos",
+        "required-link",
+        "required-links-item",
+        "required-links-list",
+        "section",
+        "usagov-description"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "section": [
+          "masthead",
+          "required-links",
+          "usagov"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-in-page-nav": {
+      "elements": [
+        "heading",
+        "item",
+        "list",
+        "nav"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "item": [
+          "primary"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-in-page-nav-container": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-input": {
+      "elements": [],
+      "modifiers": [
+        "error",
+        "medium",
+        "success",
+        "xl"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-input-group": {
+      "elements": [],
+      "modifiers": [
+        "error",
+        "sm",
+        "success"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-input-list": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-input-mask": {
+      "elements": [],
+      "modifiers": [
+        "content"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-input-prefix": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-input-suffix": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-intro": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-js-loading": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-js-mobile-nav": {
+      "elements": [],
+      "modifiers": [
+        "active"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-js-modal": {
+      "elements": [],
+      "modifiers": [
+        "active"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-js-no-click": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-label": {
+      "elements": [],
+      "modifiers": [
+        "error",
+        "required"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-language": {
+      "elements": [
+        "link",
+        "primary",
+        "primary-item",
+        "submenu",
+        "submenu-item",
+        "submenu-list",
+        "submenu-list-item"
+      ],
+      "modifiers": [
+        "small"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-language-container": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-layout-docs": {
+      "elements": [
+        "sidenav"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-legend": {
+      "elements": [],
+      "modifiers": [
+        "large"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-line-length-example": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden"
+      ]
+    },
+    "usa-link": {
+      "elements": [],
+      "modifiers": [
+        "alt",
+        "external"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-list": {
+      "elements": [],
+      "modifiers": [
+        "unstyled"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-logo": {
+      "elements": [
+        "text"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-masked": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-media-block": {
+      "elements": [
+        "body",
+        "img"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-media-link": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-megamenu": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-memorable-date": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-menu-btn": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-modal": {
+      "elements": [
+        "close",
+        "content",
+        "footer",
+        "heading",
+        "main"
+      ],
+      "modifiers": [
+        "lg"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-modal-overlay": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-modal-wrapper": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-nav": {
+      "elements": [
+        "close",
+        "inner",
+        "link",
+        "primary",
+        "primary-item",
+        "secondary",
+        "secondary-item",
+        "secondary-links",
+        "submenu",
+        "submenu-item",
+        "submenu-list",
+        "submenu-list-item"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-nav-container": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-nav-link": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden"
+      ]
+    },
+    "usa-navbar": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-overlay": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-pagination": {
+      "elements": [
+        "arrow",
+        "button",
+        "item",
+        "link",
+        "link-text",
+        "list",
+        "next-page",
+        "overflow",
+        "page-no",
+        "previous-page"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-paragraph": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "scss"
+      ]
+    },
+    "usa-process-list": {
+      "elements": [
+        "heading",
+        "item"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-prose": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-radio": {
+      "elements": [
+        "input",
+        "label",
+        "label-description"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "input": [
+          "tile"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-range": {
+      "elements": [
+        "value",
+        "wrapper"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-search": {
+      "elements": [
+        "input",
+        "submit",
+        "submit-icon",
+        "submit-text"
+      ],
+      "modifiers": [
+        "big",
+        "small"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-section": {
+      "elements": [],
+      "modifiers": [
+        "dark",
+        "light"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-select": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-show-password": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-sidenav": {
+      "elements": [
+        "item",
+        "sublist"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-sign-up": {
+      "elements": [
+        "heading"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-site-alert": {
+      "elements": [],
+      "modifiers": [
+        "emergency",
+        "info",
+        "no-heading",
+        "no-icon",
+        "slim"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-skipnav": {
+      "elements": [
+        "container"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-social-link": {
+      "elements": [
+        "icon"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-sr-only": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-step-indicator": {
+      "elements": [
+        "current-step",
+        "header",
+        "heading",
+        "heading-counter",
+        "heading-text",
+        "segment",
+        "segment-label",
+        "segments",
+        "total-steps"
+      ],
+      "modifiers": [
+        "center",
+        "counters",
+        "counters-sm",
+        "no-labels"
+      ],
+      "elementModifiers": {
+        "segment": [
+          "complete",
+          "current"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-summary-box": {
+      "elements": [
+        "body",
+        "heading",
+        "link",
+        "text"
+      ],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-table": {
+      "elements": [
+        "announcement-region",
+        "header__button"
+      ],
+      "modifiers": [
+        "borderless",
+        "compact",
+        "stacked",
+        "stacked-header",
+        "sticky-header",
+        "striped"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-table-container": {
+      "elements": [],
+      "modifiers": [
+        "scrollable"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-tag": {
+      "elements": [],
+      "modifiers": [
+        "big",
+        "new"
+      ],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-textarea": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-time-picker": {
+      "elements": [],
+      "modifiers": [],
+      "elementModifiers": {},
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    },
+    "usa-tooltip": {
+      "elements": [
+        "body",
+        "trigger"
+      ],
+      "modifiers": [],
+      "elementModifiers": {
+        "body": [
+          "bottom",
+          "left",
+          "right",
+          "top",
+          "wrap"
+        ]
+      },
+      "sources": [
+        "golden",
+        "scss"
+      ]
+    }
+  },
+  "all": [
+    "usa-accordion",
+    "usa-accordion--bordered",
+    "usa-accordion--icon-end",
+    "usa-accordion--icon-start",
+    "usa-accordion--multiselectable",
+    "usa-accordion__button",
+    "usa-accordion__content",
+    "usa-accordion__heading",
+    "usa-alert",
+    "usa-alert--emergency",
+    "usa-alert--error",
+    "usa-alert--info",
+    "usa-alert--no-heading",
+    "usa-alert--no-icon",
+    "usa-alert--slim",
+    "usa-alert--success",
+    "usa-alert--validation",
+    "usa-alert--warning",
+    "usa-alert__body",
+    "usa-alert__heading",
+    "usa-alert__text",
+    "usa-banner",
+    "usa-banner__button",
+    "usa-banner__button-text",
+    "usa-banner__content",
+    "usa-banner__guidance",
+    "usa-banner__header",
+    "usa-banner__header--expanded",
+    "usa-banner__header-action",
+    "usa-banner__header-flag",
+    "usa-banner__header-text",
+    "usa-banner__icon",
+    "usa-banner__inner",
+    "usa-banner__lock-image",
+    "usa-breadcrumb",
+    "usa-breadcrumb--truncate",
+    "usa-breadcrumb__link",
+    "usa-breadcrumb__list",
+    "usa-breadcrumb__list-item",
+    "usa-button",
+    "usa-button--accent-cool",
+    "usa-button--accent-warm",
+    "usa-button--active",
+    "usa-button--base",
+    "usa-button--big",
+    "usa-button--disabled",
+    "usa-button--hover",
+    "usa-button--inverse",
+    "usa-button--outline",
+    "usa-button--outline-inverse",
+    "usa-button--secondary",
+    "usa-button--unstyled",
+    "usa-button-group",
+    "usa-button-group--segmented",
+    "usa-button-group__item",
+    "usa-card",
+    "usa-card--flag",
+    "usa-card--header-first",
+    "usa-card--media-right",
+    "usa-card-group",
+    "usa-card__body",
+    "usa-card__body--exdent",
+    "usa-card__container",
+    "usa-card__footer",
+    "usa-card__footer--exdent",
+    "usa-card__header",
+    "usa-card__header--exdent",
+    "usa-card__heading",
+    "usa-card__img",
+    "usa-card__media",
+    "usa-card__media--exdent",
+    "usa-card__media--inset",
+    "usa-card__media--set-aspect",
+    "usa-character-count",
+    "usa-character-count__field",
+    "usa-character-count__message",
+    "usa-character-count__status",
+    "usa-character-count__status--invalid",
+    "usa-checkbox",
+    "usa-checkbox__input",
+    "usa-checkbox__input--tile",
+    "usa-checkbox__label",
+    "usa-checkbox__label-description",
+    "usa-checklist",
+    "usa-checklist__item",
+    "usa-checklist__item--checked",
+    "usa-col",
+    "usa-collection",
+    "usa-collection--condensed",
+    "usa-collection__body",
+    "usa-collection__calendar-date",
+    "usa-collection__calendar-date-day",
+    "usa-collection__calendar-date-month",
+    "usa-collection__description",
+    "usa-collection__heading",
+    "usa-collection__img",
+    "usa-collection__item",
+    "usa-collection__meta",
+    "usa-collection__meta-item",
+    "usa-color-text-visited",
+    "usa-combo-box",
+    "usa-combo-box--pristine",
+    "usa-combo-box__clear-input",
+    "usa-combo-box__clear-input__wrapper",
+    "usa-combo-box__input",
+    "usa-combo-box__input-button-separator",
+    "usa-combo-box__list",
+    "usa-combo-box__list-option",
+    "usa-combo-box__list-option--focused",
+    "usa-combo-box__list-option--no-results",
+    "usa-combo-box__list-option--selected",
+    "usa-combo-box__toggle-list",
+    "usa-combo-box__toggle-list__wrapper",
+    "usa-content",
+    "usa-current",
+    "usa-dark-background",
+    "usa-date-picker",
+    "usa-date-picker--active",
+    "usa-date-picker--initialized",
+    "usa-date-picker__button",
+    "usa-date-picker__calendar",
+    "usa-date-picker__calendar__cell",
+    "usa-date-picker__calendar__cell--center-items",
+    "usa-date-picker__calendar__date",
+    "usa-date-picker__calendar__date--focused",
+    "usa-date-picker__calendar__date--next-month",
+    "usa-date-picker__calendar__date--previous-month",
+    "usa-date-picker__calendar__date--range-date",
+    "usa-date-picker__calendar__date--range-date-end",
+    "usa-date-picker__calendar__date--range-date-start",
+    "usa-date-picker__calendar__date--selected",
+    "usa-date-picker__calendar__date--within-range",
+    "usa-date-picker__calendar__day-of-week",
+    "usa-date-picker__calendar__month",
+    "usa-date-picker__calendar__month--focused",
+    "usa-date-picker__calendar__month--selected",
+    "usa-date-picker__calendar__month-label",
+    "usa-date-picker__calendar__month-picker",
+    "usa-date-picker__calendar__month-selection",
+    "usa-date-picker__calendar__next-month",
+    "usa-date-picker__calendar__next-year",
+    "usa-date-picker__calendar__next-year-chunk",
+    "usa-date-picker__calendar__previous-month",
+    "usa-date-picker__calendar__previous-year",
+    "usa-date-picker__calendar__previous-year-chunk",
+    "usa-date-picker__calendar__row",
+    "usa-date-picker__calendar__table",
+    "usa-date-picker__calendar__year",
+    "usa-date-picker__calendar__year--focused",
+    "usa-date-picker__calendar__year--selected",
+    "usa-date-picker__calendar__year-picker",
+    "usa-date-picker__calendar__year-selection",
+    "usa-date-picker__external-input",
+    "usa-date-picker__wrapper",
+    "usa-date-range-picker",
+    "usa-display",
+    "usa-embed-container",
+    "usa-error-message",
+    "usa-fieldset",
+    "usa-file-input",
+    "usa-file-input--disabled",
+    "usa-file-input--drag",
+    "usa-file-input__accepted-files-message",
+    "usa-file-input__box",
+    "usa-file-input__choose",
+    "usa-file-input__input",
+    "usa-file-input__instructions",
+    "usa-file-input__preview",
+    "usa-file-input__preview-heading",
+    "usa-file-input__preview-image",
+    "usa-file-input__preview-image--excel",
+    "usa-file-input__preview-image--generic",
+    "usa-file-input__preview-image--pdf",
+    "usa-file-input__preview-image--video",
+    "usa-file-input__preview-image--word",
+    "usa-file-input__target",
+    "usa-focus",
+    "usa-footer",
+    "usa-footer--big",
+    "usa-footer--slim",
+    "usa-footer__address",
+    "usa-footer__contact-heading",
+    "usa-footer__contact-info",
+    "usa-footer__contact-links",
+    "usa-footer__logo",
+    "usa-footer__logo-heading",
+    "usa-footer__logo-img",
+    "usa-footer__nav",
+    "usa-footer__primary-container",
+    "usa-footer__primary-content",
+    "usa-footer__primary-content--collapsible",
+    "usa-footer__primary-link",
+    "usa-footer__primary-link--button",
+    "usa-footer__primary-section",
+    "usa-footer__return-to-top",
+    "usa-footer__secondary-link",
+    "usa-footer__secondary-section",
+    "usa-footer__social-links",
+    "usa-form",
+    "usa-form--large",
+    "usa-form-group",
+    "usa-form-group--day",
+    "usa-form-group--error",
+    "usa-form-group--month",
+    "usa-form-group--select",
+    "usa-form-group--year",
+    "usa-form__note",
+    "usa-graphic-list",
+    "usa-graphic-list__heading",
+    "usa-graphic-list__row",
+    "usa-grid-full",
+    "usa-header",
+    "usa-header--basic",
+    "usa-header--extended",
+    "usa-header--megamenu",
+    "usa-heading-alt",
+    "usa-hero",
+    "usa-hero__callout",
+    "usa-hero__heading",
+    "usa-hero__heading--alt",
+    "usa-hint",
+    "usa-hint--required",
+    "usa-icon",
+    "usa-icon--size-3",
+    "usa-icon--size-4",
+    "usa-icon--size-5",
+    "usa-icon--size-6",
+    "usa-icon--size-7",
+    "usa-icon--size-8",
+    "usa-icon--size-9",
+    "usa-icon-list",
+    "usa-icon-list--primary",
+    "usa-icon-list--size-lg",
+    "usa-icon-list__content",
+    "usa-icon-list__icon",
+    "usa-icon-list__item",
+    "usa-icon-list__title",
+    "usa-identifier",
+    "usa-identifier__container",
+    "usa-identifier__identity",
+    "usa-identifier__identity-disclaimer",
+    "usa-identifier__identity-domain",
+    "usa-identifier__logo",
+    "usa-identifier__logo-img",
+    "usa-identifier__logos",
+    "usa-identifier__required-link",
+    "usa-identifier__required-links-item",
+    "usa-identifier__required-links-list",
+    "usa-identifier__section",
+    "usa-identifier__section--masthead",
+    "usa-identifier__section--required-links",
+    "usa-identifier__section--usagov",
+    "usa-identifier__usagov-description",
+    "usa-in-page-nav",
+    "usa-in-page-nav-container",
+    "usa-in-page-nav__heading",
+    "usa-in-page-nav__item",
+    "usa-in-page-nav__item--primary",
+    "usa-in-page-nav__list",
+    "usa-in-page-nav__nav",
+    "usa-input",
+    "usa-input--error",
+    "usa-input--medium",
+    "usa-input--success",
+    "usa-input--xl",
+    "usa-input-group",
+    "usa-input-group--error",
+    "usa-input-group--sm",
+    "usa-input-group--success",
+    "usa-input-list",
+    "usa-input-mask",
+    "usa-input-mask--content",
+    "usa-input-prefix",
+    "usa-input-suffix",
+    "usa-intro",
+    "usa-js-loading",
+    "usa-js-mobile-nav--active",
+    "usa-js-modal--active",
+    "usa-js-no-click",
+    "usa-label",
+    "usa-label--error",
+    "usa-label--required",
+    "usa-language",
+    "usa-language--small",
+    "usa-language-container",
+    "usa-language__link",
+    "usa-language__primary",
+    "usa-language__primary-item",
+    "usa-language__submenu",
+    "usa-language__submenu-item",
+    "usa-language__submenu-list",
+    "usa-language__submenu-list-item",
+    "usa-layout-docs__sidenav",
+    "usa-legend",
+    "usa-legend--large",
+    "usa-line-length-example",
+    "usa-link",
+    "usa-link--alt",
+    "usa-link--external",
+    "usa-list",
+    "usa-list--unstyled",
+    "usa-logo",
+    "usa-logo__text",
+    "usa-masked",
+    "usa-media-block",
+    "usa-media-block__body",
+    "usa-media-block__img",
+    "usa-media-link",
+    "usa-megamenu",
+    "usa-memorable-date",
+    "usa-menu-btn",
+    "usa-modal",
+    "usa-modal--lg",
+    "usa-modal-overlay",
+    "usa-modal-wrapper",
+    "usa-modal__close",
+    "usa-modal__content",
+    "usa-modal__footer",
+    "usa-modal__heading",
+    "usa-modal__main",
+    "usa-nav",
+    "usa-nav-container",
+    "usa-nav-link",
+    "usa-nav__close",
+    "usa-nav__inner",
+    "usa-nav__link",
+    "usa-nav__primary",
+    "usa-nav__primary-item",
+    "usa-nav__secondary",
+    "usa-nav__secondary-item",
+    "usa-nav__secondary-links",
+    "usa-nav__submenu",
+    "usa-nav__submenu-item",
+    "usa-nav__submenu-list",
+    "usa-nav__submenu-list-item",
+    "usa-navbar",
+    "usa-overlay",
+    "usa-pagination",
+    "usa-pagination__arrow",
+    "usa-pagination__button",
+    "usa-pagination__item",
+    "usa-pagination__link",
+    "usa-pagination__link-text",
+    "usa-pagination__list",
+    "usa-pagination__next-page",
+    "usa-pagination__overflow",
+    "usa-pagination__page-no",
+    "usa-pagination__previous-page",
+    "usa-paragraph",
+    "usa-process-list",
+    "usa-process-list__heading",
+    "usa-process-list__item",
+    "usa-prose",
+    "usa-radio",
+    "usa-radio__input",
+    "usa-radio__input--tile",
+    "usa-radio__label",
+    "usa-radio__label-description",
+    "usa-range",
+    "usa-range__value",
+    "usa-range__wrapper",
+    "usa-search",
+    "usa-search--big",
+    "usa-search--small",
+    "usa-search__input",
+    "usa-search__submit",
+    "usa-search__submit-icon",
+    "usa-search__submit-text",
+    "usa-section",
+    "usa-section--dark",
+    "usa-section--light",
+    "usa-select",
+    "usa-show-password",
+    "usa-sidenav",
+    "usa-sidenav__item",
+    "usa-sidenav__sublist",
+    "usa-sign-up",
+    "usa-sign-up__heading",
+    "usa-site-alert",
+    "usa-site-alert--emergency",
+    "usa-site-alert--info",
+    "usa-site-alert--no-heading",
+    "usa-site-alert--no-icon",
+    "usa-site-alert--slim",
+    "usa-skipnav",
+    "usa-skipnav__container",
+    "usa-social-link",
+    "usa-social-link__icon",
+    "usa-sr-only",
+    "usa-step-indicator",
+    "usa-step-indicator--center",
+    "usa-step-indicator--counters",
+    "usa-step-indicator--counters-sm",
+    "usa-step-indicator--no-labels",
+    "usa-step-indicator__current-step",
+    "usa-step-indicator__header",
+    "usa-step-indicator__heading",
+    "usa-step-indicator__heading-counter",
+    "usa-step-indicator__heading-text",
+    "usa-step-indicator__segment",
+    "usa-step-indicator__segment--complete",
+    "usa-step-indicator__segment--current",
+    "usa-step-indicator__segment-label",
+    "usa-step-indicator__segments",
+    "usa-step-indicator__total-steps",
+    "usa-summary-box",
+    "usa-summary-box__body",
+    "usa-summary-box__heading",
+    "usa-summary-box__link",
+    "usa-summary-box__text",
+    "usa-table",
+    "usa-table--borderless",
+    "usa-table--compact",
+    "usa-table--stacked",
+    "usa-table--stacked-header",
+    "usa-table--sticky-header",
+    "usa-table--striped",
+    "usa-table-container--scrollable",
+    "usa-table__announcement-region",
+    "usa-table__header__button",
+    "usa-tag",
+    "usa-tag--big",
+    "usa-tag--new",
+    "usa-textarea",
+    "usa-time-picker",
+    "usa-tooltip",
+    "usa-tooltip__body",
+    "usa-tooltip__body--bottom",
+    "usa-tooltip__body--left",
+    "usa-tooltip__body--right",
+    "usa-tooltip__body--top",
+    "usa-tooltip__body--wrap",
+    "usa-tooltip__trigger"
+  ],
+  "unresolved": [
+    {
+      "file": "packages/usa-alert/src/styles/_usa-alert.scss",
+      "line": 33,
+      "selector": ".usa-alert--#{$name}"
+    },
+    {
+      "file": "packages/usa-icon-list/src/styles/_usa-icon-list.scss",
+      "line": 54,
+      "selector": "&--#{$prefix}"
+    },
+    {
+      "file": "packages/usa-icon-list/src/styles/_usa-icon-list.scss",
+      "line": 112,
+      "selector": ".#{$prefix}usa-icon-list--size-#{$token}"
+    },
+    {
+      "file": "packages/usa-icon/src/styles/_usa-icon.scss",
+      "line": 24,
+      "selector": ".usa-icon--size-#{$units}"
+    },
+    {
+      "file": "packages/usa-input-prefix-suffix/src/styles/_usa-input-prefix-suffix.scss",
+      "line": 63,
+      "selector": ".usa-input-group--#{$name}"
+    },
+    {
+      "file": "packages/usa-input-prefix-suffix/src/styles/_usa-input-prefix-suffix.scss",
+      "line": 63,
+      "selector": ".usa-form .usa-input-group--#{$name}"
+    },
+    {
+      "file": "packages/usa-input/src/styles/_usa-input.scss",
+      "line": 18,
+      "selector": ".usa-input--#{$name}"
+    },
+    {
+      "file": "packages/usa-input/src/styles/_usa-input.scss",
+      "line": 18,
+      "selector": ".usa-form .usa-input--#{$name}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 13,
+      "selector": ".#{$namespace-grid}container"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 20,
+      "selector": ".#{$namespace-grid}container-#{$width-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 30,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}container"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 37,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}container-#{$width-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 47,
+      "selector": ".#{$namespace-grid}row"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 51,
+      "selector": "&.#{$namespace-grid}gap"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 55,
+      "selector": "&.#{$namespace-grid}gap-#{$gap-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 68,
+      "selector": "&.#{$mq-key}#{$separator}#{$namespace-grid}gap-#{$gap-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 85,
+      "selector": ".#{$namespace-grid}col"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 90,
+      "selector": ".#{$namespace-grid}col-auto"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 95,
+      "selector": ".#{$namespace-grid}col-fill"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 102,
+      "selector": ".#{$namespace-grid}col-#{$width-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 112,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}col"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 116,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}col-fill"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 120,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}col-auto"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 126,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}col-#{$width-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 137,
+      "selector": ".#{$namespace-grid}offset-#{$width-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 142,
+      "selector": ".#{$namespace-grid}offset-none"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 152,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}offset-#{$width-key}"
+    },
+    {
+      "file": "packages/usa-layout-grid/src/styles/_usa-layout-grid.scss",
+      "line": 159,
+      "selector": ".#{$mq-key}#{$separator}#{$namespace-grid}offset-none"
+    },
+    {
+      "file": "packages/usa-site-alert/src/styles/_usa-site-alert.scss",
+      "line": 43,
+      "selector": ".usa-site-alert--#{$name} .usa-alert"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/_utility-builder.scss",
+      "line": 35,
+      "selector": ".#{$media-prefix}#{$pseudoclass}#{$separator}#{ns(\"utility\")}#{$selector}:#{$pseudoclass}"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/_utility-builder.scss",
+      "line": 80,
+      "selector": ".#{$media-prefix}#{ns(\"utility\")}#{$selector}"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/general/nav-list.scss",
+      "line": 17,
+      "selector": "&__item"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/general/nav-list.scss",
+      "line": 23,
+      "selector": "&-item"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/general/nav-list.scss",
+      "line": 80,
+      "selector": "&-item"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
+      "line": 76,
+      "selector": ".usa-#{$input-type}"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
+      "line": 80,
+      "selector": ".usa-#{$input-type}__label"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
+      "line": 94,
+      "selector": ".usa-#{$input-type}__input"
+    }
+  ]
+}

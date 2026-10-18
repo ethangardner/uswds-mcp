@@ -1,17 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { DATA_DIR, availableRefs as refs } from "../data.js";
 import type { GoldenIndex } from "../generate/render-golden.js";
 import type { Message } from "../report.js";
-
-const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../data");
-
-/** Committed refs, oldest first. */
-const refs = () =>
-  fs
-    .readdirSync(DATA_DIR)
-    .filter((d) => /^v\d/.test(d))
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
 /** Hand-reviewed golden suite policy (ADR 0001, "Golden suite policy"). */
 export interface GoldenPolicy {

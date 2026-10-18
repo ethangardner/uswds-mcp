@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { getSourceRef, materializeTree, resolveCommit } from "../../lib/git-source.js";
 import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
+import { extractClassVocabulary } from "./class-vocabulary.js";
 
 /** Committed reference data lives in `src/validator/data/<ref>/`, regardless of src or dist. */
 export const DATA_DIR = path.resolve(
@@ -12,26 +13,52 @@ export const DATA_DIR = path.resolve(
   "../../../src/validator/data",
 );
 
+const writeJson = (file: string, data: unknown) =>
+  fs.writeFile(file, JSON.stringify(data, null, 2) + "\n");
+
+/** Every SCSS file under the materialized `packages/`, sorted, with repo-relative paths. */
+async function readScss(root: string) {
+  const entries = await fs.readdir(path.join(root, "packages"), { recursive: true });
+  const files = entries.filter((f) => f.endsWith(".scss")).sort();
+  return Promise.all(
+    files.map(async (f) => ({
+      file: path.posix.join("packages", f.split(path.sep).join("/")),
+      text: await fs.readFile(path.join(root, "packages", f), "utf8"),
+    })),
+  );
+}
+
 /**
  * Generate all reference data for one USWDS ref into `<outRoot>/<ref>/`.
  *
  * @param ref - USWDS git ref; read from `USWDS_SOURCE_ROOT`, so the checkout's branch doesn't
  *   matter.
- * @returns The number of renders and failures, for logging.
+ * @returns Counts for logging.
  */
 export async function generateReference(ref: string, outRoot = DATA_DIR) {
   const tree = await fs.mkdtemp(path.join(tmpdir(), "uswds-tree-"));
   try {
     await materializeTree(ref, ["packages"], tree);
-    const golden = await renderGolden({
-      root: tree,
-      ref,
-      commit: await resolveCommit(ref),
-      dataMap: USWDS_DATA_MAP,
+    const commit = await resolveCommit(ref);
+    const golden = await renderGolden({ root: tree, ref, commit, dataMap: USWDS_DATA_MAP });
+    const classes = extractClassVocabulary({
+      scss: await readScss(tree),
+      html: [...golden.files.values()],
     });
-    const written = await writeGolden(path.join(outRoot, ref, "golden"), golden);
-    if (!written) console.error(`${ref}: render failures, kept the existing golden files`);
-    return { renders: golden.index.entries.length, failures: golden.index.failures.length };
+    const dir = path.join(outRoot, ref);
+    const written = await writeGolden(path.join(dir, "golden"), golden);
+    if (written) {
+      await writeJson(path.join(dir, "meta.json"), { ref, commit });
+      await writeJson(path.join(dir, "classes.json"), classes);
+    } else {
+      console.error(`${ref}: render failures, kept the existing reference files`);
+    }
+    return {
+      renders: golden.index.entries.length,
+      failures: golden.index.failures.length,
+      classes: classes.all.length,
+      unresolved: classes.unresolved.length,
+    };
   } finally {
     await fs.rm(tree, { recursive: true, force: true });
   }
@@ -40,7 +67,10 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({ options: { ref: { type: "string" } } });
   const ref = values.ref ?? (await getSourceRef());
-  const { renders, failures } = await generateReference(ref);
-  console.log(`${ref}: ${renders} golden renders, ${failures} failures`);
-  if (failures) process.exitCode = 1;
+  const result = await generateReference(ref);
+  console.log(
+    `${ref}: ${result.renders} golden renders, ${result.failures} failures, ` +
+      `${result.classes} classes, ${result.unresolved} unresolved selectors`,
+  );
+  if (result.failures) process.exitCode = 1;
 }

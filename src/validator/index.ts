@@ -1,11 +1,9 @@
 import { HtmlValidate, StaticConfigLoader, type Message as HvMessage } from "html-validate";
 import { uswdsPlugin } from "./plugin/index.js";
+import { loadReferenceData } from "./data.js";
 import type { Message, Report, Severity } from "./report.js";
 
 export type { Message, Report, Severity } from "./report.js";
-
-/** USWDS ref the validator checks against. #39 replaces this with the loaded data's ref. */
-export const USWDS_VERSION = "v3.14.0";
 
 export interface ValidateOptions {
   format?: "html";
@@ -85,8 +83,8 @@ function countBy(messages: Message[], severity: Severity): number {
 /**
  * Validate markup against USWDS.
  *
- * Pure and deterministic: no file system or network access, and the same source and options
- * always produce byte-identical JSON. Messages are sorted by line, column, ruleId, then message.
+ * Deterministic: the same source, options, and committed reference data always produce
+ * byte-identical JSON. The only I/O is reading committed reference data once per ref. Messages are sorted by line, column, ruleId, then message.
  *
  * @param source - The markup to check.
  * @param options - Input format and whether `source` is a fragment (default) or whole document.
@@ -101,7 +99,7 @@ export async function validate(source: string, options: ValidateOptions = {}): P
   const errors = countBy(messages, "error");
   return {
     valid: errors === 0,
-    uswdsVersion: USWDS_VERSION,
+    uswdsVersion: loadReferenceData().ref,
     format: "html",
     summary: { errors, warnings: countBy(messages, "warning"), info: countBy(messages, "info") },
     messages,
