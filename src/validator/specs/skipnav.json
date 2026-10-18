@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "header",
+  "package": "usa-skipnav",
+  "docs": "/components/header/",
+  "sources": ["packages/usa-skipnav/src/usa-skipnav.twig", "packages/usa-skipnav/src/index.js"],
+  "parts": {
+    "root": {
+      "class": "usa-skipnav",
+      "element": ["a"],
+      "description": "The first focusable element on the page, before the banner. Its href targets the main content's id (#main-content).",
+      "attributes": {
+        "href": {
+          "required": true,
+          "reason": "The skip link must target the main content, e.g. href=\"#main-content\"."
+        }
+      }
+    }
+  }
+}

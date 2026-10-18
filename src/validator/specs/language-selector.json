@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "language-selector",
+  "package": "usa-language-selector",
+  "docs": "/components/language-selector/",
+  "sources": [
+    "packages/usa-language-selector/src/usa-language-selector.twig",
+    "packages/usa-language-selector/src/usa-language-selector--three-or-more/usa-language-selector--three-or-more.twig",
+    "packages/usa-language-selector/src/index.js",
+    "uswds-site/_components/language-selector/accessibility-tests.md",
+    "uswds-site/_data/accessibility-tests/language-selector.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-language-container",
+      "element": ["div"],
+      "description": "With two languages, holds one <button class=\"usa-button\"> naming the other language with lang set. With three or more, holds a menu."
+    },
+    "primary": {
+      "class": "usa-language__primary",
+      "element": ["ul"],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "primaryItem": {
+      "class": "usa-language__primary-item",
+      "element": ["li"],
+      "parent": {
+        "part": "primary",
+        "direct": true
+      }
+    },
+    "link": {
+      "class": "usa-language__link",
+      "element": ["button"],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        }
+      },
+      "aria": {
+        "aria-expanded": {
+          "required": true,
+          "values": ["false", "true"]
+        },
+        "aria-controls": {
+          "required": true,
+          "idref": "submenu"
+        }
+      },
+      "parent": {
+        "part": "primaryItem",
+        "direct": true
+      }
+    },
+    "submenu": {
+      "class": "usa-language__submenu",
+      "element": ["ul"],
+      "id": "required",
+      "parent": {
+        "part": "primaryItem",
+        "direct": true
+      }
+    },
+    "submenuItem": {
+      "class": "usa-language__submenu-item",
+      "element": ["li"],
+      "parent": {
+        "part": "submenu",
+        "direct": true
+      }
+    }
+  }
+}

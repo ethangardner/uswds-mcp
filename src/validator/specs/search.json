@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "search",
+  "package": "usa-search",
+  "docs": "/components/search/",
+  "sources": [
+    "packages/usa-search/src/usa-search.twig",
+    "uswds-site/_components/search/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/search.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-search",
+      "element": ["form"],
+      "role": {
+        "required": "search"
+      },
+      "description": "Holds a visually hidden label, <input class=\"usa-input\" type=\"search\">, and a submit <button class=\"usa-button\">. Variants: --big, --small.",
+      "requiredElements": [
+        {
+          "selector": "input",
+          "reason": "A search form needs its search field."
+        }
+      ]
+    },
+    "submitText": {
+      "class": "usa-search__submit-text",
+      "element": ["span"]
+    },
+    "submitIcon": {
+      "class": "usa-search__submit-icon",
+      "element": ["img"],
+      "attributes": {
+        "alt": {
+          "required": true,
+          "reason": "In the small variant the icon is the button's only name."
+        }
+      }
+    }
+  }
+}

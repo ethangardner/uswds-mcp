@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "sidenav",
+  "package": "usa-sidenav",
+  "docs": "/components/sidenav/",
+  "sources": [
+    "packages/usa-sidenav/src/usa-sidenav.twig",
+    "uswds-site/_components/sidenav/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/side-navigation.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-sidenav",
+      "element": ["ul"],
+      "description": "Put it in a named <nav aria-label=\"Side navigation\">. Mark the current page's link with usa-current."
+    },
+    "item": {
+      "class": "usa-sidenav__item",
+      "element": ["li"],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    },
+    "sublist": {
+      "class": "usa-sidenav__sublist",
+      "element": ["ul"],
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    }
+  }
+}

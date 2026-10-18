@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "in-page-navigation",
+  "package": "usa-in-page-navigation",
+  "docs": "/components/in-page-navigation/",
+  "sources": [
+    "packages/usa-in-page-navigation/src/usa-in-page-navigation.twig",
+    "packages/usa-in-page-navigation/src/index.js",
+    "uswds-site/_components/in-page-navigation/guidance/accessibility.md",
+    "uswds-site/_data/accessibility-tests/in-page-navigation.yml"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-in-page-nav",
+      "element": ["aside"],
+      "description": "An empty <aside>; USWDS JavaScript builds the navigation from the page's headings. Configure it with data-title-text, data-title-heading-level, and friends."
+    }
+  }
+}

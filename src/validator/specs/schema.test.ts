@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { ComponentSpecSchema, parseSpec } from "./schema.js";
 import { loadSpecs } from "./index.js";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { SITE_ROOT, USWDS_SOURCE_ROOT } from "../../config.js";
+import { loadReferenceData } from "../data.js";
 
 const valid = () => ({
   component: "widget",
@@ -64,5 +69,25 @@ describe("loadSpecs", () => {
     const specs = loadSpecs();
 
     expect(specs.map((s) => s.component)).toContain("accordion");
+  });
+});
+
+const hasClones = existsSync(path.join(USWDS_SOURCE_ROOT, ".git")) && existsSync(SITE_ROOT);
+
+describe.skipIf(!hasClones)("spec sources (skipped without uswds and uswds-site checkouts)", () => {
+  const { ref } = loadReferenceData();
+  const sources = loadSpecs().flatMap((s) =>
+    s.sources.map((source) => ({ spec: s.component, source })),
+  );
+
+  it.each(sources)("$spec cites $source, which exists", ({ source }) => {
+    if (source.startsWith("uswds-site/")) {
+      expect(existsSync(path.join(SITE_ROOT, source.slice("uswds-site/".length)))).toBe(true);
+    } else {
+      const file = source.replace(/:\d+$/, "");
+      expect(() =>
+        execFileSync("git", ["-C", USWDS_SOURCE_ROOT, "cat-file", "-e", `${ref}:${file}`]),
+      ).not.toThrow();
+    }
   });
 });
