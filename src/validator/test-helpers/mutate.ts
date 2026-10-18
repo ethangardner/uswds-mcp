@@ -4,15 +4,22 @@
  * `null` when the markup has nothing to mutate. Later rules add mutation types here.
  */
 /** Every mutation takes `nth`: which matching site to break, 0-based. */
-export type Mutation = {
-  nth?: number;
-  type:
-    | "misspellClass"
-    /** Remove `usa-X` from an element that also has `usa-X--mod`. */
-    | "removeBaseKeepModifier"
-    /** Remove block class `usa-X` from an element; its `usa-X__e` descendants lose their block. */
-    | "dropBlockParent";
-};
+export type Mutation =
+  | {
+      nth?: number;
+      type:
+        | "misspellClass"
+        /** Remove `usa-X` from an element that also has `usa-X--mod`. */
+        | "removeBaseKeepModifier"
+        /** Remove block class `usa-X` from an element; its `usa-X__e` descendants lose it. */
+        | "dropBlockParent";
+    }
+  /** Rename the element carrying class `cls` (open and close tags) to `to`. */
+  | { nth?: number; type: "swapElement"; cls: string; to: string }
+  /** Unwrap the element carrying `cls`, keeping its children; `line` is that of `child`. */
+  | { nth?: number; type: "dropParent"; cls: string; child: string }
+  /** Remove attribute `attr` from the element carrying `cls`. */
+  | { nth?: number; type: "removeAttribute"; cls: string; attr: string };
 
 export interface Mutated {
   html: string;
@@ -51,10 +58,75 @@ function removeToken(html: string, { token, offset }: { token: string; offset: n
 const siblings = (tokens: ReturnType<typeof usaClassTokens>, t: { attr: number }) =>
   tokens.filter((o) => o.attr === t.attr);
 
+interface FoundElement {
+  name: string;
+  /** Offsets of the open tag `<name …>` and the matching `</name>`, end-exclusive. */
+  open: [number, number];
+  close: [number, number] | null;
+}
+
+/** The `nth` element whose class attribute contains token `cls`, with its matching close tag. */
+export function findElement(html: string, cls: string, nth = 0): FoundElement | null {
+  const opens = [...html.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/g)].filter((m) =>
+    new RegExp(`\\bclass="(?:[^"]*\\s)?${cls}(?:\\s[^"]*)?"`).test(m[0]),
+  );
+  const m = opens[nth];
+  if (!m) return null;
+  const name = m[1];
+  const open: [number, number] = [m.index, m.index + m[0].length];
+  const tags = new RegExp(`<(/?)${name}\\b[^>]*>`, "g");
+  tags.lastIndex = open[1];
+  let depth = 1;
+  for (let t = tags.exec(html); t; t = tags.exec(html)) {
+    depth += t[1] ? -1 : 1;
+    if (depth === 0) return { name, open, close: [t.index, t.index + t[0].length] };
+  }
+  return { name, open, close: null };
+}
+
+const splice = (html: string, [start, end]: [number, number], text = "") =>
+  html.slice(0, start) + text + html.slice(end);
+
 /** Apply `mutation` to `html`. */
 export function mutate(html: string, mutation: Mutation): Mutated | null {
   const tokens = usaClassTokens(html);
   switch (mutation.type) {
+    case "swapElement": {
+      const el = findElement(html, mutation.cls, mutation.nth);
+      if (!el?.close) return null;
+      const closed = splice(html, el.close, `</${mutation.to}>`);
+      return {
+        html: splice(closed, [el.open[0] + 1, el.open[0] + 1 + el.name.length], mutation.to),
+        line: lineAt(html, el.open[0]),
+        description: `${mutation.cls}: <${el.name}> → <${mutation.to}>`,
+      };
+    }
+    case "dropParent": {
+      const el = findElement(html, mutation.cls, mutation.nth);
+      if (!el?.close) return null;
+      const unwrapped = splice(splice(html, el.close), el.open);
+      const inside = unwrapped.slice(el.open[0], el.close[0] - (el.open[1] - el.open[0]));
+      const child = findElement(inside, mutation.child);
+      if (!child) return null;
+      return {
+        html: unwrapped,
+        line: lineAt(unwrapped, el.open[0] + child.open[0]),
+        description: `unwrap ${mutation.cls} around ${mutation.child}`,
+      };
+    }
+    case "removeAttribute": {
+      const el = findElement(html, mutation.cls, mutation.nth);
+      if (!el) return null;
+      const tag = html.slice(...el.open);
+      const attr = tag.match(new RegExp(`\\s${mutation.attr}(="[^"]*")?(?=[\\s/>])`));
+      if (!attr) return null;
+      const at = el.open[0] + attr.index!;
+      return {
+        html: splice(html, [at, at + attr[0].length]),
+        line: lineAt(html, el.open[0]),
+        description: `remove ${mutation.attr} from ${mutation.cls}`,
+      };
+    }
     case "removeBaseKeepModifier": {
       const target = tokens.filter((t) => {
         const [base, mod] = t.token.split(/--(.*)/s);

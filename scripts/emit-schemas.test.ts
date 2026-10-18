@@ -8,3 +8,16 @@ describe("emitted JSON Schemas", () => {
     expect(fs.readFileSync(path.join(SCHEMAS_DIR, file), "utf8")).toBe(content);
   });
 });
+
+describe("component spec files", () => {
+  it("each point $schema at the emitted spec schema", async () => {
+    const specsDir = path.resolve(SCHEMAS_DIR, "../src/validator/specs");
+    const files = fs.readdirSync(specsDir).filter((f) => f.endsWith(".json"));
+
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const spec = JSON.parse(fs.readFileSync(path.join(specsDir, file), "utf8"));
+      expect(spec.$schema, file).toBe("../../../schemas/component-spec.schema.json");
+    }
+  });
+});

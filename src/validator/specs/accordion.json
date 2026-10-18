@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "accordion",
+  "package": "usa-accordion",
+  "docs": "/components/accordion/",
+  "sources": [
+    "packages/usa-accordion/src/usa-accordion.twig",
+    "packages/usa-accordion/src/index.js",
+    "uswds-site/_components/accordion/guidance/accessibility.md"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-accordion",
+      "element": ["div"],
+      "description": "Wraps one or more heading + content pairs.",
+      "requiredChildren": ["button"],
+      "composedBy": ["usa-nav__primary", "usa-language__primary"]
+    },
+    "heading": {
+      "class": "usa-accordion__heading",
+      "element": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "description": "Use the heading level that fits the document outline.",
+      "parent": { "part": "root", "direct": true }
+    },
+    "button": {
+      "class": "usa-accordion__button",
+      "element": ["button"],
+      "description": "Toggles its content panel. Its text is the panel's label.",
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": ["button"],
+          "reason": "Without type=\"button\", the button submits any surrounding form."
+        }
+      },
+      "aria": {
+        "aria-expanded": { "required": true, "values": ["false", "true"] },
+        "aria-controls": { "required": true, "idref": "content" }
+      },
+      "parent": { "part": "heading", "direct": true },
+      "composedBy": ["usa-banner__button", "usa-nav__link"]
+    },
+    "content": {
+      "class": "usa-accordion__content",
+      "element": ["div"],
+      "id": "required",
+      "attributes": {
+        "hidden": {
+          "forbidden": true,
+          "reason": "USWDS JavaScript sets hidden from the button's aria-expanded, so content stays reachable when JavaScript doesn't load."
+        }
+      },
+      "parent": { "part": "root", "direct": true },
+      "composedBy": ["usa-banner__content"]
+    }
+  }
+}
