@@ -28,6 +28,7 @@ const DOCUMENT_RULES: RuleConfig = {
   "uswds/bem-structure": ["error", { fragment: false }],
   "uswds/component-structure": ["error", { fragment: false }],
   "uswds/idref": ["error", { fragment: false }],
+  "uswds/landmark-semantics": ["error", { fragment: false }],
 };
 
 const validators = new Map<string, HtmlValidate>();

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schemas/component-spec.schema.json",
+  "component": "header",
+  "package": "usa-nav",
+  "docs": "/components/header/",
+  "sources": [
+    "packages/usa-header/src/usa-header.twig",
+    "packages/usa-header/src/usa-header--extended/usa-header--extended.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-nav",
+      "element": ["nav"],
+      "description": "The header's primary navigation landmark. Name it, e.g. aria-label=\"Primary navigation\". The nav's inner parts are specified with the navigation components.",
+      "landmark": { "element": "nav", "accessibleName": "required" }
+    }
+  }
+}

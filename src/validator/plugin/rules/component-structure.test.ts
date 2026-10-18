@@ -215,7 +215,7 @@ describe(`${RULE}: suggested fixes`, () => {
   );
 });
 
-describe.each(loadSpecs().map((s) => s.component))(`${RULE}: %s spec`, (component) => {
+describe.each(loadSpecs().map((s) => s.package))(`${RULE}: %s spec`, (component) => {
   it.each(specGoldenCases(component))(
     "golden $id has no unexcused errors",
     async ({ id, html }) => {
@@ -226,10 +226,13 @@ describe.each(loadSpecs().map((s) => s.component))(`${RULE}: %s spec`, (componen
   const rows = specMutationCases(component);
   let detected = 0;
 
-  it.each(rows)("$id: $mutated.description fires on its line", async ({ mutated }) => {
-    expectRule(await validate(mutated.html), RULE, { line: mutated.line });
-    detected++;
-  });
+  it.each(rows)(
+    "$id: $mutated.description fires $ruleId on its line",
+    async ({ mutated, ruleId }) => {
+      expectRule(await validate(mutated.html), ruleId, { line: mutated.line });
+      detected++;
+    },
+  );
 
   it("reports the detection rate", () => {
     console.log(`${RULE} ${component} mutation detection: ${detected}/${rows.length}`);

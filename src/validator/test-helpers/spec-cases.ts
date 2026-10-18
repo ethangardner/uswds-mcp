@@ -3,15 +3,23 @@ import type { ComponentSpec } from "../specs/schema.js";
 import { goldenCases, type GoldenCase } from "./golden.js";
 import { mutate, type Mutated, type Mutation } from "./mutate.js";
 
-/** A golden render of the spec's package; specs are checked against their own reference markup. */
-export function specGoldenCases(component: string): GoldenCase[] {
-  const spec = specFor(component);
-  return goldenCases().filter((g) => g.id.startsWith(`${spec.package}/`));
+/**
+ * Golden renders of the spec's package, so specs are checked against their own reference
+ * markup. A package whose renders never contain its root part (usa-nav's `<nav>` only renders
+ * inside the header) falls back to every golden render that does.
+ */
+export function specGoldenCases(key: string): GoldenCase[] {
+  const spec = specFor(key);
+  const own = goldenCases().filter((g) => g.id.startsWith(`${spec.package}/`));
+  const root = new RegExp(`class="(?:[^"]*\\s)?${Object.values(spec.parts)[0].class}[\\s"]`);
+  return own.some((g) => root.test(g.html)) ? own : goldenCases().filter((g) => root.test(g.html));
 }
 
-export function specFor(component: string): ComponentSpec {
-  const spec = loadSpecs().find((s) => s.component === component);
-  if (!spec) throw new Error(`No spec for "${component}"`);
+/** The spec for a package (`usa-nav`) or, failing that, a component slug (`header`). */
+export function specFor(key: string): ComponentSpec {
+  const specs = loadSpecs();
+  const spec = specs.find((s) => s.package === key) ?? specs.find((s) => s.component === key);
+  if (!spec) throw new Error(`No spec for "${key}"`);
   return spec;
 }
 
@@ -20,31 +28,42 @@ export function specFor(component: string): ComponentSpec {
  * - `swapElement` for every part, to a tag the part doesn't allow;
  * - `dropParent` for every part with a parent, unwrapping the parent;
  * - `removeAttribute` for every required attribute.
- * Every row's mutation should make `uswds/component-structure` fire on `mutated.line`.
+ * Each row names the rule that should fire on `mutated.line`: `uswds/component-structure`, or
+ * `uswds/landmark-semantics` for an element swap on a landmark part.
  */
 export function specMutationCases(
-  component: string,
-): Array<{ id: string; mutation: Mutation; mutated: Mutated }> {
-  const spec = specFor(component);
-  const mutations: Mutation[] = Object.values(spec.parts).flatMap((part) => [
-    { type: "swapElement", cls: part.class, to: part.element.includes("div") ? "span" : "div" },
-    ...(part.parent
-      ? [
-          {
-            type: "dropParent" as const,
-            cls: spec.parts[part.parent.part].class,
-            child: part.class,
-          },
-        ]
-      : []),
-    ...Object.entries(part.attributes ?? {})
-      .filter(([, rule]) => rule.required)
-      .map(([attr]) => ({ type: "removeAttribute" as const, cls: part.class, attr })),
-  ]);
-  return specGoldenCases(component).flatMap(({ id, html }) =>
+  key: string,
+): Array<{ id: string; mutation: Mutation; mutated: Mutated; ruleId: string }> {
+  const spec = specFor(key);
+  const swapRule = (landmark: unknown) =>
+    landmark ? "uswds/landmark-semantics" : "uswds/component-structure";
+  const mutations: Array<Mutation & { ruleId?: string }> = Object.values(spec.parts).flatMap(
+    (part) => [
+      {
+        type: "swapElement" as const,
+        cls: part.class,
+        to: part.element.includes("div") ? "span" : "div",
+        ruleId: swapRule(part.landmark),
+      },
+      ...(part.parent
+        ? [
+            {
+              type: "dropParent" as const,
+              cls: spec.parts[part.parent.part].class,
+              child: part.class,
+            },
+          ]
+        : []),
+      ...Object.entries(part.attributes ?? {})
+        .filter(([, rule]) => rule.required)
+        .map(([attr]) => ({ type: "removeAttribute" as const, cls: part.class, attr })),
+    ],
+  );
+  return specGoldenCases(key).flatMap(({ id, html }) =>
     mutations.flatMap((mutation) => {
       const mutated = mutate(html, mutation);
-      return mutated ? [{ id, mutation, mutated }] : [];
+      const ruleId = mutation.ruleId ?? "uswds/component-structure";
+      return mutated ? [{ id, mutation, mutated, ruleId }] : [];
     }),
   );
 }

@@ -150,7 +150,8 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
 
     // Attribute rules describe the right element, so on the wrong one they'd only add noise.
     const rightTag = part.element.includes(el.tagName);
-    if (!rightTag) {
+    // A landmark part's element is uswds/landmark-semantics's to report, with a landmark message.
+    if (!rightTag && !part.landmark) {
       report(`${cls} must be a ${tagList(part.element)}, not a <${el.tagName}>.`);
     }
 
