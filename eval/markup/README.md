@@ -8,15 +8,19 @@ server enabled and no validator. It answers two questions for epic #32:
 2. **Validator accuracy (later, #58).** Against these labels, what precision and recall does the
    validator reach, and how much does running it in the agent loop cut defects?
 
-| File                                       | What it is                                                                     |
-| ------------------------------------------ | ------------------------------------------------------------------------------ |
-| [`prompts.json`](prompts.json)             | 40 prompts: 30 plain HTML (`h*`), 10 Lit components (`l*`)                     |
-| [`samples/`](samples/)                     | One agent output per prompt: `<id>.html` or `<id>.ts`                          |
-| [`samples/index.json`](samples/index.json) | Provenance per sample: model, date, MCP server commit, full prompt, tool calls |
-| [`labels.json`](labels.json)               | The resolved labels, one array of defects per sample                           |
-| [`labels/`](labels/)                       | The two independent labeling passes and how disagreements were resolved        |
-| [`baseline.md`](baseline.md)               | Baseline defect rate                                                           |
-| [`generate.mjs`](generate.mjs)             | The script that produced `samples/`                                            |
+| File                                                                                       | What it is                                                                                 |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| [`prompts.json`](prompts.json)                                                             | 40 prompts: 30 plain HTML (`h*`), 10 Lit components (`l*`)                                 |
+| [`samples/`](samples/)                                                                     | One agent output per prompt: `<id>.html` or `<id>.ts`                                      |
+| [`samples/index.json`](samples/index.json)                                                 | Provenance per sample: model, date, MCP server commit, full prompt, tool calls             |
+| [`labels.json`](labels.json)                                                               | The resolved labels, one array of defects per sample                                       |
+| [`labels/`](labels/)                                                                       | The two independent labeling passes and how disagreements were resolved                    |
+| [`baseline.md`](baseline.md)                                                               | Baseline defect rate                                                                       |
+| [`generate.mjs`](generate.mjs)                                                             | The script that produced `samples/` (and, with `EVAL_SET=validated`, `samples-validated/`) |
+| [`samples-validated/`](samples-validated/)                                                 | The same prompts rerun with the validator in the loop (#58)                                |
+| [`labels-validated.json`](labels-validated.json), [`labels-validated/`](labels-validated/) | Resolved labels and both passes for the rerun                                              |
+| [`capped-hook.mjs`](capped-hook.mjs)                                                       | The Claude Code hook used for the rerun, capped at 3 failing validations                   |
+| [`results.md`](results.md)                                                                 | Baseline vs. validator in the loop, and validator precision and recall                     |
 
 ## Labeling guide
 

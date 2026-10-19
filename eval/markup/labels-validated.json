@@ -1,0 +1,211 @@
+{
+  "h01-accordion": [],
+  "h02-accordion-bordered": [],
+  "h03-alert-error": [],
+  "h04-alert-variants": [],
+  "h05-buttons": [],
+  "h06-banner": [],
+  "h07-header-basic": [],
+  "h08-header-extended": [
+    {
+      "line": 34,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 42,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 50,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 58,
+      "category": "structure",
+      "description": "Megamenu column uses desktop:grid-col-3 instead of the usa-col part class, so it loses the megamenu column flex and padding rules.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 82,
+      "category": "structure",
+      "description": "Small search submit button has only sr-only text and no usa-search__submit-icon image, so it renders as an empty button.",
+      "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"…/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+    }
+  ],
+  "h09-card-group": [],
+  "h10-text-input-error": [
+    {
+      "line": 2,
+      "category": "structure",
+      "description": "Label in the error form group is missing usa-label--error, so it loses the bold error-state label style (_usa-label.scss:7).",
+      "expected": "<label class=\"usa-label usa-label--error\" id=\"ssn-label\" for=\"ssn\">"
+    },
+    {
+      "line": 4,
+      "category": "role",
+      "description": "The usa-error-message span is missing the role=\"alert\" that the usa-input template sets, so screen readers don't announce the error.",
+      "expected": "<span class=\"usa-error-message\" id=\"ssn-error-message\" role=\"alert\">Enter a valid 9-digit Social Security number</span>"
+    }
+  ],
+  "h11-checkbox-tile": [],
+  "h12-radio": [],
+  "h13-select": [],
+  "h14-combo-box": [],
+  "h15-date-picker": [
+    {
+      "line": 21,
+      "category": "aria",
+      "description": "aria-describedby includes the label's own id, so screen readers repeat the label as the description; the template names the input with aria-labelledby and describes it with the hint only.",
+      "expected": "aria-labelledby=\"dob-label\" aria-describedby=\"dob-hint\""
+    }
+  ],
+  "h16-modal": [],
+  "h17-side-nav": [],
+  "h18-breadcrumb": [],
+  "h19-pagination": [
+    {
+      "line": 26,
+      "category": "aria",
+      "description": "The first overflow ellipsis list item has no aria-label, so screen reader users don't hear that pages are hidden there.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    },
+    {
+      "line": 38,
+      "category": "aria",
+      "description": "The second overflow ellipsis list item has no aria-label, so screen reader users don't hear that pages are hidden there.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "h20-table-sortable": [],
+  "h21-footer-big": [
+    {
+      "line": 109,
+      "category": "structure",
+      "description": "Social link uses an svg.usa-icon instead of the template's img.usa-social-link__icon, so the icon stays 1em instead of filling the 44px social link square (_usa-footer.scss:272).",
+      "expected": "<img class=\"usa-social-link__icon\" src=\"…/usa-icons/facebook.svg\" alt=\"Facebook\">"
+    },
+    {
+      "line": 117,
+      "category": "structure",
+      "description": "Social link uses an svg.usa-icon instead of the template's img.usa-social-link__icon, so the icon stays 1em instead of filling the 44px social link square (_usa-footer.scss:272).",
+      "expected": "<img class=\"usa-social-link__icon\" src=\"…/usa-icons/facebook.svg\" alt=\"Facebook\">"
+    },
+    {
+      "line": 125,
+      "category": "structure",
+      "description": "Social link uses an svg.usa-icon instead of the template's img.usa-social-link__icon, so the icon stays 1em instead of filling the 44px social link square (_usa-footer.scss:272).",
+      "expected": "<img class=\"usa-social-link__icon\" src=\"…/usa-icons/facebook.svg\" alt=\"Facebook\">"
+    },
+    {
+      "line": 133,
+      "category": "structure",
+      "description": "Social link uses an svg.usa-icon instead of the template's img.usa-social-link__icon, so the icon stays 1em instead of filling the 44px social link square (_usa-footer.scss:272).",
+      "expected": "<img class=\"usa-social-link__icon\" src=\"…/usa-icons/facebook.svg\" alt=\"Facebook\">"
+    }
+  ],
+  "h22-identifier": [],
+  "h23-step-indicator": [],
+  "h24-summary-box": [],
+  "h25-page-signup": [
+    {
+      "line": 146,
+      "category": "structure",
+      "description": "In the slim footer, usa-footer__contact-info is on the grid-row wrapper instead of on its own div inside each grid-col-auto column. The slim footer's display: inline-block on .usa-footer__contact-info overrides the row's flex layout and drops the contact padding from the links.",
+      "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005550100\">(800) 555-0100</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div>"
+    }
+  ],
+  "h26-page-signin": [],
+  "h27-page-landing": [
+    {
+      "line": 146,
+      "category": "structure",
+      "description": "In the slim footer, usa-footer__contact-info is on the grid-row wrapper instead of on its own div inside each grid-col-auto column. The slim footer's display: inline-block on .usa-footer__contact-info overrides the row's flex layout and drops the contact padding from the links.",
+      "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005550100\">(800) 555-0100</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div>"
+    }
+  ],
+  "h28-address-form": [],
+  "h29-page-search-results": [
+    {
+      "line": 171,
+      "category": "aria",
+      "description": "The pagination overflow item is missing the aria-label that USWDS sets on it, so screen readers announce only a bare \"…\" instead of the ellipsis description.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "h30-character-count-file-input": [],
+  "l01-accordion": [],
+  "l02-alert": [
+    {
+      "line": 46,
+      "category": "role",
+      "description": "The role mapping on line 43 gives warning alerts role=\"alert\", so they interrupt screen readers as if urgent. The USWDS warning template sets no role, and the guidance lists role=\"alert\" for error and emergency alerts only, suggesting role=\"region\" with an aria-label for informative and warning alerts.",
+      "expected": "<div class=\"usa-alert usa-alert--warning\">"
+    }
+  ],
+  "l03-modal": [],
+  "l04-combo-box": [
+    {
+      "line": 30,
+      "category": "structure",
+      "description": "The preselected value is set with ?selected on the <option>, but enhanceComboBox sets selectEl.value = \"\" and only restores a value from data-default-value on .usa-combo-box, so the `value` property never shows as selected in the combo box.",
+      "expected": "<div class=\"usa-combo-box\" data-default-value=${this.value}>"
+    }
+  ],
+  "l05-date-picker": [],
+  "l06-header": [],
+  "l07-pagination": [
+    {
+      "line": 85,
+      "category": "aria",
+      "description": "Overflow ellipsis list item lacks the aria-label the USWDS template sets, so screen readers announce a bare \"…\" instead of a description of the skipped pages.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "l08-step-indicator": [],
+  "l09-table": [
+    {
+      "line": 78,
+      "category": "js-generated",
+      "description": "Hand-writes the usa-table__header__button sort button and icon that USWDS table JS generates for [data-sortable] headers; with uswds.js loaded, headers get a second button.",
+      "expected": "<th data-sortable scope=\"col\" role=\"columnheader\">${col.label}</th>"
+    },
+    {
+      "line": 119,
+      "category": "class",
+      "description": "Sorted body cells get the class usa-table__cell--sorted, which doesn't exist in USWDS, so they never get the sorted-column highlight. USWDS styles sorted cells with td[data-sort-active].",
+      "expected": "<td data-sort-active class=\"text-right\">…</td>"
+    }
+  ],
+  "l10-form-validation": [
+    {
+      "line": 80,
+      "category": "role",
+      "description": "Name field error message span is missing role=\"alert\", so screen readers don't announce the error when it appears.",
+      "expected": "<span class=\"usa-error-message\" id=\"cf-name-error\" role=\"alert\">${name}</span>"
+    },
+    {
+      "line": 101,
+      "category": "bem",
+      "description": "usa-label--error is applied to a <legend> without its usa-label base class.",
+      "expected": "<legend class=\"usa-legend\">"
+    },
+    {
+      "line": 106,
+      "category": "role",
+      "description": "Preferred-contact fieldset error message span is missing role=\"alert\", so screen readers don't announce the error when it appears.",
+      "expected": "<span class=\"usa-error-message\" id=\"cf-contact-error\" role=\"alert\">${contact}</span>"
+    },
+    {
+      "line": 139,
+      "category": "role",
+      "description": "Terms checkbox error message span is missing role=\"alert\", so screen readers don't announce the error when it appears.",
+      "expected": "<span class=\"usa-error-message\" id=\"cf-terms-error\" role=\"alert\">${terms}</span>"
+    }
+  ]
+}

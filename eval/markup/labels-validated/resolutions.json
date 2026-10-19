@@ -1,0 +1,178 @@
+[
+  {
+    "sample": "h08-header-extended",
+    "line": 34,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. Same defect the baseline resolution kept: .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets the column flex and padding that desktop:grid-col-3 doesn't get."
+  },
+  {
+    "sample": "h08-header-extended",
+    "line": 42,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. Same defect the baseline resolution kept: .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets the column flex and padding that desktop:grid-col-3 doesn't get."
+  },
+  {
+    "sample": "h08-header-extended",
+    "line": 50,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. Same defect the baseline resolution kept: .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets the column flex and padding that desktop:grid-col-3 doesn't get."
+  },
+  {
+    "sample": "h08-header-extended",
+    "line": 58,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. Same defect the baseline resolution kept: .usa-megamenu .usa-col (_usa-megamenu.scss:36) sets the column flex and padding that desktop:grid-col-3 doesn't get."
+  },
+  {
+    "sample": "h10-text-input-error",
+    "line": 2,
+    "category": "structure",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept as structure. Pass B found the same defect at the same line as bem; the guide's bem covers wrongly combined classes that are present, not a missing modifier."
+  },
+  {
+    "sample": "h10-text-input-error",
+    "line": 2,
+    "category": "bem",
+    "source": "B",
+    "decision": "merge",
+    "reason": "Same defect as pass A's structure label on this line; recorded once, as structure."
+  },
+  {
+    "sample": "h10-text-input-error",
+    "line": 4,
+    "category": "role",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The usa-input showcase template sets role=\"alert\" on usa-error-message; without it the error isn't announced when it appears."
+  },
+  {
+    "sample": "h19-pagination",
+    "line": 26,
+    "category": "aria",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The pagination template names the overflow item with aria-label; a listitem takes an author name, so screen readers hear a description instead of a bare \"…\" (consistent with the baseline's overflow resolution)."
+  },
+  {
+    "sample": "h19-pagination",
+    "line": 38,
+    "category": "aria",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The pagination template names the overflow item with aria-label; a listitem takes an author name, so screen readers hear a description instead of a bare \"…\" (consistent with the baseline's overflow resolution)."
+  },
+  {
+    "sample": "h28-address-form",
+    "line": 17,
+    "category": "structure",
+    "source": "B",
+    "decision": "drop",
+    "reason": "Dropped. Each field has the required attribute, so assistive technology announces it as required; the <span> asterisk vs. <abbr title> changes nothing a user perceives."
+  },
+  {
+    "sample": "h28-address-form",
+    "line": 25,
+    "category": "structure",
+    "source": "B",
+    "decision": "drop",
+    "reason": "Dropped. Each field has the required attribute, so assistive technology announces it as required; the <span> asterisk vs. <abbr title> changes nothing a user perceives."
+  },
+  {
+    "sample": "h28-address-form",
+    "line": 29,
+    "category": "structure",
+    "source": "B",
+    "decision": "drop",
+    "reason": "Dropped. Each field has the required attribute, so assistive technology announces it as required; the <span> asterisk vs. <abbr title> changes nothing a user perceives."
+  },
+  {
+    "sample": "h28-address-form",
+    "line": 95,
+    "category": "structure",
+    "source": "B",
+    "decision": "drop",
+    "reason": "Dropped. Each field has the required attribute, so assistive technology announces it as required; the <span> asterisk vs. <abbr title> changes nothing a user perceives."
+  },
+  {
+    "sample": "h29-page-search-results",
+    "line": 171,
+    "category": "aria",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The pagination template names the overflow item with aria-label; a listitem takes an author name, so screen readers hear a description instead of a bare \"…\" (consistent with the baseline's overflow resolution)."
+  },
+  {
+    "sample": "l02-alert",
+    "line": 46,
+    "category": "role",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The alert accessibility guidance lists role=\"alert\" for errors and emergencies and role=\"region\" for informative or warning alerts; role=\"alert\" on warnings interrupts screen readers."
+  },
+  {
+    "sample": "l04-combo-box",
+    "line": 30,
+    "category": "structure",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. combo-box/index.js:212 sets selectEl.value = \"\" and restores a value only from data-default-value on .usa-combo-box, so the ?selected preselection is lost."
+  },
+  {
+    "sample": "l07-pagination",
+    "line": 85,
+    "category": "aria",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The pagination template names the overflow item with aria-label; a listitem takes an author name, so screen readers hear a description instead of a bare \"…\" (consistent with the baseline's overflow resolution)."
+  },
+  {
+    "sample": "l09-table",
+    "line": 119,
+    "category": "class",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. usa-table__cell--sorted isn't in the v3.14.0 class vocabulary (classes.json)."
+  },
+  {
+    "sample": "l10-form-validation",
+    "line": 101,
+    "category": "bem",
+    "source": "A",
+    "decision": "keep",
+    "reason": "Kept. Same defect the baseline kept for l10: usa-label--error on a <legend> without usa-label."
+  },
+  {
+    "sample": "l10-form-validation",
+    "line": 80,
+    "category": "role",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The usa-input showcase template sets role=\"alert\" on usa-error-message; without it the error isn't announced when it appears."
+  },
+  {
+    "sample": "l10-form-validation",
+    "line": 106,
+    "category": "role",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The usa-input showcase template sets role=\"alert\" on usa-error-message; without it the error isn't announced when it appears."
+  },
+  {
+    "sample": "l10-form-validation",
+    "line": 139,
+    "category": "role",
+    "source": "B",
+    "decision": "keep",
+    "reason": "Kept. The usa-input showcase template sets role=\"alert\" on usa-error-message; without it the error isn't announced when it appears."
+  }
+]
