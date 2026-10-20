@@ -129,6 +129,47 @@ describe(RULE, () => {
     );
   });
 
+  it.each([
+    { name: "a link without type", html: '<a class="usa-button" href="#">Go</a>', messages: [] },
+    {
+      name: "a button without href",
+      html: '<button type="button" class="usa-button">Go</button>',
+      messages: [],
+    },
+    {
+      name: "an input without href",
+      html: '<input type="submit" class="usa-button" value="Go" />',
+      messages: [],
+    },
+    {
+      name: "a link without href",
+      html: '<a class="usa-button">Go</a>',
+      messages: [/^"usa-button" is missing the required attribute "href"\./],
+    },
+    {
+      name: "a button without type",
+      html: '<button class="usa-button">Go</button>',
+      messages: [/^"usa-button" is missing the required attribute type="button"\./],
+    },
+    {
+      name: "an input without type",
+      html: '<input class="usa-button" value="Go" />',
+      messages: [/^"usa-button" is missing the required attribute type="button"\./],
+    },
+  ])(
+    "applies element-scoped attribute rules only to their elements: $name",
+    async ({ html, messages }) => {
+      const found = await structure(html);
+      expect(found.map((m) => m.message)).toEqual(messages.map((m) => expect.stringMatching(m)));
+    },
+  );
+
+  it("builds the expected snippet from the attributes that apply to the part's first element", async () => {
+    const [message] = await structure('<div class="usa-button">Go</div>');
+
+    expect(message.expected).toBe('<button type="button" class="usa-button">…</button>');
+  });
+
   it("warns, not errors, when a part's parent may be outside the fragment", async () => {
     const html =
       '<h4 class="usa-accordion__heading"><button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="x">T</button></h4>';
