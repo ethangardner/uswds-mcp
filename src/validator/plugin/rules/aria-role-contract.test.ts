@@ -42,6 +42,32 @@ describe("uswds/aria-contract", () => {
     ]);
   });
 
+  it.each([
+    {
+      name: "a valueless attribute as present but not an allowed value",
+      html: button('aria-expanded aria-controls="a1"'),
+      message:
+        '"usa-accordion__button" has aria-expanded=""; use aria-expanded="false" or aria-expanded="true".',
+    },
+    {
+      name: "an empty id reference as missing",
+      html: button('aria-expanded="false" aria-controls=""'),
+      message: '"usa-accordion__button" is missing aria-controls="…".',
+    },
+    {
+      name: "a valueless id reference as missing",
+      html: button('aria-expanded="false" aria-controls'),
+      message: '"usa-accordion__button" is missing aria-controls="…".',
+    },
+  ])("reports $name", async ({ html, message }) => {
+    expect((await aria(html)).map((m) => m.message)).toEqual([message]);
+  });
+
+  it("leaves ARIA to the tag error on a part with the wrong element", async () => {
+    const html = '<div class="usa-accordion"><div class="usa-accordion__button">T</div></div>';
+    expect(await aria(html)).toEqual([]);
+  });
+
   it("doesn't check id reference values (uswds/idref does)", async () => {
     expect(await aria(button('aria-expanded="true" aria-controls="nope"'))).toEqual([]);
   });
@@ -80,6 +106,11 @@ describe("uswds/role-contract", () => {
       "an allowed role",
       '<div class="usa-alert" role="status"><div class="usa-alert__body"></div></div>',
     ],
+    [
+      "a role with a fallback after an allowed one",
+      '<div class="usa-alert" role="status alert"></div>',
+    ],
+    ["an allowed role in another case", '<div class="usa-alert" role="Status"></div>'],
     ["no role", '<div class="usa-alert"><div class="usa-alert__body"></div></div>'],
     ["a role on a generic element", '<div class="usa-alert__body" role="group"></div>'],
     [

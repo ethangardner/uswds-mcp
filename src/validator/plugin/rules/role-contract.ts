@@ -20,6 +20,14 @@ function asElementLike(el: HtmlElement): HtmlElementLike {
   };
 }
 
+/**
+ * The role ARIA applies: the first token of the `role` value, lowercased. Later tokens are
+ * fallbacks for user agents that don't recognize the first. Blank values have no role.
+ */
+function effectiveRole(value: string | null): string | null {
+  return value?.trim().split(/\s+/)[0]?.toLowerCase() || null;
+}
+
 const quoteList = (roles: string[]) => {
   const quoted = roles.map((r) => `role="${r}"`);
   return quoted.length < 3
@@ -48,8 +56,9 @@ export class RoleContract extends Rule<UswdsContext> {
       for (const el of document.querySelectorAll("[class]")) {
         for (const match of partsOf(el)) {
           const spec = match.part.role ?? {};
-          const role = el.getAttributeValue("role");
-          if (role !== null && isDynamic(role)) continue;
+          const raw = el.getAttributeValue("role");
+          if (raw !== null && isDynamic(raw)) continue;
+          const role = effectiveRole(raw);
           const context = partContext(match);
           const cls = `"${match.part.class}"`;
           const location = el.getAttribute("role")?.valueLocation ?? null;
