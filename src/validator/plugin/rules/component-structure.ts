@@ -11,23 +11,31 @@ interface Options {
 
 const DOCS_BASE = "https://designsystem.digital.gov";
 
+/** Whether an attribute rule covers `tag`; rules without `elements` cover every allowed tag. */
+const appliesTo = (rule: AttributeRule, tag: string) =>
+  !rule.elements || rule.elements.includes(tag);
+
 /**
  * One part as markup, e.g. `<button type="button" class="usa-accordion__button" …>…</button>`.
+ * Built for the part's first allowed element, so attributes scoped to other elements via
+ * `elements` (e.g. `href` on a `<a>`) are left out of the example.
  *
  * @param part The part to render, with its required attributes and an id placeholder if needed.
  * @param inner Markup placed inside the element. Passing it, rather than substituting into a
  *   rendered string, keeps it out of the "…" placeholders that stand in for attribute values.
  */
 export function partSnippet(part: Part, inner = "…"): string {
+  const tag = part.element[0];
   const attr = ([name, rule]: [string, AttributeRule]) =>
-    rule.required ? [`${name}="${rule.idref ? "…" : (rule.values?.[0] ?? "…")}"`] : [];
+    rule.required && appliesTo(rule, tag)
+      ? [`${name}="${rule.idref ? "…" : (rule.values?.[0] ?? "…")}"`]
+      : [];
   const attrs = [
     ...Object.entries(part.attributes ?? {}).flatMap(attr),
     ...(part.id === "required" ? ['id="…"'] : []),
     `class="${part.class}"`,
     ...Object.entries(part.aria ?? {}).flatMap(attr),
   ];
-  const tag = part.element[0];
   return `<${tag} ${attrs.join(" ")}>${inner}</${tag}>`;
 }
 
@@ -170,7 +178,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
 
     const attributes = rightTag ? Object.entries(part.attributes ?? {}) : [];
     for (const [attr, rule] of attributes) {
-      if (rule.elements && !rule.elements.includes(el.tagName)) continue;
+      if (!appliesTo(rule, el.tagName)) continue;
       // A valueless attribute (`<button type>`) has a null value but is present, so it counts as "".
       const value = el.getAttributeValue(attr) ?? "";
       const why = rule.reason ? ` ${rule.reason}` : "";
