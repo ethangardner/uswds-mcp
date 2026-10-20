@@ -56,12 +56,25 @@ function toMessage(source: string, m: HvMessage): Message {
   };
 }
 
-function compareMessages(a: Message, b: Message): number {
+/**
+ * Compares two strings by UTF-16 code unit so ordering never depends on the host locale.
+ * @returns A negative, zero, or positive number, like a sort comparator.
+ */
+function compareCodeUnits(a: string, b: string): number {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
+/**
+ * Sort comparator for report messages: position first, then ruleId and message as
+ * locale-independent tie-breaks so output is byte-identical across environments.
+ */
+export function compareMessages(a: Message, b: Message): number {
   return (
     a.line - b.line ||
     a.column - b.column ||
-    a.ruleId.localeCompare(b.ruleId) ||
-    a.message.localeCompare(b.message)
+    compareCodeUnits(a.ruleId, b.ruleId) ||
+    compareCodeUnits(a.message, b.message)
   );
 }
 

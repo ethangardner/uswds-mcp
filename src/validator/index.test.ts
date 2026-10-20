@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { validate } from "./index.js";
+import { compareMessages, validate } from "./index.js";
+import type { Message } from "./report.js";
 import { ReportSchema } from "./report.js";
 
 describe("validate", () => {
@@ -105,4 +106,31 @@ describe("validate", () => {
       expect(ReportSchema.safeParse(await validate(source)).success).toBe(true);
     },
   );
+});
+
+describe("compareMessages", () => {
+  const at = (ruleId: string, message: string): Message => ({
+    ruleId,
+    severity: "error",
+    message,
+    line: 1,
+    column: 1,
+    endLine: 1,
+    endColumn: 2,
+  });
+
+  // localeCompare orders "a" before "B" (and "é" before "z"); code-unit order does not.
+  it.each([
+    ["B", "a"],
+    ["z", "é"],
+  ])("orders ruleId %s before %s by code unit, not locale", (first, second) => {
+    expect(compareMessages(at(first, "m"), at(second, "m"))).toBeLessThan(0);
+  });
+
+  it.each([
+    ["B", "a"],
+    ["z", "é"],
+  ])("orders message %s before %s by code unit, not locale", (first, second) => {
+    expect(compareMessages(at("r", first), at("r", second))).toBeLessThan(0);
+  });
 });
