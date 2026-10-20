@@ -39,6 +39,10 @@ describe(RULE, () => {
       '<div class="usa-combo-box"><select class="usa-select" id="s" name="s"></select></div>',
     ],
     ["a class JS only queries", '<div class="usa-language"></div>'],
+    [
+      "an inherited Object property name",
+      '<div class="constructor toString hasOwnProperty"></div>',
+    ],
   ])("allows %s", async (_name, html) => {
     expect(await only(html)).toEqual([]);
   });

@@ -24,8 +24,9 @@ export class JsGeneratedMarkup extends Rule<UswdsContext> {
     this.on("dom:ready", ({ document }) => {
       for (const el of document.querySelectorAll("[class]")) {
         for (const { item, location } of classTokens(el)) {
+          // Own-property check: `classes` is a plain object, so `constructor` etc. would otherwise resolve.
+          if (!Object.hasOwn(classes, item)) continue;
           const generated = classes[item];
-          if (!generated) continue;
           this.report(
             el,
             `"${item}" is created by USWDS JavaScript (${generated.package}). Write the source markup in \`expected\` and let USWDS JavaScript build the rest.`,
