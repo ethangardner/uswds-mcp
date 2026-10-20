@@ -32,7 +32,8 @@ export const validateMarkupTool = {
       format: {
         type: "string",
         enum: ["auto", "html"],
-        description: "Input format. Defaults to auto-detection.",
+        description:
+          'Input format. "auto" (default) currently validates as HTML; HTML is the only supported format.',
       },
       fragment: {
         type: "boolean",

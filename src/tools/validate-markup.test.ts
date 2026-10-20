@@ -7,6 +7,12 @@ const store = {} as ContentStore;
 const call = (args: unknown) => validateMarkupTool.handler(args, store);
 
 describe("validate_markup", () => {
+  it("describes format auto as HTML rather than promising detection", () => {
+    const description = validateMarkupTool.inputSchema.properties.format.description;
+    expect(description).toMatch(/auto.*html/i);
+    expect(description).not.toMatch(/detect/i);
+  });
+
   it("returns a valid report as structuredContent and JSON text", async () => {
     const result = await call({ markup: '<button class="usa-button" type="button">Go</button>' });
 
