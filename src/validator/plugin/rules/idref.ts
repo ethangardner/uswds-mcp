@@ -11,7 +11,7 @@ interface Options {
   fragment: boolean;
 }
 
-/** Attributes holding id references, whether they allow a list, and which tags they apply to. */
+/** Attributes holding id references, whether they allow a list (`for` is a list only on `<output>`), and which tags they apply to. */
 const IDREF_ATTRIBUTES: Record<string, { list: boolean; tags?: string[] }> = {
   "aria-controls": { list: true },
   "aria-describedby": { list: true },
@@ -41,7 +41,8 @@ function referencedIds(el: HtmlElement, attr: string, value: string): string[] {
   }
   const spec = IDREF_ATTRIBUTES[attr];
   if (spec.tags && !spec.tags.includes(el.tagName)) return [];
-  return spec.list ? value.split(/\s+/).filter(Boolean) : [value.trim()].filter(Boolean);
+  const isList = spec.list || (attr === "for" && el.tagName === "output");
+  return isList ? value.split(/\s+/).filter(Boolean) : [value].filter(Boolean);
 }
 
 /** Reports id references whose target doesn't exist, or isn't the part a spec requires. */

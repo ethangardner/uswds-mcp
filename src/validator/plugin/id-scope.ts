@@ -8,12 +8,21 @@ export interface IdScope {
   resolve(id: string): HtmlElement | null;
 }
 
-/** The nearest `<template>` ancestor, or null for the document itself. */
-const scopeRoot = (el: HtmlElement): HtmlElement | null => el.parent?.closest("template") ?? null;
+/**
+ * The nearest declarative shadow-root `<template>` ancestor, or null for the document itself. A
+ * plain `<template>` is inert but its content is cloned into the document, so its references
+ * resolve against the document.
+ */
+function scopeRoot(el: HtmlElement): HtmlElement | null {
+  for (let node = el.parent; node; node = node.parent) {
+    if (node.tagName === "template" && node.hasAttribute("shadowrootmode")) return node;
+  }
+  return null;
+}
 
 /**
- * Ids in a document. Each `<template>`, including `<template shadowrootmode>`, is its own scope,
- * as html-validate's `no-dup-id` treats it.
+ * Ids in a document. Each `<template shadowrootmode>` is its own closed scope. `no-dup-id` groups
+ * every `<template>` separately, so a duplicate id in a plain template isn't reported there.
  */
 export class DocumentScope implements IdScope {
   private constructor(private readonly ids: Map<string, HtmlElement>) {}
