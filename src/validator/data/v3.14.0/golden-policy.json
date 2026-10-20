@@ -323,14 +323,6 @@
     },
     {
       "file": "templates/usa-sign-in--multiple~lang-es",
-      "ruleId": "empty-heading",
-      "lines": [
-        69
-      ],
-      "reason": "Data gap: the Spanish variant has no heading string"
-    },
-    {
-      "file": "templates/usa-sign-in--multiple~lang-es",
       "ruleId": "no-implicit-close",
       "lines": [
         1,
@@ -426,22 +418,6 @@
       "ruleId": "valid-id",
       "lines": [
         102
-      ],
-      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
-    },
-    {
-      "file": "usa-footer/usa-signup",
-      "ruleId": "attribute-allowed-values",
-      "lines": [
-        4
-      ],
-      "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
-    },
-    {
-      "file": "usa-footer/usa-signup",
-      "ruleId": "valid-id",
-      "lines": [
-        4
       ],
       "reason": "Data gap: id=\"\" when the optional signup label id isn't in the data"
     },

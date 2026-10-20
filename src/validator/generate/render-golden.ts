@@ -84,20 +84,38 @@ function normalize(html: string): string {
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
-/** Partials (`_name.twig`) only render through the templates that include them. */
-const isPartial = (rel: string) => path.posix.basename(rel).startsWith("_");
+/**
+ * Partials only render through the templates that include them: `_name.twig` files and anything
+ * under an `_includes/` directory, which USWDS uses for fragments of a parent template.
+ */
+const isPartial = (rel: string) =>
+  path.posix.basename(rel).startsWith("_") || rel.split("/").includes("_includes");
 
-/** Data files paired with `template` by naming convention, in its directory or `content/`. */
-function conventionalData(template: string, dataFiles: string[]): string[] {
+/** Code-unit comparison; `localeCompare` orders punctuation and case by the host's ICU data. */
+const byCodeUnit = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/**
+ * Data files paired with `template` by naming convention, in its directory or `content/`.
+ * `base` is the template's own `<name>.json` beside the variant, or null for the base itself.
+ * Taking it from the paired template name keeps names that contain `--` (such as
+ * `usa-table--scrollable~compact`) from resolving to the wrong base.
+ */
+function conventionalData(
+  template: string,
+  dataFiles: string[],
+): Array<{ d: string; base: string | null }> {
   const name = path.posix.basename(template, ".twig");
   const dirs = [
     path.posix.dirname(template),
     path.posix.join(path.posix.dirname(template), "content"),
   ];
-  return dataFiles.filter((d) => {
+  return dataFiles.flatMap((d) => {
     const stem = path.posix.basename(d, ".json");
     const paired = stem === name || stem.startsWith(`${name}~`) || stem.startsWith(`${name}--`);
-    return paired && dirs.includes(path.posix.dirname(d));
+    if (!paired || !dirs.includes(path.posix.dirname(d))) return [];
+    return [
+      { d, base: stem === name ? null : path.posix.join(path.posix.dirname(d), `${name}.json`) },
+    ];
   });
 }
 
@@ -112,8 +130,9 @@ function conventionalData(template: string, dataFiles: string[]): string[] {
  * @param options.root - A materialized USWDS tree (containing `packages/`).
  * @param options.dataMap - Explicit handling for data files outside the naming convention.
  * @returns The index and the golden files; nothing is written to disk.
- * @throws If a data file is neither paired by convention nor listed in `dataMap`, so new
- *   upstream variants are noticed instead of silently dropped.
+ * @throws If a data file is neither paired by convention nor listed in `dataMap`, or if a
+ *   `dataMap` key isn't a data file or its `template` isn't a rendered template, so new upstream
+ *   variants and renames are noticed instead of silently dropped.
  */
 export async function renderGolden(options: {
   root: string;
@@ -133,18 +152,33 @@ export async function renderGolden(options: {
   const readJson = async (rel: string) =>
     JSON.parse(await fs.readFile(path.join(root, rel), "utf8"));
 
-  const cases = templates.flatMap((template) => {
-    const conventional = conventionalData(template, dataFiles).map((d) => ({
-      d,
-      standalone: false,
+  const staleMap = Object.entries(dataMap).flatMap(([d, m]) => [
+    ...(dataFiles.includes(d) ? [] : [`${d} (not a data file)`]),
+    ...("template" in m && !templates.includes(m.template)
+      ? [`${d} (template ${m.template} not found)`]
+      : []),
+  ]);
+  if (staleMap.length) {
+    throw new Error(`Data map entries that match nothing upstream: ${staleMap.join(", ")}`);
+  }
+
+  interface Case {
+    template: string;
+    contentFile: string | null;
+    /** Data file merged beneath `contentFile`; null renders the file on its own. */
+    baseFile: string | null;
+  }
+  const cases = templates.flatMap((template): Case[] => {
+    const conventional = conventionalData(template, dataFiles).map(({ d, base }) => ({
+      template,
+      contentFile: d,
+      baseFile: base && dataFiles.includes(base) ? base : null,
     }));
     const mapped = Object.entries(dataMap)
       .filter(([, m]) => "template" in m && m.template === template)
-      .map(([d]) => ({ d, standalone: true }));
-    const data = [...conventional, ...mapped];
-    return data.length
-      ? data.map(({ d, standalone }) => ({ template, contentFile: d as string | null, standalone }))
-      : [{ template, contentFile: null, standalone: true }];
+      .map(([d]) => ({ template, contentFile: d, baseFile: null }));
+    const all = [...conventional, ...mapped];
+    return all.length ? all : [{ template, contentFile: null, baseFile: null }];
   });
 
   const used = new Set(cases.map((c) => c.contentFile));
@@ -158,18 +192,13 @@ export async function renderGolden(options: {
   const namespaces = { components: packagesDir, templates: path.join(packagesDir, "templates") };
   const index: GoldenIndex = { ref, commit, entries: [], failures: [] };
   const files = new Map<string, string>();
-  for (const { template, contentFile, standalone } of cases) {
+  for (const { template, contentFile, baseFile } of cases) {
     const variant = contentFile
       ? path.posix.basename(contentFile, ".json")
       : path.posix.basename(template, ".twig");
     try {
       let data = contentFile ? await readJson(contentFile) : {};
-      const base = variant.match(/^(.*?)(~|--)/)?.[1];
-      const baseFile =
-        contentFile && base && path.posix.join(path.posix.dirname(contentFile), `${base}.json`);
-      if (!standalone && baseFile && dataFiles.includes(baseFile)) {
-        data = merge(await readJson(baseFile), data);
-      }
+      if (baseFile) data = merge(await readJson(baseFile), data);
       const twig = Twig.twig({
         path: path.join(root, template),
         namespaces,
@@ -194,16 +223,26 @@ export async function renderGolden(options: {
       index.failures.push({ template, contentFile, error: String((err as Error).message ?? err) });
     }
   }
-  index.entries.sort((a, b) => a.id.localeCompare(b.id));
+  index.entries.sort((a, b) => byCodeUnit(a.id, b.id));
   return { index, files };
 }
 
-/** Write a {@link GoldenResult} to `<outDir>/`, replacing what was there. */
-export async function writeGolden(outDir: string, { index, files }: GoldenResult): Promise<void> {
+/**
+ * Write a {@link GoldenResult} to `<outDir>/`, replacing what was there.
+ *
+ * @returns false, leaving `outDir` untouched, when any template failed to render: a partial
+ *   write would delete the committed golden for every template that now fails.
+ */
+export async function writeGolden(
+  outDir: string,
+  { index, files }: GoldenResult,
+): Promise<boolean> {
+  if (index.failures.length) return false;
   await fs.rm(outDir, { recursive: true, force: true });
   for (const [rel, html] of files) {
     await fs.mkdir(path.dirname(path.join(outDir, rel)), { recursive: true });
     await fs.writeFile(path.join(outDir, rel), html);
   }
   await fs.writeFile(path.join(outDir, "index.json"), JSON.stringify(index, null, 2) + "\n");
+  return true;
 }

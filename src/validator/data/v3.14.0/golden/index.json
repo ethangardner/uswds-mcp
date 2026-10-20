@@ -117,7 +117,7 @@
       "contentFile": "packages/templates/usa-sign-in/usa-sign-in--multiple/usa-sign-in--multiple~lang-es.json",
       "variant": "usa-sign-in--multiple~lang-es",
       "kind": "page",
-      "sha256": "97bfa5f9db216c722b479e72721ae6796a65e2af4c307ec7808b349dd51b7a00"
+      "sha256": "6ce45c03e651e740bc5ba100ad4cf59ee70c698a665b4f1caf66f3c55646b3cc"
     },
     {
       "id": "templates/usa-sign-in-form",
@@ -669,42 +669,6 @@
       "sha256": "01d2a05db70d8e840fc08fa305adc75d45917524b488400002129814dde25856"
     },
     {
-      "id": "usa-footer/usa-footer-nav-primary",
-      "package": "usa-footer",
-      "template": "packages/usa-footer/src/_includes/usa-footer-nav-primary.twig",
-      "contentFile": null,
-      "variant": "usa-footer-nav-primary",
-      "kind": "fragment",
-      "sha256": "27c3930883e590ecc11c97915da34fcf01b52a7e93f22603512df7ad18b4e11a"
-    },
-    {
-      "id": "usa-footer/usa-footer-nav-primary--big",
-      "package": "usa-footer",
-      "template": "packages/usa-footer/src/_includes/usa-footer-nav-primary--big.twig",
-      "contentFile": null,
-      "variant": "usa-footer-nav-primary--big",
-      "kind": "fragment",
-      "sha256": "146e9ec28100f5bb300fc0c0136ac7aead5f20f9b8d0027d67097034302a9188"
-    },
-    {
-      "id": "usa-footer/usa-signup",
-      "package": "usa-footer",
-      "template": "packages/usa-footer/src/_includes/usa-signup.twig",
-      "contentFile": null,
-      "variant": "usa-signup",
-      "kind": "fragment",
-      "sha256": "ceff51094bc880d0ce24654879c2653136ab3da0284b0df97e84850dc599740d"
-    },
-    {
-      "id": "usa-footer/usa-social-nav",
-      "package": "usa-footer",
-      "template": "packages/usa-footer/src/_includes/usa-social-nav.twig",
-      "contentFile": null,
-      "variant": "usa-social-nav",
-      "kind": "fragment",
-      "sha256": "65c1bdc63c94781bb0c27c30a10b9cde8ac9584e954d4c7d623323aa96ff77a4"
-    },
-    {
       "id": "usa-graphic-list/usa-graphic-list",
       "package": "usa-graphic-list",
       "template": "packages/usa-graphic-list/src/usa-graphic-list.twig",
@@ -748,15 +712,6 @@
       "variant": "usa-header~megamenu",
       "kind": "fragment",
       "sha256": "38aab8e023653f898b057deb8a2ad6038fbcbaae51cdf4a22119efc121535268"
-    },
-    {
-      "id": "usa-header/usa-navbar",
-      "package": "usa-header",
-      "template": "packages/usa-header/src/_includes/usa-navbar.twig",
-      "contentFile": null,
-      "variant": "usa-navbar",
-      "kind": "fragment",
-      "sha256": "dd5624962c4d8894c54eec73f4acc2e71efd43978d5a856503842bbcea2e4c20"
     },
     {
       "id": "usa-hero/usa-hero",
@@ -1521,7 +1476,7 @@
       "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable~compact.json",
       "variant": "usa-table--scrollable~compact",
       "kind": "fragment",
-      "sha256": "6b59c4f461bac52c1ee0f5928ed513329ec2adb462c398195a8b88a941ef2d51"
+      "sha256": "79b1a76cb97dc123da3a2f4801b230208e18ff9dfede0f89c64b4d4100cbcb67"
     },
     {
       "id": "usa-table/usa-table--scrollable~compact-striped",
@@ -1530,7 +1485,7 @@
       "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable~compact-striped.json",
       "variant": "usa-table--scrollable~compact-striped",
       "kind": "fragment",
-      "sha256": "adf33e62d0a7d86423bc2105c030c4c505e90846f7f5683a5d7457b25a1aec69"
+      "sha256": "7260bf8f7d73879e0e752a5c794f6648067bc2b11359bfa3470c056f6002fc7e"
     },
     {
       "id": "usa-table/usa-table--scrollable~striped",
@@ -1539,7 +1494,7 @@
       "contentFile": "packages/usa-table/src/usa-table--scrollable/usa-table--scrollable~striped.json",
       "variant": "usa-table--scrollable~striped",
       "kind": "fragment",
-      "sha256": "22afcbd0678bfa893dbeaee2f366723a4088df19aa47e4249d99ca8c0fae3297"
+      "sha256": "630c744ac121a8303a6d08e6043fa3ff96e636af77dfa2082097d9de799211c3"
     },
     {
       "id": "usa-table/usa-table--sortable",

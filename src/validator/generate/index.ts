@@ -29,7 +29,8 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
       commit: await resolveCommit(ref),
       dataMap: USWDS_DATA_MAP,
     });
-    await writeGolden(path.join(outRoot, ref, "golden"), golden);
+    const written = await writeGolden(path.join(outRoot, ref, "golden"), golden);
+    if (!written) console.error(`${ref}: render failures, kept the existing golden files`);
     return { renders: golden.index.entries.length, failures: golden.index.failures.length };
   } finally {
     await fs.rm(tree, { recursive: true, force: true });
