@@ -3,13 +3,13 @@
 // sees pass A. See README.md#two-independent-labeling-passes.
 //
 // Usage: node eval/markup/label-pass-b.mjs <transcript-dir> [id ...]
-import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
   isolatedClaudeArgs,
   readJsonOrEmpty,
+  runClaude,
   runPool,
   writeMcpConfig,
   writeSortedJson,
@@ -77,18 +77,15 @@ function label(id) {
     "--output-format",
     "json",
   ];
-  return new Promise((resolve, reject) => {
-    const child = spawn("claude", args, { cwd, stdio: ["ignore", "pipe", "inherit"] });
-    let buf = "";
-    child.stdout.on("data", (d) => (buf += d));
-    child.on("close", (code) => {
-      fs.writeFileSync(path.join(transcriptDir, `${id}.label.json`), buf);
-      if (code !== 0) return reject(new Error(`${id}: claude exited ${code}`));
-      const reply = JSON.parse(buf).result.trim();
+  return runClaude(args, {
+    cwd,
+    transcriptPath: path.join(transcriptDir, `${id}.label.json`),
+    parse: (stdout) => {
+      const reply = JSON.parse(stdout).result.trim();
       const labels = JSON.parse(reply.slice(reply.indexOf("["), reply.lastIndexOf("]") + 1));
-      if (!Array.isArray(labels)) return reject(new Error(`${id}: reply is not an array`));
-      resolve(labels);
-    });
+      if (!Array.isArray(labels)) throw new Error("reply is not an array");
+      return labels;
+    },
   });
 }
 

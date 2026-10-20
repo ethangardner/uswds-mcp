@@ -3,13 +3,14 @@
 // per baseline. See README.md#generating-samples.
 //
 // Usage: node eval/markup/generate.mjs <transcript-dir> [id ...]
-import { spawn, execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
   isolatedClaudeArgs,
   readJsonOrEmpty,
+  runClaude,
   runPool,
   writeMcpConfig,
   writeSortedJson,
@@ -72,22 +73,21 @@ function generate(p) {
     "--verbose",
   ];
   const startedAt = new Date().toISOString();
-  return new Promise((resolve, reject) => {
-    const child = spawn("claude", args, { cwd, stdio: ["ignore", "pipe", "inherit"] });
-    let buf = "";
-    child.stdout.on("data", (d) => (buf += d));
-    child.on("close", (code) => {
-      fs.writeFileSync(path.join(transcriptDir, `${p.id}.jsonl`), buf);
-      if (code !== 0) return reject(new Error(`${p.id}: claude exited ${code}`));
+  return runClaude(args, {
+    cwd,
+    transcriptPath: path.join(transcriptDir, `${p.id}.jsonl`),
+    parse: (stdout) => {
       const written = path.join(cwd, file);
-      if (!fs.existsSync(written)) return reject(new Error(`${p.id}: ${file} was not written`));
-      fs.copyFileSync(written, path.join(samplesDir, file));
-      const events = buf
+      if (!fs.existsSync(written)) throw new Error(`${file} was not written`);
+      const events = stdout
         .split("\n")
         .filter(Boolean)
         .map((l) => JSON.parse(l));
       const result = events.find((e) => e.type === "result");
-      resolve({
+      if (!result) throw new Error("transcript has no result event");
+      // Copy last, so a bad transcript never overwrites a labeled sample.
+      fs.copyFileSync(written, path.join(samplesDir, file));
+      return {
         file,
         format: p.format,
         model: Object.keys(result.modelUsage ?? {}).join(",") || MODEL,
@@ -98,8 +98,8 @@ function generate(p) {
         numTurns: result.num_turns,
         durationMs: result.duration_ms,
         costUsd: result.total_cost_usd,
-      });
-    });
+      };
+    },
   });
 }
 

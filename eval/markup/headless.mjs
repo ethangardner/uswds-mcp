@@ -1,4 +1,5 @@
 // Shared plumbing for the eval scripts that drive headless Claude Code.
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -44,6 +45,39 @@ export function isolatedClaudeArgs(prompt, model, mcpConfig) {
 }
 
 /**
+ * Runs one headless `claude` process, saves its raw stdout as a transcript, and
+ * parses it. Everything after the child exits runs inside the Promise, so a
+ * truncated or malformed transcript rejects (and {@link runPool} skips the item)
+ * instead of surfacing as an uncaught exception that loses the whole run.
+ * @template R
+ * @param {string[]} args arguments for the command
+ * @param {object} options
+ * @param {string} options.cwd working directory for the run
+ * @param {string} options.transcriptPath where raw stdout is written, even on failure
+ * @param {(stdout: string) => R} options.parse turns stdout into the result; may throw
+ * @param {string} [options.command] executable to run; overridable for tests
+ * @returns {Promise<R>}
+ * @throws rejects on spawn errors (such as `claude` missing), nonzero exit, or a throw from `parse`
+ */
+export function runClaude(args, { cwd, transcriptPath, parse, command = "claude" }) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd, stdio: ["ignore", "pipe", "inherit"] });
+    let buf = "";
+    child.stdout.on("data", (d) => (buf += d));
+    child.on("error", reject);
+    child.on("close", (code) => {
+      try {
+        fs.writeFileSync(transcriptPath, buf);
+        if (code !== 0) throw new Error(`claude exited ${code}`);
+        resolve(parse(buf));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  });
+}
+
+/**
  * Runs `task` over `items` with at most `concurrency` in flight. A failed item is
  * logged and skipped so one bad run doesn't lose the others.
  * @template T, R
@@ -64,7 +98,7 @@ export async function runPool(items, concurrency, task, name) {
         console.log(`ok ${name(item)}`);
       } catch (err) {
         failures.push(name(item));
-        console.error(String(err));
+        console.error(`${name(item)}: ${err instanceof Error ? err.message : err}`);
       }
     }
   };
