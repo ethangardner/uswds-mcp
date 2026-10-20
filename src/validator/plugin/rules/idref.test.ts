@@ -81,10 +81,45 @@ describe(RULE, () => {
     );
   });
 
-  it("resolves ids within the same <template> scope", async () => {
-    const html = '<div id="t"></div><template><label for="t">x</label></template>';
-
-    expect(await idrefs(html, false)).toEqual([expect.objectContaining({ severity: "error" })]);
+  it.each([
+    [
+      "a plain <template> resolves against the document",
+      '<div id="t"></div><template><label for="t">x</label></template>',
+      0,
+    ],
+    [
+      "a plain <template> still sees ids declared inside it",
+      '<template><div id="t"></div></template><label for="t">x</label>',
+      0,
+    ],
+    [
+      "a shadow-root template is closed to the document",
+      '<div id="t"></div><template shadowrootmode="open"><label for="t">x</label></template>',
+      1,
+    ],
+    [
+      "a shadow-root template resolves its own ids",
+      '<template shadowrootmode="open"><div id="t"></div><label for="t">x</label></template>',
+      0,
+    ],
+    [
+      "a plain template nested in a shadow root uses the shadow scope",
+      '<div id="t"></div><template shadowrootmode="open"><template><label for="t">x</label></template></template>',
+      1,
+    ],
+    [
+      "output[for] is an id list",
+      '<div id="a"></div><div id="b"></div><output for="a b">x</output>',
+      0,
+    ],
+    [
+      "output[for] reports the missing id in a list",
+      '<div id="a"></div><output for="a b">x</output>',
+      1,
+    ],
+    ["a padded single-id value is unresolved", '<div id="t"></div><label for=" t ">x</label>', 1],
+  ])("%s", async (_name, html, errors) => {
+    expect(await idrefs(html, false)).toHaveLength(errors);
   });
 
   it("reports a spec-declared reference that points at the wrong part", async () => {
