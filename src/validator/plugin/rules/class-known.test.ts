@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import docs from "../docs.json" with { type: "json" };
 import { validate } from "../../index.js";
 import { loadReferenceData } from "../../data.js";
 import { expectRule } from "../../test-helpers/expect.js";
@@ -47,6 +48,37 @@ describe(RULE, () => {
       endColumn: 23 + cls.length,
     });
   });
+
+  it.each([
+    { cls: "usa-in-page-nav__lnk", component: "in-page-navigation" },
+    { cls: "usa-input-prefix__x", component: "input-prefix-suffix" },
+    { cls: "usa-input-suffix__x", component: "input-prefix-suffix" },
+    { cls: "usa-language__lnk", component: "language-selector" },
+    { cls: "usa-checklist__itm", component: "validation" },
+    { cls: "usa-textarea--erorr", component: "textarea" },
+  ])("links $cls to the $component docs", async ({ cls, component }) => {
+    const message = expectRule(await validate(`<p class="${cls}">x</p>`), RULE);
+
+    expect(message.component).toBe(component);
+    expect(message.docsUrl).toBe(`https://designsystem.digital.gov/components/${component}/`);
+  });
+
+  it("keys docs.json by BEM blocks that exist in the class vocabulary", () => {
+    const blocks = new Set(Object.keys(loadReferenceData().classes.blocks));
+    const orphans = Object.keys(docs).filter((key) => !blocks.has(key));
+
+    expect(orphans).toEqual([]);
+  });
+
+  it.each(["usa-card__title", "usa-modal__title", "usa-input--large"])(
+    "does not suggest a semantically different class for %s",
+    async (cls) => {
+      const message = expectRule(await validate(`<p class="${cls}">x</p>`), RULE);
+
+      expect(message.expected).toBeUndefined();
+      expect(message.message).toBe(`"${cls}" is not a USWDS class.`);
+    },
+  );
 
   it("reports an unknown class with no close match without a suggestion", async () => {
     const message = expectRule(await validate('<p class="usa-qqqqqqqq">x</p>'), RULE);

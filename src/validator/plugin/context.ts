@@ -22,7 +22,7 @@ export interface UswdsContext {
 const DOCS_BASE = "https://designsystem.digital.gov/components/";
 
 /**
- * The uswds-site component that documents a BEM block, keyed by package name. Most slugs are
+ * The uswds-site component that documents a BEM block, keyed by block (not package) name. Most slugs are
  * the package name without `usa-`; the exceptions (`usa-radio` → `radio-buttons`, `usa-nav` →
  * `header`, …) are why this is a lookup, not a string transform.
  */

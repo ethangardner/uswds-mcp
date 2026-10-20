@@ -29,8 +29,10 @@ function suggest(cls: string, known: string[]): string | undefined {
       .sort((x, y) => x.d - y.d || x.c.localeCompare(y.c))[0]?.c;
   const block = blockOf(cls);
   const sameBlock = known.filter((c) => c !== block && blockOf(c) === block);
-  // Allow up to half of the part after the block to differ, so "header" → "heading" (3 edits).
-  return closest(sameBlock, Math.ceil((cls.length - block.length) / 2)) ?? closest(known, 2);
+  // Allow up to half of the part after the `__`/`--` separator to differ, so "header" → "heading"
+  // (3 edits). Counting the separator would let "__title" reach the unrelated "__img".
+  const partLength = cls.length - block.length - 2;
+  return closest(sameBlock, Math.ceil(partLength / 2)) ?? closest(known, 2);
 }
 
 /** Reports `usa-*` classes that don't exist at the validator's USWDS ref. */
