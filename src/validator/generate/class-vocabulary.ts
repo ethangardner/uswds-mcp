@@ -61,10 +61,14 @@ function splitSelectorList(selector: string): string[] {
  * parent selectors (`[]` at the root, `null` inside `@mixin`/`@function`, where `&` can't be
  * known), and returns this block's resolved selectors for its children. Other at-rules
  * (`@media`, `@include`, `@each`, …) are transparent.
+ *
+ * An interpolation (`#{`) with no closing `}` ends the walk; `onMalformed` gets its line and the
+ * text from the opener to the end of the file.
  */
 function walkSelectors(
   text: string,
   visit: (selector: string, line: number, parents: string[] | null) => string[] | null,
+  onMalformed: (line: number, rest: string) => void,
 ) {
   const src = stripComments(text);
   const stack: Array<string[] | null> = [];
@@ -75,6 +79,10 @@ function walkSelectors(
     const c = src[i];
     if (c === "#" && src[i + 1] === "{") {
       const end = src.indexOf("}", i);
+      if (end === -1) {
+        onMalformed(line, src.slice(i).split("\n")[0].trim());
+        return;
+      }
       buf += src.slice(i, end + 1);
       i = end;
       continue;
@@ -117,23 +125,29 @@ function scssClasses(
   onClass: (c: string) => void,
   unresolved: ClassVocabulary["unresolved"],
 ) {
-  walkSelectors(text, (selector, line, parents) => {
-    const resolved: string[] = [];
-    for (const part of splitSelectorList(selector)) {
-      const full = resolvePart(part, parents);
-      // Only `&__x` / `&-x` builds a class from an unknown parent; `&.usa-focus` names it.
-      const orphan = !full && /&[_-]/.test(part);
-      const interpolated = part.includes("#{") && full?.some((s) => INTERPOLATED_CLASS.test(s));
-      if ((orphan || interpolated) && MAY_NAME_CLASS.test(part)) {
-        unresolved.push({ file, line, selector: part });
+  walkSelectors(
+    text,
+    (selector, line, parents) => {
+      const resolved: string[] = [];
+      for (const part of splitSelectorList(selector)) {
+        const full = resolvePart(part, parents);
+        // Only `&__x` / `&-x` builds a class from an unknown parent; `&.usa-focus` names it.
+        const orphan = !full && /&[_-]/.test(part);
+        // A nested `&__x` inherits the interpolation from its parent, so test the resolved selector.
+        const buildsClass = part.includes("#{") || part.includes("&");
+        const interpolated = buildsClass && full?.some((s) => INTERPOLATED_CLASS.test(s));
+        if ((orphan || interpolated) && MAY_NAME_CLASS.test(part)) {
+          unresolved.push({ file, line, selector: part });
+        }
+        for (const s of full ?? [part]) {
+          for (const m of s.matchAll(CLASS_TOKEN)) if (!m[2]) onClass(m[1]);
+        }
+        if (full) resolved.push(...full);
       }
-      for (const s of full ?? [part]) {
-        for (const m of s.matchAll(CLASS_TOKEN)) if (!m[2]) onClass(m[1]);
-      }
-      if (full) resolved.push(...full);
-    }
-    return resolved.length ? resolved : null;
-  });
+      return resolved.length ? resolved : null;
+    },
+    (line, rest) => unresolved.push({ file, line, selector: rest }),
+  );
 }
 
 /**

@@ -1957,6 +1957,11 @@
       "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
       "line": 94,
       "selector": ".usa-#{$input-type}__input"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
+      "line": 115,
+      "selector": "&--tile"
     }
   ]
 }

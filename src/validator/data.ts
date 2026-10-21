@@ -16,13 +16,19 @@ export interface ReferenceData {
   classes: ClassVocabulary;
 }
 
-/** Committed refs, oldest first by version number. */
+let refsCache: string[] | undefined;
+
+/**
+ * Committed refs, oldest first by version number. The directory is read once per process
+ * (the data is committed, not generated at runtime); each call returns a fresh copy.
+ */
 export function availableRefs(): string[] {
-  return fs
+  refsCache ??= fs
     .readdirSync(DATA_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && /^v\d/.test(d.name))
     .map((d) => d.name)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  return [...refsCache];
 }
 
 const cache = new Map<string, ReferenceData>();

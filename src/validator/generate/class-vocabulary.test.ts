@@ -50,6 +50,36 @@ describe("extractClassVocabulary", () => {
     expect(vocabulary().all).not.toContain("usa-alert--");
   });
 
+  it.each([
+    ["&__x under an interpolated parent", ".usa-alert--#{$n} { &__x { a: b; } }", "&__x"],
+    ["&--x under an interpolated parent", ".usa-alert-#{$n} { &--x { a: b; } }", "&--x"],
+  ])("lists %s as unresolved instead of dropping it", (_name, text, selector) => {
+    const { unresolved, all } = extractClassVocabulary({
+      scss: [{ file: "f.scss", text }],
+      html: [],
+    });
+
+    expect(unresolved).toContainEqual({ file: "f.scss", line: 1, selector });
+    expect(all).toEqual([]);
+  });
+
+  it.each([
+    ["an unterminated interpolation", ".usa-a { color: red; }\n.usa-b-#{$name"],
+    ["a lone interpolation opener", ".usa-a { &__x { b: #{ "],
+  ])(
+    "terminates on %s and lists it as unresolved",
+    (_name, text) => {
+      const { unresolved, all } = extractClassVocabulary({
+        scss: [{ file: "f.scss", text }],
+        html: [],
+      });
+
+      expect(unresolved.length).toBeGreaterThan(0);
+      expect(all).toContain("usa-a");
+    },
+    2000,
+  );
+
   it("includes golden-only classes with source golden, and ignores comments and @extend", () => {
     const { all, blocks } = vocabulary();
 

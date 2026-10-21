@@ -1,6 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -16,6 +17,18 @@ describe("loadReferenceData", () => {
 
   it("caches per ref", () => {
     expect(loadReferenceData("v3.14.0")).toBe(loadReferenceData("v3.14.0"));
+  });
+
+  it("reads no directory after the first call", () => {
+    loadReferenceData();
+    const readdir = vi.spyOn(fsSync, "readdirSync");
+    try {
+      loadReferenceData();
+      loadReferenceData("v3.14.0");
+      expect(readdir).not.toHaveBeenCalled();
+    } finally {
+      readdir.mockRestore();
+    }
   });
 
   it("throws on an unknown ref, listing the available ones", () => {
