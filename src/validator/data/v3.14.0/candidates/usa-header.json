@@ -5,7 +5,6 @@
   "package": "usa-header",
   "docs": "/components/header/",
   "sources": [
-    "packages/usa-header/src/_includes/usa-navbar.twig",
     "packages/usa-header/src/usa-header--extended/usa-header--extended.twig",
     "packages/usa-header/src/usa-header.twig"
   ],

@@ -5,10 +5,6 @@
   "package": "usa-footer",
   "docs": "/components/footer/",
   "sources": [
-    "packages/usa-footer/src/_includes/usa-footer-nav-primary--big.twig",
-    "packages/usa-footer/src/_includes/usa-footer-nav-primary.twig",
-    "packages/usa-footer/src/_includes/usa-signup.twig",
-    "packages/usa-footer/src/_includes/usa-social-nav.twig",
     "packages/usa-footer/src/usa-footer--big/usa-footer--big.twig",
     "packages/usa-footer/src/usa-footer--slim/usa-footer--slim.twig",
     "packages/usa-footer/src/usa-footer.twig"
@@ -178,7 +174,11 @@
       "class": "usa-footer__social-links",
       "element": [
         "div"
-      ]
+      ],
+      "parent": {
+        "part": "contactLinks",
+        "direct": true
+      }
     }
   }
 }

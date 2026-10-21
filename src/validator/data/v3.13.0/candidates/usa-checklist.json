@@ -1,9 +1,9 @@
 {
   "$schema": "../../../../schemas/component-spec.schema.json",
   "generated": true,
-  "component": "checklist",
+  "component": "validation",
   "package": "usa-checklist",
-  "docs": "/components/checklist/",
+  "docs": "/components/validation/",
   "sources": [
     "packages/usa-checklist/src/usa-checklist.twig"
   ],
