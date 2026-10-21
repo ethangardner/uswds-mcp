@@ -2,7 +2,11 @@
 // only README.md's labeling guide, the sample, and the uswds-mcp tools. It never
 // sees pass A. See README.md#two-independent-labeling-passes.
 //
-// Usage: node eval/markup/label-pass-b.mjs <transcript-dir> [id ...]
+// The labeler never gets the validator (validate_markup is disallowed), so labels stay
+// independent of what is being measured. EVAL_SET=validated labels samples-validated/ into
+// labels-validated/pass-b.json.
+//
+// Usage: [EVAL_SET=validated] node eval/markup/label-pass-b.mjs <transcript-dir> [id ...]
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
