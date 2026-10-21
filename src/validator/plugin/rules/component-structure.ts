@@ -116,6 +116,10 @@ const tagList = (tags: string[]) =>
     ? "<h1>–<h6>"
     : tags.map((t) => `<${t}>`).join(" or ");
 
+/** Whether the element contains any of the tags; false when there are none to look for. */
+const wraps = (el: HtmlElement, tags: string[] = []) =>
+  tags.length > 0 && el.querySelector(tags.join(",")) !== null;
+
 const isRoot = (el: HtmlElement) => !el.parent || el.parent.isRootElement();
 
 /** Enforces component structure from specs: tags, attributes, ids, parents, required children. */
@@ -162,7 +166,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       const why = rule.reason ? ` ${rule.reason}` : "";
       if (rule.forbidden && el.hasAttribute(attr)) {
         report(`${cls} must not have "${attr}".${why}`);
-      } else if (rule.required && !el.hasAttribute(attr)) {
+      } else if (rule.required && !el.hasAttribute(attr) && !wraps(el, rule.unlessContains)) {
         const example = rule.values ? `${attr}="${rule.values[0]}"` : `"${attr}"`;
         report(`${cls} is missing the required attribute ${example}.${why}`);
       } else if (rule.values && el.hasAttribute(attr) && !rule.values.includes(value)) {

@@ -15,7 +15,8 @@
       "attributes": {
         "for": {
           "required": true,
-          "reason": "USWDS labels sit beside their field and name it by id."
+          "unlessContains": ["input", "select", "textarea"],
+          "reason": "USWDS labels sit beside their field and name it by id, unless they wrap the control."
         }
       }
     }

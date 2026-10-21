@@ -42,4 +42,43 @@ describe("form control specs", () => {
       expect.objectContaining({ part: "label", message: expect.stringContaining("for") }),
     ]);
   });
+
+  it.each(["textarea", "select"])(
+    "accepts the error modifier on a <%s>, as USWDS's usa-input--error styles it",
+    async (tag) => {
+      const html =
+        '<div class="usa-form-group usa-form-group--error">' +
+        '<label class="usa-label usa-label--error" for="e">E</label>' +
+        '<span class="usa-error-message" id="e-error">Error</span>' +
+        `<${tag} class="usa-${tag} usa-input--error" id="e" name="e" aria-describedby="e-error"></${tag}>` +
+        "</div>";
+
+      // uswds/bem-structure separately flags the modifier without usa-input; this spec is not its owner.
+      const messages = await uswds(html);
+      expect(messages.filter((m) => m.ruleId !== "uswds/bem-structure")).toEqual([]);
+    },
+  );
+
+  it("checks an error message once, not once per spec that declares it", async () => {
+    const html = '<span class="usa-error-message">Error</span>';
+
+    expect(await uswds(html)).toHaveLength(1);
+  });
+
+  it.each([
+    ["error label", '<label class="usa-label usa-label--error" for="e">E</label><input id="e">'],
+    ["error message", '<p><span class="usa-error-message" id="e-error">Error</span></p>'],
+  ])("does not require the %s to be a direct child of the error group", async (_, inner) => {
+    const html = `<div class="usa-form-group usa-form-group--error"><div>${inner}</div></div>`;
+
+    expect(await uswds(html)).toEqual([]);
+  });
+
+  it.each([
+    ["a wrapped input", '<label class="usa-label">Name <input type="text" name="n"></label>', 0],
+    ["a label with no control", '<label class="usa-label">Name</label>', 1],
+    ["a sibling control", '<label class="usa-label">Name</label><input type="text" name="n">', 1],
+  ])("requires for on a usa-label only when it wraps no control: %s", async (_, html, count) => {
+    expect(await uswds(html)).toHaveLength(count);
+  });
 });

@@ -6,7 +6,8 @@
   "sources": [
     "packages/usa-input/src/usa-input--showcase.twig",
     "packages/usa-memorable-date/src/usa-memorable-date.twig",
-    "uswds-site/_components/form/guidance/accessibility.md"
+    "uswds-site/_components/form/guidance/accessibility.md",
+    "uswds-site/_components/validation/guidance/accessibility.md"
   ],
   "parts": {
     "root": {
@@ -21,24 +22,17 @@
     },
     "errorLabel": {
       "class": "usa-label--error",
-      "element": ["label"],
-      "parent": {
-        "part": "error",
-        "direct": true
-      }
+      "element": ["label"]
     },
     "errorMessage": {
       "class": "usa-error-message",
       "element": ["span"],
       "id": "required",
-      "parent": {
-        "part": "error",
-        "direct": true
-      }
+      "description": "Referenced by the field's aria-describedby, so screen readers announce it with the field."
     },
     "errorInput": {
       "class": "usa-input--error",
-      "element": ["input"],
+      "element": ["input", "textarea", "select"],
       "aria": {
         "aria-describedby": {
           "required": true,

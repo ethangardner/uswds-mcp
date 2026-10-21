@@ -22,6 +22,8 @@ export const AttributeRuleSchema = z
     reason: z.string().optional(),
     /** Apply the rule only on these tags, for parts allowed on several (`<button>` or `<a>`). */
     elements: z.array(TAG).min(1).optional(),
+    /** Waive `required` when the element wraps one of these tags (an implicit label has no `for`). */
+    unlessContains: z.array(TAG).min(1).optional(),
   })
   .strict();
 
