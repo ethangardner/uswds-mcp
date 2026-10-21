@@ -36,6 +36,19 @@ export function partSnippet(part: Part, inner = "…"): string {
   return `<${tag} ${attrs.join(" ")}>${inner}</${tag}>`;
 }
 
+/**
+ * Markup for a part, preceded by the sibling it must follow (a checkbox label comes right after
+ * its input) so the result satisfies the part's `previousSibling` rule too.
+ *
+ * @param spec The component spec that owns the parts.
+ * @param name The part `markup` is a rendering of.
+ * @param markup The part's own markup.
+ */
+function afterPreviousSibling(spec: ComponentSpec, name: string, markup: string): string {
+  const sibling = spec.parts[name].previousSibling;
+  return sibling ? `${partSnippet(spec.parts[sibling])}\n${markup}` : markup;
+}
+
 /** `name` and its ancestors below `top`, innermost first; stops if a spec's parent chain loops. */
 function chainBelow(spec: ComponentSpec, name: string, top: string): string[] {
   const chain = [name];
@@ -82,7 +95,7 @@ export function completeSnippet(
         ),
     );
   const content = [...built, ...Object.values(provided)].join("");
-  return partSnippet(part, content || "…");
+  return afterPreviousSibling(spec, name, partSnippet(part, content || "…"));
 }
 
 /**
