@@ -166,13 +166,18 @@ function scssClasses(
  */
 export function extractCssClasses(css: string): string[] {
   const classes = new Set<string>();
-  walkSelectors(css, (selector) => {
-    const bare = selector.replace(/\[[^\]]*\]/g, "").replace(/"[^"]*"|'[^']*'/g, "");
-    for (const m of bare.matchAll(/\.(-?[_a-zA-Z](?:[\w-]|\\.)*)/g)) {
-      classes.add(m[1].replace(/\\(.)/g, "$1"));
-    }
-    return [];
-  });
+  walkSelectors(
+    css,
+    (selector) => {
+      const bare = selector.replace(/\[[^\]]*\]/g, "").replace(/"[^"]*"|'[^']*'/g, "");
+      for (const m of bare.matchAll(/\.(-?[_a-zA-Z](?:[\w-]|\\.)*)/g)) {
+        classes.add(m[1].replace(/\\(.)/g, "$1"));
+      }
+      return [];
+    },
+    // Compiled CSS has no Sass interpolation, so there is nothing malformed to report.
+    () => {},
+  );
   return [...classes].sort();
 }
 
