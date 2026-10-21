@@ -70,7 +70,7 @@ describe(RULE, () => {
     expect(orphans).toEqual([]);
   });
 
-  it.each(["usa-card__title", "usa-modal__title", "usa-input--large"])(
+  it.each(["usa-card__title", "usa-modal__title", "usa-input--giant"])(
     "does not suggest a semantically different class for %s",
     async (cls) => {
       const message = expectRule(await validate(`<p class="${cls}">x</p>`), RULE);
