@@ -16,7 +16,7 @@ describe("JS-enhanced form control specs", () => {
       selector: '2 ".usa-date-picker" elements',
     },
   ])("$component errors without the element its JavaScript requires", async (c) => {
-    const [golden] = specGoldenCases(c.component);
+    const [golden] = specGoldenCases(`usa-${c.component}`);
     const messages = await structure(golden.html.replace(c.drop, ""));
 
     expect(messages).toContainEqual(
