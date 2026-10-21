@@ -17,7 +17,7 @@ Each USWDS component part must carry the ARIA attributes its spec declares, with
 
 **Default:** error
 
-USWDS classes follow BEM. A modifier (`usa-button--outline`) only works next to its base class (`usa-button`) on the same element, and an element class (`usa-card__body`) only works inside its block (`.usa-card`). In fragment mode, an element class on a root element is a warning, since its block may be outside the snippet. Exceptions are derived from USWDS's own reference renders.
+USWDS classes follow BEM. A modifier (`usa-button--outline`) only works next to its base class (`usa-button`) on the same element, and an element class (`usa-card__body`) only works inside its block (`.usa-card`). In fragment mode, an element class on a root element is a warning, since its block may be outside the snippet. Exceptions are derived from USWDS's own reference renders, plus the `usa-input--error` and `usa-input--success` states, which USWDS also puts on textareas, selects, input groups, and checkbox inputs.
 
 ## `uswds/class-known`
 
