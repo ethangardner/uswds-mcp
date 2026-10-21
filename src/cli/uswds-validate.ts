@@ -66,11 +66,21 @@ function parse(argv: string[]) {
   };
 }
 
-/** Expand globs to a sorted, de-duplicated file list. Literal paths pass through unchecked. */
+/** Whether `input` names an existing file, so it is used literally even if it contains glob characters. */
+async function isExistingFile(input: string): Promise<boolean> {
+  const stat = await fs.stat(input).catch(() => undefined);
+  return stat?.isFile() ?? false;
+}
+
+/**
+ * Expand globs to a sorted, de-duplicated file list. Paths without glob characters pass through
+ * unchecked; paths with them (`pages/[slug].html`) are literal when they exist on disk and
+ * globs otherwise.
+ */
 async function expandInputs(inputs: string[]): Promise<string[]> {
   const files = new Set<string>();
   for (const input of inputs) {
-    if (input === STDIN || !hasMagic(input)) {
+    if (input === STDIN || !hasMagic(input) || (await isExistingFile(input))) {
       files.add(input);
       continue;
     }
@@ -81,10 +91,11 @@ async function expandInputs(inputs: string[]): Promise<string[]> {
   return [...files].sort();
 }
 
+/** Read a stream to a string, decoding once at the end so multi-byte characters split across chunks survive. */
 async function readAll(stream: AsyncIterable<string | Buffer>): Promise<string> {
-  let text = "";
-  for await (const chunk of stream) text += chunk.toString();
-  return text;
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 function stylish(results: Array<{ file: string; report: Report }>, color: boolean): string {

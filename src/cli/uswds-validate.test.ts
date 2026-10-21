@@ -17,6 +17,10 @@ beforeAll(async () => {
   await writeFile(path.join(dir, "bad.html"), '<p id="a">x</p>\n<p id="a">y</p>\n');
   await writeFile(path.join(dir, "nested", "b.html"), "<p>b</p>\n");
   await writeFile(path.join(dir, "nested", "a.html"), "<p>a</p>\n");
+  await mkdir(path.join(dir, "pages"));
+  await writeFile(path.join(dir, "pages", "[slug].htm"), '<p id="a">x</p><p id="a">y</p>');
+  await mkdir(path.join(dir, "(group)"));
+  await writeFile(path.join(dir, "(group)", "page.htm"), '<p id="a">x</p><p id="a">y</p>');
   await writeFile(
     path.join(dir, "doc.html"),
     '<!doctype html><html lang="en"><head><title>T</title></head><body></body></html>\n',
@@ -26,11 +30,14 @@ beforeAll(async () => {
 afterAll(() => rm(dir, { recursive: true, force: true }));
 
 /** Run the CLI in-process and capture its streams. */
-async function run(argv: string[], { stdin = "", validate = realValidate } = {}) {
+async function run(
+  argv: string[],
+  { stdin = "" as string | Buffer[], validate = realValidate } = {},
+) {
   let stdout = "";
   let stderr = "";
   const io: Io = {
-    stdin: Readable.from([stdin]),
+    stdin: Readable.from(typeof stdin === "string" ? [stdin] : stdin),
     stdout: { write: (s: string) => void (stdout += s), isTTY: false },
     stderr: { write: (s: string) => void (stderr += s) },
     env: {},
@@ -93,6 +100,26 @@ describe("uswds-validate", () => {
     expect(JSON.parse(stdout)).toEqual([
       expect.objectContaining({ file: "-", report: expect.objectContaining({ valid: false }) }),
     ]);
+  });
+
+  it.each([
+    { name: "bracketed", file: "pages/[slug].htm" },
+    { name: "parenthesised", file: "(group)/page.htm" },
+  ])("treats an existing $name path as a literal file", async ({ file }) => {
+    const { code, stdout } = await run([at(file)]);
+
+    expect(code).toBe(1);
+    expect(stdout).toContain(`${at(file)}:1:`);
+  });
+
+  it("decodes a multi-byte character split across stdin chunks once", async () => {
+    const bytes = Buffer.from('<p id="é">é</p><p id="é"></p>');
+    const split = bytes.indexOf(0xc3) + 1;
+    const { stdout } = await run(["--reporter", "json"], {
+      stdin: [bytes.subarray(0, split), bytes.subarray(split)],
+    });
+
+    expect(stdout).toContain('Duplicate ID \\"é\\"');
   });
 
   it("emits JSON whose reports match ReportSchema, sorted by path", async () => {
