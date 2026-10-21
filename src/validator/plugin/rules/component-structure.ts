@@ -31,44 +31,79 @@ export function partSnippet(part: Part, inner = "…"): string {
   return `<${tag} ${attrs.join(" ")}>${inner}</${tag}>`;
 }
 
-/**
- * Wraps `inner` in the part's parent, then that parent's parent, up to the top of the spec.
- * Stops if a spec's parent chain loops.
- *
- * @param spec The component spec that owns the parts.
- * @param name The part `inner` is a rendering of.
- * @param inner Markup for the part named `name`.
- * @returns Markup for the outermost ancestor containing `inner`, or `inner` for a top-level part.
- */
-export function wrapInParents(spec: ComponentSpec, name: string, inner: string): string {
-  const seen = new Set([name]);
-  let markup = inner;
-  for (let parent = spec.parts[name].parent?.part; parent && !seen.has(parent); ) {
-    seen.add(parent);
-    markup = partSnippet(spec.parts[parent], markup);
-    parent = spec.parts[parent].parent?.part;
+/** `name` and its ancestors below `top`, innermost first; stops if a spec's parent chain loops. */
+function chainBelow(spec: ComponentSpec, name: string, top: string): string[] {
+  const chain = [name];
+  for (
+    let parent = spec.parts[name].parent?.part;
+    parent && parent !== top && !chain.includes(parent);
+    parent = spec.parts[parent].parent?.part
+  ) {
+    chain.push(parent);
   }
-  return markup;
+  return chain;
 }
 
 /**
- * A part containing one of its required children, with the child wrapped in its own parent chain
- * up to this part (so the suggestion satisfies the child's `parent` rule too).
+ * A part as markup with everything the spec requires inside it: each required child, wrapped in
+ * its own parent chain up to this part, and so on down. A suggestion that omitted any of that
+ * would trade one "must contain" error for another.
  *
  * @param spec The component spec that owns the parts.
- * @param name The part that is missing the child.
- * @param child The missing required child.
- * @returns Markup for `name` with `child` and any intermediate parents nested inside.
+ * @param name The part to render.
+ * @param provided Ready-made markup for parts the caller already has, keyed by part name. They
+ *   are placed inside this part, and any required child they contain isn't rendered a second time.
+ * @param seen Parts being rendered further up, so a spec whose required children loop terminates.
+ * @returns Markup for `name`.
  */
-export function withRequiredChild(spec: ComponentSpec, name: string, child: string): string {
-  const chain = [child];
-  while (chain.length <= Object.keys(spec.parts).length) {
-    const parent = spec.parts[chain[chain.length - 1]].parent?.part;
-    if (!parent || parent === name) break;
-    chain.push(parent);
+export function completeSnippet(
+  spec: ComponentSpec,
+  name: string,
+  provided: Record<string, string> = {},
+  seen: ReadonlySet<string> = new Set(),
+): string {
+  const part = spec.parts[name];
+  if (seen.has(name)) return partSnippet(part);
+  const inside = new Set(seen).add(name);
+  const built = (part.requiredChildren ?? [])
+    .map((child) => chainBelow(spec, child, name))
+    .filter((chain) => !chain.some((p) => p in provided))
+    .map((chain) =>
+      chain
+        .slice(1)
+        .reduce(
+          (markup, ancestor, i) => completeSnippet(spec, ancestor, { [chain[i]]: markup }, inside),
+          completeSnippet(spec, chain[0], {}, inside),
+        ),
+    );
+  const content = [...built, ...Object.values(provided)].join("");
+  return partSnippet(part, content || "…");
+}
+
+/**
+ * A part inside its parent, then that parent inside its own, up to the top of the spec. Each
+ * ancestor comes with everything the spec requires of it, so the result satisfies the spec on
+ * its own. Where an ancestor already requires the part (the accordion root requires the button
+ * that sits in its heading), the part is rendered as that ancestor's required content.
+ *
+ * @param spec The component spec that owns the parts.
+ * @param name The part that is missing its parent.
+ * @returns Markup for the outermost ancestor containing the part, or the part itself when it has
+ *   no parent.
+ */
+export function wrapInParents(spec: ComponentSpec, name: string): string {
+  const seen = new Set([name]);
+  let [markup, current] = [completeSnippet(spec, name), name];
+  for (let parent = spec.parts[name].parent?.part; parent && !seen.has(parent); ) {
+    const ancestor = parent;
+    seen.add(ancestor);
+    const required = (spec.parts[ancestor].requiredChildren ?? []).some((child) =>
+      chainBelow(spec, child, ancestor).includes(current),
+    );
+    markup = completeSnippet(spec, ancestor, required ? {} : { [current]: markup });
+    [current, parent] = [ancestor, spec.parts[ancestor].parent?.part];
   }
-  const inner = chain.reduce((markup, part) => partSnippet(spec.parts[part], markup), "…");
-  return partSnippet(spec.parts[name], inner);
+  return markup;
 }
 
 const tagList = (tags: string[]) =>
@@ -164,7 +199,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
         report(
           `${cls} must be ${relation} of "${parentClass}" (${tagList(spec.parts[part.parent.part].element)}).`,
           {
-            expected: wrapInParents(spec, name, partSnippet(part)),
+            expected: wrapInParents(spec, name),
             ...(atRoot ? { severity: "warning" } : {}),
           },
         );
@@ -175,7 +210,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       const childClass = spec.parts[child].class;
       if (!el.querySelector(`.${childClass}`)) {
         report(`"${part.class}" must contain a "${childClass}".`, {
-          expected: withRequiredChild(spec, name, child),
+          expected: completeSnippet(spec, name),
         });
       }
     }
