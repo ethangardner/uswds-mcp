@@ -5,6 +5,8 @@ import { loadSpecs } from "../../specs/index.js";
 import { componentForBlock, type UswdsContext } from "../context.js";
 import { classTokens } from "./bem-structure.js";
 
+const NO_REPLACEMENT = " USWDS names no replacement.";
+
 /**
  * Warns on deprecated USWDS classes and attributes (curated in `specs/deprecated.json`, each
  * cited), and notes, as info, components whose lifecycle status is "use with caution".
@@ -37,8 +39,7 @@ export class Deprecated extends Rule<UswdsContext> {
         for (const { item, location } of classTokens(el)) {
           const d = byClass.get(item);
           if (d) {
-            const instead = d.replacement ? ` ${d.replacement}` : " USWDS names no replacement.";
-            const message = `"${item}" is deprecated since USWDS ${d.since}.${d.replacement ? " Instead:" : ""}${instead}`;
+            const message = `"${item}" is deprecated since USWDS ${d.since}.${d.replacement ? ` Instead: ${d.replacement}` : NO_REPLACEMENT}`;
             this.report(el, message, location, {
               ...componentForBlock(item.split(/__|--/)[0]),
               severity: "warning",
@@ -91,7 +92,7 @@ export class Deprecated extends Rule<UswdsContext> {
         };
         this.report(
           null,
-          `${d.attribute} is deprecated since USWDS ${d.since}. Use ${d.replacement}.`,
+          `${d.attribute} is deprecated since USWDS ${d.since}.${d.replacement ? ` Use ${d.replacement}.` : NO_REPLACEMENT}`,
           location,
           {
             severity: "warning",
