@@ -53,9 +53,7 @@ describe("form control specs", () => {
         `<${tag} class="usa-${tag} usa-input--error" id="e" name="e" aria-describedby="e-error"></${tag}>` +
         "</div>";
 
-      // uswds/bem-structure separately flags the modifier without usa-input; this spec is not its owner.
-      const messages = await uswds(html);
-      expect(messages.filter((m) => m.ruleId !== "uswds/bem-structure")).toEqual([]);
+      expect(await uswds(html)).toEqual([]);
     },
   );
 

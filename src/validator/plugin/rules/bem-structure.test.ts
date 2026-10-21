@@ -72,9 +72,32 @@ describe(RULE, () => {
       '<div class="usa-zzz__qqq"></div><p class="usa-zzz--q"></p>',
     ],
     ["a project class", '<div class="card__body--wide"></div>'],
+    ...["input", "textarea", "select", "input-group"].flatMap((control) =>
+      ["error", "success"].map((state) => [
+        `the shared ${state} state on usa-${control}`,
+        `<div class="usa-${control} usa-input--${state}"></div>`,
+      ]),
+    ),
+    [
+      "the shared error state on a checkbox input",
+      '<div class="usa-checkbox"><input class="usa-checkbox__input usa-input--error" type="checkbox"></div>',
+    ],
   ])("allows %s", async (_name, html) => {
     expect(await bem(html)).toEqual([]);
   });
+
+  it.each(["usa-input--error", "usa-input--success"])(
+    "still reports %s on an element that is not a form control",
+    async (modifier) => {
+      const messages = await bem(`<button class="usa-button ${modifier}">Go</button>`);
+
+      expect(messages).toEqual([
+        expect.objectContaining({
+          message: `"${modifier}" is a modifier of "usa-input", which must be on the same element.`,
+        }),
+      ]);
+    },
+  );
 
   it("reports a golden-exception class outside the parent block the golden shows", async () => {
     const found = await bem(

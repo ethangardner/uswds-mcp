@@ -32,6 +32,25 @@ export function classTokens(el: HtmlElement) {
 const isRoot = (el: HtmlElement) => !el.parent || el.parent.isRootElement();
 
 /**
+ * State modifiers USWDS defines once, in usa-input's styles, and applies to other form controls.
+ * The textarea branch of usa-input.twig renders `usa-textarea usa-input--error`, and the form
+ * test pattern (packages/usa-form/src/test/test-pattern/test-usa-form.twig) puts the error
+ * state on `usa-select`, `usa-input-group` and `usa-checkbox__input`. There is no `usa-input` for
+ * them to sit next to, so they are valid on any of these controls.
+ */
+const SHARED_STATE_MODIFIERS = new Set(["usa-input--error", "usa-input--success"]);
+const STATEFUL_CONTROLS = new Set([
+  "usa-textarea",
+  "usa-select",
+  "usa-input-group",
+  "usa-checkbox__input",
+]);
+
+/** Whether `cls` is a shared state modifier on an element whose classes include a form control. */
+const isSharedStateModifier = (cls: string, tokens: Array<{ item: string }>) =>
+  SHARED_STATE_MODIFIERS.has(cls) && tokens.some((t) => STATEFUL_CONTROLS.has(t.item));
+
+/**
  * Parent element a valid wrapper must have for tags that HTML only allows inside one, so the
  * suggested `expected` markup stays valid.
  */
@@ -89,7 +108,9 @@ export class BemStructure extends Rule<BemContext, BemStructureOptions> {
         "base class (`usa-button`) on the same element, and an element class " +
         "(`usa-card__body`) only works inside its block (`.usa-card`). In fragment mode, an " +
         "element class on a root element is a warning, since its block may be outside the " +
-        "snippet. Exceptions are derived from USWDS's own reference renders.",
+        "snippet. Exceptions are derived from USWDS's own reference renders, plus the " +
+        "`usa-input--error` and `usa-input--success` states, which USWDS also puts on textareas, " +
+        "selects, input groups, and checkbox inputs.",
     };
   }
 
@@ -108,7 +129,12 @@ export class BemStructure extends Rule<BemContext, BemStructureOptions> {
           const docs = componentForBlock(blockOf(cls)) ?? {};
           const [base, modifier] = cls.split(/--(.*)/s);
 
-          if (modifier !== undefined && known.has(base) && !tokens.some((t) => t.item === base)) {
+          if (
+            modifier !== undefined &&
+            known.has(base) &&
+            !tokens.some((t) => t.item === base) &&
+            !isSharedStateModifier(cls, tokens)
+          ) {
             const others = tokens.map((t) => t.item).filter((t) => t !== cls);
             this.report(
               el,
