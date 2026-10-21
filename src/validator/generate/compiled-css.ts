@@ -22,6 +22,14 @@ function matchesIntegrity(bytes: Buffer, integrity: string): boolean {
   return createHash(algorithm).update(bytes).digest("base64") === expected;
 }
 
+/**
+ * Fetch the package tarball and the integrity hash the registry advertises for it. The hash
+ * comes from the registry metadata, not the tarball response, so callers must still verify
+ * the bytes against it.
+ *
+ * @param version - A published version without the `v`.
+ * @throws If the registry metadata or the tarball request returns a non-2xx status.
+ */
 async function download(version: string): Promise<{ tarball: Buffer; integrity: string }> {
   const metaRes = await fetch(`https://registry.npmjs.org/${PACKAGE}/${version}`);
   if (!metaRes.ok) throw new Error(`npm registry: ${PACKAGE}@${version} → HTTP ${metaRes.status}`);
@@ -39,12 +47,14 @@ async function download(version: string): Promise<{ tarball: Buffer; integrity: 
  * cached under `node_modules/.cache/uswds-mcp/` with that hash.
  *
  * @param version - A published version without the `v`, e.g. `3.14.0`.
+ * @param cacheDir - Where verified tarballs are cached; overridable so tests stay isolated.
  * @throws If the download fails or the tarball doesn't match its integrity hash.
  */
 export async function fetchCompiledCss(
   version: string,
+  cacheDir: string = CACHE_DIR,
 ): Promise<{ css: string; source: { package: string; version: string; integrity: string } }> {
-  const cached = path.join(CACHE_DIR, `uswds-${version}.tgz`);
+  const cached = path.join(cacheDir, `uswds-${version}.tgz`);
   const cachedIntegrity = await fs.readFile(`${cached}.integrity`, "utf8").catch(() => null);
   let tarball: Buffer | null = cachedIntegrity ? await fs.readFile(cached).catch(() => null) : null;
   let integrity = cachedIntegrity ?? "";
@@ -53,7 +63,7 @@ export async function fetchCompiledCss(
     if (!matchesIntegrity(tarball, integrity)) {
       throw new Error(`${PACKAGE}@${version} tarball doesn't match its integrity ${integrity}`);
     }
-    await fs.mkdir(CACHE_DIR, { recursive: true });
+    await fs.mkdir(cacheDir, { recursive: true });
     await fs.writeFile(cached, tarball);
     await fs.writeFile(`${cached}.integrity`, integrity);
   }

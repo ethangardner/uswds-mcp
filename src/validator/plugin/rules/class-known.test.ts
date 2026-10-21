@@ -124,6 +124,48 @@ describe(RULE, () => {
     );
   });
 
+  it.each([
+    "widescreen:padding-x-4",
+    "focus:text-underline",
+    "tablet:widescreen:margin-top-2",
+    "card:margin-top-2",
+  ])("does not claim %s is invalid when only its variant prefix is disabled", async (cls) => {
+    const report = await validate(`<p class="${cls}">x</p>`);
+
+    expect(report.messages).toEqual([]);
+  });
+
+  it("flags a missing base utility behind a disabled variant prefix", async () => {
+    const report = await validate('<p class="widescreen:margin-top-12">x</p>');
+
+    expect(report.messages).toEqual([
+      expect.objectContaining({
+        ruleId: RULE,
+        severity: "warning",
+        message:
+          '"widescreen:margin-top-12" is not a USWDS utility class: "margin-top-12" does not exist. Did you mean "widescreen:margin-top-10"?',
+        expected: "widescreen:margin-top-10",
+      }),
+    ]);
+  });
+
+  it.each([
+    { cls: "text-muted", unknownClasses: undefined, warns: false },
+    { cls: "text-muted", unknownClasses: "ignore", warns: false },
+    { cls: "text-muted", unknownClasses: "warn", warns: true },
+    { cls: "flex-center", unknownClasses: "ignore", warns: false },
+    { cls: "margin-top-12", unknownClasses: "ignore", warns: true },
+  ])(
+    "reports $cls as a project class only with unknownClasses $unknownClasses: $warns",
+    async ({ cls, unknownClasses, warns }) => {
+      const report = await validateWith(`<p class="${cls}">x</p>`, {
+        [RULE]: unknownClasses ? ["error", { unknownClasses }] : "error",
+      });
+
+      expect(report.messages.length > 0).toBe(warns);
+    },
+  );
+
   it("documents itself", async () => {
     const { uswdsPlugin } = await import("../index.js");
     const Rule = uswdsPlugin.rules![RULE]!;
