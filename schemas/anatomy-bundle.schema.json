@@ -100,6 +100,13 @@
                             "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/element/items"
                           },
                           "minItems": 1
+                        },
+                        "unlessContains": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/spec/anyOf/0/properties/parts/additionalProperties/properties/element/items"
+                          },
+                          "minItems": 1
                         }
                       },
                       "additionalProperties": false
