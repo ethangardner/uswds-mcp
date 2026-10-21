@@ -4534,6 +4534,11 @@
       "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
       "line": 97,
       "selector": ".usa-#{$input-type}__input"
+    },
+    {
+      "file": "packages/uswds-core/src/styles/mixins/helpers/checkbox-and-radio-colors.scss",
+      "line": 118,
+      "selector": "&--tile"
     }
   ],
   "utilities": [
@@ -9442,101 +9447,153 @@
     "integrity": "sha512-8P494gmXv/0sm09ExSdj8wAMjGLnM7UMRY/XgsMIRKnWfDXG+TyuCOKIuD4lqs+gLvSmi1nTQKyd0c0/A7VWJQ=="
   },
   "bemExceptions": {
-    "usa-checkbox__label-description": [
-      "usa-radio/usa-radio--tile"
-    ],
-    "usa-graphic-list__heading": [
-      "usa-media-block/usa-media-block"
-    ],
-    "usa-hero__heading--alt": [
-      "templates/usa-landing",
-      "usa-hero/usa-hero"
-    ],
-    "usa-label--required": [
-      "templates/usa-create-account",
-      "templates/usa-create-account~lang-es"
-    ],
-    "usa-language--small": [
-      "usa-language-selector/usa-language-selector--header",
-      "usa-language-selector/usa-language-selector--three-or-more"
-    ],
-    "usa-language__link": [
-      "usa-language-selector/usa-language-selector--header",
-      "usa-language-selector/usa-language-selector--three-or-more",
-      "usa-language-selector/usa-language-selector--unstyled"
-    ],
-    "usa-language__primary": [
-      "usa-language-selector/usa-language-selector--header",
-      "usa-language-selector/usa-language-selector--three-or-more",
-      "usa-language-selector/usa-language-selector--unstyled"
-    ],
-    "usa-language__primary-item": [
-      "usa-language-selector/usa-language-selector--header",
-      "usa-language-selector/usa-language-selector--three-or-more",
-      "usa-language-selector/usa-language-selector--unstyled"
-    ],
-    "usa-language__submenu": [
-      "usa-language-selector/usa-language-selector--header",
-      "usa-language-selector/usa-language-selector--three-or-more",
-      "usa-language-selector/usa-language-selector--unstyled"
-    ],
-    "usa-language__submenu-item": [
-      "usa-language-selector/usa-language-selector--header",
-      "usa-language-selector/usa-language-selector--three-or-more",
-      "usa-language-selector/usa-language-selector--unstyled"
-    ],
-    "usa-media-block__body": [
-      "templates/usa-create-account",
-      "templates/usa-create-account~lang-es",
-      "templates/usa-docs",
-      "templates/usa-error",
-      "templates/usa-error~lang-es",
-      "templates/usa-landing",
-      "templates/usa-sign-in",
-      "templates/usa-sign-in--multiple",
-      "templates/usa-sign-in--multiple~lang-es",
-      "templates/usa-sign-in~lang-es",
-      "usa-banner/usa-banner",
-      "usa-banner/usa-banner~lang-es",
-      "usa-banner/usa-banner~mil",
-      "usa-banner/usa-banner~mil-lang-es"
-    ],
-    "usa-media-block__img": [
-      "templates/usa-create-account",
-      "templates/usa-create-account~lang-es",
-      "templates/usa-docs",
-      "templates/usa-error",
-      "templates/usa-error~lang-es",
-      "templates/usa-landing",
-      "templates/usa-sign-in",
-      "templates/usa-sign-in--multiple",
-      "templates/usa-sign-in--multiple~lang-es",
-      "templates/usa-sign-in~lang-es",
-      "usa-banner/usa-banner",
-      "usa-banner/usa-banner~lang-es",
-      "usa-banner/usa-banner~mil",
-      "usa-banner/usa-banner~mil-lang-es"
-    ],
-    "usa-nav__link": [
-      "usa-nav/usa-nav__primary"
-    ],
-    "usa-nav__primary-item": [
-      "usa-nav/usa-nav__primary"
-    ],
-    "usa-nav__secondary-item": [
-      "usa-nav/usa-nav__secondary"
-    ],
-    "usa-nav__secondary-links": [
-      "usa-nav/usa-nav__secondary"
-    ],
-    "usa-nav__submenu": [
-      "usa-nav/usa-nav__primary"
-    ],
-    "usa-nav__submenu-item": [
-      "usa-nav/usa-nav__primary"
-    ],
-    "usa-table__announcement-region": [
-      "usa-table/usa-table--sortable"
-    ]
+    "usa-checkbox__label-description": {
+      "parents": [
+        "usa-radio"
+      ],
+      "sources": [
+        "usa-radio/usa-radio--tile"
+      ]
+    },
+    "usa-graphic-list__heading": {
+      "parents": [
+        "usa-media-block"
+      ],
+      "sources": [
+        "usa-media-block/usa-media-block"
+      ]
+    },
+    "usa-hero__heading--alt": {
+      "parents": [
+        "usa-hero"
+      ],
+      "sources": [
+        "templates/usa-landing",
+        "usa-hero/usa-hero"
+      ]
+    },
+    "usa-label--required": {
+      "parents": [
+        "usa-checkbox",
+        "usa-label"
+      ],
+      "sources": [
+        "templates/usa-create-account",
+        "templates/usa-create-account~lang-es"
+      ]
+    },
+    "usa-language--small": {
+      "parents": [
+        "",
+        "usa-nav-container",
+        "usa-navbar"
+      ],
+      "sources": [
+        "usa-language-selector/usa-language-selector--header",
+        "usa-language-selector/usa-language-selector--three-or-more"
+      ]
+    },
+    "usa-language__link": {
+      "parents": [
+        "usa-language"
+      ],
+      "sources": [
+        "usa-language-selector/usa-language-selector--header",
+        "usa-language-selector/usa-language-selector--three-or-more",
+        "usa-language-selector/usa-language-selector--unstyled"
+      ]
+    },
+    "usa-language__primary": {
+      "parents": [
+        "usa-language",
+        "usa-language-container"
+      ],
+      "sources": [
+        "usa-language-selector/usa-language-selector--header",
+        "usa-language-selector/usa-language-selector--three-or-more",
+        "usa-language-selector/usa-language-selector--unstyled"
+      ]
+    },
+    "usa-language__primary-item": {
+      "parents": [
+        "usa-accordion",
+        "usa-language"
+      ],
+      "sources": [
+        "usa-language-selector/usa-language-selector--header",
+        "usa-language-selector/usa-language-selector--three-or-more",
+        "usa-language-selector/usa-language-selector--unstyled"
+      ]
+    },
+    "usa-language__submenu": {
+      "parents": [
+        "usa-language"
+      ],
+      "sources": [
+        "usa-language-selector/usa-language-selector--header",
+        "usa-language-selector/usa-language-selector--three-or-more",
+        "usa-language-selector/usa-language-selector--unstyled"
+      ]
+    },
+    "usa-language__submenu-item": {
+      "parents": [
+        "usa-language"
+      ],
+      "sources": [
+        "usa-language-selector/usa-language-selector--header",
+        "usa-language-selector/usa-language-selector--three-or-more",
+        "usa-language-selector/usa-language-selector--unstyled"
+      ]
+    },
+    "usa-media-block__body": {
+      "parents": [
+        "usa-banner"
+      ],
+      "sources": [
+        "templates/usa-create-account",
+        "templates/usa-create-account~lang-es",
+        "templates/usa-docs",
+        "templates/usa-error",
+        "templates/usa-error~lang-es",
+        "templates/usa-landing",
+        "templates/usa-sign-in",
+        "templates/usa-sign-in--multiple",
+        "templates/usa-sign-in--multiple~lang-es",
+        "templates/usa-sign-in~lang-es",
+        "usa-banner/usa-banner",
+        "usa-banner/usa-banner~lang-es",
+        "usa-banner/usa-banner~mil",
+        "usa-banner/usa-banner~mil-lang-es"
+      ]
+    },
+    "usa-media-block__img": {
+      "parents": [
+        "usa-banner"
+      ],
+      "sources": [
+        "templates/usa-create-account",
+        "templates/usa-create-account~lang-es",
+        "templates/usa-docs",
+        "templates/usa-error",
+        "templates/usa-error~lang-es",
+        "templates/usa-landing",
+        "templates/usa-sign-in",
+        "templates/usa-sign-in--multiple",
+        "templates/usa-sign-in--multiple~lang-es",
+        "templates/usa-sign-in~lang-es",
+        "usa-banner/usa-banner",
+        "usa-banner/usa-banner~lang-es",
+        "usa-banner/usa-banner~mil",
+        "usa-banner/usa-banner~mil-lang-es"
+      ]
+    },
+    "usa-table__announcement-region": {
+      "parents": [
+        "usa-table-container"
+      ],
+      "sources": [
+        "usa-table/usa-table--sortable"
+      ]
+    }
   }
 }
