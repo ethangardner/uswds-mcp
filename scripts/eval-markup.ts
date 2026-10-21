@@ -39,11 +39,19 @@ interface Msg {
 }
 type Counts = { tp: number; fp: number; fn: number };
 
-/** The last line of the start tag that begins on `line` (labels sit where the tag begins). */
+/** Longest start tag, in lines, that `tagEnd` will scan before giving up. */
+const MAX_TAG_LINES = 20;
+
+/**
+ * The last line of the start tag that begins on `line` (labels sit where the tag begins).
+ * The scan is bounded: a label on a line inside a Lit expression may have no ">" for a long
+ * stretch, and an unbounded scan would let it claim messages far from the label.
+ */
 function tagEnd(text: string | undefined, line: number): number {
   if (!text) return line;
   const lines = text.split("\n");
-  for (let i = line - 1; i < lines.length; i++) if (lines[i].includes(">")) return i + 1;
+  const last = Math.min(lines.length, line - 1 + MAX_TAG_LINES);
+  for (let i = line - 1; i < last; i++) if (lines[i].includes(">")) return i + 1;
   return line;
 }
 
@@ -103,42 +111,62 @@ export function score(
   return { overall, byCategory, falsePositives, falseNegatives, nearMisses };
 }
 
-/** Validate every sample in `eval/markup/<samplesDir>` and score it against a labels file. */
-export async function evaluate(
+type Sample = { labels: Label[]; messages: Msg[]; text: string };
+
+/**
+ * Pair each sample id with its labels. A defect-free sample needs an explicit empty list, so a
+ * missing entry (a sample nobody labeled) and an orphan entry (labels for a sample that doesn't
+ * exist) both throw instead of silently scoring as defect-free or being ignored.
+ */
+export function pairLabels(
+  ids: string[],
+  labels: Record<string, Label[]>,
+): Record<string, Label[]> {
+  const unlabeled = ids.filter((id) => !(id in labels));
+  if (unlabeled.length) throw new Error(`no label entry for sample(s): ${unlabeled.join(", ")}`);
+  const orphans = Object.keys(labels).filter((id) => !ids.includes(id));
+  if (orphans.length) throw new Error(`no sample for label entr(ies): ${orphans.join(", ")}`);
+  return Object.fromEntries(ids.map((id) => [id, labels[id]]));
+}
+
+/**
+ * Validate every sample in `eval/markup/<samplesDir>` once and pair it with its labels, so the
+ * results can be scored under any severity and matching mode without validating again.
+ */
+export async function loadSamples(
   samplesDir = "samples",
   labelsFile = "labels.json",
-  severities?: string[],
-  options: { strict?: boolean } = {},
-) {
-  const labels: Record<string, Label[]> = JSON.parse(
-    fs.readFileSync(path.join(EVAL_DIR, labelsFile), "utf8"),
-  );
+): Promise<Record<string, Sample>> {
   const dir = path.join(EVAL_DIR, samplesDir);
-  const samples: Record<string, { labels: Label[]; messages: Msg[]; text: string }> = {};
-  for (const file of fs
+  const files = fs
     .readdirSync(dir)
     .filter((f) => /\.(html|ts)$/.test(f))
-    .sort()) {
-    const id = file.replace(/\.(html|ts)$/, "");
+    .sort();
+  const ids = files.map((f) => f.replace(/\.(html|ts)$/, ""));
+  const labels = pairLabels(
+    ids,
+    JSON.parse(fs.readFileSync(path.join(EVAL_DIR, labelsFile), "utf8")),
+  );
+  const samples: Record<string, Sample> = {};
+  for (const [i, file] of files.entries()) {
     const text = fs.readFileSync(path.join(dir, file), "utf8");
     const report = await validate(text, { format: "auto", filename: file });
-    samples[id] = { labels: labels[id] ?? [], messages: report.messages, text };
+    samples[ids[i]] = { labels: labels[ids[i]], messages: report.messages, text };
   }
-  return score(samples, severities, options);
+  return samples;
 }
 
 const pct = (n: number, d: number) => (d ? `${((100 * n) / d).toFixed(1)}%` : "n/a");
 
 /** Precision and recall for each matching mode and severity set, as a markdown table. */
-export async function metricsTable(samplesDir?: string, labelsFile?: string): Promise<string> {
+export function metricsTable(samples: Record<string, Sample>): string {
   const rows = ["| Matching | Predictions | Precision | Recall |", "| --- | --- | --: | --: |"];
   for (const strict of [true, false]) {
     for (const [name, severities] of [
       ["errors", ["error"]],
       ["errors + warnings", ["error", "warning"]],
     ] as const) {
-      const { tp, fp, fn } = (await evaluate(samplesDir, labelsFile, [...severities], { strict }))
-        .overall;
+      const { tp, fp, fn } = score(samples, [...severities], { strict }).overall;
       const mode = strict ? "strict (±1 line)" : "start tag (±1 line around it)";
       rows.push(
         `| ${mode} | ${name} | ${pct(tp, tp + fp)} (${tp}/${tp + fp}) | ${pct(tp, tp + fn)} (${tp}/${tp + fn}) |`,
@@ -150,8 +178,9 @@ export async function metricsTable(samplesDir?: string, labelsFile?: string): Pr
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [samplesDir, labelsFile] = process.argv.slice(2);
-  console.log(await metricsTable(samplesDir, labelsFile));
-  const r = await evaluate(samplesDir, labelsFile);
+  const samples = await loadSamples(samplesDir, labelsFile);
+  console.log(metricsTable(samples));
+  const r = score(samples);
   for (const [c, k] of Object.entries(r.byCategory).sort()) {
     console.log(`  ${c}: tp ${k.tp} fp ${k.fp} fn ${k.fn}`);
   }

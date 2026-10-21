@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { categoryOf, score } from "./eval-markup.js";
+import { categoryOf, pairLabels, score } from "./eval-markup.js";
 
 const msg = (ruleId: string, line: number, severity = "error") => ({
   ruleId,
@@ -66,5 +66,31 @@ describe("score", () => {
         ruleId: "uswds/aria-contract",
       }),
     ]);
+  });
+});
+
+describe("score with an unterminated start tag", () => {
+  it("bounds the start-tag scan so a label doesn't claim distant messages", () => {
+    const text = `<p class="${"x".repeat(5)}"\n${"  data-x\n".repeat(60)}>`;
+    const sample = {
+      a: { labels: [label("class", 1)], messages: [msg("uswds/class-known", 40)], text },
+    };
+
+    expect(score(sample).overall).toEqual({ tp: 0, fp: 1, fn: 1 });
+  });
+});
+
+describe("pairLabels", () => {
+  const labels = { a: [label("class", 1)], b: [] };
+
+  it("returns each sample's labels, including an explicit empty list", () => {
+    expect(pairLabels(["a", "b"], labels)).toEqual({ a: labels.a, b: [] });
+  });
+
+  it.each([
+    [["a", "b", "c"], /no label entry.*\bc\b/s],
+    [["a"], /no sample.*\bb\b/s],
+  ])("fails loudly for %j", (ids, error) => {
+    expect(() => pairLabels(ids, labels)).toThrow(error);
   });
 });

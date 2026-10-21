@@ -12,10 +12,14 @@
 
 ## Conclusion
 
-**The hypothesis is not met.** Defects per sample went from 0.575 to 0.650, not down by 70%. The
-validator's precision held: 100% at error level on the baseline, and no error-level false
-positives on the rerun. But it catches too few of the defects agents make for the loop to cut
-their number.
+**The hypothesis is not met.** Defects per sample went from 0.575 to 0.650, not down by 70%. Precision
+at error level is 100% (13/13) on the baseline after the #101 fixes, but that figure is fitted:
+the fixes were diagnosed against the same 40 samples, and 13 of 13 correct predictions on 40
+samples puts the 95% confidence lower bound near 77%, so it doesn't establish the 95% target. The
+strict figure before the fixes was 18.6% (8/43). Precision on the rerun is not measured at error
+level: the validator made no error-level predictions there (0/0), so "no error-level false
+positives" is true but says nothing about precision. And it catches too few of the defects agents
+make for the loop to cut their number.
 
 The run shows the mechanism clearly. With the validator in the loop, **agents fixed every
 error-level finding**: no error remains in any of the 40 rerun samples. **None of the 26 defects
