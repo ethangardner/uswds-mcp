@@ -22,8 +22,9 @@ const HELP = `Usage: uswds-validate [options] [files or globs...]
 Checks markup against USWDS. With no files, or with "-", reads stdin.
 
 Options:
-  --format auto|html|lit    Input format (default: auto, from the file extension). lit checks
-                            the Lit html templates in a JS/TS file
+  --format auto|html|lit    Input format (default: auto, which is html). Pass lit to check the
+                            Lit html templates in JS/TS/JSX files; it is never inferred from
+                            the file extension
   --fragment, --no-fragment Treat input as a snippet or a whole document
                             (default: a document if it contains "<html")
   --reporter stylish|json   Output format (default: stylish)

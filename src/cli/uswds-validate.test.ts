@@ -158,6 +158,15 @@ describe("uswds-validate", () => {
     expect(stdout).toContain(`${at("thing.ts")}:2:33  error  "usa-zzz" is not a USWDS class.`);
   });
 
+  it("keeps validating the remaining files when one Lit file cannot be parsed", async () => {
+    await writeFile(at("broken.ts"), "export const = ;\n}}}{{{ <<<\n");
+    const { code, stdout } = await run(["--format", "lit", at("thing.ts"), at("broken.ts")]);
+
+    expect(code).toBe(1);
+    expect(stdout).toContain(`${at("broken.ts")}:`);
+    expect(stdout).toContain(`${at("thing.ts")}:2:33`);
+  });
+
   it.each([["--help"], ["--version"]])("prints %s and exits 0", async (flag) => {
     const { code, stdout } = await run([flag]);
 

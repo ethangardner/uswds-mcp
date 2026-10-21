@@ -1,8 +1,10 @@
 /**
  * Stands in for each character of a template expression (`${…}`) in Lit markup, so the HTML
- * keeps the source's offsets. U+2060 WORD JOINER: invisible, not whitespace, not markup.
+ * keeps the source's offsets. U+2060 WORD JOINER: not whitespace, not markup. It is invisible, so
+ * it is written as an escape; a literal would be indistinguishable from an empty string in
+ * editors and diffs.
  */
-export const PLACEHOLDER = "⁠";
+export const PLACEHOLDER = "\u2060";
 
 /**
  * Whether an attribute value (or class token) came from a template expression, so its runtime

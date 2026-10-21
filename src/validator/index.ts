@@ -134,19 +134,33 @@ export async function validateWithRules(
   { format = "html", fragment, rules }: { format?: Format; fragment: boolean; rules: RuleConfig },
 ): Promise<Report> {
   let raw: HvMessage[];
+  const diagnostics: Message[] = [];
   if (format === "lit") {
     // Imported lazily: it loads @babel/parser, which HTML validation never needs.
-    const { litSources } = await import("./frontends/lit.js");
+    const { litSources, LitParseError } = await import("./frontends/lit.js");
     const hv = validatorFor(true, { ...LIT_RULES, ...rules });
-    const reports = await Promise.all(
-      (await litSources(source, "inline.ts")).map((s) => hv.validateSource(s)),
-    );
-    raw = reports.flatMap((r) => r.results.flatMap((res) => res.messages));
+    try {
+      const reports = await Promise.all(
+        (await litSources(source, "inline.ts")).map((s) => hv.validateSource(s)),
+      );
+      raw = reports.flatMap((r) => r.results.flatMap((res) => res.messages));
+    } catch (err) {
+      if (!(err instanceof LitParseError)) throw err;
+      // One unparseable file must not abort a multi-file run, so it becomes a finding.
+      raw = [];
+      diagnostics.push({
+        ruleId: "uswds/lit-parse-error",
+        severity: "error",
+        message: `Could not parse the file, so its Lit templates were not checked: ${err.message}`,
+        line: err.line,
+        column: err.column,
+      });
+    }
   } else {
     const report = await validatorFor(fragment, rules).validateString(source, "inline.html");
     raw = report.results[0]?.messages ?? [];
   }
-  const messages = raw.map((m) => toMessage(source, m)).sort(compareMessages);
+  const messages = [...raw.map((m) => toMessage(source, m)), ...diagnostics].sort(compareMessages);
   const errors = countBy(messages, "error");
   return {
     valid: errors === 0,

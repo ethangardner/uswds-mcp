@@ -114,4 +114,56 @@ describe("Lit frontend", () => {
 
     expect((await validate(source, { format: "lit" })).messages).toHaveLength(1);
   });
+
+  it.each([
+    ["an opening and closing tag", '<${tag} class="usa-button" type="button">x</${tag}>'],
+    ["an opening tag only", '<div>${a}<${tag} class="usa-button">x</div>'],
+    ["a tag name with a dynamic suffix", '<h${level} class="usa-alert__heading">x</h${level}>'],
+  ])("reports nothing for an expression in tag-name position: %s", async (_name, markup) => {
+    const report = await validate(component(markup), { format: "lit" });
+
+    expect(report.messages).toEqual([]);
+  });
+
+  it.each([
+    ["lit/static-html.js", 'import { html } from "lit/static-html.js";'],
+    ["lit-element", 'import { html } from "lit-element";'],
+    ["lit-html/static.js", 'import { html } from "lit-html/static.js";'],
+    ["a namespace import", 'import * as lit from "lit";'],
+    ["a renamed namespace import", 'import * as L from "lit-html";'],
+  ])("recognizes html imported through %s", async (name, imports) => {
+    const namespace = /import \* as (\w+)/.exec(imports)?.[1];
+    const source = component('<p class="usa-zzz">x</p>', imports).replace(
+      "html`",
+      namespace ? `${namespace}.html\`` : "html`",
+    );
+
+    expect((await validate(source, { format: "lit" })).messages).toHaveLength(1);
+  });
+
+  it("does not treat other modules' html as Lit", async () => {
+    const source = component('<p class="usa-zzz">x</p>', 'import { html } from "preact";');
+
+    expect((await validate(source, { format: "lit" })).messages).toEqual([]);
+  });
+
+  it("reports a diagnostic instead of throwing when the file cannot be parsed", async () => {
+    const report = await validate("export const = ;\n}}}{{{ <<<", { format: "lit" });
+
+    expect(report.valid).toBe(false);
+    expect(report.messages).toEqual([
+      expect.objectContaining({ ruleId: "uswds/lit-parse-error", severity: "error", line: 1 }),
+    ]);
+  });
+
+  it("parses JSX files without a diagnostic and still validates their templates", async () => {
+    const source = [
+      'import { html } from "lit";',
+      "export const view = <div>hi</div>;",
+      'export const t = html`<p class="usa-zzz">x</p>`;',
+    ].join("\n");
+    const report = await validate(source, { format: "lit" });
+
+    expect(report.messages).toEqual([expect.objectContaining({ ruleId: "uswds/class-known" })]);
+  });
 });
