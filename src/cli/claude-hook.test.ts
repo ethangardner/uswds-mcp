@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtempSync } from "node:fs";
+import { mkdirSync, mkdtempSync } from "node:fs";
 import { writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -13,6 +13,9 @@ beforeAll(async () => {
   await writeFile(at("good.html"), '<p class="usa-intro">x</p>\n');
   await writeFile(at("thing.ts"), 'import { html } from "lit";\nhtml`<p class="usa-zzz"></p>`;\n');
   await writeFile(at("plain.ts"), "export const x = 1;\n");
+  for (const sub of ["app/[slug]", "routes/(group)"]) mkdirSync(at(sub), { recursive: true });
+  await writeFile(at("app/[slug]/page.html"), '<h4 class="usa-alert__header">x</h4>\n');
+  await writeFile(at("routes/(group)/+page.html"), '<h4 class="usa-alert__header">x</h4>\n');
   await writeFile(at("notes.md"), '<p class="usa-zzz"></p>\n');
 });
 afterAll(() => rm(dir, { recursive: true, force: true }));
@@ -35,6 +38,12 @@ describe("claude-hook", () => {
   it.each([
     { file: "bad.html", code: 2, says: '"usa-alert__header" is not a USWDS class' },
     { file: "thing.ts", code: 2, says: '"usa-zzz" is not a USWDS class' },
+    { file: "app/[slug]/page.html", code: 2, says: '"usa-alert__header" is not a USWDS class' },
+    {
+      file: "routes/(group)/+page.html",
+      code: 2,
+      says: '"usa-alert__header" is not a USWDS class',
+    },
     { file: "good.html", code: 0, says: "" },
     { file: "plain.ts", code: 0, says: "" },
     { file: "notes.md", code: 0, says: "" },
@@ -43,7 +52,10 @@ describe("claude-hook", () => {
 
     expect(result.code).toBe(code);
     expect(result.stderr).toContain(says);
-    if (code === 2) expect(result.stderr).toContain("Fix these USWDS markup errors");
+    if (code === 2) {
+      expect(result.stderr).toContain("Fix these USWDS markup errors");
+      expect(result.stderr).toContain(`${at(file)}:`);
+    }
   });
 
   it.each([{}, { tool_input: {} }, "not json"])(
