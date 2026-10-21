@@ -22,8 +22,7 @@
           "reason": "USWDS JavaScript names the dialog from aria-labelledby."
         },
         "aria-describedby": {
-          "required": true,
-          "reason": "Point it at the description's id so it's read when the dialog opens."
+          "reason": "Optional. Point it at the description's id so it's read when the dialog opens."
         }
       },
       "requiredChildren": ["content"]
