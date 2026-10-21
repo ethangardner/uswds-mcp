@@ -1,5 +1,5 @@
 import { Rule, type HtmlElement, type RuleDocumentation } from "html-validate";
-import type { AttributeRule, Part } from "../../specs/schema.js";
+import type { AttributeRule, ComponentSpec, Part } from "../../specs/schema.js";
 import type { UswdsContext } from "../context.js";
 import { partContext, partsOf, type PartMatch } from "../parts.js";
 
@@ -142,7 +142,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
   }
 
   private checkPart(el: HtmlElement, match: PartMatch) {
-    const { spec, part } = match;
+    const { spec, name, part } = match;
     const context: UswdsContext = { ...partContext(match), expected: partSnippet(part) };
     const report = (message: string, extra: UswdsContext = {}) =>
       this.report(el, message, null, { ...context, ...extra });
