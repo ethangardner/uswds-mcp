@@ -42,12 +42,16 @@ job's permissions, then replace the last step with:
 
 ```yaml
 - run: node .uswds-mcp/dist/cli/uswds-validate.js --reporter sarif "src/**/*.html" > uswds.sarif
-  continue-on-error: true # let the upload run; the code scanning check reports the failures
-- uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+- if: always() && hashFiles('uswds.sarif') != ''
+  uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
   with:
     sarif_file: uswds.sarif
     category: uswds-validate
 ```
+
+The validate step still fails the job when it finds errors. `if: always()` runs the upload after that
+failure, and the `hashFiles` check skips it when the CLI wrote no report (a bad glob exits 2 with
+nothing on stdout).
 
 Code scanning is free for public repositories. Private repositories need GitHub Advanced
 Security.
