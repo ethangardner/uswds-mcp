@@ -63,23 +63,31 @@
     },
     "link": {
       "class": "usa-nav__link",
-      "element": ["button"],
-      "description": "Opens a submenu; also carries usa-accordion__button.",
+      "element": ["button", "a"],
+      "description": "A <button> opens a submenu and also carries usa-accordion__button; an <a> with href is a plain link.",
       "attributes": {
         "type": {
           "required": true,
           "values": ["button"],
+          "elements": ["button"],
           "reason": "Without type=\"button\", the button submits any surrounding form."
+        },
+        "href": {
+          "required": true,
+          "elements": ["a"],
+          "reason": "A link without href isn't focusable or announced as a link."
         }
       },
       "aria": {
         "aria-expanded": {
           "required": true,
-          "values": ["false", "true"]
+          "values": ["false", "true"],
+          "elements": ["button"]
         },
         "aria-controls": {
           "required": true,
-          "idref": "submenu"
+          "idref": "submenu",
+          "elements": ["button"]
         }
       },
       "parent": {
