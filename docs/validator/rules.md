@@ -23,7 +23,7 @@ USWDS classes follow BEM. A modifier (`usa-button--outline`) only works next to 
 
 **Default:** error
 
-Every `usa-*` class must exist in USWDS: in its SCSS or in its reference templates. Misspelled or invented classes get no styling and no JavaScript behavior. The message suggests the closest real class. A class that looks like a USWDS utility (`margin-`, `tablet:`, …) but isn't one in the default compiled CSS is a warning, since theme settings can enable more utilities.
+Every `usa-*` class must exist in USWDS: in its SCSS or in its reference templates. Misspelled or invented classes get no styling and no JavaScript behavior. The message suggests the closest real class. A class that looks like a USWDS utility (`margin-`, `tablet:`, …) but isn't one in the default compiled CSS is a warning. A variant prefix the default CSS doesn't ship (`widescreen:`, `focus:`) is not reported when its base utility exists, since theme settings can enable more variants. Families projects often reuse (`text-`, `flex-`, …) are checked only with `unknownClasses: "warn"`.
 
 ## `uswds/component-structure`
 
