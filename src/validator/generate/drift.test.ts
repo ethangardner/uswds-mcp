@@ -9,6 +9,7 @@ const entry = (id: string, sha256: string) => ({
   variant: id.split("/")[1],
   kind: "fragment" as const,
   sha256,
+  html: `<div class="${id.split("/")[0]}"></div>`,
 });
 
 const input = (): DriftInput => ({
@@ -37,9 +38,13 @@ const input = (): DriftInput => ({
     "packages/usa-card/src/styles/_usa-card.scss",
   ],
   specs: [
-    { package: "usa-card", sources: ["packages/usa-card/src/usa-card.twig", "uswds-site/x.md"] },
-    { package: "usa-tag", sources: ["packages/usa-tag/src/usa-tag.twig"] },
-    { package: "usa-new", sources: ["packages/usa-new/src/usa-new.twig"] },
+    {
+      package: "usa-card",
+      rootClass: "usa-card",
+      sources: ["packages/usa-card/src/usa-card.twig", "uswds-site/x.md"],
+    },
+    { package: "usa-tag", rootClass: "usa-tag", sources: ["packages/usa-tag/src/usa-tag.twig"] },
+    { package: "usa-new", rootClass: "usa-new", sources: ["packages/usa-new/src/usa-new.twig"] },
   ],
   suites: {
     golden: {
@@ -81,6 +86,48 @@ describe("computeDrift", () => {
     expect(renderDriftMarkdown(computeDrift(input()))).toBe(
       renderDriftMarkdown(computeDrift(input())),
     );
+  });
+});
+
+describe("computeDrift render ownership", () => {
+  const nav = { package: "usa-nav", rootClass: "usa-nav", sources: [] };
+
+  it("lists a spec under review when its root class renders inside another package", () => {
+    const html = '<header class="usa-header"><nav class="usa-nav"></nav></header>';
+    const base = input();
+    const drift = computeDrift({
+      ...base,
+      from: { ...base.from, golden: [{ ...entry("usa-header/usa-header", "1"), html }] },
+      to: { ...base.to, golden: [{ ...entry("usa-header/usa-header", "2"), html }] },
+      specs: [nav],
+    });
+
+    expect(drift.specs.review).toEqual([
+      { package: "usa-nav", changed: [], renders: ["usa-header/usa-header"] },
+    ]);
+  });
+
+  it("uses a removed render's html from the old ref", () => {
+    const html = '<nav class="usa-nav"></nav>';
+    const base = input();
+    const drift = computeDrift({
+      ...base,
+      from: { ...base.from, golden: [{ ...entry("usa-header/usa-header", "1"), html }] },
+      to: { ...base.to, golden: [] },
+      specs: [nav],
+    });
+
+    expect(drift.specs.review[0].renders).toEqual(["usa-header/usa-header"]);
+  });
+
+  it("keeps a package's own renders when they contain its root class", () => {
+    const base = input();
+    const drift = computeDrift({
+      ...base,
+      specs: [{ package: "usa-card", rootClass: "usa-card", sources: [] }],
+    });
+
+    expect(drift.specs.review[0].renders).toEqual(["usa-card/usa-card"]);
   });
 });
 

@@ -175,9 +175,13 @@ export async function materializeTree(
   await rm(archive);
 }
 
-/** Paths under `relPath` that differ between two refs (`git diff --name-only`), sorted. */
+/**
+ * Paths under `relPath` that differ between two refs, sorted. Renames are not detected
+ * (`--no-renames`), so a moved file lists both its old and new path; otherwise a spec citing the
+ * old path would never be flagged.
+ */
 export async function changedFiles(from: string, to: string, relPath: string): Promise<string[]> {
   assertRelativePath(relPath);
-  const out = await git(["diff", "--name-only", from, to, "--", relPath]);
+  const out = await git(["diff", "--name-only", "--no-renames", from, to, "--", relPath]);
   return out.split("\n").filter(Boolean).sort();
 }

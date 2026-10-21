@@ -10,7 +10,7 @@ import {
   resolveCommit,
 } from "../../lib/git-source.js";
 import { computeDrift, renderDriftMarkdown } from "./drift.js";
-import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
+import { USWDS_DATA_MAP, renderGolden, writeGolden, type GoldenEntry } from "./render-golden.js";
 import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
 import { fetchCompiledCss } from "./compiled-css.js";
 import { computeBemExceptions } from "./bem-exceptions.js";
@@ -133,7 +133,14 @@ async function snapshot(ref: string, outRoot: string) {
   const dir = path.join(outRoot, ref);
   return {
     ref,
-    golden: (await readJson(path.join(dir, "golden", "index.json"))).entries,
+    golden: await Promise.all(
+      (await readJson(path.join(dir, "golden", "index.json"))).entries.map(
+        async (e: GoldenEntry) => ({
+          ...e,
+          html: await fs.readFile(path.join(dir, "golden", `${e.id}.html`), "utf8"),
+        }),
+      ),
+    ),
     classes: (await readJson(path.join(dir, "classes.json"))).all,
     jsGenerated: Object.keys((await readJson(path.join(dir, "js-generated.json"))).classes),
   };
@@ -150,7 +157,11 @@ export async function writeDrift(from: string, to: string, outRoot = DATA_DIR) {
     from: await snapshot(from, outRoot),
     to: await snapshot(to, outRoot),
     changedFiles: await changedFiles(from, to, "packages"),
-    specs: loadSpecs().map((s) => ({ package: s.package, sources: s.sources })),
+    specs: loadSpecs().map((s) => ({
+      package: s.package,
+      rootClass: Object.values(s.parts)[0].class,
+      sources: s.sources,
+    })),
     suites: await runDriftSuites(to),
   });
   await writeJson(path.join(outRoot, to, "drift.json"), drift);

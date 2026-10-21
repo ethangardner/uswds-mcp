@@ -2,7 +2,7 @@ import type { GoldenEntry } from "./render-golden.js";
 
 interface RefSnapshot {
   ref: string;
-  golden: GoldenEntry[];
+  golden: Array<GoldenEntry & { html: string }>;
   /** Every usa-* class in the vocabulary. */
   classes: string[];
   /** Every JS-generated class. */
@@ -19,7 +19,7 @@ export interface DriftInput {
   to: RefSnapshot;
   /** Files under packages/ that differ between the two refs (`git diff --name-only`). */
   changedFiles: string[];
-  specs: Array<{ package: string; sources: string[] }>;
+  specs: Array<{ package: string; rootClass: string; sources: string[] }>;
   suites: SuiteResults;
 }
 
@@ -53,6 +53,22 @@ function byBlock(classes: string[]): Record<string, string[]> {
 }
 
 /**
+ * The renders a spec is checked against, as `specGoldenCases` picks them: the package's own
+ * renders, or, when none of them contain the spec's root class (usa-nav only renders inside
+ * usa-header), every render that does.
+ */
+function ownRenders(
+  s: { package: string; rootClass: string },
+  ids: string[],
+  htmlOf: Map<string, string>,
+): string[] {
+  const root = new RegExp(`class="(?:[^"]*\\s)?${s.rootClass}[\\s"]`);
+  const hasRoot = (id: string) => root.test(htmlOf.get(id) ?? "");
+  const own = ids.filter((id) => id.startsWith(`${s.package}/`));
+  return own.some(hasRoot) ? own : ids.filter(hasRoot);
+}
+
+/**
  * Compare two refs' reference data, and say which hand-authored specs need review: every spec
  * citing a file that changed between the refs, or whose package's renders were added, removed,
  * or changed (a new content variant changes no cited template). Specs cite uswds-site files too,
@@ -71,11 +87,13 @@ export function computeDrift({ from, to, changedFiles, specs, suites }: DriftInp
   };
   const touched = [...renders.added, ...renders.removed, ...renders.changed];
   const changed = new Set(changedFiles);
+  // Later entries win, so a render present in both refs is matched on its new markup.
+  const htmlOf = new Map([...from.golden, ...to.golden].map((e) => [e.id, e.html]));
   const all = specs
     .map((s) => ({
       package: s.package,
       changed: s.sources.filter((src) => changed.has(src.replace(/:\d+$/, ""))),
-      renders: touched.filter((id) => id.startsWith(`${s.package}/`)).sort(),
+      renders: ownRenders(s, touched, htmlOf).sort(),
     }))
     .sort((a, b) => a.package.localeCompare(b.package));
   const needsReview = (s: SpecReview) => s.changed.length > 0 || s.renders.length > 0;
