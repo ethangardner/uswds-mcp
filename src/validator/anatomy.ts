@@ -4,7 +4,7 @@ import { z } from "zod";
 import { DATA_DIR, loadReferenceData } from "./data.js";
 import type { GoldenIndex } from "./generate/render-golden.js";
 import docs from "./plugin/docs.json" with { type: "json" };
-import { loadSpecs } from "./specs/index.js";
+import { loadSpecFiles, loadSpecs } from "./specs/index.js";
 import { ComponentSpecSchema } from "./specs/schema.js";
 
 /**
@@ -49,8 +49,22 @@ export const AnatomyBundleSchema = z
 
 export type AnatomyBundle = z.infer<typeof AnatomyBundleSchema>;
 
-const goldenIndex = (ref: string): GoldenIndex =>
-  JSON.parse(fs.readFileSync(path.join(DATA_DIR, ref, "golden", "index.json"), "utf8"));
+/**
+ * @throws A clear error when the golden renders are absent: `dist/` doesn't ship them (they're
+ *   test data), so the built package can't build bundles.
+ */
+function goldenIndex(ref: string): GoldenIndex {
+  const file = path.join(DATA_DIR, ref, "golden", "index.json");
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    throw new Error(
+      `Golden renders for ${ref} not found at ${file}. Anatomy bundles need a source checkout of this repository; the built package doesn't ship golden renders.`,
+      { cause: error },
+    );
+  }
+}
 
 /** Packages with golden renders or a spec; page templates aren't components. */
 function packages(ref: string): string[] {
@@ -72,7 +86,8 @@ const slugFor = (pkg: string) =>
  *   share a docs slug (`header`), in which case the first package by name is used; prefer
  *   packages.
  * @param ref - USWDS ref; defaults to the newest committed ref.
- * @throws If the ref has no data or the key matches no package.
+ * @throws If the ref has no data, the golden renders are missing (built package), or the key
+ *   matches no package.
  */
 export function getAnatomy(key: string, ref?: string): AnatomyBundle {
   const data = loadReferenceData(ref);
@@ -121,6 +136,7 @@ export function getAnatomy(key: string, ref?: string): AnatomyBundle {
 /** Every exportable component at a ref, with its spec file (null when unspecified). */
 export function anatomyIndex(ref?: string) {
   const { ref: resolved } = loadReferenceData(ref);
+  const specFiles = loadSpecFiles();
   return {
     schemaVersion: ANATOMY_SCHEMA_VERSION,
     uswdsVersion: resolved,
@@ -128,19 +144,7 @@ export function anatomyIndex(ref?: string) {
       package: pkg,
       component: slugFor(pkg),
       file: `${pkg}.json`,
-      spec: specFor(pkg) ? specFileName(pkg) : null,
+      spec: specFiles.find((f) => f.spec.package === pkg)?.file ?? null,
     })),
   };
-}
-
-/** The spec's file name in src/validator/specs/, found by package. */
-function specFileName(pkg: string): string {
-  const dir = new URL("./specs/", import.meta.url);
-  const file = fs
-    .readdirSync(dir)
-    .find(
-      (f) =>
-        f.endsWith(".json") && JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")).package === pkg,
-    );
-  return file!;
 }

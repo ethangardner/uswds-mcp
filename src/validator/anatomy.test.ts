@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { AnatomyBundleSchema, anatomyIndex, getAnatomy } from "./anatomy.js";
 import { availableRefs } from "./data.js";
 
@@ -52,5 +53,26 @@ describe("anatomy export", () => {
   it("supports older refs, and rejects unknown packages", () => {
     expect(getAnatomy("usa-accordion", "v3.13.0").uswdsVersion).toBe("v3.13.0");
     expect(() => getAnatomy("usa-nope")).toThrow(/usa-nope/);
+  });
+});
+
+describe("without golden renders (the built package)", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it.each([
+    ["getAnatomy", () => getAnatomy("usa-accordion")],
+    ["anatomyIndex", () => anatomyIndex()],
+  ])("%s names the missing data instead of a raw ENOENT", (_name, call) => {
+    const real = fs.readFileSync;
+    vi.spyOn(fs, "readFileSync").mockImplementation(((
+      file: fs.PathOrFileDescriptor,
+      ...rest: unknown[]
+    ) => {
+      if (!String(file).endsWith("golden/index.json"))
+        return (real as (...a: unknown[]) => unknown)(file, ...rest);
+      throw Object.assign(new Error("ENOENT: no such file"), { code: "ENOENT" });
+    }) as typeof fs.readFileSync);
+
+    expect(call).toThrow(/Golden renders.*source checkout/s);
   });
 });

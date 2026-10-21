@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { ComponentSpecSchema, parseSpec } from "./schema.js";
-import { loadSpecs } from "./index.js";
+import { loadSpecFiles, loadSpecs } from "./index.js";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -78,6 +78,18 @@ describe("loadSpecs", () => {
     const specs = loadSpecs();
 
     expect(specs.map((s) => s.component)).toContain("accordion");
+  });
+});
+
+describe("loadSpecFiles", () => {
+  it("pairs each spec with the file it was read from", () => {
+    const files = loadSpecFiles();
+
+    expect(files).toContainEqual({
+      file: "accordion.json",
+      spec: expect.objectContaining({ package: "usa-accordion" }),
+    });
+    expect(files.map((f) => f.spec)).toEqual(loadSpecs());
   });
 });
 
