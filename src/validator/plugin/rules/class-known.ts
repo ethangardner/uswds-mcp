@@ -42,9 +42,7 @@ function suggest(cls: string, known: string[]): string | undefined {
   // Allow up to half of the part after the `__`/`--` separator to differ, so "header" → "heading"
   // (3 edits). Counting the separator would let "__title" reach the unrelated "__img".
   const partLength = cls.length - block.length - 2;
-  return (
-    suggestWithin(cls, sameBlock, Math.ceil(partLength / 2)) ?? suggestWithin(cls, known, 2)
-  );
+  return suggestWithin(cls, sameBlock, Math.ceil(partLength / 2)) ?? suggestWithin(cls, known, 2);
 }
 
 /**
