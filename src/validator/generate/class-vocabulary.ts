@@ -1,3 +1,5 @@
+import type { BemException } from "../plugin/rules/bem-structure.js";
+
 export interface BlockVocabulary {
   elements: string[];
   modifiers: string[];
@@ -21,8 +23,8 @@ export interface ClassVocabulary {
   utilities: string[];
   /** The npm package the compiled CSS came from. */
   utilitySource?: { package: string; version: string; integrity: string };
-  /** Classes golden renders use against BEM structure, with the golden ids that show it. */
-  bemExceptions?: Record<string, string[]>;
+  /** Classes golden renders use against BEM structure, with the parent blocks and golden ids that show it. */
+  bemExceptions?: Record<string, BemException>;
 }
 
 type Source = BlockVocabulary["sources"][number];

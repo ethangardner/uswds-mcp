@@ -56,6 +56,10 @@ describe(RULE, () => {
   it.each([
     ["a block with its modifier", '<button class="usa-button usa-button--outline">Go</button>'],
     [
+      "an exception inside the parent block the golden shows",
+      '<div class="usa-banner"><div class="usa-media-block__img">x</div></div>',
+    ],
+    [
       "an element inside its block",
       '<div class="usa-card"><div class="usa-card__body">x</div></div>',
     ],
@@ -72,6 +76,52 @@ describe(RULE, () => {
     expect(await bem(html)).toEqual([]);
   });
 
+  it("reports a golden-exception class outside the parent block the golden shows", async () => {
+    const found = await bem(
+      '<div class="usa-prose"><div class="usa-media-block__img">x</div></div>',
+    );
+
+    expect(found).toEqual([expect.objectContaining({ severity: "error" })]);
+  });
+
+  it.each([
+    ["li", "<ul"],
+    ["dt", "<dl"],
+    ["tr", "<table"],
+  ])("suggests a valid parent for <%s>", async (tag, wrapper) => {
+    const [message] = await bem(
+      `<div class="usa-prose"><${tag} class="usa-card__body"></${tag}></div>`,
+    );
+
+    expect(message.expected).toMatch(new RegExp(`^${wrapper} class="usa-card">`));
+    expect(message.expected).toMatch(new RegExp(`</${wrapper.slice(1)}>$`));
+  });
+
+  it("reports an element class with its own modifier once", async () => {
+    const found = await bem(
+      '<div class="usa-prose"><div class="usa-card__media usa-card__media--exdent">x</div></div>',
+    );
+
+    expect(found).toHaveLength(1);
+  });
+
+  it.each([
+    ["the root", '<div class="usa-card__body">x</div>', [1]],
+    [
+      "descendants of a root element of the same block",
+      '<div class="usa-card__body"><h3 class="usa-card__heading">x</h3></div>',
+      [1, 1],
+    ],
+    ["descendants of an unrelated root", '<div><h3 class="usa-card__heading">x</h3></div>', [0]],
+  ])("warns for %s only when the block can sit above the snippet", async (_name, html, warned) => {
+    const found = await bem(html);
+
+    expect(found.filter((m) => m.severity === "warning")).toHaveLength(
+      warned.reduce((a, b) => a + b, 0),
+    );
+    expect(found).toHaveLength(warned.length);
+  });
+
   it("errors on a root element class in a whole document", async () => {
     const doc =
       '<!doctype html><html lang="en"><head><title>T</title></head><body><div class="usa-card__body"></div></body></html>';
@@ -83,7 +133,8 @@ describe(RULE, () => {
     const { bemExceptions } = loadReferenceData().classes;
 
     expect(Object.keys(bemExceptions).length).toBeGreaterThan(0);
-    for (const sources of Object.values(bemExceptions)) {
+    for (const { parents, sources } of Object.values(bemExceptions)) {
+      expect(parents.length).toBeGreaterThan(0);
       expect(sources.every((s) => /^[\w-]+\/[\w~-]+$/.test(s))).toBe(true);
     }
   });

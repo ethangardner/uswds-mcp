@@ -9,10 +9,18 @@ export interface BemStructureOptions {
    * Vocabulary to check against. Defaults to the loaded reference data; the generator passes
    * its own while computing `bemExceptions` for a ref that has no data yet.
    */
-  classes?: { all: string[]; bemExceptions: Record<string, string[]> };
+  classes?: { all: string[]; bemExceptions: Record<string, BemException> };
 }
 
-export type BemContext = UswdsContext & { cls: string };
+/** Where USWDS's own renders use a class against BEM structure. */
+export interface BemException {
+  /** Blocks of the nearest `usa-*` ancestor in the golden, or `""` when it has none. */
+  parents: string[];
+  /** Golden render ids that show it. */
+  sources: string[];
+}
+
+export type BemContext = UswdsContext & { cls: string; parents: string[] };
 
 /** Class tokens of an element with their source locations. */
 export function classTokens(el: HtmlElement) {
@@ -22,6 +30,48 @@ export function classTokens(el: HtmlElement) {
 }
 
 const isRoot = (el: HtmlElement) => !el.parent || el.parent.isRootElement();
+
+/**
+ * Parent element a valid wrapper must have for tags that HTML only allows inside one, so the
+ * suggested `expected` markup stays valid.
+ */
+const WRAPPER_TAGS: Record<string, string> = {
+  li: "ul",
+  dt: "dl",
+  dd: "dl",
+  tr: "table",
+  thead: "table",
+  tbody: "table",
+  tfoot: "table",
+  caption: "table",
+};
+
+/**
+ * Blocks of the nearest ancestor that carries a `usa-*` class, which is the context a golden
+ * exception is valid in.
+ *
+ * @returns Its distinct blocks, or `[""]` when no ancestor has one.
+ */
+export function parentBlocks(el: HtmlElement): string[] {
+  for (let node = el.parent; node && !node.isRootElement(); node = node.parent) {
+    const blocks = classTokens(node)
+      .map((t) => t.item)
+      .filter((c) => c.startsWith("usa-"))
+      .map(blockOf);
+    if (blocks.length) return [...new Set(blocks)];
+  }
+  return [""];
+}
+
+/**
+ * In fragment mode, whether the block of an element class may sit above the snippet: the
+ * outermost element of the snippet holding `el` is itself an element of that block.
+ */
+function blockMayBeAbove(el: HtmlElement, block: string) {
+  let top = el;
+  while (!isRoot(top)) top = top.parent!;
+  return classTokens(top).some((t) => t.item.startsWith(`${block}__`));
+}
 
 /**
  * Enforces BEM structure: a modifier `usa-X--m` needs `usa-X` on the same element, and an
@@ -46,13 +96,15 @@ export class BemStructure extends Rule<BemContext, BemStructureOptions> {
   setup(): void {
     const { all, bemExceptions } = this.options.classes ?? loadReferenceData().classes;
     const known = new Set(all);
-    const skip = (cls: string) => !known.has(cls) || cls in bemExceptions;
+    const skip = (cls: string, el: HtmlElement) =>
+      !known.has(cls) ||
+      (bemExceptions[cls]?.parents.some((p) => parentBlocks(el).includes(p)) ?? false);
 
     this.on("dom:ready", ({ document }) => {
       for (const el of document.querySelectorAll("[class]")) {
         const tokens = classTokens(el);
         for (const { item: cls, location } of tokens) {
-          if (!cls.startsWith("usa-") || skip(cls)) continue;
+          if (!cls.startsWith("usa-") || skip(cls, el)) continue;
           const docs = componentForBlock(blockOf(cls)) ?? {};
           const [base, modifier] = cls.split(/--(.*)/s);
 
@@ -62,15 +114,24 @@ export class BemStructure extends Rule<BemContext, BemStructureOptions> {
               el,
               `"${cls}" is a modifier of "${base}", which must be on the same element.`,
               location,
-              { ...docs, cls, expected: `class="${[...others, base, cls].join(" ")}"` },
+              {
+                ...docs,
+                cls,
+                parents: parentBlocks(el),
+                expected: `class="${[...others, base, cls].join(" ")}"`,
+              },
             );
           }
 
-          const element = base.includes("__") ? base : null;
+          // The element class on this node reports the missing block; repeating it for its modifier adds nothing.
+          const modifierOfPresentElement =
+            modifier !== undefined && tokens.some((t) => t.item === base);
+          const element = base.includes("__") && !modifierOfPresentElement ? base : null;
           const block = blockOf(cls);
           if (!element || !known.has(block) || el.parent?.closest(`.${block}`)) continue;
-          const atRoot = this.options.fragment && isRoot(el);
+          const atRoot = this.options.fragment && blockMayBeAbove(el, block);
           const tag = el.tagName;
+          const wrapper = WRAPPER_TAGS[tag] ?? "div";
           this.report(
             el,
             `"${element}" must be inside an element with class "${block}".`,
@@ -78,7 +139,8 @@ export class BemStructure extends Rule<BemContext, BemStructureOptions> {
             {
               ...docs,
               cls,
-              expected: `<div class="${block}">…<${tag} class="${element}">…</${tag}>…</div>`,
+              parents: parentBlocks(el),
+              expected: `<${wrapper} class="${block}">…<${tag} class="${element}">…</${tag}>…</${wrapper}>`,
               ...(atRoot ? { severity: "warning" as const } : {}),
             },
           );
