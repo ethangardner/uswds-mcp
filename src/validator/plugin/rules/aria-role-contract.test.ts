@@ -124,26 +124,26 @@ describe("uswds/role-contract", () => {
 
 describe.each<[string, Mutation, string]>([
   [
-    "accordion",
+    "usa-accordion",
     { type: "removeAttribute", cls: "usa-accordion__button", attr: "aria-expanded" },
     "uswds/aria-contract",
   ],
   [
-    "accordion",
+    "usa-accordion",
     { type: "setAttribute", cls: "usa-accordion__button", attr: "aria-expanded", value: "open" },
     "uswds/aria-contract",
   ],
   [
-    "accordion",
+    "usa-accordion",
     { type: "addRole", cls: "usa-accordion__button", role: "link" },
     "uswds/role-contract",
   ],
   [
-    "banner",
+    "usa-banner",
     { type: "removeAttribute", cls: "usa-banner__button", attr: "aria-expanded" },
     "uswds/aria-contract",
   ],
-  ["alert", { type: "addRole", cls: "usa-alert", role: "banner" }, "uswds/role-contract"],
+  ["usa-alert", { type: "addRole", cls: "usa-alert", role: "banner" }, "uswds/role-contract"],
 ])("%s mutation %j", (component, mutation, ruleId) => {
   const rows = specGoldenCases(component).map(({ id, html }) => ({
     id,

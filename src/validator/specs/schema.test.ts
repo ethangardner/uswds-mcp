@@ -47,6 +47,15 @@ describe("ComponentSpecSchema", () => {
       path: "parts.root.element.0",
     },
     {
+      name: "a landmark element the part does not allow",
+      mutate: (s: ReturnType<typeof valid>) =>
+        ((s.parts.root as Record<string, unknown>).landmark = {
+          element: "nav",
+          accessibleName: "required",
+        }),
+      path: "parts.root.landmark.element",
+    },
+    {
       name: "a missing class",
       mutate: (s: ReturnType<typeof valid>) => delete (s.parts.panel as { class?: string }).class,
       path: "parts.panel.class",

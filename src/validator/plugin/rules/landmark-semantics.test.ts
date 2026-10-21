@@ -70,7 +70,7 @@ describe(RULE, () => {
 });
 
 describe("landmark mutations", () => {
-  const headers = specGoldenCases("header").flatMap(({ id, html }) => {
+  const headers = specGoldenCases("usa-header").flatMap(({ id, html }) => {
     const mutated = mutate(html, { type: "swapElement", cls: "usa-header", to: "div" });
     return mutated ? [{ id, mutated }] : [];
   });
@@ -79,7 +79,7 @@ describe("landmark mutations", () => {
     expectRule(await validate(mutated.html), RULE, { line: mutated.line });
   });
 
-  it.each(specGoldenCases("banner"))("$id: removing aria-label fires", async ({ html }) => {
+  it.each(specGoldenCases("usa-banner"))("$id: removing aria-label fires", async ({ html }) => {
     const mutated = mutate(html, {
       type: "removeAttribute",
       cls: "usa-banner",

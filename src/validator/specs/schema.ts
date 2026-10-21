@@ -84,6 +84,14 @@ export const ComponentSpecSchema = z
       }
     };
     for (const [name, part] of Object.entries(spec.parts)) {
+      if (part.landmark && !part.element.includes(part.landmark.element)) {
+        // component-structure defers the element check to landmark-semantics for these parts.
+        ctx.addIssue({
+          code: "custom",
+          path: ["parts", name, "landmark", "element"],
+          message: `Landmark element "${part.landmark.element}" must be one of the part's allowed elements`,
+        });
+      }
       check(part.parent?.part, ["parts", name, "parent", "part"]);
       part.requiredChildren?.forEach((c, i) => check(c, ["parts", name, "requiredChildren", i]));
       for (const group of ["attributes", "aria"] as const) {

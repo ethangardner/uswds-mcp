@@ -8,18 +8,20 @@ import { mutate, type Mutated, type Mutation } from "./mutate.js";
  * markup. A package whose renders never contain its root part (usa-nav's `<nav>` only renders
  * inside the header) falls back to every golden render that does.
  */
-export function specGoldenCases(key: string): GoldenCase[] {
-  const spec = specFor(key);
+export function specGoldenCases(pkg: string): GoldenCase[] {
+  const spec = specFor(pkg);
   const own = goldenCases().filter((g) => g.id.startsWith(`${spec.package}/`));
   const root = new RegExp(`class="(?:[^"]*\\s)?${Object.values(spec.parts)[0].class}[\\s"]`);
   return own.some((g) => root.test(g.html)) ? own : goldenCases().filter((g) => root.test(g.html));
 }
 
-/** The spec for a package (`usa-nav`) or, failing that, a component slug (`header`). */
-export function specFor(key: string): ComponentSpec {
-  const specs = loadSpecs();
-  const spec = specs.find((s) => s.package === key) ?? specs.find((s) => s.component === key);
-  if (!spec) throw new Error(`No spec for "${key}"`);
+/**
+ * The spec for a package (`usa-nav`). Component slugs are not accepted: header.json and nav.json
+ * both declare `"component": "header"`, so only the package is unique.
+ */
+export function specFor(pkg: string): ComponentSpec {
+  const spec = loadSpecs().find((s) => s.package === pkg);
+  if (!spec) throw new Error(`No spec for package "${pkg}"`);
   return spec;
 }
 
@@ -32,9 +34,9 @@ export function specFor(key: string): ComponentSpec {
  * `uswds/landmark-semantics` for an element swap on a landmark part.
  */
 export function specMutationCases(
-  key: string,
+  pkg: string,
 ): Array<{ id: string; mutation: Mutation; mutated: Mutated; ruleId: string }> {
-  const spec = specFor(key);
+  const spec = specFor(pkg);
   const swapRule = (landmark: unknown) =>
     landmark ? "uswds/landmark-semantics" : "uswds/component-structure";
   const mutations: Array<Mutation & { ruleId?: string }> = Object.values(spec.parts).flatMap(
@@ -59,7 +61,7 @@ export function specMutationCases(
         .map(([attr]) => ({ type: "removeAttribute" as const, cls: part.class, attr })),
     ],
   );
-  return specGoldenCases(key).flatMap(({ id, html }) =>
+  return specGoldenCases(pkg).flatMap(({ id, html }) =>
     mutations.flatMap((mutation) => {
       const mutated = mutate(html, mutation);
       const ruleId = mutation.ruleId ?? "uswds/component-structure";
