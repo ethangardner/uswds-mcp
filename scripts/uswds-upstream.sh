@@ -3,7 +3,8 @@
 # it with a drift report and capture the test results for a regeneration PR.
 #
 # Usage: scripts/uswds-upstream.sh <uswds clone> <uswds-site checkout> [tag]
-# Writes `skip`, `tag`, and `body` (a PR body file) to $GITHUB_OUTPUT when it's set.
+# Run from the repository root. Writes `skip`, `tag`, and `body` (a PR body file) to $GITHUB_OUTPUT
+# when it's set.
 set -euo pipefail
 
 uswds="$1"
@@ -17,6 +18,14 @@ tag="${3:-$(git -C "$uswds" tag --list 'v*' --sort=-version:refname | grep -E '^
 output tag "$tag"
 if [ -d "$data/$tag" ]; then
   echo "$tag already has committed reference data; nothing to do."
+  output skip true
+  exit 0
+fi
+
+# The review PR's branch holds the reviewer's spec and golden-policy commits (docs step 4), and the
+# PR action resets its branch to the generated data. Leave an existing branch alone.
+if git ls-remote --exit-code --heads origin "uswds-upstream/$tag" > /dev/null; then
+  echo "::notice::uswds-upstream/$tag already exists; not regenerating over the review branch."
   output skip true
   exit 0
 fi

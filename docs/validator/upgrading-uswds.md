@@ -12,14 +12,26 @@ Run workflow). It runs `scripts/uswds-upstream.sh`, which:
 
 1. Clones `uswds/uswds` (blobless, with tags) and `uswds/uswds-site`.
 2. Picks the newest stable `vX.Y.Z` tag, using the same rule as the MCP server.
-3. Exits if `src/validator/data/<tag>/` already exists. Most weeks, that's all it does.
+3. Exits if `src/validator/data/<tag>/` already exists, or if the `uswds-upstream/<tag>` branch
+   does (a review is under way; the job never overwrites commits on it). Most weeks, that's all it
+   does. To regenerate, delete that branch first.
 4. Otherwise runs `npm run generate:reference -- --ref <tag> --compare <newest committed ref>`
    and `npm test`, capturing failures instead of stopping on them.
 5. Opens a pull request on `uswds-upstream/<tag>` containing the new data. The body has the drift
    report and the test summary.
 
-Its token can only write contents and pull requests. You can run the same script locally:
-`scripts/uswds-upstream.sh ../uswds ../uswds-site`.
+Its token can only write contents and pull requests. You can run the same script locally from the
+repository root: `scripts/uswds-upstream.sh ../uswds ../uswds-site`.
+
+### Repository setup
+
+- **Settings → Actions → General → Workflow permissions:** enable "Allow GitHub Actions to create
+  and approve pull requests". Without it the job generates the data but can't open the PR.
+- **Optional secret `UPSTREAM_PR_TOKEN`:** a personal access token or GitHub App token with
+  contents and pull-requests write access. Pull requests opened with the default `GITHUB_TOKEN`
+  don't trigger other workflows, so `lint.yml` won't run on them. With this secret set, the job
+  opens the PR with it and the lint, format, and test checks run. Without it the job still works
+  and falls back to `GITHUB_TOKEN`; run the checks yourself, or push an empty commit to the branch.
 
 ## Reviewing its pull request
 
