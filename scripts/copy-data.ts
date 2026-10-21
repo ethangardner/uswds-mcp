@@ -19,6 +19,7 @@ fs.cpSync(from, to, {
   recursive: true,
   filter: (src) => !TEST_ONLY.test(path.relative(from, src).split(path.sep).join("/")),
 });
+fs.rmSync(specs.to, { recursive: true, force: true });
 fs.mkdirSync(specs.to, { recursive: true });
 for (const file of fs.readdirSync(specs.from).filter((f) => f.endsWith(".json"))) {
   fs.copyFileSync(path.join(specs.from, file), path.join(specs.to, file));

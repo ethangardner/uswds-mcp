@@ -11,8 +11,14 @@ interface Options {
 
 const DOCS_BASE = "https://designsystem.digital.gov";
 
-/** `<button type="button" class="usa-accordion__button" aria-expanded="false" …>…</button>` */
-export function partSnippet(part: Part): string {
+/**
+ * One part as markup, e.g. `<button type="button" class="usa-accordion__button" …>…</button>`.
+ *
+ * @param part The part to render, with its required attributes and an id placeholder if needed.
+ * @param inner Markup placed inside the element. Passing it, rather than substituting into a
+ *   rendered string, keeps it out of the "…" placeholders that stand in for attribute values.
+ */
+export function partSnippet(part: Part, inner = "…"): string {
   const attr = ([name, rule]: [string, AttributeRule]) =>
     rule.required ? [`${name}="${rule.idref ? "…" : (rule.values?.[0] ?? "…")}"`] : [];
   const attrs = [
@@ -22,7 +28,47 @@ export function partSnippet(part: Part): string {
     ...Object.entries(part.aria ?? {}).flatMap(attr),
   ];
   const tag = part.element[0];
-  return `<${tag} ${attrs.join(" ")}>…</${tag}>`;
+  return `<${tag} ${attrs.join(" ")}>${inner}</${tag}>`;
+}
+
+/**
+ * Wraps `inner` in the part's parent, then that parent's parent, up to the top of the spec.
+ * Stops if a spec's parent chain loops.
+ *
+ * @param spec The component spec that owns the parts.
+ * @param name The part `inner` is a rendering of.
+ * @param inner Markup for the part named `name`.
+ * @returns Markup for the outermost ancestor containing `inner`, or `inner` for a top-level part.
+ */
+export function wrapInParents(spec: ComponentSpec, name: string, inner: string): string {
+  const seen = new Set([name]);
+  let markup = inner;
+  for (let parent = spec.parts[name].parent?.part; parent && !seen.has(parent); ) {
+    seen.add(parent);
+    markup = partSnippet(spec.parts[parent], markup);
+    parent = spec.parts[parent].parent?.part;
+  }
+  return markup;
+}
+
+/**
+ * A part containing one of its required children, with the child wrapped in its own parent chain
+ * up to this part (so the suggestion satisfies the child's `parent` rule too).
+ *
+ * @param spec The component spec that owns the parts.
+ * @param name The part that is missing the child.
+ * @param child The missing required child.
+ * @returns Markup for `name` with `child` and any intermediate parents nested inside.
+ */
+export function withRequiredChild(spec: ComponentSpec, name: string, child: string): string {
+  const chain = [child];
+  while (chain.length <= Object.keys(spec.parts).length) {
+    const parent = spec.parts[chain[chain.length - 1]].parent?.part;
+    if (!parent || parent === name) break;
+    chain.push(parent);
+  }
+  const inner = chain.reduce((markup, part) => partSnippet(spec.parts[part], markup), "…");
+  return partSnippet(spec.parts[name], inner);
 }
 
 const tagList = (tags: string[]) =>
@@ -88,14 +134,15 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
     }
 
     for (const [attr, rule] of rightTag ? Object.entries(part.attributes ?? {}) : []) {
-      const value = el.getAttributeValue(attr);
+      // A valueless attribute (`<button type>`) has a null value but is present, so it counts as "".
+      const value = el.getAttributeValue(attr) ?? "";
       const why = rule.reason ? ` ${rule.reason}` : "";
       if (rule.forbidden && el.hasAttribute(attr)) {
         report(`${cls} must not have "${attr}".${why}`);
       } else if (rule.required && !el.hasAttribute(attr)) {
         const example = rule.values ? `${attr}="${rule.values[0]}"` : `"${attr}"`;
         report(`${cls} is missing the required attribute ${example}.${why}`);
-      } else if (rule.values && value !== null && !rule.values.includes(value)) {
+      } else if (rule.values && el.hasAttribute(attr) && !rule.values.includes(value)) {
         report(
           `${cls} has ${attr}="${value}"; use ${rule.values.map((v) => `${attr}="${v}"`).join(" or ")}.`,
         );
@@ -117,7 +164,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
         report(
           `${cls} must be ${relation} of "${parentClass}" (${tagList(spec.parts[part.parent.part].element)}).`,
           {
-            expected: partSnippet(spec.parts[part.parent.part]).replace("…", partSnippet(part)),
+            expected: wrapInParents(spec, name, partSnippet(part)),
             ...(atRoot ? { severity: "warning" } : {}),
           },
         );
@@ -128,7 +175,7 @@ export class ComponentStructure extends Rule<UswdsContext, Options> {
       const childClass = spec.parts[child].class;
       if (!el.querySelector(`.${childClass}`)) {
         report(`"${part.class}" must contain a "${childClass}".`, {
-          expected: partSnippet(part).replace("…", partSnippet(spec.parts[child])),
+          expected: withRequiredChild(spec, name, child),
         });
       }
     }
