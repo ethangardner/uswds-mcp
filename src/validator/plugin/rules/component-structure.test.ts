@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { validate } from "../../index.js";
+import { partSnippet, wrapInParents, withRequiredChild } from "./component-structure.js";
 import { loadSpecs } from "../../specs/index.js";
 import { expectNoErrors, expectRule } from "../../test-helpers/expect.js";
 import { specGoldenCases, specMutationCases } from "../../test-helpers/spec-cases.js";
@@ -42,6 +43,27 @@ describe(RULE, () => {
         message: expect.stringMatching(
           /^"usa-accordion__button" is missing the required attribute type="button"\. Without/,
         ),
+      },
+    },
+    {
+      name: "a valueless attribute",
+      html: accordion({
+        button:
+          '<button type class="usa-accordion__button" aria-expanded="false" aria-controls="a1">T</button>',
+      }),
+      expected: {
+        line: 2,
+        message: '"usa-accordion__button" has type=""; use type="button".',
+      },
+    },
+    {
+      name: "a content panel outside its accordion",
+      html: '<div id="a1" class="usa-accordion__content">C</div>',
+      expected: {
+        line: 1,
+        severity: "warning",
+        expected:
+          '<div class="usa-accordion"><div id="…" class="usa-accordion__content">…</div></div>',
       },
     },
     {
@@ -98,6 +120,14 @@ describe(RULE, () => {
     ]);
   });
 
+  it("suggests a missing required child with the child's own parent chain", async () => {
+    const [message] = await structure('<div class="usa-accordion">\n</div>');
+
+    expect(message.expected).toBe(
+      '<div class="usa-accordion"><h1 class="usa-accordion__heading"><button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="…">…</button></h1></div>',
+    );
+  });
+
   it("warns, not errors, when a part's parent may be outside the fragment", async () => {
     const html =
       '<h4 class="usa-accordion__heading"><button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="x">T</button></h4>';
@@ -114,6 +144,32 @@ describe(RULE, () => {
 
   it("accepts the reference markup", async () => {
     expect(await structure(accordion())).toEqual([]);
+  });
+});
+
+const specParts = loadSpecs().flatMap((spec) =>
+  Object.entries(spec.parts).map(([name, part]) => ({
+    spec,
+    name,
+    part,
+    component: spec.component,
+  })),
+);
+
+describe(`${RULE}: suggested fixes`, () => {
+  it.each(specParts.filter(({ part }) => part.parent))(
+    "$component $name: the parent-chain suggestion has no errors beyond missing children",
+    async ({ spec, name, part }) => {
+      const messages = await structure(wrapInParents(spec, name, partSnippet(part)));
+
+      expect(messages.filter((m) => !m.message.includes("must contain"))).toEqual([]);
+    },
+  );
+
+  it.each(
+    specParts.flatMap((p) => (p.part.requiredChildren ?? []).map((child) => ({ ...p, child }))),
+  )("$component $name: the suggestion for missing child $child passes the rule", async (c) => {
+    expect(await structure(withRequiredChild(c.spec, c.name, c.child))).toEqual([]);
   });
 });
 
