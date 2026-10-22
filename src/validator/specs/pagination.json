@@ -74,6 +74,12 @@
       "class": "usa-pagination__overflow",
       "element": ["li"],
       "description": "The ellipsis between page ranges. The template names it with aria-label; a presentation role would drop it from the list.",
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "reason": "Without it, a list item holding only \"…\" is announced as a bare ellipsis, and screen reader users don't hear that pages are hidden."
+        }
+      },
       "role": {
         "forbidden": ["presentation", "none"]
       },
