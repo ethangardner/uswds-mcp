@@ -5,6 +5,7 @@ import { ComponentStructure } from "./rules/component-structure.js";
 import { Idref } from "./rules/idref.js";
 import { AriaContract } from "./rules/aria-contract.js";
 import { RoleContract } from "./rules/role-contract.js";
+import { UnverifiedComponent } from "./rules/unverified-component.js";
 
 /**
  * Built-in rules that are off in `uswds:recommended`, because they check style or whole
@@ -37,6 +38,7 @@ const recommendedRules: RuleConfig = {
   "uswds/idref": "error",
   "uswds/aria-contract": "error",
   "uswds/role-contract": "error",
+  "uswds/unverified-component": "warn",
 };
 
 /**
@@ -53,6 +55,7 @@ export const uswdsPlugin: Plugin = {
     "uswds/idref": Idref,
     "uswds/aria-contract": AriaContract,
     "uswds/role-contract": RoleContract,
+    "uswds/unverified-component": UnverifiedComponent,
   },
   configs: {
     recommended: { rules: recommendedRules },
