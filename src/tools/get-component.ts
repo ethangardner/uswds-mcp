@@ -32,7 +32,8 @@ export const getComponentTool = {
   description:
     "Get complete documentation for a single USWDS component including guidance, variants, " +
     "SCSS settings, and package info. Pass the component slug (e.g. 'accordion', 'button'). " +
-    "After writing markup for the component, check it with validate_markup.",
+    "To write markup for the component, start from get_component_markup (USWDS's own render) " +
+    "rather than from memory, and check the result with validate_markup.",
   inputSchema: {
     type: "object" as const,
     properties: {
