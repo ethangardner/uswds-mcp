@@ -1,6 +1,6 @@
 # Validate USWDS markup in CI
 
-This GitHub Actions job fails a pull request when HTML or Lit files contain invalid USWDS markup.
+This GitHub Actions job fails a pull request when HTML files contain invalid USWDS markup.
 Actions are pinned by commit SHA, like this repository's own workflows. The CLI isn't published
 yet, so the job checks out and builds uswds-mcp next to your code.
 
@@ -25,7 +25,7 @@ jobs:
           node-version: 24
       - run: npm ci && npm run build
         working-directory: .uswds-mcp
-      - run: node .uswds-mcp/dist/cli/uswds-validate.js --max-warnings 0 "src/**/*.html" "src/**/*.ts"
+      - run: node .uswds-mcp/dist/cli/uswds-validate.js --max-warnings 0 "src/**/*.html"
 ```
 
 - Pin the `ref:` of the uswds-mcp checkout, as with the actions: an unpinned checkout builds

@@ -12,7 +12,6 @@ beforeAll(async () => {
   await writeFile(at("bad.html"), '<h4 class="usa-alert__header">x</h4>\n');
   await writeFile(at("good.html"), '<p class="usa-intro">x</p>\n');
   await writeFile(at("thing.ts"), 'import { html } from "lit";\nhtml`<p class="usa-zzz"></p>`;\n');
-  await writeFile(at("plain.ts"), "export const x = 1;\n");
   for (const sub of ["app/[slug]", "routes/(group)"]) mkdirSync(at(sub), { recursive: true });
   await writeFile(at("app/[slug]/page.html"), '<h4 class="usa-alert__header">x</h4>\n');
   await writeFile(at("routes/(group)/+page.html"), '<h4 class="usa-alert__header">x</h4>\n');
@@ -37,7 +36,6 @@ const edit = (file: string) => ({
 describe("claude-hook", () => {
   it.each([
     { file: "bad.html", code: 2, says: '"usa-alert__header" is not a USWDS class' },
-    { file: "thing.ts", code: 2, says: '"usa-zzz" is not a USWDS class' },
     { file: "app/[slug]/page.html", code: 2, says: '"usa-alert__header" is not a USWDS class' },
     {
       file: "routes/(group)/+page.html",
@@ -45,7 +43,7 @@ describe("claude-hook", () => {
       says: '"usa-alert__header" is not a USWDS class',
     },
     { file: "good.html", code: 0, says: "" },
-    { file: "plain.ts", code: 0, says: "" },
+    { file: "thing.ts", code: 0, says: "" },
     { file: "notes.md", code: 0, says: "" },
   ])("exits $code for $file", async ({ file, code, says }) => {
     const result = await run(edit(at(file)));

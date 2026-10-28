@@ -10,7 +10,7 @@ describe("docs/validator/rules.md", () => {
   it("lists every uswds rule with its default severity", () => {
     const catalog = renderRuleCatalog();
 
-    for (const rule of ["uswds/class-known", "uswds/idref", "uswds/deprecated"]) {
+    for (const rule of ["uswds/class-known", "uswds/idref", "uswds/role-contract"]) {
       expect(catalog).toContain(`## \`${rule}\``);
     }
     expect(catalog).toContain("**Default:** warning");

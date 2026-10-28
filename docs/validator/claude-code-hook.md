@@ -1,6 +1,6 @@
 # Validate every file Claude Code writes
 
-A `PostToolUse` hook runs `uswds-validate` on each `.html`, `.ts`, or `.js` file Claude Code writes
+A `PostToolUse` hook runs `uswds-validate` on each `.html` file Claude Code writes
 or edits. When the file has errors, the hook exits with code 2, which Claude Code shows to Claude
 as feedback after the tool ran (see the
 [hooks reference](https://code.claude.com/docs/en/hooks), "Exit codes"). Claude then fixes the
@@ -63,9 +63,8 @@ echo '{"tool_input":{"file_path":"alert.html"}}' | node ~/uswds-mcp/dist/cli/cla
 
 | Hook exit | When                                            | Claude Code does                     |
 | --------- | ----------------------------------------------- | ------------------------------------ |
-| `0`       | No errors, or not an HTML/JS/TS file            | Continues                            |
+| `0`       | No errors, or not an HTML file                  | Continues                            |
 | `2`       | Validation errors                               | Shows the report (stderr) to Claude  |
 | `1`       | The validator couldn't run (unreadable file, …) | Shows a hook error to you; continues |
 
-Warnings and info don't fail the hook; run `uswds-validate` yourself to see them. A JS/TS file
-without Lit `html` templates passes, since there's no markup in it to check.
+Warnings and info don't fail the hook; run `uswds-validate` yourself to see them.

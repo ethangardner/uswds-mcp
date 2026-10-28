@@ -4,8 +4,8 @@ import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { main } from "./uswds-validate.js";
 
-/** Files the validator understands: HTML, and JS/TS that may hold Lit templates. */
-const VALIDATED = /\.(html?|[cm]?[jt]s)$/i;
+/** Files the validator understands. */
+const VALIDATED = /\.html?$/i;
 
 const FEEDBACK =
   "Fix these USWDS markup errors. Each message says what to write instead; `expected` in " +
@@ -20,8 +20,8 @@ const FEEDBACK =
  * path, exit 0.
  *
  * The file is fed through stdin rather than named as an argument because `main()` expands
- * arguments as globs, which would miss literal paths such as `app/[slug]/page.ts` or
- * `routes/(group)/+page.ts`. Stdin has no extension to sniff, so the format is set explicitly,
+ * arguments as globs, which would miss literal paths such as `app/[slug]/page.html` or
+ * `routes/(group)/+page.html`. Stdin has no extension to sniff, so the format is set explicitly,
  * and the `-` file label in the output is swapped back for the real path.
  *
  * @param payload - The hook's stdin: JSON with `tool_input.file_path`.
@@ -49,8 +49,7 @@ export async function hook(
     io.stderr.write(`uswds-validate: ${err instanceof Error ? err.message : String(err)}\n`);
     return 1;
   }
-  const format = /\.html?$/i.test(file) ? "html" : "lit";
-  const code = await main(["--format", format, "-"], {
+  const code = await main(["--format", "html", "-"], {
     stdin: Readable.from([source]),
     stdout: sink,
     stderr: sink,

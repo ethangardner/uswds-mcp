@@ -31,29 +31,11 @@ Every `usa-*` class must exist in USWDS: in its SCSS or in its reference templat
 
 Each USWDS component part (identified by its class) must use the element, attributes, and parent that its reference template uses, and contain its required parts. The rules come from hand-authored component specs that cite their USWDS sources.
 
-## `uswds/deprecated`
-
-**Default:** warning
-
-Don't use classes or attributes USWDS has deprecated; the message gives the replacement when there is one. Components USWDS marks "use with caution" get an info message linking their guidance.
-
 ## `uswds/idref`
 
 **Default:** error
 
 Attributes that reference ids (aria-controls, aria-describedby, aria-labelledby, for, headers, list, form, href="#id", …) must point at an element that exists. In a whole document a missing target is an error. In fragment mode it's a warning, because a snippet can reference something elsewhere on the page. When a component spec declares a reference (an accordion button controls a .usa-accordion__content), the target must also be that part.
-
-## `uswds/js-generated-markup`
-
-**Default:** warning
-
-Don't hand-write markup that USWDS JavaScript builds. Write the component's source markup (shown in `expected`) and include USWDS JavaScript; it generates the rest. The list of generated classes is derived from each package's JavaScript, minus every class USWDS's own templates author.
-
-## `uswds/landmark-semantics`
-
-**Default:** error
-
-USWDS landmark components must use their landmark element (.usa-header on <header>, .usa-banner on a <section>, .usa-nav on <nav>, …) and carry an accessible name (aria-label, aria-labelledby, or title) where USWDS requires one. In a whole document, the banner should come before the header.
 
 ## `uswds/role-contract`
 

@@ -41,11 +41,7 @@ as a document.
 ## Formats
 
 - **`html`**: markup.
-- **`lit`**: a JS/TS file. Each Lit `` html`…` `` template (imported from `lit` or `lit-html`) is
-  validated as a fragment, with positions in the file. `${…}` expressions are dynamic: no rule
-  errors on them, and static class tokens beside them are still checked.
-- **`auto`** (the CLI and MCP default): `.html` is html, `.ts`/`.js`/`.mjs` is lit; input without a
-  file name is sniffed, and an info message says when the format was assumed.
+- **`auto`** (the CLI and MCP default): currently validates as html.
 
 ## Severities and exit codes
 
@@ -53,7 +49,7 @@ as a document.
 | --------- | -------------------------------------------------------------------------------------- |
 | `error`   | Not valid USWDS markup. `valid` is false.                                              |
 | `warning` | Probably wrong, but it may be intentional or depend on the page (fragment references). |
-| `info`    | Something wasn't checked, or a note (skipped custom element, assumed format).          |
+| `info`    | Something wasn't checked, or a note (skipped custom element).                          |
 
 CLI exit codes: `0` no errors (and warnings within `--max-warnings`), `1` errors or too many
 warnings, `2` a usage or I/O error.
@@ -71,10 +67,9 @@ The full contract is [`schemas/validation-report.schema.json`](../../schemas/val
 
 ## Limitations
 
-- **Dynamic values** in Lit templates aren't checked; their runtime values are unknown.
 - **Custom elements** (`<usa-*>` web components, `<my-widget>`) are skipped with an info message.
   Validate the markup they render separately.
-- **JSX/React and Svelte** aren't supported yet.
+- **Lit, JSX/React and Svelte** templates aren't supported yet.
 - **Theme settings** can enable utilities the default compiled CSS lacks, so unknown utility
   classes are warnings, not errors.
 - Specs describe the markup an author writes. Markup that USWDS JavaScript produces at runtime
