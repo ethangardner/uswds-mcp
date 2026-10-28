@@ -128,6 +128,21 @@ with `npm run eval:markup`:
 | Rerun (HTML)    | full    | n/a (0/0)     | 0% (0/17)     |
 | Rerun (HTML)    | reduced | n/a (0/0)     | 0% (0/17)     |
 
+With the pagination `aria-label` requirement (#103) added:
+
+| Samples         | Stack   | Precision     | Recall        |
+| --------------- | ------- | ------------- | ------------- |
+| Baseline (HTML) | full    | 73.3% (11/15) | 61.1% (11/18) |
+| Baseline (HTML) | reduced | 66.7% (10/15) | 55.6% (10/18) |
+| Rerun (HTML)    | full    | 100% (3/3)    | 17.6% (3/17)  |
+| Rerun (HTML)    | reduced | 100% (3/3)    | 17.6% (3/17)  |
+
+The rule adds 3 findings on the baseline HTML samples. They sit on pagination overflow items the
+labels already count as `role="presentation"` defects, which also lack `aria-label`; the labeling
+rule of one label per root cause recorded only the role, so the scorer sees a category mismatch
+and counts them as false positives. On the rerun, agents had removed the rejected role and left
+the label off, so the rule finds 3 of the 17 remaining defects.
+
 The one baseline defect the reduced stack no longer scores is the identifier's `aria-label` on a
 `<div>`, which the landmark rule caught. The reduced stack still reports that line, through
 `uswds/component-structure`, but the scorer matches by category, so it counts a miss and a false
