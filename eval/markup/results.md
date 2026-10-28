@@ -109,10 +109,35 @@ components, not attributes. They're counted as false positives here, against the
 As expected after the loop, nothing the validator reports as an error is left. All 32 remaining
 findings are warnings, and 31 of them are the Lit composition warnings.
 
+### Re-scored on the reduced stack (2026-10-28)
+
+Everything above was measured with the larger rule set. The Lit frontend, and the landmark,
+JS-generated-markup, deprecated-class, multi-version, drift, anatomy-export, SARIF and weekly
+upstream work were later dropped from the stack. Re-scoring the same samples (no new agent run)
+with `npm run eval:markup`:
+
+- **Only the HTML samples can be scored** (30 of 40 samples; 18 of the 23 baseline defects and
+  17 of the 26 rerun defects). The `l*` samples are Lit files, which the reduced stack parses as
+  HTML, so scoring them reports tokenizer noise rather than the validator's findings.
+- Error level, strict matching. Adding warnings changes no number.
+
+| Samples         | Stack   | Precision     | Recall        |
+| --------------- | ------- | ------------- | ------------- |
+| Baseline (HTML) | full    | 91.7% (11/12) | 61.1% (11/18) |
+| Baseline (HTML) | reduced | 83.3% (10/12) | 55.6% (10/18) |
+| Rerun (HTML)    | full    | n/a (0/0)     | 0% (0/17)     |
+| Rerun (HTML)    | reduced | n/a (0/0)     | 0% (0/17)     |
+
+The one baseline defect the reduced stack no longer scores is the identifier's `aria-label` on a
+`<div>`, which the landmark rule caught. The reduced stack still reports that line, through
+`uswds/component-structure`, but the scorer matches by category, so it counts a miss and a false
+positive. No other defect in these samples depended on a dropped rule.
+
 ### Golden renders
 
-Zero unexcused errors on every golden render of both committed USWDS versions (v3.13.0 and
-v3.14.0), enforced by `npm test`.
+Zero unexcused errors on every golden render of the committed USWDS version (v3.14.0), enforced
+by `npm test`. (Earlier measurements covered v3.13.0 as well, which the reduced stack no longer
+carries.)
 
 ## Changes made during this evaluation
 
