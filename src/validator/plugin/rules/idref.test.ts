@@ -41,7 +41,8 @@ describe(RULE, () => {
 
     it.each([
       { fragment: false, severity: "error" },
-      { fragment: true, severity: "warning" },
+      // A same-page link in a snippet is usually placeholder content (#101).
+      { fragment: true, severity: attr === "href" ? "info" : "warning" },
     ])("reports a missing target (fragment: $fragment) as $severity", async (c) => {
       const messages = await idrefs(html, c.fragment);
 
@@ -79,6 +80,28 @@ describe(RULE, () => {
     expect(message.message).toBe(
       'for="email" points at id "email", which isn\'t in this fragment. Make sure it exists on the page.',
     );
+  });
+
+  describe("a same-page link in a fragment", () => {
+    it.each([
+      {
+        name: "a typo of an id in the snippet",
+        html: '<a href="#mian">Skip</a><main id="main"></main>',
+        severity: "warning",
+      },
+      {
+        name: "an id that is not in the snippet",
+        html: '<a href="#main-content">Skip</a>',
+        severity: "info",
+      },
+      {
+        name: "an id unlike any in the snippet",
+        html: '<a href="#pricing">Skip</a><main id="main"></main>',
+        severity: "info",
+      },
+    ])("reports $name as $severity", async ({ html, severity }) => {
+      expect(await idrefs(html, true)).toEqual([expect.objectContaining({ severity })]);
+    });
   });
 
   it.each([

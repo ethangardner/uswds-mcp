@@ -35,7 +35,7 @@ Each USWDS component part (identified by its class) must use the element, attrib
 
 **Default:** error
 
-Attributes that reference ids (aria-controls, aria-describedby, aria-labelledby, for, headers, list, form, href="#id", …) must point at an element that exists. In a whole document a missing target is an error. In fragment mode it's a warning, because a snippet can reference something elsewhere on the page. When a component spec declares a reference (an accordion button controls a .usa-accordion__content), the target must also be that part.
+Attributes that reference ids (aria-controls, aria-describedby, aria-labelledby, for, headers, list, form, href="#id", …) must point at an element that exists. In a whole document a missing target is an error. In fragment mode it's a warning, because a snippet can reference something elsewhere on the page; a same-page href is only info, unless it is one edit from an id the snippet defines (a probable typo). When a component spec declares a reference (an accordion button controls a .usa-accordion__content), the target must also be that part.
 
 ## `uswds/role-contract`
 

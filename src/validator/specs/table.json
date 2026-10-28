@@ -8,7 +8,8 @@
     "packages/usa-table/src/usa-table--sortable/usa-table--sortable.twig",
     "packages/usa-table/src/index.js",
     "uswds-site/_components/table/guidance/accessibility.md",
-    "uswds-site/_data/accessibility-tests/table.yml"
+    "uswds-site/_data/accessibility-tests/table.yml",
+    "packages/usa-table/src/index.js:147"
   ],
   "parts": {
     "root": {
@@ -19,13 +20,14 @@
     "announcementRegion": {
       "class": "usa-table__announcement-region",
       "element": ["div"],
-      "description": "Sortable tables only: USWDS JavaScript announces sort changes here.",
+      "description": "Sortable tables only: put it right after the <table>. USWDS JavaScript announces sort changes in table.nextElementSibling (index.js:147).",
       "aria": {
         "aria-live": {
           "required": true,
           "values": ["polite"]
         }
-      }
+      },
+      "previousSibling": "root"
     }
   }
 }

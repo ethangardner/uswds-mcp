@@ -6,6 +6,8 @@ import type { DOMTree, HtmlElement } from "html-validate";
  */
 export interface IdScope {
   resolve(id: string): HtmlElement | null;
+  /** Every id defined in this scope. */
+  ids(): string[];
 }
 
 /**
@@ -25,7 +27,7 @@ function scopeRoot(el: HtmlElement): HtmlElement | null {
  * every `<template>` separately, so a duplicate id in a plain template isn't reported there.
  */
 export class DocumentScope implements IdScope {
-  private constructor(private readonly ids: Map<string, HtmlElement>) {}
+  private constructor(private readonly byId: Map<string, HtmlElement>) {}
 
   /** One scope per root (the document, and each `<template>`), looked up by element. */
   static forDocument(document: DOMTree): (el: HtmlElement) => IdScope {
@@ -40,7 +42,11 @@ export class DocumentScope implements IdScope {
     return (el) => new DocumentScope(byRoot.get(scopeRoot(el)) ?? new Map());
   }
 
+  ids(): string[] {
+    return [...this.byId.keys()];
+  }
+
   resolve(id: string): HtmlElement | null {
-    return this.ids.get(id) ?? null;
+    return this.byId.get(id) ?? null;
   }
 }

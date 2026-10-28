@@ -77,14 +77,6 @@
     },
     {
       "file": "templates/usa-create-account",
-      "ruleId": "input-attributes",
-      "lines": [
-        84
-      ],
-      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
-    },
-    {
-      "file": "templates/usa-create-account",
       "ruleId": "no-implicit-close",
       "lines": [
         1,
@@ -155,14 +147,6 @@
     },
     {
       "file": "templates/usa-create-account~lang-es",
-      "ruleId": "input-attributes",
-      "lines": [
-        84
-      ],
-      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
-    },
-    {
-      "file": "templates/usa-create-account~lang-es",
       "ruleId": "no-implicit-close",
       "lines": [
         1,
@@ -203,14 +187,6 @@
         94
       ],
       "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
-    },
-    {
-      "file": "templates/usa-sign-in",
-      "ruleId": "input-attributes",
-      "lines": [
-        86
-      ],
-      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
     },
     {
       "file": "templates/usa-sign-in--multiple",
@@ -339,28 +315,12 @@
       "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
     },
     {
-      "file": "templates/usa-sign-in-form",
-      "ruleId": "input-attributes",
-      "lines": [
-        13
-      ],
-      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
-    },
-    {
       "file": "templates/usa-sign-in~lang-es",
       "ruleId": "autocomplete-password",
       "lines": [
         94
       ],
       "reason": "Upstream: USWDS password fields omit autocomplete. Stays on for agents"
-    },
-    {
-      "file": "templates/usa-sign-in~lang-es",
-      "ruleId": "input-attributes",
-      "lines": [
-        86
-      ],
-      "reason": "Upstream: page templates put autocapitalize on <input type=\"email\">, where HTML doesn't allow it"
     },
     {
       "file": "usa-breadcrumb/usa-breadcrumb--metadata",
@@ -388,14 +348,6 @@
         38
       ],
       "reason": "Upstream: usa-button.twig passes usa-button--unstyled as both modifier and extra class"
-    },
-    {
-      "file": "usa-embed-container/usa-embed-container",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        1
-      ],
-      "reason": "Upstream: aria-label on the role-less .usa-embed-container <div>"
     },
     {
       "file": "usa-embed-container/usa-embed-container",
@@ -512,66 +464,6 @@
       "reason": "Upstream: role=\"button\" on <button> in the language selector"
     },
     {
-      "file": "usa-modal/usa-modal",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        3
-      ],
-      "reason": "Pre-JS source markup: USWDS JS adds role=\"dialog\" to the modal wrapper (packages/usa-modal/src/index.js), which makes aria-labelledby valid"
-    },
-    {
-      "file": "usa-modal/usa-modal~forced-action",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        3
-      ],
-      "reason": "Pre-JS source markup: USWDS JS adds role=\"dialog\" to the modal wrapper (packages/usa-modal/src/index.js), which makes aria-labelledby valid"
-    },
-    {
-      "file": "usa-modal/usa-modal~large",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        3
-      ],
-      "reason": "Pre-JS source markup: USWDS JS adds role=\"dialog\" to the modal wrapper (packages/usa-modal/src/index.js), which makes aria-labelledby valid"
-    },
-    {
-      "file": "usa-pagination/usa-pagination",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        31,
-        70
-      ],
-      "reason": "Upstream: aria-label on the pagination overflow <li>"
-    },
-    {
-      "file": "usa-pagination/usa-pagination~lang-es",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        31,
-        70
-      ],
-      "reason": "Upstream: aria-label on the pagination overflow <li>"
-    },
-    {
-      "file": "usa-pagination/usa-pagination~unbounded",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        31,
-        81
-      ],
-      "reason": "Upstream: aria-label on the pagination overflow <li>"
-    },
-    {
-      "file": "usa-pagination/usa-pagination~unbounded-lang-es",
-      "ruleId": "aria-label-misuse",
-      "lines": [
-        31,
-        81
-      ],
-      "reason": "Upstream: aria-label on the pagination overflow <li>"
-    },
-    {
       "file": "usa-radio/usa-radio",
       "ruleId": "no-dup-class",
       "lines": [
@@ -587,40 +479,6 @@
         9
       ],
       "reason": "Data gap: usa-range has no content JSON, so min and max render empty"
-    },
-    {
-      "file": "usa-table/usa-table--sortable",
-      "ruleId": "no-redundant-role",
-      "lines": [
-        6,
-        9,
-        12,
-        15,
-        18,
-        21,
-        24,
-        31,
-        40,
-        49,
-        58,
-        67,
-        76,
-        97,
-        100,
-        103,
-        106,
-        109,
-        112,
-        115,
-        168,
-        171,
-        174,
-        177,
-        180,
-        183,
-        186
-      ],
-      "reason": "Upstream: explicit columnheader/rowheader roles on <th> in the sortable table"
     }
   ]
 }

@@ -11,7 +11,7 @@
   "parts": {
     "root": {
       "class": "usa-hint",
-      "element": ["span", "div", "abbr"],
+      "element": ["span", "div", "p", "abbr"],
       "description": "Give it an id and reference it from the field's aria-describedby. usa-hint--required is an <abbr title=\"required\">*</abbr>."
     }
   }

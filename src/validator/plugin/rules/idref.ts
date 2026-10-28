@@ -43,6 +43,30 @@ function referencedIds(el: HtmlElement, attr: string, value: string): string[] {
   return isList ? value.split(/\s+/).filter(Boolean) : [value].filter(Boolean);
 }
 
+/** Edit distance between two short strings, counting a swap of adjacent characters as one edit. */
+function editDistance(a: string, b: string): number {
+  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) rows[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+      const swapped = i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1];
+      if (swapped) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+    }
+  }
+  return rows[a.length][b.length];
+}
+
+/** Shortest id compared for typos: short ids are all within an edit of each other. */
+const MIN_TYPO_LENGTH = 4;
+
+/** Whether `id` is within one edit of an id the snippet defines, so the link is probably misspelled. */
+function looksLikeTypo(id: string, scope: IdScope): boolean {
+  if (id.length < MIN_TYPO_LENGTH) return false;
+  return scope.ids().some((known) => known !== id && editDistance(id, known) <= 1);
+}
+
 /** Reports id references whose target doesn't exist, or isn't the part a spec requires. */
 export class Idref extends Rule<UswdsContext, Options> {
   constructor(options: Partial<Options>) {
@@ -55,7 +79,8 @@ export class Idref extends Rule<UswdsContext, Options> {
         "Attributes that reference ids (aria-controls, aria-describedby, aria-labelledby, for, " +
         'headers, list, form, href="#id", …) must point at an element that exists. In a whole ' +
         "document a missing target is an error. In fragment mode it's a warning, because a " +
-        "snippet can reference something elsewhere on the page. When a component spec declares " +
+        "snippet can reference something elsewhere on the page; a same-page href is only info, " +
+        "unless it is one edit from an id the snippet defines (a probable typo). When a component spec declares " +
         "a reference (an accordion button controls a .usa-accordion__content), the target must " +
         "also be that part.",
     };
@@ -70,7 +95,7 @@ export class Idref extends Rule<UswdsContext, Options> {
           const value = el.getAttributeValue(attr);
           if (value === null || isDynamic(value)) continue;
           for (const id of referencedIds(el, attr, value)) {
-            if (!scope.resolve(id)) this.reportMissing(el, attr, id);
+            if (!scope.resolve(id)) this.reportMissing(el, attr, id, scope);
           }
         }
         this.checkSpecRefs(el, scope);
@@ -78,12 +103,15 @@ export class Idref extends Rule<UswdsContext, Options> {
     });
   }
 
-  private reportMissing(el: HtmlElement, attr: string, id: string): void {
+  private reportMissing(el: HtmlElement, attr: string, id: string, scope: IdScope): void {
     const location = el.getAttribute(attr)?.valueLocation ?? null;
     const shown = attr === "href" ? `#${id}` : el.getAttributeValue(attr);
     if (this.options.fragment) {
       const message = `${attr}="${shown}" points at id "${id}", which isn't in this fragment. Make sure it exists on the page.`;
-      this.report(el, message, location, { severity: "warning" });
+      // A same-page link may target the surrounding page, so it's only info. A near miss of an id
+      // the snippet does define (`#mian` beside `id="main"`) is a typo and stays a warning.
+      const external = attr === "href" && !looksLikeTypo(id, scope);
+      this.report(el, message, location, { severity: external ? "info" : "warning" });
     } else {
       this.report(el, `${attr}="${shown}" points at id "${id}", which doesn't exist.`, location);
     }

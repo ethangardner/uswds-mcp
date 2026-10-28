@@ -69,6 +69,18 @@
         "part": "item",
         "direct": true
       }
+    },
+    "overflow": {
+      "class": "usa-pagination__overflow",
+      "element": ["li"],
+      "description": "The ellipsis between page ranges. The template names it with aria-label; a presentation role would drop it from the list.",
+      "role": {
+        "forbidden": ["presentation", "none"]
+      },
+      "parent": {
+        "part": "list",
+        "direct": true
+      }
     }
   }
 }

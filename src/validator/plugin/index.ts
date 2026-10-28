@@ -20,14 +20,20 @@ const BUILT_INS_OFF = [
   "prefer-button", // `<input type="submit" class="usa-button">` is valid USWDS
   "no-implicit-input-type",
   "no-inline-style",
+  // These three fired only on markup USWDS's own templates write, with no true positive in the
+  // golden suite or the eval set (#58, #101).
+  "aria-label-misuse", // ARIA that assistive technology ignores; not a defect
+  "input-attributes", // autocapitalize on email/password fields
+  "doctype-style", // lowercase doctype
 ];
 
 const recommendedRules: RuleConfig = {
   ...Object.fromEntries(BUILT_INS_OFF.map((rule) => [rule, "off"])),
   // Not in html-validate:recommended; an unlabeled field is a common agent defect.
   "input-missing-label": "error",
-  // USWDS deliberately puts role="img" on SVG <img> (identifier accessibility guidance).
-  "no-redundant-role": ["error", { exclude: ["img"] }],
+  // USWDS deliberately puts role="img" on SVG <img> (identifier accessibility guidance), and
+  // role="columnheader"/"rowheader" on the sortable table's <th>.
+  "no-redundant-role": ["error", { exclude: ["img", "columnheader", "rowheader"] }],
   // `.usa-summary-box` sets role="region" on purpose.
   "prefer-native-element": ["error", { exclude: ["region"] }],
   // Checkbox groups share a name.
