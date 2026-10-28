@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "tooltip",
+  "package": "usa-tooltip",
+  "docs": "/components/tooltip/",
+  "sources": [
+    "packages/usa-tooltip/src/usa-tooltip--utilities.twig",
+    "packages/usa-tooltip/src/usa-tooltip.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-tooltip",
+      "element": [
+        "button"
+      ],
+      "attributes": {
+        "data-position": {
+          "required": true
+        },
+        "type": {
+          "required": true,
+          "values": [
+            "button"
+          ]
+        }
+      }
+    }
+  }
+}

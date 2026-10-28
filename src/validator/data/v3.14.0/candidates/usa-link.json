@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "link",
+  "package": "usa-link",
+  "docs": "/components/link/",
+  "sources": [
+    "packages/usa-link/src/usa-link.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-link",
+      "element": [
+        "a"
+      ]
+    }
+  }
+}

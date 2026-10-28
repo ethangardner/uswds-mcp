@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "accordion",
+  "package": "usa-accordion",
+  "docs": "/components/accordion/",
+  "sources": [
+    "packages/usa-accordion/src/usa-accordion.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-accordion",
+      "element": [
+        "div"
+      ]
+    },
+    "button": {
+      "class": "usa-accordion__button",
+      "element": [
+        "button"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "button"
+          ]
+        }
+      },
+      "aria": {
+        "aria-controls": {
+          "required": true,
+          "idref": "content"
+        },
+        "aria-expanded": {
+          "required": true,
+          "values": [
+            "false",
+            "true"
+          ]
+        }
+      },
+      "parent": {
+        "part": "heading",
+        "direct": true
+      }
+    },
+    "content": {
+      "class": "usa-accordion__content",
+      "element": [
+        "div"
+      ],
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-accordion__heading",
+      "element": [
+        "h4"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

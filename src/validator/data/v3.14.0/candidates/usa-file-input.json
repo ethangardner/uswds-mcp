@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "file-input",
+  "package": "usa-file-input",
+  "docs": "/components/file-input/",
+  "sources": [
+    "packages/usa-file-input/src/usa-file-input.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-file-input",
+      "element": [
+        "input"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "file"
+          ]
+        }
+      },
+      "id": "required"
+    }
+  }
+}

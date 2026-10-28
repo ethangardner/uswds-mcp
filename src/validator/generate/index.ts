@@ -8,6 +8,7 @@ import { USWDS_DATA_MAP, renderGolden, writeGolden } from "./render-golden.js";
 import { extractClassVocabulary, extractCssClasses } from "./class-vocabulary.js";
 import { fetchCompiledCss } from "./compiled-css.js";
 import { computeBemExceptions } from "./bem-exceptions.js";
+import { candidateSpec } from "./candidates.js";
 
 /** Committed reference data lives in `src/validator/data/<ref>/`, regardless of src or dist. */
 export const DATA_DIR = path.resolve(
@@ -28,6 +29,25 @@ async function readScss(root: string) {
       text: await fs.readFile(path.join(root, "packages", f), "utf8"),
     })),
   );
+}
+
+/**
+ * One candidate spec per component package (`candidates/<package>.json`), from all of its golden
+ * renders. Page templates aren't components and are skipped.
+ */
+async function writeCandidates(dir: string, golden: Awaited<ReturnType<typeof renderGolden>>) {
+  await fs.rm(dir, { recursive: true, force: true });
+  await fs.mkdir(dir, { recursive: true });
+  const packages = [...new Set(golden.index.entries.map((e) => e.package))].filter(
+    (p) => p !== "templates",
+  );
+  for (const pkg of packages.sort()) {
+    const renders = golden.index.entries
+      .filter((e) => e.package === pkg)
+      .map((e) => ({ template: e.template, html: golden.files.get(`${e.id}.html`)! }));
+    const spec = await candidateSpec(pkg, renders);
+    if (Object.keys(spec.parts).length) await writeJson(path.join(dir, `${pkg}.json`), spec);
+  }
 }
 
 /**
@@ -61,6 +81,7 @@ export async function generateReference(ref: string, outRoot = DATA_DIR) {
     if (written) {
       await writeJson(path.join(dir, "meta.json"), { ref, commit });
       await writeJson(path.join(dir, "classes.json"), classes);
+      await writeCandidates(path.join(dir, "candidates"), golden);
     } else {
       console.error(`${ref}: render failures, kept the existing reference files`);
     }

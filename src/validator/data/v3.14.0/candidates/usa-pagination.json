@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "pagination",
+  "package": "usa-pagination",
+  "docs": "/components/pagination/",
+  "sources": [
+    "packages/usa-pagination/src/usa-pagination.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-pagination",
+      "element": [
+        "nav"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Paginación",
+            "Paginación,",
+            "Pagination",
+            "Pagination,"
+          ]
+        }
+      }
+    },
+    "button": {
+      "class": "usa-pagination__button",
+      "element": [
+        "a"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Last page, page 24",
+            "Page 1",
+            "Page 10",
+            "Page 11",
+            "Page 12",
+            "Page 9",
+            "Página 1",
+            "Página 10",
+            "Página 11",
+            "Página 12",
+            "Página 9",
+            "Última página, página 24"
+          ]
+        }
+      },
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "item": {
+      "class": "usa-pagination__item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "list",
+        "direct": true
+      }
+    },
+    "link": {
+      "class": "usa-pagination__link",
+      "element": [
+        "a"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Anterior página",
+            "Next page",
+            "Previous page",
+            "Siguiente página"
+          ]
+        }
+      },
+      "parent": {
+        "part": "item",
+        "direct": true
+      }
+    },
+    "linkText": {
+      "class": "usa-pagination__link-text",
+      "element": [
+        "span"
+      ],
+      "parent": {
+        "part": "link",
+        "direct": true
+      }
+    },
+    "list": {
+      "class": "usa-pagination__list",
+      "element": [
+        "ul"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

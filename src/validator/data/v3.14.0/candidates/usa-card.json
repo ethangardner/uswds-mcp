@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "card",
+  "package": "usa-card",
+  "docs": "/components/card/",
+  "sources": [
+    "packages/usa-card/src/usa-card.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-card",
+      "element": [
+        "li"
+      ]
+    },
+    "body": {
+      "class": "usa-card__body",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "container": {
+      "class": "usa-card__container",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "footer": {
+      "class": "usa-card__footer",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "header": {
+      "class": "usa-card__header",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-card__heading",
+      "element": [
+        "h2"
+      ],
+      "parent": {
+        "part": "header",
+        "direct": true
+      }
+    },
+    "img": {
+      "class": "usa-card__img",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "media",
+        "direct": true
+      }
+    },
+    "media": {
+      "class": "usa-card__media",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    }
+  }
+}

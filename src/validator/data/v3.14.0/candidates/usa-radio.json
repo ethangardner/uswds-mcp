@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "radio-buttons",
+  "package": "usa-radio",
+  "docs": "/components/radio-buttons/",
+  "sources": [
+    "packages/usa-radio/src/usa-radio--tile.twig",
+    "packages/usa-radio/src/usa-radio.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-radio",
+      "element": [
+        "div"
+      ]
+    },
+    "input": {
+      "class": "usa-radio__input",
+      "element": [
+        "input"
+      ],
+      "attributes": {
+        "type": {
+          "required": true,
+          "values": [
+            "radio"
+          ]
+        }
+      },
+      "id": "required",
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "label": {
+      "class": "usa-radio__label",
+      "element": [
+        "label"
+      ],
+      "attributes": {
+        "for": {
+          "required": true,
+          "idref": "input"
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

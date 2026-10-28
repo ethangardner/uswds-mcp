@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "icon",
+  "package": "usa-icon",
+  "docs": "/components/icon/",
+  "sources": [
+    "packages/usa-icon/src/usa-icon--sizes/usa-icon--sizes.twig",
+    "packages/usa-icon/src/usa-icon.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-icon",
+      "element": [
+        "svg"
+      ],
+      "attributes": {
+        "focusable": {
+          "required": true,
+          "values": [
+            "false"
+          ]
+        },
+        "role": {
+          "required": true,
+          "values": [
+            "img"
+          ]
+        }
+      },
+      "aria": {
+        "aria-hidden": {
+          "required": true,
+          "values": [
+            "true"
+          ]
+        }
+      }
+    }
+  }
+}

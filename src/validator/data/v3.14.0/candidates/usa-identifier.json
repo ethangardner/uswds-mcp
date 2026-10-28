@@ -1,0 +1,193 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "identifier",
+  "package": "usa-identifier",
+  "docs": "/components/identifier/",
+  "sources": [
+    "packages/usa-identifier/src/usa-identifier.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-identifier",
+      "element": [
+        "div"
+      ]
+    },
+    "container": {
+      "class": "usa-identifier__container",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "section",
+        "direct": true
+      }
+    },
+    "identity": {
+      "class": "usa-identifier__identity",
+      "element": [
+        "section"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Agency description,",
+            "Agency description,,",
+            "Agency description,,,",
+            "Agency description,,,,",
+            "Descripción de la agencia,",
+            "Descripción de la agencia,,",
+            "Descripción de la agencia,,,",
+            "Descripción de la agencia,,,,"
+          ]
+        }
+      },
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "identityDisclaimer": {
+      "class": "usa-identifier__identity-disclaimer",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "identity",
+        "direct": true
+      }
+    },
+    "identityDomain": {
+      "class": "usa-identifier__identity-domain",
+      "element": [
+        "p"
+      ],
+      "parent": {
+        "part": "identity",
+        "direct": true
+      }
+    },
+    "logo": {
+      "class": "usa-identifier__logo",
+      "element": [
+        "a"
+      ],
+      "parent": {
+        "part": "logos",
+        "direct": true
+      }
+    },
+    "logoImg": {
+      "class": "usa-identifier__logo-img",
+      "element": [
+        "img"
+      ],
+      "attributes": {
+        "role": {
+          "required": true,
+          "values": [
+            "img"
+          ]
+        }
+      },
+      "parent": {
+        "part": "logo",
+        "direct": true
+      }
+    },
+    "logos": {
+      "class": "usa-identifier__logos",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "requiredLink": {
+      "class": "usa-identifier__required-link",
+      "element": [
+        "a"
+      ],
+      "parent": {
+        "part": "requiredLinksItem",
+        "direct": true
+      }
+    },
+    "requiredLinksItem": {
+      "class": "usa-identifier__required-links-item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "requiredLinksList",
+        "direct": true
+      }
+    },
+    "requiredLinksList": {
+      "class": "usa-identifier__required-links-list",
+      "element": [
+        "ul"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    },
+    "section": {
+      "class": "usa-identifier__section",
+      "element": [
+        "nav",
+        "section"
+      ],
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Agency identifier,",
+            "Agency identifier,,",
+            "Agency identifier,,,",
+            "Agency identifier,,,,",
+            "Enlaces importantes,",
+            "Enlaces importantes,,",
+            "Enlaces importantes,,,",
+            "Enlaces importantes,,,,",
+            "Identificador de la agencia,",
+            "Identificador de la agencia,,",
+            "Identificador de la agencia,,,",
+            "Identificador de la agencia,,,,",
+            "Important links,",
+            "Important links,,",
+            "Important links,,,",
+            "Important links,,,,",
+            "Información y servicios del Gobierno de EE. UU.,",
+            "Información y servicios del Gobierno de EE. UU.,,",
+            "Información y servicios del Gobierno de EE. UU.,,,",
+            "Información y servicios del Gobierno de EE. UU.,,,,",
+            "U.S. government information and services,",
+            "U.S. government information and services,,",
+            "U.S. government information and services,,,",
+            "U.S. government information and services,,,,"
+          ]
+        }
+      },
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "usagovDescription": {
+      "class": "usa-identifier__usagov-description",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "container",
+        "direct": true
+      }
+    }
+  }
+}

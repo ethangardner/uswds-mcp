@@ -25,9 +25,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const from = path.join(root, "src/validator/data");
   const to = path.join(root, "dist/validator/data");
 
-  // Golden renders and their policy are test fixtures, not runtime data; leaving them out keeps
-  // ~1.6 MB per ref out of dist/.
-  const TEST_ONLY = /(^|\/)(golden|golden-policy\.json|README\.md)$/;
+  // Golden renders, their policy and candidate specs are test fixtures, not runtime data; leaving
+  // them out keeps ~1.6 MB per ref out of dist/.
+  const TEST_ONLY = /(^|\/)(golden|candidates|golden-policy\.json|README\.md)$/;
 
   fs.rmSync(to, { recursive: true, force: true });
   fs.cpSync(from, to, {

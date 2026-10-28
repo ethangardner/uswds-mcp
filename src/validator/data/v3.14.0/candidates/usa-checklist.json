@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "validation",
+  "package": "usa-checklist",
+  "docs": "/components/validation/",
+  "sources": [
+    "packages/usa-checklist/src/usa-checklist.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-checklist",
+      "element": [
+        "ul"
+      ]
+    },
+    "item": {
+      "class": "usa-checklist__item",
+      "element": [
+        "li"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    }
+  }
+}

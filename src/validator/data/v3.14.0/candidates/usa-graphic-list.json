@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "graphic-list",
+  "package": "usa-graphic-list",
+  "docs": "/components/graphic-list/",
+  "sources": [
+    "packages/usa-graphic-list/src/usa-graphic-list.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-graphic-list",
+      "element": [
+        "section"
+      ]
+    },
+    "heading": {
+      "class": "usa-graphic-list__heading",
+      "element": [
+        "h2"
+      ],
+      "parent": {
+        "part": "row",
+        "direct": false
+      }
+    },
+    "row": {
+      "class": "usa-graphic-list__row",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": false
+      }
+    }
+  }
+}

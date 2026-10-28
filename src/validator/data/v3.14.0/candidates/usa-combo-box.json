@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "combo-box",
+  "package": "usa-combo-box",
+  "docs": "/components/combo-box/",
+  "sources": [
+    "packages/usa-combo-box/src/usa-combo-box.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-combo-box",
+      "element": [
+        "div"
+      ]
+    }
+  }
+}

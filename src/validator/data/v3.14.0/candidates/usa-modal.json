@@ -1,0 +1,106 @@
+{
+  "$schema": "../../../../schemas/component-spec.schema.json",
+  "generated": true,
+  "component": "modal",
+  "package": "usa-modal",
+  "docs": "/components/modal/",
+  "sources": [
+    "packages/usa-modal/src/usa-modal.twig"
+  ],
+  "parts": {
+    "root": {
+      "class": "usa-modal",
+      "element": [
+        "div"
+      ],
+      "aria": {
+        "aria-describedby": {
+          "required": true,
+          "values": [
+            "modal-1-description",
+            "modal-2-description",
+            "modal-3-description"
+          ]
+        },
+        "aria-labelledby": {
+          "required": true,
+          "idref": "heading"
+        }
+      },
+      "id": "required"
+    },
+    "close": {
+      "class": "usa-modal__close",
+      "element": [
+        "button"
+      ],
+      "attributes": {
+        "data-close-modal": {
+          "required": true,
+          "values": [
+            ""
+          ]
+        },
+        "type": {
+          "required": true,
+          "values": [
+            "button"
+          ]
+        }
+      },
+      "aria": {
+        "aria-label": {
+          "required": true,
+          "values": [
+            "Close this window"
+          ]
+        }
+      },
+      "parent": {
+        "part": "content",
+        "direct": true
+      }
+    },
+    "content": {
+      "class": "usa-modal__content",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "root",
+        "direct": true
+      }
+    },
+    "footer": {
+      "class": "usa-modal__footer",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "main",
+        "direct": true
+      }
+    },
+    "heading": {
+      "class": "usa-modal__heading",
+      "element": [
+        "h2"
+      ],
+      "id": "required",
+      "parent": {
+        "part": "main",
+        "direct": true
+      }
+    },
+    "main": {
+      "class": "usa-modal__main",
+      "element": [
+        "div"
+      ],
+      "parent": {
+        "part": "content",
+        "direct": true
+      }
+    }
+  }
+}
