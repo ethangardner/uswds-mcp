@@ -40,7 +40,7 @@ template by name (`<name>.json`, `<name>~<v>.json`, `<name>--<v>.json`) nor list
 
 `src/validator/data.test.ts` checks every golden `sha256` and, when a uswds clone exists at
 `USWDS_SOURCE_ROOT`, regenerates the newest ref into a temp dir and compares it byte for byte.
-Without a clone (CI), the drift check is skipped; the weekly job (#62) covers it.
+Without a clone (CI), the drift check is skipped.
 
 ## Golden suite policy
 

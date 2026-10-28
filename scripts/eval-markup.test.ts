@@ -13,7 +13,7 @@ describe("categoryOf", () => {
   it.each([
     ["uswds/class-known", "class"],
     ["uswds/component-structure", "structure"],
-    ["uswds/js-generated-markup", "js-generated"],
+    ["uswds/idref", "idref"],
     ["no-redundant-role", "role"],
     ["aria-label-misuse", "aria"],
     ["unique-landmark", "landmark"],

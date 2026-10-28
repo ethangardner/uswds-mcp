@@ -125,30 +125,27 @@ describe("compiled CSS cross-check", () => {
 
 const hasClone = existsSync(path.join(USWDS_SOURCE_ROOT, ".git"));
 
-describe.skipIf(!hasClone)(
-  `drift (skipped without a uswds clone at USWDS_SOURCE_ROOT; the weekly job in #62 covers CI)`,
-  () => {
-    it("regenerates the newest committed ref byte for byte", async () => {
-      const ref = availableRefs().at(-1)!;
-      const out = await fs.mkdtemp(path.join(tmpdir(), "drift-"));
-      try {
-        await generateReference(ref, out);
-        const generated = await listFiles(path.join(out, ref));
+describe.skipIf(!hasClone)(`drift (skipped without a uswds clone at USWDS_SOURCE_ROOT)`, () => {
+  it("regenerates the newest committed ref byte for byte", async () => {
+    const ref = availableRefs().at(-1)!;
+    const out = await fs.mkdtemp(path.join(tmpdir(), "drift-"));
+    try {
+      await generateReference(ref, out);
+      const generated = await listFiles(path.join(out, ref));
 
-        expect(generated.length).toBeGreaterThan(0);
-        for (const rel of generated) {
-          const [fresh, committed] = await Promise.all([
-            fs.readFile(path.join(out, ref, rel), "utf8"),
-            fs.readFile(path.join(DATA_DIR, ref, rel), "utf8"),
-          ]);
-          expect(fresh, rel).toBe(committed);
-        }
-      } finally {
-        await fs.rm(out, { recursive: true, force: true });
+      expect(generated.length).toBeGreaterThan(0);
+      for (const rel of generated) {
+        const [fresh, committed] = await Promise.all([
+          fs.readFile(path.join(out, ref, rel), "utf8"),
+          fs.readFile(path.join(DATA_DIR, ref, rel), "utf8"),
+        ]);
+        expect(fresh, rel).toBe(committed);
       }
-    }, 30_000);
-  },
-);
+    } finally {
+      await fs.rm(out, { recursive: true, force: true });
+    }
+  }, 30_000);
+});
 
 async function listFiles(dir: string): Promise<string[]> {
   const entries = await fs.readdir(dir, { recursive: true, withFileTypes: true });
