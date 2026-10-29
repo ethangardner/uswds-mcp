@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date of birth</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css">
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form">
+        <div class="usa-form-group">
+          <label class="usa-label" id="date-of-birth-label" for="date-of-birth">Date of birth</label>
+          <div class="usa-hint" id="date-of-birth-hint">mm/dd/yyyy</div>
+          <div class="usa-date-picker" data-max-date="2026-10-28">
+            <input
+              class="usa-input"
+              id="date-of-birth"
+              name="date-of-birth"
+              type="text"
+              aria-labelledby="date-of-birth-label"
+              aria-describedby="date-of-birth-hint"
+              autocomplete="bday"
+            >
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      // Keep the latest selectable date equal to today (local time) so future dates are never allowed.
+      (function () {
+        var d = new Date();
+        var pad = function (n) { return String(n).padStart(2, "0"); };
+        document.querySelector(".usa-date-picker").setAttribute(
+          "data-max-date",
+          d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+        );
+      })();
+    </script>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

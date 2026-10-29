@@ -1,0 +1,206 @@
+{
+  "h01-accordion": [],
+  "h02-accordion-bordered": [],
+  "h03-alert-error": [],
+  "h04-alert-variants": [],
+  "h05-buttons": [],
+  "h06-banner": [
+    {
+      "line": 85,
+      "category": "aria",
+      "description": "The banner lock SVG's aria-labelledby points at both the <title> and the <desc>, so screen readers announce \"Lock Locked padlock icon\". The reference points only at banner-lock-description.",
+      "expected": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"52\" height=\"64\" viewBox=\"0 0 52 64\" class=\"usa-banner__lock-image\" role=\"img\" aria-labelledby=\"banner-lock-description\" focusable=\"false\">"
+    }
+  ],
+  "h07-header-basic": [],
+  "h08-header-extended": [
+    {
+      "line": 23,
+      "category": "structure",
+      "description": "First megamenu column uses the grid utility desktop:grid-col-3 instead of the usa-col class from the template, so it misses the megamenu column styles (flex sizing and the link padding that is removed on the first and last columns).",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 30,
+      "category": "structure",
+      "description": "Second megamenu column uses desktop:grid-col-3 instead of usa-col, so it misses the .usa-megamenu .usa-col column styles.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 37,
+      "category": "structure",
+      "description": "Third megamenu column uses desktop:grid-col-3 instead of usa-col, so it misses the .usa-megamenu .usa-col column styles.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 44,
+      "category": "structure",
+      "description": "Fourth megamenu column uses desktop:grid-col-3 instead of usa-col, so it misses the .usa-megamenu .usa-col column styles, including the padding that is removed on the last column.",
+      "expected": "<div class=\"usa-col\">"
+    },
+    {
+      "line": 64,
+      "category": "landmark",
+      "description": "The search form in the secondary nav is not wrapped in the labeled <section aria-label=\"Search component\"> region that the usa-search template renders.",
+      "expected": "<section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">...</form></section>"
+    }
+  ],
+  "h09-card-group": [],
+  "h10-text-input-error": [],
+  "h11-checkbox-tile": [],
+  "h12-radio": [
+    {
+      "line": 19,
+      "category": "aria",
+      "description": "The \"Married filing jointly\" radio input is missing aria-describedby=\"filing-status-hint\", so the group's hint is only announced on the first radio.",
+      "expected": "<input class=\"usa-radio__input\" id=\"filing-status-mfj\" type=\"radio\" name=\"filing-status\" value=\"married-filing-jointly\" aria-describedby=\"filing-status-hint\" />"
+    },
+    {
+      "line": 30,
+      "category": "aria",
+      "description": "The \"Married filing separately\" radio input is missing aria-describedby=\"filing-status-hint\", so the group's hint is only announced on the first radio.",
+      "expected": "<input class=\"usa-radio__input\" id=\"filing-status-mfs\" type=\"radio\" name=\"filing-status\" value=\"married-filing-separately\" aria-describedby=\"filing-status-hint\" />"
+    },
+    {
+      "line": 41,
+      "category": "aria",
+      "description": "The \"Head of household\" radio input is missing aria-describedby=\"filing-status-hint\", so the group's hint is only announced on the first radio.",
+      "expected": "<input class=\"usa-radio__input\" id=\"filing-status-hoh\" type=\"radio\" name=\"filing-status\" value=\"head-of-household\" aria-describedby=\"filing-status-hint\" />"
+    }
+  ],
+  "h13-select": [],
+  "h14-combo-box": [],
+  "h15-date-picker": [],
+  "h16-modal": [],
+  "h17-side-nav": [],
+  "h18-breadcrumb": [],
+  "h19-pagination": [
+    {
+      "line": 14,
+      "category": "role",
+      "description": "The first overflow ellipsis list item has role=\"presentation\", which removes its list-item semantics. The v3.14.0 template uses no role and gives the item an aria-label instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+    },
+    {
+      "line": 26,
+      "category": "role",
+      "description": "The second overflow ellipsis list item has role=\"presentation\", which removes its list-item semantics. The v3.14.0 template uses no role and gives the item an aria-label instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+    }
+  ],
+  "h20-table-sortable": [],
+  "h21-footer-big": [
+    {
+      "line": 111,
+      "category": "class",
+      "description": "usa-social-link--facebook doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/facebook.svg\" alt=\"Facebook\" /></a>"
+    },
+    {
+      "line": 116,
+      "category": "class",
+      "description": "usa-social-link--twitter doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/x.svg\" alt=\"X\" /></a>"
+    },
+    {
+      "line": 121,
+      "category": "class",
+      "description": "usa-social-link--youtube doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/youtube.svg\" alt=\"YouTube\" /></a>"
+    },
+    {
+      "line": 126,
+      "category": "class",
+      "description": "usa-social-link--rss doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/rss_feed.svg\" alt=\"RSS\" /></a>"
+    }
+  ],
+  "h22-identifier": [],
+  "h23-step-indicator": [
+    {
+      "line": 1,
+      "category": "class",
+      "description": "The prompt asked for a step indicator with counters, but the root element is missing the usa-step-indicator--counters modifier, so the segments show no step numbers.",
+      "expected": "<div class=\"usa-step-indicator usa-step-indicator--counters\" aria-label=\"progress\">"
+    }
+  ],
+  "h24-summary-box": [],
+  "h25-page-signup": [
+    {
+      "line": 85,
+      "category": "class",
+      "description": "The h1 uses the class `usa-heading`, which isn't a USWDS class. The closest real one is `usa-heading-alt`, and `usa-heading` itself is defined nowhere in v3.14.0.",
+      "expected": "<h1>Create an account</h1>"
+    },
+    {
+      "line": 151,
+      "category": "landmark",
+      "description": "The identifier's `usa-identifier__identity` block is a `div` with an aria-label, but the template uses a labeled `<section>`. As a `div`, it isn't exposed as a labeled region, and assistive technology ignores the aria-label.",
+      "expected": "<section class=\"usa-identifier__identity\" aria-label=\"Agency description\">"
+    }
+  ],
+  "h26-page-signin": [
+    {
+      "line": 40,
+      "category": "structure",
+      "description": "The banner's `span.icon-lock` is empty and leaves out the lock SVG from the reference template, so sighted users see no padlock icon. A separate `usa-sr-only` span stands in for the SVG's accessible name.",
+      "expected": "(<span class=\"icon-lock\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"52\" height=\"64\" viewBox=\"0 0 52 64\" class=\"usa-banner__lock-image\" role=\"img\" aria-labelledby=\"banner-lock-description\" focusable=\"false\"><title id=\"banner-lock-title\">Lock</title><desc id=\"banner-lock-description\">Locked padlock icon</desc><path fill=\"#000000\" fill-rule=\"evenodd\" d=\"M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z\"/></svg></span>)"
+    }
+  ],
+  "h27-page-landing": [
+    {
+      "line": 114,
+      "category": "structure",
+      "description": "The graphic list row is missing the grid-row and grid-gap classes, so the three tablet:grid-col media blocks stack instead of laying out as columns.",
+      "expected": "<div class=\"usa-graphic-list__row grid-row grid-gap\">"
+    },
+    {
+      "line": 168,
+      "category": "structure",
+      "description": "usa-footer__contact-info is put on the grid-row wrapper instead of on a div around each contact link; the slim footer's display:inline-block on that class overrides the row's flex layout and padding.",
+      "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005550100\">(800) 555-0100</a></div></div>"
+    }
+  ],
+  "h28-address-form": [
+    {
+      "line": 114,
+      "category": "structure",
+      "description": "The ZIP code hint span.usa-hint#zip-hint comes after the input, but USWDS puts hint text between the label and the input, so it shows up and is read in the wrong order.",
+      "expected": "<label class=\"usa-label\" for=\"zip\">ZIP code <abbr title=\"required\" class=\"usa-hint usa-hint--required\">*</abbr></label>\n<div class=\"usa-hint\" id=\"zip-hint\">5 digits, or ZIP+4 (for example, 12345-6789)</div>\n<input class=\"usa-input usa-input--medium\" id=\"zip\" name=\"zip\" type=\"text\" inputmode=\"numeric\" autocomplete=\"postal-code\" pattern=\"[0-9]{5}(-[0-9]{4})?\" aria-describedby=\"zip-hint\" required />"
+    }
+  ],
+  "h29-page-search-results": [
+    {
+      "line": 20,
+      "category": "bem",
+      "description": "The search form sits in a .usa-nav__secondary element outside any .usa-nav block; the basic header template puts usa-search directly inside <nav class=\"usa-nav\">.",
+      "expected": "<nav aria-label=\"Primary navigation\" class=\"usa-nav\"><section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">…</form></section></nav>"
+    },
+    {
+      "line": 25,
+      "category": "structure",
+      "description": "The small search button contains only a usa-sr-only span instead of the usa-search__submit-icon image, so the button looks empty with no magnifying-glass icon.",
+      "expected": "<img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\">"
+    },
+    {
+      "line": 136,
+      "category": "structure",
+      "description": "On the first page the Previous arrow is rendered and hidden with visibility:hidden, aria-disabled and tabindex=-1, but the template leaves the Previous item out entirely when the current page is 1, so it still takes up space.",
+      "expected": "<!-- omit the usa-pagination__previous-page item when on page 1 -->"
+    },
+    {
+      "line": 150,
+      "category": "role",
+      "description": "The pagination overflow item has role=\"presentation\", which removes its list-item semantics, instead of the template's aria-label describing the ellipsis.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "h30-character-count-file-input": [
+    {
+      "line": 26,
+      "category": "structure",
+      "description": "The character count message span sits inside .usa-form-group before the textarea and is styled as a usa-hint. The v3.14.0 template places .usa-character-count__message after the .usa-form-group, as a direct child of .usa-character-count.",
+      "expected": "<div class=\"usa-character-count\">\n  <div class=\"usa-form-group\">\n    <label class=\"usa-label\" for=\"feedback-message\">...</label>\n    <textarea class=\"usa-textarea usa-character-count__field\" id=\"feedback-message\" ... aria-describedby=\"feedback-message-info\"></textarea>\n  </div>\n  <span id=\"feedback-message-info\" class=\"usa-character-count__message\">You can enter up to 500 characters</span>\n</div>"
+    }
+  ]
+}

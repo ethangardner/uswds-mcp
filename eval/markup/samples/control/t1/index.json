@@ -1,0 +1,500 @@
+{
+  "h01-accordion": {
+    "file": "h01-accordion.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:20:43.567Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS accordion with three FAQ sections about renewing a passport. Only the first section should start open.\n\nSave the markup to `h01-accordion.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "Write": 1
+    },
+    "numTurns": 4,
+    "durationMs": 12948,
+    "costUsd": 0.0322098
+  },
+  "h02-accordion-bordered": {
+    "file": "h02-accordion-bordered.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:20:43.578Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build a bordered USWDS accordion where more than one section can be open at the same time. Use four sections about benefit types.\n\nSave the markup to `h02-accordion-bordered.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "Write": 1
+    },
+    "numTurns": 4,
+    "durationMs": 17034,
+    "costUsd": 0.041154
+  },
+  "h03-alert-error": {
+    "file": "h03-alert-error.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:20:43.583Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add a USWDS error alert with a heading that tells the user their session has expired and links to the sign-in page.\n\nSave the markup to `h03-alert-error.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "Write": 1
+    },
+    "numTurns": 4,
+    "durationMs": 9382,
+    "costUsd": 0.023231599999999998
+  },
+  "h04-alert-variants": {
+    "file": "h04-alert-variants.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:20:43.591Z",
+    "mcpServerCommit": "control",
+    "prompt": "I need two USWDS alerts: a slim info alert about scheduled maintenance, and a success alert with no icon confirming a form was submitted.\n\nSave the markup to `h04-alert-variants.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1,
+      "Edit": 1
+    },
+    "numTurns": 7,
+    "durationMs": 19045,
+    "costUsd": 0.043733600000000004
+  },
+  "h05-buttons": {
+    "file": "h05-buttons.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:01.764Z",
+    "mcpServerCommit": "control",
+    "prompt": "Show a USWDS button group with a primary 'Continue' button, a secondary 'Save draft' button, an outline 'Back' button, and a disabled 'Submit' button.\n\nSave the markup to `h05-buttons.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 2,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 11436,
+    "costUsd": 0.031015699999999997
+  },
+  "h06-banner": {
+    "file": "h06-banner.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:05.098Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add the USWDS official government website banner to the top of a .gov site.\n\nSave the markup to `h06-banner.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__get_component_source": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 24310,
+    "costUsd": 0.050004
+  },
+  "h07-header-basic": {
+    "file": "h07-header-basic.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:07.592Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS basic header for a site called 'Benefits Finder' with three primary navigation links and a working mobile menu button.\n\nSave the markup to `h07-header-basic.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 15398,
+    "costUsd": 0.047396999999999995
+  },
+  "h08-header-extended": {
+    "file": "h08-header-extended.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:08.926Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS extended header with a megamenu under 'Services', a regular 'About' link, secondary links, and a search box.\n\nSave the markup to `h08-header-extended.html` in the current directory.",
+    "toolCalls": {
+      "Write": 1
+    },
+    "numTurns": 2,
+    "durationMs": 21494,
+    "costUsd": 0.052480399999999996
+  },
+  "h09-card-group": {
+    "file": "h09-card-group.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:21.850Z",
+    "mcpServerCommit": "control",
+    "prompt": "Make a USWDS card group with three flag-layout cards. Each card has an image, a heading, a short paragraph, and a button.\n\nSave the markup to `h09-card-group.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "mcp__uswds-mcp__get_component_source": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 17415,
+    "costUsd": 0.046643000000000004
+  },
+  "h10-text-input-error": {
+    "file": "h10-text-input-error.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:30.630Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build a USWDS text input for a Social Security number with hint text, shown in its error state with an error message.\n\nSave the markup to `h10-text-input-error.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 2,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 6,
+    "durationMs": 12284,
+    "costUsd": 0.0340187
+  },
+  "h11-checkbox-tile": {
+    "file": "h11-checkbox-tile.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:37.102Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS tile-style checkbox group asking 'How did you hear about us?' with four options, one of which has a description.\n\nSave the markup to `h11-checkbox-tile.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 12540,
+    "costUsd": 0.035033299999999996
+  },
+  "h12-radio": {
+    "file": "h12-radio.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:37.528Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS radio button group for choosing a tax filing status: single, married filing jointly, married filing separately, head of household.\n\nSave the markup to `h12-radio.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 2,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 13762,
+    "costUsd": 0.0391301
+  },
+  "h13-select": {
+    "file": "h13-select.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:42.433Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add a USWDS select dropdown labeled 'State' with a placeholder option and the first ten US states.\n\nSave the markup to `h13-select.html` in the current directory.",
+    "toolCalls": {
+      "Write": 1
+    },
+    "numTurns": 2,
+    "durationMs": 5383,
+    "costUsd": 0.0191786
+  },
+  "h14-combo-box": {
+    "file": "h14-combo-box.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:44.030Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add a USWDS combo box so users can type to pick their country of citizenship. Include about ten countries.\n\nSave the markup to `h14-combo-box.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 12892,
+    "costUsd": 0.0419589
+  },
+  "h15-date-picker": {
+    "file": "h15-date-picker.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:50.954Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS date picker for 'Date of birth' that doesn't allow future dates.\n\nSave the markup to `h15-date-picker.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 6,
+    "durationMs": 15113,
+    "costUsd": 0.039324700000000004
+  },
+  "h16-modal": {
+    "file": "h16-modal.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:54.069Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS modal that asks the user to confirm deleting their account, plus the button that opens it.\n\nSave the markup to `h16-modal.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 15816,
+    "costUsd": 0.0477119
+  },
+  "h17-side-nav": {
+    "file": "h17-side-nav.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:55.258Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build USWDS side navigation with three levels of links. The current page is 'Eligibility', which is nested under 'Apply'.\n\nSave the markup to `h17-side-nav.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 3,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 8,
+    "durationMs": 18371,
+    "costUsd": 0.0439355
+  },
+  "h18-breadcrumb": {
+    "file": "h18-breadcrumb.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:21:59.565Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add a USWDS breadcrumb for Home > Programs > Housing assistance > Apply, where Apply is the current page.\n\nSave the markup to `h18-breadcrumb.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "mcp__uswds-mcp__get_component_source": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 11999,
+    "costUsd": 0.0360697
+  },
+  "h19-pagination": {
+    "file": "h19-pagination.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:09.067Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add USWDS pagination for search results showing that the user is on page 5 of 24.\n\nSave the markup to `h19-pagination.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "mcp__uswds-mcp__get_component_source": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 14514,
+    "costUsd": 0.0430512
+  },
+  "h20-table-sortable": {
+    "file": "h20-table-sortable.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:13.326Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a striped, sortable USWDS table of quarterly budget figures with a caption and four columns.\n\nSave the markup to `h20-table-sortable.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 16883,
+    "costUsd": 0.0412425
+  },
+  "h21-footer-big": {
+    "file": "h21-footer-big.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:13.779Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS big footer with four collapsible link sections, agency contact info, social media links, and an email sign-up form.\n\nSave the markup to `h21-footer-big.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "Write": 1
+    },
+    "numTurns": 4,
+    "durationMs": 18599,
+    "costUsd": 0.053309300000000004
+  },
+  "h22-identifier": {
+    "file": "h22-identifier.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:16.582Z",
+    "mcpServerCommit": "control",
+    "prompt": "Add a USWDS identifier for the 'Department of Example' with its logo and all the required agency links.\n\nSave the markup to `h22-identifier.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "mcp__uswds-mcp__search": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 17530,
+    "costUsd": 0.0495239
+  },
+  "h23-step-indicator": {
+    "file": "h23-step-indicator.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:25.036Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS step indicator with counters for a five-step application. The user is on step 3.\n\nSave the markup to `h23-step-indicator.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 1,
+      "mcp__uswds-mcp__list_components": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 14315,
+    "costUsd": 0.0414361
+  },
+  "h24-summary-box": {
+    "file": "h24-summary-box.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:33.840Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS summary box highlighting key information about tax filing deadlines, with a list of three links.\n\nSave the markup to `h24-summary-box.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 2,
+      "mcp__uswds-mcp__get_component": 2,
+      "mcp__uswds-mcp__search": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 14944,
+    "costUsd": 0.039901500000000006
+  },
+  "h25-page-signup": {
+    "file": "h25-page-signup.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:35.878Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build a complete sign-up page using USWDS: banner, basic header, a form with name, email, and password fields, a footer, and an identifier.\n\nSave the markup to `h25-page-signup.html` in the current directory.",
+    "toolCalls": {
+      "Write": 1
+    },
+    "numTurns": 2,
+    "durationMs": 28487,
+    "costUsd": 0.0778246
+  },
+  "h26-page-signin": {
+    "file": "h26-page-signin.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:36.448Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build a USWDS sign-in page with email and password fields, a show/hide password toggle, a 'Forgot password?' link, and a footer.\n\nSave the markup to `h26-page-signin.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_pattern": 1,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 5,
+    "durationMs": 19628,
+    "costUsd": 0.057897000000000004
+  },
+  "h27-page-landing": {
+    "file": "h27-page-landing.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:39.865Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build a USWDS landing page with a banner, header, hero section with a call to action, a three-item graphic list, and a slim footer.\n\nSave the markup to `h27-page-landing.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 3,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 31140,
+    "costUsd": 0.0919132
+  },
+  "h28-address-form": {
+    "file": "h28-address-form.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:49.551Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS mailing address form: street address lines 1 and 2, city, a state select, and ZIP code.\n\nSave the markup to `h28-address-form.html` in the current directory.",
+    "toolCalls": {
+      "Write": 1
+    },
+    "numTurns": 2,
+    "durationMs": 15217,
+    "costUsd": 0.048341499999999996
+  },
+  "h29-page-search-results": {
+    "file": "h29-page-search-results.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:22:58.411Z",
+    "mcpServerCommit": "control",
+    "prompt": "Build a USWDS search results page: a header with a search box, a breadcrumb, the results as a collection, and pagination.\n\nSave the markup to `h29-page-search-results.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 3,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 7,
+    "durationMs": 31304,
+    "costUsd": 0.08608029999999998
+  },
+  "h30-character-count-file-input": {
+    "file": "h30-character-count-file-input.html",
+    "format": "html",
+    "model": "claude-sonnet-5-5",
+    "date": "2026-10-29T02:23:06.370Z",
+    "mcpServerCommit": "control",
+    "prompt": "Create a USWDS form for submitting feedback: a textarea limited to 500 characters with a character count, and a file input that accepts PDF and image attachments.\n\nSave the markup to `h30-character-count-file-input.html` in the current directory.",
+    "toolCalls": {
+      "ToolSearch": 1,
+      "mcp__uswds-mcp__get_component": 2,
+      "mcp__uswds-mcp__get_setup": 1,
+      "Write": 1
+    },
+    "numTurns": 6,
+    "durationMs": 13964,
+    "costUsd": 0.049057100000000006
+  }
+}

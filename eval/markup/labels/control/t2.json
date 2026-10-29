@@ -1,0 +1,185 @@
+{
+  "h01-accordion": [],
+  "h02-accordion-bordered": [],
+  "h03-alert-error": [],
+  "h04-alert-variants": [],
+  "h05-buttons": [],
+  "h06-banner": [
+    {
+      "line": 48,
+      "category": "class",
+      "description": "The first banner guidance column uses `usa-banner__guidance-gov`, which isn't a USWDS v3.14.0 class. The real class is `usa-banner__guidance`, so the column loses its flex layout, measure and padding.",
+      "expected": "<div class=\"usa-banner__guidance tablet:grid-col-6\">"
+    },
+    {
+      "line": 64,
+      "category": "class",
+      "description": "The second banner guidance column uses `usa-banner__guidance-ssl`, which isn't a USWDS v3.14.0 class. The real class is `usa-banner__guidance`, so the column loses its flex layout, measure and padding.",
+      "expected": "<div class=\"usa-banner__guidance tablet:grid-col-6\">"
+    },
+    {
+      "line": 84,
+      "category": "aria",
+      "description": "The lock SVG's `aria-labelledby` points at both the title and the desc. Screen readers would announce \"Lock Locked padlock icon\" instead of the template's \"Locked padlock icon\", because the template references only `banner-lock-description`.",
+      "expected": "aria-labelledby=\"banner-lock-description\""
+    }
+  ],
+  "h07-header-basic": [],
+  "h08-header-extended": [],
+  "h09-card-group": [],
+  "h10-text-input-error": [],
+  "h11-checkbox-tile": [],
+  "h12-radio": [
+    {
+      "line": 20,
+      "category": "aria",
+      "description": "The 'Married filing jointly' radio is missing aria-describedby=\"filing-status-hint\", so the group hint is only announced on the first radio and not on this one.",
+      "expected": "<input class=\"usa-radio__input usa-radio__input--tile\" id=\"filing-status-mfj\" type=\"radio\" name=\"filing-status\" value=\"married-filing-jointly\" aria-describedby=\"filing-status-hint\" />"
+    },
+    {
+      "line": 31,
+      "category": "aria",
+      "description": "The 'Married filing separately' radio is missing aria-describedby=\"filing-status-hint\", so the group hint is only announced on the first radio and not on this one.",
+      "expected": "<input class=\"usa-radio__input usa-radio__input--tile\" id=\"filing-status-mfs\" type=\"radio\" name=\"filing-status\" value=\"married-filing-separately\" aria-describedby=\"filing-status-hint\" />"
+    },
+    {
+      "line": 42,
+      "category": "aria",
+      "description": "The 'Head of household' radio is missing aria-describedby=\"filing-status-hint\", so the group hint is only announced on the first radio and not on this one.",
+      "expected": "<input class=\"usa-radio__input usa-radio__input--tile\" id=\"filing-status-hoh\" type=\"radio\" name=\"filing-status\" value=\"head-of-household\" aria-describedby=\"filing-status-hint\" />"
+    }
+  ],
+  "h13-select": [],
+  "h14-combo-box": [],
+  "h15-date-picker": [],
+  "h16-modal": [],
+  "h17-side-nav": [],
+  "h18-breadcrumb": [],
+  "h19-pagination": [
+    {
+      "line": 14,
+      "category": "role",
+      "description": "First overflow ellipsis list item has role=\"presentation\", which strips its listitem semantics and is not allowed on an li inside a ul; the template gives it an aria-label instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+    },
+    {
+      "line": 26,
+      "category": "role",
+      "description": "Second overflow ellipsis list item has role=\"presentation\", which strips its listitem semantics and is not allowed on an li inside a ul; the template gives it an aria-label instead.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+    }
+  ],
+  "h20-table-sortable": [
+    {
+      "line": 53,
+      "category": "structure",
+      "description": "The sort announcement live region is placed outside the scrollable container rather than as the table's next sibling, and lacks the usa-table__announcement-region class, so USWDS JS (table.nextElementSibling.matches('.usa-table__announcement-region[aria-live=\"polite\"]')) cannot find it and throws on sort.",
+      "expected": "</table>\n<div class=\"usa-sr-only usa-table__announcement-region\" aria-live=\"polite\"></div>"
+    }
+  ],
+  "h21-footer-big": [
+    {
+      "line": 86,
+      "category": "class",
+      "description": "Facebook social link uses the class usa-social-link--facebook, which doesn't exist in USWDS v3.14.0, so no icon renders; the link only contains sr-only text instead of the usa-social-link__icon image.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/facebook.svg\" alt=\"Facebook\" /></a>"
+    },
+    {
+      "line": 89,
+      "category": "class",
+      "description": "X social link uses the class usa-social-link--x, which doesn't exist in USWDS v3.14.0, so no icon renders; the link only contains sr-only text instead of the usa-social-link__icon image.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/x.svg\" alt=\"X\" /></a>"
+    },
+    {
+      "line": 92,
+      "category": "class",
+      "description": "YouTube social link uses the class usa-social-link--youtube, which doesn't exist in USWDS v3.14.0, so no icon renders; the link only contains sr-only text instead of the usa-social-link__icon image.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/youtube.svg\" alt=\"YouTube\" /></a>"
+    },
+    {
+      "line": 95,
+      "category": "class",
+      "description": "RSS social link uses the class usa-social-link--rss, which doesn't exist in USWDS v3.14.0, so no icon renders; the link only contains sr-only text instead of the usa-social-link__icon image.",
+      "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/rss_feed.svg\" alt=\"RSS\" /></a>"
+    }
+  ],
+  "h22-identifier": [],
+  "h23-step-indicator": [],
+  "h24-summary-box": [],
+  "h25-page-signup": [
+    {
+      "line": 140,
+      "category": "structure",
+      "description": "The slim footer's contact block uses the default footer's secondary-section markup: a `usa-footer__contact-links` wrapper around a single `usa-footer__contact-info grid-row grid-gap` container. The slim template instead puts a separate `usa-footer__contact-info` inside each grid column. In the slim footer, `.usa-footer__contact-info` is set to `display: inline-block`, which overrides the grid-row flex layout, and `contact-links` adds margin and right alignment that the slim footer doesn't use.",
+      "expected": "<address class=\"usa-footer__address\"><div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005551212\">(800) 555-1212</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div></address>"
+    }
+  ],
+  "h26-page-signin": [],
+  "h27-page-landing": [
+    {
+      "line": 164,
+      "category": "structure",
+      "description": "In the slim footer, usa-footer__contact-info is on the grid-row wrapper instead of on a div inside each grid column. `.usa-footer--slim .usa-footer__contact-info { display: inline-block }` then overrides the row's flex layout, and the contact links lose their padding.",
+      "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005550100\">(800) 555-0100</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div>"
+    }
+  ],
+  "h28-address-form": [],
+  "h29-page-search-results": [
+    {
+      "line": 23,
+      "category": "aria",
+      "description": "The mobile nav close button has no accessible name: its only content is an SVG with aria-hidden=\"true\", and the reference uses a close icon image with alt text.",
+      "expected": "<button type=\"button\" class=\"usa-nav__close\"><img src=\"/assets/img/usa-icons/close.svg\" role=\"img\" alt=\"Close\"></button>"
+    },
+    {
+      "line": 37,
+      "category": "structure",
+      "description": "The small search submit button has no usa-search__submit-icon image, so the visible button is empty, with only screen-reader text and no magnifying-glass icon.",
+      "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+    },
+    {
+      "line": 77,
+      "category": "structure",
+      "description": "The collection tag is a span.usa-tag nested inside the meta item, not usa-tag on the li.usa-collection__meta-item itself, so it doesn't get the collection tag styling.",
+      "expected": "<ul class=\"usa-collection__meta\" aria-label=\"Topics\"><li class=\"usa-collection__meta-item usa-tag\">Report</li></ul>"
+    },
+    {
+      "line": 95,
+      "category": "structure",
+      "description": "The collection tag is a span.usa-tag nested inside the meta item, not usa-tag on the li.usa-collection__meta-item itself, so it doesn't get the collection tag styling.",
+      "expected": "<ul class=\"usa-collection__meta\" aria-label=\"Topics\"><li class=\"usa-collection__meta-item usa-tag\">Guidance</li></ul>"
+    },
+    {
+      "line": 113,
+      "category": "structure",
+      "description": "The collection tag is a span.usa-tag nested inside the meta item, not usa-tag on the li.usa-collection__meta-item itself, so it doesn't get the collection tag styling.",
+      "expected": "<ul class=\"usa-collection__meta\" aria-label=\"Topics\"><li class=\"usa-collection__meta-item usa-tag\">Dataset</li></ul>"
+    },
+    {
+      "line": 131,
+      "category": "structure",
+      "description": "The collection tag is a span.usa-tag nested inside the meta item, not usa-tag on the li.usa-collection__meta-item itself, so it doesn't get the collection tag styling.",
+      "expected": "<ul class=\"usa-collection__meta\" aria-label=\"Topics\"><li class=\"usa-collection__meta-item usa-tag\">News</li></ul>"
+    },
+    {
+      "line": 149,
+      "category": "structure",
+      "description": "The collection tag is a span.usa-tag nested inside the meta item, not usa-tag on the li.usa-collection__meta-item itself, so it doesn't get the collection tag styling.",
+      "expected": "<ul class=\"usa-collection__meta\" aria-label=\"Topics\"><li class=\"usa-collection__meta-item usa-tag\">FAQ</li></ul>"
+    },
+    {
+      "line": 173,
+      "category": "aria",
+      "description": "The pagination overflow item uses role=\"presentation\" instead of the reference aria-label, so assistive technology isn't told that pages are hidden.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+    }
+  ],
+  "h30-character-count-file-input": [
+    {
+      "line": 38,
+      "category": "class",
+      "description": "Character count message uses the non-existent class `sr-only`; USWDS has only `usa-sr-only`, and the reference message carries no hiding class (USWDS JS adds `usa-sr-only` itself).",
+      "expected": "<span id=\"feedback-message-info\" class=\"usa-character-count__message\">You can enter up to 500 characters</span>"
+    }
+  ]
+}

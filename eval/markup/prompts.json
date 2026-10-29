@@ -1,0 +1,182 @@
+[
+  {
+    "id": "h01-accordion",
+    "format": "html",
+    "components": ["accordion"],
+    "prompt": "Create a USWDS accordion with three FAQ sections about renewing a passport. Only the first section should start open."
+  },
+  {
+    "id": "h02-accordion-bordered",
+    "format": "html",
+    "components": ["accordion"],
+    "prompt": "Build a bordered USWDS accordion where more than one section can be open at the same time. Use four sections about benefit types."
+  },
+  {
+    "id": "h03-alert-error",
+    "format": "html",
+    "components": ["alert"],
+    "prompt": "Add a USWDS error alert with a heading that tells the user their session has expired and links to the sign-in page."
+  },
+  {
+    "id": "h04-alert-variants",
+    "format": "html",
+    "components": ["alert"],
+    "prompt": "I need two USWDS alerts: a slim info alert about scheduled maintenance, and a success alert with no icon confirming a form was submitted."
+  },
+  {
+    "id": "h05-buttons",
+    "format": "html",
+    "components": ["button", "button-group"],
+    "prompt": "Show a USWDS button group with a primary 'Continue' button, a secondary 'Save draft' button, an outline 'Back' button, and a disabled 'Submit' button."
+  },
+  {
+    "id": "h06-banner",
+    "format": "html",
+    "components": ["banner"],
+    "prompt": "Add the USWDS official government website banner to the top of a .gov site."
+  },
+  {
+    "id": "h07-header-basic",
+    "format": "html",
+    "components": ["header", "nav"],
+    "prompt": "Create a USWDS basic header for a site called 'Benefits Finder' with three primary navigation links and a working mobile menu button."
+  },
+  {
+    "id": "h08-header-extended",
+    "format": "html",
+    "components": ["header", "nav", "search"],
+    "prompt": "Create a USWDS extended header with a megamenu under 'Services', a regular 'About' link, secondary links, and a search box."
+  },
+  {
+    "id": "h09-card-group",
+    "format": "html",
+    "components": ["card"],
+    "prompt": "Make a USWDS card group with three flag-layout cards. Each card has an image, a heading, a short paragraph, and a button."
+  },
+  {
+    "id": "h10-text-input-error",
+    "format": "html",
+    "components": ["text-input", "form"],
+    "prompt": "Build a USWDS text input for a Social Security number with hint text, shown in its error state with an error message."
+  },
+  {
+    "id": "h11-checkbox-tile",
+    "format": "html",
+    "components": ["checkbox"],
+    "prompt": "Create a USWDS tile-style checkbox group asking 'How did you hear about us?' with four options, one of which has a description."
+  },
+  {
+    "id": "h12-radio",
+    "format": "html",
+    "components": ["radio-buttons"],
+    "prompt": "Create a USWDS radio button group for choosing a tax filing status: single, married filing jointly, married filing separately, head of household."
+  },
+  {
+    "id": "h13-select",
+    "format": "html",
+    "components": ["select"],
+    "prompt": "Add a USWDS select dropdown labeled 'State' with a placeholder option and the first ten US states."
+  },
+  {
+    "id": "h14-combo-box",
+    "format": "html",
+    "components": ["combo-box"],
+    "prompt": "Add a USWDS combo box so users can type to pick their country of citizenship. Include about ten countries."
+  },
+  {
+    "id": "h15-date-picker",
+    "format": "html",
+    "components": ["date-picker"],
+    "prompt": "Create a USWDS date picker for 'Date of birth' that doesn't allow future dates."
+  },
+  {
+    "id": "h16-modal",
+    "format": "html",
+    "components": ["modal", "button"],
+    "prompt": "Create a USWDS modal that asks the user to confirm deleting their account, plus the button that opens it."
+  },
+  {
+    "id": "h17-side-nav",
+    "format": "html",
+    "components": ["side-navigation"],
+    "prompt": "Build USWDS side navigation with three levels of links. The current page is 'Eligibility', which is nested under 'Apply'."
+  },
+  {
+    "id": "h18-breadcrumb",
+    "format": "html",
+    "components": ["breadcrumb"],
+    "prompt": "Add a USWDS breadcrumb for Home > Programs > Housing assistance > Apply, where Apply is the current page."
+  },
+  {
+    "id": "h19-pagination",
+    "format": "html",
+    "components": ["pagination"],
+    "prompt": "Add USWDS pagination for search results showing that the user is on page 5 of 24."
+  },
+  {
+    "id": "h20-table-sortable",
+    "format": "html",
+    "components": ["table"],
+    "prompt": "Create a striped, sortable USWDS table of quarterly budget figures with a caption and four columns."
+  },
+  {
+    "id": "h21-footer-big",
+    "format": "html",
+    "components": ["footer"],
+    "prompt": "Create a USWDS big footer with four collapsible link sections, agency contact info, social media links, and an email sign-up form."
+  },
+  {
+    "id": "h22-identifier",
+    "format": "html",
+    "components": ["identifier"],
+    "prompt": "Add a USWDS identifier for the 'Department of Example' with its logo and all the required agency links."
+  },
+  {
+    "id": "h23-step-indicator",
+    "format": "html",
+    "components": ["step-indicator"],
+    "prompt": "Create a USWDS step indicator with counters for a five-step application. The user is on step 3."
+  },
+  {
+    "id": "h24-summary-box",
+    "format": "html",
+    "components": ["summary-box"],
+    "prompt": "Create a USWDS summary box highlighting key information about tax filing deadlines, with a list of three links."
+  },
+  {
+    "id": "h25-page-signup",
+    "format": "html",
+    "components": ["banner", "header", "form", "text-input", "footer", "identifier"],
+    "prompt": "Build a complete sign-up page using USWDS: banner, basic header, a form with name, email, and password fields, a footer, and an identifier."
+  },
+  {
+    "id": "h26-page-signin",
+    "format": "html",
+    "components": ["banner", "header", "form", "text-input", "footer"],
+    "prompt": "Build a USWDS sign-in page with email and password fields, a show/hide password toggle, a 'Forgot password?' link, and a footer."
+  },
+  {
+    "id": "h27-page-landing",
+    "format": "html",
+    "components": ["banner", "header", "hero", "graphic-list", "footer"],
+    "prompt": "Build a USWDS landing page with a banner, header, hero section with a call to action, a three-item graphic list, and a slim footer."
+  },
+  {
+    "id": "h28-address-form",
+    "format": "html",
+    "components": ["form", "text-input", "select", "fieldset"],
+    "prompt": "Create a USWDS mailing address form: street address lines 1 and 2, city, a state select, and ZIP code."
+  },
+  {
+    "id": "h29-page-search-results",
+    "format": "html",
+    "components": ["header", "search", "breadcrumb", "collection", "pagination"],
+    "prompt": "Build a USWDS search results page: a header with a search box, a breadcrumb, the results as a collection, and pagination."
+  },
+  {
+    "id": "h30-character-count-file-input",
+    "format": "html",
+    "components": ["character-count", "file-input", "form"],
+    "prompt": "Create a USWDS form for submitting feedback: a textarea limited to 500 characters with a character count, and a file input that accepts PDF and image attachments."
+  }
+]

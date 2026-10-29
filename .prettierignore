@@ -1,2 +1,5 @@
 dist/
 node_modules/
+
+# Agent output is the eval data; reformatting it would shift labeled line numbers.
+eval/markup/samples/

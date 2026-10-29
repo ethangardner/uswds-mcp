@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit feedback</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css">
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form usa-form--large" action="#" method="post" enctype="multipart/form-data">
+        <h1>Submit feedback</h1>
+
+        <div class="usa-character-count">
+          <div class="usa-form-group">
+            <label class="usa-label" for="feedback-message">Your feedback</label>
+            <span id="feedback-message-hint" class="usa-hint">Tell us about your experience. Do not include personal information such as your Social Security number.</span>
+            <textarea
+              class="usa-textarea usa-character-count__field"
+              id="feedback-message"
+              name="feedback-message"
+              rows="6"
+              maxlength="500"
+              aria-describedby="feedback-message-info feedback-message-hint"
+            ></textarea>
+          </div>
+          <span id="feedback-message-info" class="usa-character-count__message">You can enter up to 500 characters</span>
+        </div>
+
+        <div class="usa-form-group">
+          <label class="usa-label" for="feedback-attachment">Attachments (optional)</label>
+          <span id="feedback-attachment-hint" class="usa-hint">Accepted file types: PDF, JPG, PNG, GIF, WebP.</span>
+          <input
+            id="feedback-attachment"
+            class="usa-file-input"
+            type="file"
+            name="feedback-attachment"
+            accept=".pdf,application/pdf,image/*"
+            multiple
+            aria-describedby="feedback-attachment-hint"
+          />
+        </div>
+
+        <button type="submit" class="usa-button">Submit feedback</button>
+      </form>
+    </main>
+
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

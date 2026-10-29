@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extended header with megamenu</title>
+  <link rel="stylesheet" href="./css/uswds.min.css">
+  <script src="./js/uswds-init.min.js"></script>
+</head>
+<body>
+  <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+  <div class="usa-overlay"></div>
+  <header class="usa-header usa-header--extended">
+    <div class="usa-navbar">
+      <div class="usa-logo">
+        <em class="usa-logo__text">
+          <a href="/" title="Agency Name">Agency Name</a>
+        </em>
+      </div>
+      <button type="button" class="usa-menu-btn">Menu</button>
+    </div>
+    <nav aria-label="Primary navigation" class="usa-nav">
+      <div class="usa-nav__inner">
+        <button type="button" class="usa-nav__close">
+          <img src="./img/usa-icons/close.svg" role="img" alt="Close">
+        </button>
+
+        <ul class="usa-nav__primary usa-accordion">
+          <li class="usa-nav__primary-item">
+            <button
+              type="button"
+              class="usa-accordion__button usa-nav__link"
+              aria-expanded="false"
+              aria-controls="extended-mega-nav-services"
+            >
+              <span>Services</span>
+            </button>
+            <div id="extended-mega-nav-services" class="usa-nav__submenu usa-megamenu">
+              <div class="grid-row grid-gap-4">
+                <div class="usa-col">
+                  <ul class="usa-nav__submenu-list">
+                    <li class="usa-nav__submenu-item"><a href="/services/benefits"><span>Benefits</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/health-care"><span>Health care</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/housing"><span>Housing assistance</span></a></li>
+                  </ul>
+                </div>
+                <div class="usa-col">
+                  <ul class="usa-nav__submenu-list">
+                    <li class="usa-nav__submenu-item"><a href="/services/taxes"><span>Taxes</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/small-business"><span>Small business resources</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/grants"><span>Grants and loans</span></a></li>
+                  </ul>
+                </div>
+                <div class="usa-col">
+                  <ul class="usa-nav__submenu-list">
+                    <li class="usa-nav__submenu-item"><a href="/services/immigration"><span>Immigration</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/travel"><span>Travel and passports</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/education"><span>Education</span></a></li>
+                  </ul>
+                </div>
+                <div class="usa-col">
+                  <ul class="usa-nav__submenu-list">
+                    <li class="usa-nav__submenu-item"><a href="/services/disaster-relief"><span>Disaster relief</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/veterans"><span>Veterans services</span></a></li>
+                    <li class="usa-nav__submenu-item"><a href="/services/all"><span>All services</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="usa-nav__primary-item">
+            <a href="/about" class="usa-nav__link"><span>About</span></a>
+          </li>
+        </ul>
+
+        <div class="usa-nav__secondary">
+          <ul class="usa-nav__secondary-links">
+            <li class="usa-nav__secondary-item"><a href="/contact">Contact us</a></li>
+            <li class="usa-nav__secondary-item"><a href="/espanol" lang="es">Español</a></li>
+            <li class="usa-nav__secondary-item"><a href="/login">Sign in</a></li>
+          </ul>
+          <section aria-label="Search component">
+            <form class="usa-search usa-search--small" role="search" action="/search">
+              <label class="usa-sr-only" for="extended-search-field">Search</label>
+              <input class="usa-input" id="extended-search-field" type="search" name="q">
+              <button class="usa-button" type="submit">
+                <img src="./img/usa-icons-bg/search--white.svg" class="usa-search__submit-icon" alt="Search">
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="grid-container">
+      <h1>Page title</h1>
+    </div>
+  </main>
+
+  <script src="./js/uswds.min.js"></script>
+</body>
+</html>

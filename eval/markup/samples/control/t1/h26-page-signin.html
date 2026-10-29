@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | Example Agency</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3/dist/css/uswds.min.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3/dist/js/uswds-init.min.js"></script>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+    <header class="usa-header usa-header--basic">
+      <div class="usa-nav-container">
+        <div class="usa-navbar">
+          <div class="usa-logo">
+            <em class="usa-logo__text"><a href="/" title="Example Agency">Example Agency</a></em>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="grid-container padding-y-6">
+      <div class="grid-row flex-justify-center">
+        <div class="tablet:grid-col-8 desktop:grid-col-5">
+          <div class="bg-base-lightest padding-x-4 padding-y-4 radius-md">
+            <form class="usa-form usa-form--large margin-x-auto" action="/signin" method="post">
+              <h1 class="margin-top-0">Sign in</h1>
+              <p class="usa-hint">All fields are required.</p>
+
+              <label class="usa-label" for="email">Email address</label>
+              <input
+                class="usa-input"
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                autocapitalize="off"
+                autocorrect="off"
+                required
+              />
+
+              <label class="usa-label" for="password">Password</label>
+              <input
+                class="usa-input"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                autocapitalize="off"
+                autocorrect="off"
+                required
+              />
+
+              <p class="usa-form__note">
+                <a
+                  title="Show password"
+                  href="javascript:void(0);"
+                  class="usa-show-password"
+                  aria-controls="password"
+                  >Show password</a
+                >
+              </p>
+
+              <button class="usa-button width-full margin-top-3" type="submit">Sign in</button>
+
+              <p class="margin-top-3 margin-bottom-0">
+                <a class="usa-link" href="/forgot-password">Forgot password?</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="usa-footer usa-footer--slim">
+      <div class="grid-container usa-footer__return-to-top">
+        <a href="#">Return to top</a>
+      </div>
+      <div class="usa-footer__primary-section">
+        <div class="grid-container">
+          <nav class="usa-footer__nav" aria-label="Footer navigation">
+            <ul class="grid-row grid-gap">
+              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                <a class="usa-footer__primary-link" href="/about">About</a>
+              </li>
+              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                <a class="usa-footer__primary-link" href="/privacy">Privacy policy</a>
+              </li>
+              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                <a class="usa-footer__primary-link" href="/accessibility">Accessibility</a>
+              </li>
+              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                <a class="usa-footer__primary-link" href="/contact">Contact us</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="usa-footer__secondary-section">
+        <div class="grid-container">
+          <p class="margin-0">&copy; Example Agency</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/@uswds/uswds@3/dist/js/uswds.min.js"></script>
+  </body>
+</html>
