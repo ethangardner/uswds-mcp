@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | Agency Name</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+    <header class="usa-header usa-header--basic">
+      <div class="usa-nav-container">
+        <div class="usa-navbar">
+          <div class="usa-logo">
+            <em class="usa-logo__text"><a href="/" title="Agency Name">Agency Name</a></em>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="usa-section">
+      <div class="grid-container">
+        <div class="grid-row flex-justify-center">
+          <div class="tablet:grid-col-8 desktop:grid-col-5">
+            <div class="bg-base-lightest padding-y-4 padding-x-2 mobile-lg:padding-x-4 radius-md">
+              <form class="usa-form margin-x-auto" id="signin-form" action="/signin" method="post">
+                <h1 class="font-heading-xl margin-top-0 margin-bottom-1">Sign in</h1>
+                <p class="usa-hint margin-top-0">All fields are required.</p>
+
+                <label class="usa-label" for="email">Email address</label>
+                <input
+                  class="usa-input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="username"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  required
+                />
+
+                <label class="usa-label" for="password">Password</label>
+                <input
+                  class="usa-input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="usa-button usa-button--unstyled margin-top-1"
+                  id="toggle-password"
+                  aria-controls="password"
+                >
+                  Show password
+                </button>
+
+                <input class="usa-button margin-top-3" type="submit" value="Sign in" />
+
+                <p class="margin-top-2 margin-bottom-0">
+                  <a class="usa-link" href="/forgot-password">Forgot password?</a>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="usa-footer usa-footer--slim">
+      <div class="grid-container usa-footer__return-to-top">
+        <a href="#">Return to top</a>
+      </div>
+      <div class="usa-footer__primary-section">
+        <div class="usa-footer__primary-container grid-row">
+          <div class="mobile-lg:grid-col-8">
+            <nav class="usa-footer__nav" aria-label="Footer navigation">
+              <ul class="grid-row grid-gap">
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="/about">About</a>
+                </li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="/privacy">Privacy policy</a>
+                </li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="/accessibility">Accessibility</a>
+                </li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="/help">Help</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="mobile-lg:grid-col-4">
+            <address class="usa-footer__address">
+              <div class="grid-row grid-gap">
+                <div class="grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto">
+                  <div class="usa-footer__contact-info">
+                    <a href="tel:1-800-555-5555">(800) 555-5555</a>
+                  </div>
+                </div>
+                <div class="grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto">
+                  <div class="usa-footer__contact-info">
+                    <a href="mailto:info@agency.gov">info@agency.gov</a>
+                  </div>
+                </div>
+              </div>
+            </address>
+          </div>
+        </div>
+      </div>
+      <div class="usa-footer__secondary-section">
+        <div class="grid-container">
+          <p class="usa-footer__logo-heading margin-y-2">Agency Name</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+    <script>
+      (function () {
+        var toggle = document.getElementById("toggle-password");
+        var input = document.getElementById("password");
+        toggle.addEventListener("click", function () {
+          var show = input.type === "password";
+          input.type = show ? "text" : "password";
+          toggle.textContent = show ? "Hide password" : "Show password";
+        });
+      })();
+    </script>
+  </body>
+</html>

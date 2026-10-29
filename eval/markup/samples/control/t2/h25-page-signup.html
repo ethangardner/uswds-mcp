@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create an account | Example Agency</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.min.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.min.js"></script>
+  </head>
+  <body>
+    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+
+    <!-- Banner -->
+    <section class="usa-banner" aria-label="Official website of the United States government">
+      <div class="usa-accordion">
+        <header class="usa-banner__header">
+          <div class="usa-banner__inner">
+            <div class="grid-col-auto">
+              <img aria-hidden="true" class="usa-banner__header-flag" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/us_flag_small.png" alt="" />
+            </div>
+            <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+              <p class="usa-banner__header-text">An official website of the United States government</p>
+              <p class="usa-banner__header-action">Here’s how you know</p>
+            </div>
+            <button type="button" class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner-default">
+              <span class="usa-banner__button-text">Here’s how you know</span>
+            </button>
+          </div>
+        </header>
+        <div class="usa-banner__content usa-accordion__content" id="gov-banner-default">
+          <div class="grid-row grid-gap-lg">
+            <div class="usa-banner__guidance-gov tablet:grid-col-6">
+              <img class="usa-banner__icon usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/icon-dot-gov.svg" role="img" alt="" aria-hidden="true" />
+              <div class="usa-media-block__body">
+                <p>
+                  <strong>Official websites use .gov</strong><br />
+                  A <strong>.gov</strong> website belongs to an official government organization in the United States.
+                </p>
+              </div>
+            </div>
+            <div class="usa-banner__guidance-ssl tablet:grid-col-6">
+              <img class="usa-banner__icon usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/icon-https.svg" role="img" alt="" aria-hidden="true" />
+              <div class="usa-media-block__body">
+                <p>
+                  <strong>Secure .gov websites use HTTPS</strong><br />
+                  A <strong>lock</strong> (
+                  <span class="icon-lock"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img" aria-labelledby="banner-lock-title banner-lock-description" focusable="false"><title id="banner-lock-title">Lock</title><desc id="banner-lock-description">A locked padlock</desc><path fill="#000000" fill-rule="evenodd" d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z" /></svg></span>
+                  ) or <strong>https://</strong> means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="usa-overlay"></div>
+
+    <!-- Basic header -->
+    <header class="usa-header usa-header--basic">
+      <div class="usa-nav-container">
+        <div class="usa-navbar">
+          <div class="usa-logo">
+            <em class="usa-logo__text"><a href="/" title="Example Agency">Example Agency</a></em>
+          </div>
+          <button type="button" class="usa-menu-btn">Menu</button>
+        </div>
+        <nav aria-label="Primary navigation" class="usa-nav">
+          <button type="button" class="usa-nav__close">
+            <img src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons/close.svg" role="img" alt="Close" />
+          </button>
+          <ul class="usa-nav__primary usa-accordion">
+            <li class="usa-nav__primary-item"><a href="/about" class="usa-nav-link"><span>About</span></a></li>
+            <li class="usa-nav__primary-item"><a href="/services" class="usa-nav-link"><span>Services</span></a></li>
+            <li class="usa-nav__primary-item"><a href="/contact" class="usa-nav-link"><span>Contact</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main id="main-content" class="grid-container padding-y-4">
+      <div class="grid-row">
+        <div class="tablet:grid-col-8 desktop:grid-col-6">
+          <div class="bg-base-lightest padding-x-4 padding-y-3 radius-md">
+            <h1 class="font-heading-xl margin-top-0 margin-bottom-1">Create your account</h1>
+            <p class="usa-intro margin-top-0">Sign up to get started. Fields marked with <abbr title="required" class="usa-hint usa-hint--required">*</abbr> are required.</p>
+
+            <form class="usa-form usa-form--large maxw-full" action="/signup" method="post">
+              <fieldset class="usa-fieldset">
+                <legend class="usa-sr-only">Account information</legend>
+
+                <label class="usa-label" for="first-name">First name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="first-name" name="first-name" type="text" autocomplete="given-name" required />
+
+                <label class="usa-label" for="last-name">Last name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="last-name" name="last-name" type="text" autocomplete="family-name" required />
+
+                <label class="usa-label" for="email">Email address <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <div class="usa-hint" id="email-hint">Use an address you can access. We’ll send a confirmation link.</div>
+                <input class="usa-input" id="email" name="email" type="email" autocomplete="email" autocapitalize="off" autocorrect="off" aria-describedby="email-hint" required />
+
+                <label class="usa-label" for="password">Password <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <div class="usa-hint" id="password-hint">At least 12 characters. Use a mix of letters, numbers, and symbols.</div>
+                <input class="usa-input" id="password" name="password" type="password" autocomplete="new-password" minlength="12" aria-describedby="password-hint" required />
+
+                <div class="usa-checkbox margin-top-2">
+                  <input class="usa-checkbox__input" id="show-password" type="checkbox" aria-controls="password" />
+                  <label class="usa-checkbox__label" for="show-password">Show password</label>
+                </div>
+
+                <input class="usa-button margin-top-3" type="submit" value="Create account" />
+              </fieldset>
+            </form>
+
+            <p class="margin-bottom-0">Already have an account? <a class="usa-link" href="/login">Sign in</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="usa-footer usa-footer--slim">
+      <div class="grid-container usa-footer__return-to-top">
+        <a href="#">Return to top</a>
+      </div>
+      <div class="usa-footer__primary-section">
+        <div class="usa-footer__primary-container grid-row">
+          <div class="mobile-lg:grid-col-8">
+            <nav class="usa-footer__nav" aria-label="Footer navigation">
+              <ul class="grid-row grid-gap">
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content"><a class="usa-footer__primary-link" href="/privacy">Privacy policy</a></li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content"><a class="usa-footer__primary-link" href="/accessibility">Accessibility</a></li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content"><a class="usa-footer__primary-link" href="/terms">Terms of use</a></li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content"><a class="usa-footer__primary-link" href="/contact">Contact us</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="mobile-lg:grid-col-4">
+            <div class="usa-footer__contact-links">
+              <address class="usa-footer__address">
+                <div class="usa-footer__contact-info grid-row grid-gap">
+                  <div class="grid-col-auto"><a href="tel:+18005551212">(800) 555-1212</a></div>
+                  <div class="grid-col-auto"><a href="mailto:info@example.gov">info@example.gov</a></div>
+                </div>
+              </address>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Identifier -->
+    <div class="usa-identifier">
+      <section class="usa-identifier__section usa-identifier__section--masthead" aria-label="Agency identifier">
+        <div class="usa-identifier__container">
+          <div class="usa-identifier__logos">
+            <a href="/" class="usa-identifier__logo">
+              <img class="usa-identifier__logo-img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/logo-img.png" alt="Example Agency logo" role="img" />
+            </a>
+          </div>
+          <section class="usa-identifier__identity" aria-label="Agency description">
+            <p class="usa-identifier__identity-domain">example.gov</p>
+            <p class="usa-identifier__identity-disclaimer">An official website of the <a href="/">Example Agency</a></p>
+          </section>
+        </div>
+      </section>
+      <nav class="usa-identifier__section usa-identifier__section--required-links" aria-label="Important links">
+        <div class="usa-identifier__container">
+          <ul class="usa-identifier__required-links-list">
+            <li class="usa-identifier__required-links-item"><a href="/about" class="usa-identifier__required-link usa-link">About Example Agency</a></li>
+            <li class="usa-identifier__required-links-item"><a href="/accessibility" class="usa-identifier__required-link usa-link">Accessibility statement</a></li>
+            <li class="usa-identifier__required-links-item"><a href="/foia" class="usa-identifier__required-link usa-link">FOIA requests</a></li>
+            <li class="usa-identifier__required-links-item"><a href="/privacy" class="usa-identifier__required-link usa-link">Privacy policy</a></li>
+          </ul>
+        </div>
+      </nav>
+      <section class="usa-identifier__section usa-identifier__section--usagov" aria-label="U.S. government information and services">
+        <div class="usa-identifier__container">
+          <div class="usa-identifier__usagov-description">Looking for U.S. government information and services?</div>
+          <a href="https://www.usa.gov/" class="usa-link">Visit USA.gov</a>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
+    <script>
+      // Toggle password visibility
+      document.getElementById("show-password").addEventListener("change", function () {
+        document.getElementById("password").type = this.checked ? "text" : "password";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "h01-accordion": [],
+  "h02-accordion-bordered": [],
+  "h03-alert-error": [],
+  "h04-alert-variants": [],
+  "h05-buttons": [],
+  "h06-banner": [],
+  "h07-header-basic": [],
+  "h08-header-extended": [],
+  "h09-card-group": [],
+  "h10-text-input-error": [
+    {
+      "line": 15,
+      "category": "role",
+      "description": "The error message span is missing the role=\"alert\" that the USWDS v3.14.0 usa-input error-state template sets, so screen readers aren't told about the error.",
+      "expected": "<span class=\"usa-error-message\" id=\"ssn-error-message\" role=\"alert\">Enter a 9-digit Social Security number</span>"
+    }
+  ],
+  "h11-checkbox-tile": [],
+  "h12-radio": [],
+  "h13-select": [],
+  "h14-combo-box": [],
+  "h15-date-picker": [],
+  "h16-modal": [],
+  "h17-side-nav": [],
+  "h18-breadcrumb": [],
+  "h19-pagination": [],
+  "h20-table-sortable": [],
+  "h21-footer-big": [],
+  "h22-identifier": [],
+  "h23-step-indicator": [],
+  "h24-summary-box": [],
+  "h25-page-signup": [
+    {
+      "line": 149,
+      "category": "structure",
+      "description": "The slim footer address uses the default footer's contact layout: `usa-footer__contact-info` sits on the `grid-row` wrapper, not on an inner div in each column, and the columns are missing `mobile-lg:grid-col-12 desktop:grid-col-auto`. The slim footer's `.usa-footer__contact-info { display: inline-block }` rule then lands on the grid row and breaks the layout.",
+      "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:1-800-555-5555\">(800) 555-5555</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@agency.gov\">info@agency.gov</a></div></div></div>"
+    }
+  ],
+  "h26-page-signin": [
+    {
+      "line": 58,
+      "category": "aria",
+      "description": "The show/hide password toggle is missing the usa-show-password class and its data-show-text and data-hide-text attributes, so USWDS JS never runs on it, and the custom script swaps the text without ever setting aria-pressed, so assistive technology never hears whether the toggle is on.",
+      "expected": "<button type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
+    }
+  ],
+  "h27-page-landing": [
+    {
+      "line": 112,
+      "category": "bem",
+      "description": "The graphic list row is missing the grid-row and grid-gap classes, so its tablet:grid-col children aren't inside a grid row and stack instead of sitting side by side as three columns.",
+      "expected": "<div class=\"usa-graphic-list__row grid-row grid-gap\">"
+    }
+  ],
+  "h28-address-form": [],
+  "h29-page-search-results": [
+    {
+      "line": 21,
+      "category": "bem",
+      "description": "The header search is wrapped in .usa-nav__secondary, which is placed directly in .usa-nav-container with no .usa-nav block around it, and an inline style is used to fake its position. In the basic header, the search section goes inside <nav class=\"usa-nav\">.",
+      "expected": "<nav aria-label=\"Primary navigation\" class=\"usa-nav\"><section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">…</form></section></nav>"
+    },
+    {
+      "line": 26,
+      "category": "structure",
+      "description": "The small search submit button has only an sr-only span and no usa-search__submit-icon image, so sighted users see an empty button.",
+      "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+    }
+  ],
+  "h30-character-count-file-input": []
+}

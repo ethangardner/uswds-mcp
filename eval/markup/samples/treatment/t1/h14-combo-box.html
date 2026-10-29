@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country of citizenship</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css">
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <h1>Applicant information</h1>
+      <form class="usa-form">
+        <label class="usa-label" for="citizenship">Country of citizenship</label>
+        <div class="usa-hint" id="citizenship-hint">Start typing to filter the list, then select a country.</div>
+        <div class="usa-combo-box">
+          <select
+            class="usa-select"
+            name="citizenship"
+            id="citizenship"
+            aria-describedby="citizenship-hint"
+            required
+          >
+            <option value>Select a country</option>
+            <option value="BR">Brazil</option>
+            <option value="CA">Canada</option>
+            <option value="CN">China</option>
+            <option value="FR">France</option>
+            <option value="DE">Germany</option>
+            <option value="IN">India</option>
+            <option value="JP">Japan</option>
+            <option value="MX">Mexico</option>
+            <option value="NG">Nigeria</option>
+            <option value="GB">United Kingdom</option>
+            <option value="US">United States</option>
+          </select>
+        </div>
+      </form>
+    </main>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>

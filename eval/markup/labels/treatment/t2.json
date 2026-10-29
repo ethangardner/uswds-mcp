@@ -1,0 +1,65 @@
+{
+  "h01-accordion": [],
+  "h02-accordion-bordered": [],
+  "h03-alert-error": [],
+  "h04-alert-variants": [],
+  "h05-buttons": [],
+  "h06-banner": [],
+  "h07-header-basic": [],
+  "h08-header-extended": [],
+  "h09-card-group": [],
+  "h10-text-input-error": [],
+  "h11-checkbox-tile": [],
+  "h12-radio": [],
+  "h13-select": [],
+  "h14-combo-box": [],
+  "h15-date-picker": [],
+  "h16-modal": [],
+  "h17-side-nav": [],
+  "h18-breadcrumb": [],
+  "h19-pagination": [],
+  "h20-table-sortable": [],
+  "h21-footer-big": [],
+  "h22-identifier": [],
+  "h23-step-indicator": [],
+  "h24-summary-box": [],
+  "h25-page-signup": [
+    {
+      "line": 108,
+      "category": "structure",
+      "description": "The show-password control is a usa-checkbox input with aria-controls=\"password\" rather than USWDS's usa-show-password toggle button, so USWDS JS never binds to it, and checking it does not reveal the password or announce the state change.",
+      "expected": "<button type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
+    }
+  ],
+  "h26-page-signin": [],
+  "h27-page-landing": [
+    {
+      "line": 96,
+      "category": "structure",
+      "description": "The usa-graphic-list__row is missing the grid-row and grid-gap classes, so its tablet:grid-col media blocks stack instead of sitting side by side in a row with gutters.",
+      "expected": "<div class=\"usa-graphic-list__row grid-row grid-gap\">"
+    }
+  ],
+  "h28-address-form": [],
+  "h29-page-search-results": [
+    {
+      "line": 46,
+      "category": "structure",
+      "description": "The usa-search--small header search includes a usa-search__submit-text span, which the small template leaves out, so at mobile-lg and wider the button shows both the 'Search' text and the icon.",
+      "expected": "<button class=\"usa-button\" type=\"submit\">\n  <img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\" />\n</button>"
+    },
+    {
+      "line": 47,
+      "category": "aria",
+      "description": "The search submit icon has alt=\"\" instead of alt=\"Search\", so below mobile-lg, where usa-search__submit-text is display:none, the submit button has no accessible name.",
+      "expected": "<img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\" />"
+    },
+    {
+      "line": 137,
+      "category": "role",
+      "description": "The pagination overflow list item has role=\"presentation\" instead of the template's aria-label, which strips its listitem semantics and gives it no description.",
+      "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+    }
+  ],
+  "h30-character-count-file-input": []
+}
