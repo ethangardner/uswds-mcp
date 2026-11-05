@@ -4,9 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readJsonOrEmpty } from "./headless.mjs";
+import { sampleHash } from "./labels.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TOOL = "get_component_markup";
+const TRIALS = 3;
 
 /**
  * @typedef {{ prompt: string, trial: number, labels: { line: number, category: string }[], toolCalls: Record<string, number> }} Run
@@ -17,18 +19,57 @@ const TOOL = "get_component_markup";
  * @param {string} arm `control` or `treatment`
  * @param {string} [root] directory holding `samples/` and `labels/`
  * @returns {Run[]}
- * @throws if a sample has no label entry, so an unlabeled sample is never counted as clean
+ * @throws if a sample has no label entry, so an unlabeled sample is never counted as clean, or if
+ *   it changed after it was labeled, so labels for old markup are never applied to new markup
  */
 export function loadRuns(arm, root = here) {
   const trials = fs.readdirSync(path.join(root, "samples", arm)).filter((d) => /^t\d+$/.test(d));
   return trials.flatMap((dir) => {
     const index = readJsonOrEmpty(path.join(root, "samples", arm, dir, "index.json"));
     const labels = readJsonOrEmpty(path.join(root, "labels", arm, `${dir}.json`));
-    return Object.entries(index).map(([prompt, { toolCalls }]) => {
-      if (!labels[prompt]) throw new Error(`${arm}/${dir}/${prompt} has no labels`);
-      return { prompt, trial: Number(dir.slice(1)), labels: labels[prompt], toolCalls };
+    return Object.entries(index).map(([prompt, { file, toolCalls }]) => {
+      const where = `${arm}/${dir}/${prompt}`;
+      if (!labels[prompt]) throw new Error(`${where} has no labels`);
+      const html = fs.readFileSync(path.join(root, "samples", arm, dir, file), "utf8");
+      if (labels[prompt].sha256 !== sampleHash(html)) {
+        throw new Error(`${where} changed since it was labeled; label it again`);
+      }
+      return { prompt, trial: Number(dir.slice(1)), labels: labels[prompt].labels, toolCalls };
     });
   });
+}
+
+/**
+ * Checks that both conditions hold exactly one run for every prompt and trial. A failed
+ * generation is skipped by the scripts, and a missing run would otherwise shrink one condition's
+ * denominator without any sign.
+ * @param {Run[]} control
+ * @param {Run[]} treatment
+ * @param {string[]} promptIds every prompt expected in each condition
+ * @param {number} trials trials expected per prompt
+ * @throws naming the condition and the missing, duplicated, or unexpected runs
+ */
+export function assertComplete(control, treatment, promptIds, trials) {
+  const expected = promptIds.flatMap((p) =>
+    Array.from({ length: trials }, (_, i) => `${p}/t${i + 1}`),
+  );
+  for (const [arm, runs] of [
+    ["control", control],
+    ["treatment", treatment],
+  ]) {
+    const counts = new Map();
+    for (const r of runs)
+      counts.set(`${r.prompt}/t${r.trial}`, (counts.get(`${r.prompt}/t${r.trial}`) ?? 0) + 1);
+    const problems = [
+      ["missing", expected.filter((k) => !counts.has(k))],
+      ["duplicated", [...counts].filter(([, n]) => n > 1).map(([k]) => k)],
+      ["unexpected", [...counts.keys()].filter((k) => !expected.includes(k))],
+    ].filter(([, keys]) => keys.length);
+    if (problems.length || runs.length !== expected.length) {
+      const detail = problems.map(([what, keys]) => `${what}: ${keys.join(", ")}`).join("; ");
+      throw new Error(`${arm}: ${runs.length} samples, expected ${expected.length}; ${detail}`);
+    }
+  }
 }
 
 /**
@@ -102,6 +143,13 @@ export function bootstrapDiff(control, treatment, { iterations = 5000, seed = 1 
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [control, treatment] = ["control", "treatment"].map((arm) => loadRuns(arm));
+  const prompts = JSON.parse(fs.readFileSync(path.join(here, "prompts.json"), "utf8"));
+  assertComplete(
+    control,
+    treatment,
+    prompts.map((p) => p.id),
+    TRIALS,
+  );
   const rounded = (n) => Math.round(n * 1000) / 1000;
   for (const [arm, runs] of [
     ["control", control],

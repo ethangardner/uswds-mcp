@@ -4,15 +4,15 @@ A with/without comparison for issue #111. An agent writes USWDS markup from the 
 under two conditions, blind labelers count the defects, and `compare.mjs` reports defects per
 sample. Results are in [`results.md`](results.md).
 
-| File                                                     | What it is                                                    |
-| -------------------------------------------------------- | ------------------------------------------------------------- |
-| [`prompts.json`](prompts.json)                           | 30 plain-HTML prompts, one component or page each             |
-| `samples/<condition>/t<N>/<id>.html`                     | One agent output per prompt, per trial (3 trials)             |
-| `samples/<condition>/t<N>/index.json`                    | Per sample: model, date, full prompt, tool calls, turns, cost |
-| `labels/<condition>/t<N>.json`                           | The labels for those samples                                  |
-| [`generate.mjs`](generate.mjs), [`label.mjs`](label.mjs) | Produce the samples and labels                                |
-| [`compare.mjs`](compare.mjs)                             | Defects per sample, tool adoption, and a bootstrap interval   |
-| [`headless.mjs`](headless.mjs)                           | Shared plumbing for driving headless Claude Code              |
+| File                                                     | What it is                                                                             |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [`prompts.json`](prompts.json)                           | 30 plain-HTML prompts, one component or page each                                      |
+| `samples/<condition>/t<N>/<id>.html`                     | One agent output per prompt, per trial (3 trials)                                      |
+| `samples/<condition>/t<N>/index.json`                    | Per sample: model, date, full prompt, tool calls, turns, duration, cost, the condition |
+| `labels/<condition>/t<N>.json`                           | The labels for those samples, each with a sha256 of its sample                         |
+| [`generate.mjs`](generate.mjs), [`label.mjs`](label.mjs) | Produce the samples and labels                                                         |
+| [`compare.mjs`](compare.mjs)                             | Defects per sample, tool adoption, and a bootstrap interval                            |
+| [`headless.mjs`](headless.mjs)                           | Shared plumbing for driving headless Claude Code                                       |
 
 ## Labeling guide
 
@@ -136,7 +136,7 @@ git worktree add --detach ../uswds-mcp-control <commit-without-the-tool>
 (cd ../uswds-mcp-control && ln -s "$PWD/../uswds-mcp/node_modules" node_modules && npx tsc)
 npm run build
 
-export CONTROL_DIST=../uswds-mcp-control/dist TREATMENT_DIST=$PWD/dist
+export CONTROL_DIST=$PWD/../uswds-mcp-control/dist TREATMENT_DIST=$PWD/dist
 for t in 1 2 3; do
   for arm in control treatment; do
     ARM=$arm TRIAL=$t node eval/markup/generate.mjs /tmp/transcripts/$arm-$t < /dev/null
@@ -147,8 +147,18 @@ node eval/markup/compare.mjs
 ```
 
 Both scripts skip a failed item and exit non-zero, so rerun them for the ids that are missing
-(pass the ids after the transcript directory). `compare.mjs` throws on a sample with no labels
-rather than counting it as clean. Transcripts are not committed.
+(pass the ids after the transcript directory). `compare.mjs` throws rather than reporting when:
+
+- a sample has no labels, so it is never counted as clean;
+- a sample changed after it was labeled (labels carry a sha256 of the sample), so regenerate means
+  relabel;
+- a condition lacks a prompt or trial, or has an extra or repeated one.
+
+`label.mjs` accepts only a JSON array whose elements have an integer `line` and a category from
+the guide. Transcripts are not committed.
+
+The samples generated before `generate.mjs` was last changed record the condition as
+`mcpServerCommit` (`control` or `treatment`) and a `format` field; the script now writes `arm`.
 
 ## Limits
 
