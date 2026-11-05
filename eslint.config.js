@@ -12,6 +12,20 @@ export default tseslint.config(
     },
   },
   {
+    // Node globals for the eval scripts, listed rather than imported from `globals`, which isn't
+    // a dependency here.
+    files: ["eval/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+        URL: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
+      },
+    },
+  },
+  {
     ignores: ["dist/", "node_modules/"],
   },
 );

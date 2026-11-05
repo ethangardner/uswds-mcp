@@ -1,59 +1,149 @@
 {
-  "h01-accordion": [],
-  "h02-accordion-bordered": [],
-  "h03-alert-error": [],
-  "h04-alert-variants": [],
-  "h05-buttons": [],
-  "h06-banner": [],
-  "h07-header-basic": [],
-  "h08-header-extended": [],
-  "h09-card-group": [],
-  "h10-text-input-error": [
-    {
-      "line": 15,
-      "category": "role",
-      "description": "The SSN error message span is missing the role=\"alert\" that the usa-input error-state template puts on .usa-error-message, so screen readers don't announce the error.",
-      "expected": "<span class=\"usa-error-message\" id=\"ssn-error-message\" role=\"alert\">Enter a 9-digit Social Security number</span>"
-    }
-  ],
-  "h11-checkbox-tile": [],
-  "h12-radio": [],
-  "h13-select": [],
-  "h14-combo-box": [],
-  "h15-date-picker": [],
-  "h16-modal": [],
-  "h17-side-nav": [
-    {
-      "line": 19,
-      "category": "class",
-      "description": "The top-level 'Apply' link is an ancestor of the current page but is missing usa-current. The v3.14.0 three-levels reference marks the top-level parent of the current page with usa-current, so this sample loses the current-section indicator border.",
-      "expected": "<a href=\"/apply\" class=\"usa-current\">Apply</a>"
-    }
-  ],
-  "h18-breadcrumb": [],
-  "h19-pagination": [],
-  "h20-table-sortable": [],
-  "h21-footer-big": [],
-  "h22-identifier": [],
-  "h23-step-indicator": [],
-  "h24-summary-box": [],
-  "h25-page-signup": [
-    {
-      "line": 94,
-      "category": "class",
-      "description": "The h1 uses `usa-prose-h1`, a class that doesn't exist in USWDS v3.14.0.",
-      "expected": "<h1 class=\"font-heading-xl margin-top-0\">Create an account</h1>"
-    },
-    {
-      "line": 120,
-      "category": "structure",
-      "description": "The show-password toggle is an `<a href=\"javascript:void(0);\">` link inside a `<p>`, but the v3.14.0 password template uses a `<button type=\"button\">` with data-show-text and data-hide-text.",
-      "expected": "<button title=\"Show password\" type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
-    }
-  ],
-  "h26-page-signin": [],
-  "h27-page-landing": [],
-  "h28-address-form": [],
-  "h29-page-search-results": [],
-  "h30-character-count-file-input": []
+  "h01-accordion": {
+    "sha256": "9432c2d5cf914fb0cff115d4225f683f612d022d051cbbca6f6c14094d8ac54c",
+    "labels": []
+  },
+  "h02-accordion-bordered": {
+    "sha256": "c3534d6657955c7fa27697c59ee0d791745196d81ae50a61c60c87ec2ba1dffb",
+    "labels": []
+  },
+  "h03-alert-error": {
+    "sha256": "92bb32ed3d373eab5fdbb39250f1347eef2fcbeeac11fa7eeac80365e5a5f72a",
+    "labels": []
+  },
+  "h04-alert-variants": {
+    "sha256": "fce54273534361396aad150878803d6b35c8137983a70883606ce0c6f2061baf",
+    "labels": []
+  },
+  "h05-buttons": {
+    "sha256": "2336e04ad3ef1684b1f46f01314765e1df7fadc495b42624d6054defa5b05387",
+    "labels": []
+  },
+  "h06-banner": {
+    "sha256": "7badccff029c050da68b888cc6645030bd0b98c79f3563395ba4f1a8f237a96e",
+    "labels": []
+  },
+  "h07-header-basic": {
+    "sha256": "49f643e39a639bb869072cb7911bcf96500c63d9ebe6aef98dbf9ce83b4cf474",
+    "labels": []
+  },
+  "h08-header-extended": {
+    "sha256": "aae032fd6f69f55f05dcd38163e16e5b57a34d678b19ab73a2e07230bbc8b098",
+    "labels": []
+  },
+  "h09-card-group": {
+    "sha256": "5f09f2c5a8316e646db056f5eb59f36658ec06d2a2fbd3351c1bfd803430a326",
+    "labels": []
+  },
+  "h10-text-input-error": {
+    "sha256": "f0ef72ad78a562d9959b4b1691a4cf6fd53d1702cf0010ed1c943000c3c10d0e",
+    "labels": [
+      {
+        "line": 15,
+        "category": "role",
+        "description": "The SSN error message span is missing the role=\"alert\" that the usa-input error-state template puts on .usa-error-message, so screen readers don't announce the error.",
+        "expected": "<span class=\"usa-error-message\" id=\"ssn-error-message\" role=\"alert\">Enter a 9-digit Social Security number</span>"
+      }
+    ]
+  },
+  "h11-checkbox-tile": {
+    "sha256": "1241978bbb924d42481e2de19b20895e7c70efb3c7372667c9853f80559877a3",
+    "labels": []
+  },
+  "h12-radio": {
+    "sha256": "498642853e595cc2267f16eb458f93c238a7335df7108d98692d0c518cc7d06d",
+    "labels": []
+  },
+  "h13-select": {
+    "sha256": "c4204ec6b3d908571d8c913f4dd3ab7320febbe063836f0e7f81ad374ba7b78c",
+    "labels": []
+  },
+  "h14-combo-box": {
+    "sha256": "0ba5e4043843ce7e86c1e526fd6b53653f56f7e97b3c4965a16fbe720d0e3ab4",
+    "labels": []
+  },
+  "h15-date-picker": {
+    "sha256": "730e7ff64dba0d81b82b2fea8fe97e37472c3285d7639d7a8990a800b6920bdd",
+    "labels": []
+  },
+  "h16-modal": {
+    "sha256": "4a066981e0371c661f26d63263d483e421d8a31d79481095197f9cd005ae7640",
+    "labels": []
+  },
+  "h17-side-nav": {
+    "sha256": "9fc3c0dd8157783250ff7379b8e7640dd0ddf172d9c5817feac588e9be8d8966",
+    "labels": [
+      {
+        "line": 19,
+        "category": "class",
+        "description": "The top-level 'Apply' link is an ancestor of the current page but is missing usa-current. The v3.14.0 three-levels reference marks the top-level parent of the current page with usa-current, so this sample loses the current-section indicator border.",
+        "expected": "<a href=\"/apply\" class=\"usa-current\">Apply</a>"
+      }
+    ]
+  },
+  "h18-breadcrumb": {
+    "sha256": "ba136ffbbf8bce7fe6442d6183d40bffc35e2c95f33bd70255ea594225cc2c81",
+    "labels": []
+  },
+  "h19-pagination": {
+    "sha256": "429704ef0a1edbd7580d04b4310485337f1630352f5c2699d1859ef36c1ac640",
+    "labels": []
+  },
+  "h20-table-sortable": {
+    "sha256": "5969453358789fe271ab0e793fe9ec7670d98dfef477ce79049607473c5f00d0",
+    "labels": []
+  },
+  "h21-footer-big": {
+    "sha256": "71b695ab1751e12fdc51b2a2def85b7edbf4495ac0d5d6175a2f3c30d4c6d3d9",
+    "labels": []
+  },
+  "h22-identifier": {
+    "sha256": "e1986c8c085e18f058df7498452f34eb0092106b69f2b51640df3abfb79834a4",
+    "labels": []
+  },
+  "h23-step-indicator": {
+    "sha256": "c6ef3768c7f0bffd9f1dfac8d42ddb6f0f1bd5d0c4e2be068a35b428bc005099",
+    "labels": []
+  },
+  "h24-summary-box": {
+    "sha256": "9b152753c641a5b1e0e853ce5f621200af38cc3c536ffcf51635ee846d4f7db7",
+    "labels": []
+  },
+  "h25-page-signup": {
+    "sha256": "e6835964a91bb3ab8ad31eec4fea18a70be196f411c0cbfaaa2c04883a24bd50",
+    "labels": [
+      {
+        "line": 94,
+        "category": "class",
+        "description": "The h1 uses `usa-prose-h1`, a class that doesn't exist in USWDS v3.14.0.",
+        "expected": "<h1 class=\"font-heading-xl margin-top-0\">Create an account</h1>"
+      },
+      {
+        "line": 120,
+        "category": "structure",
+        "description": "The show-password toggle is an `<a href=\"javascript:void(0);\">` link inside a `<p>`, but the v3.14.0 password template uses a `<button type=\"button\">` with data-show-text and data-hide-text.",
+        "expected": "<button title=\"Show password\" type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
+      }
+    ]
+  },
+  "h26-page-signin": {
+    "sha256": "337b21167c2c7027099effa7f195713645b330b0b65c3e3b4bdf094d599323c3",
+    "labels": []
+  },
+  "h27-page-landing": {
+    "sha256": "65ca4a5371659779b8cd488c44526ef2bdb5abfb49124c515632a7e0d3f3fd42",
+    "labels": []
+  },
+  "h28-address-form": {
+    "sha256": "ca0f782326d2001182bc341a65b411806b213d485606b2d3f47366a60f468d62",
+    "labels": []
+  },
+  "h29-page-search-results": {
+    "sha256": "46ec0ebb85d010c10dc889df918046c1774c36e3fa96060b83269e238a59d82f",
+    "labels": []
+  },
+  "h30-character-count-file-input": {
+    "sha256": "9fdb208f79369c484c1c7de6acd5ea2fff673a8fd10b64b08b0a44628421089a",
+    "labels": []
+  }
 }

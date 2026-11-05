@@ -1,11 +1,12 @@
 // Generates one sample per prompt with headless Claude Code, using only a built uswds-mcp server.
 // Not runtime code: run by hand, once per condition and trial. See README.md#method.
 //
-// Usage: ARM=<control|treatment> TRIAL=<n> CONTROL_DIST=<dir> TREATMENT_DIST=<dir> \
+// Usage: ARM=<control|treatment> TRIAL=<n> CONTROL_DIST=<dir> TREATMENT_DIST=<dir>  # either may be relative \
 //   node eval/markup/generate.mjs <transcript-dir> [id ...] < /dev/null
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   isolatedClaudeArgs,
   readJsonOrEmpty,
@@ -16,7 +17,7 @@ import {
 } from "./headless.mjs";
 
 const MODEL = "claude-sonnet-5-5";
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const { ARM: arm, TRIAL: trial } = process.env;
 const dist = { control: process.env.CONTROL_DIST, treatment: process.env.TREATMENT_DIST }[arm];
 if (!dist || !trial) throw new Error("set ARM (control|treatment), TRIAL, and that arm's *_DIST");

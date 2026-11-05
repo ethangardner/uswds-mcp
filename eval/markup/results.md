@@ -46,6 +46,12 @@ page (5), sign-up page (4), landing page (2), sign-in page (1).
 One prompt went the other way: the text input with an error (`h10`) had 0 defects without the tool
 and 2 with it, both for an error message without the `role="alert"` that the `usa-input`
 error-state template sets.
+The cause was in the tool, found afterwards: the base `usa-input` render is the default state, and
+the error markup exists only in the `usa-input--showcase` variant, which the tool could not select
+by suffix. Selecting `--` variants by suffix was fixed in #115 after these runs, so the figures
+above are from before the fix and have not been re-measured. About a dozen templates (disabled and
+aria-disabled states, and `usa-input`'s error) render their states only from Storybook story
+arguments, which the generator does not supply.
 
 ## What this does and doesn't show
 

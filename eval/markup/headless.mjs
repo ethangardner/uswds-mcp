@@ -12,7 +12,8 @@ import path from "node:path";
 export function writeMcpConfig(dir, distDir) {
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "mcp.json");
-  const server = { command: "node", args: [path.join(distDir, "server.js")] };
+  // Absolute, because claude starts the server from the run's own directory, not this one.
+  const server = { command: "node", args: [path.resolve(distDir, "server.js")] };
   fs.writeFileSync(file, JSON.stringify({ mcpServers: { "uswds-mcp": server } }));
   return file;
 }

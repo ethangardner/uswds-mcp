@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { runClaude, runPool } from "./headless.mjs";
+import { runClaude, runPool, writeMcpConfig } from "./headless.mjs";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "headless-test-"));
 
@@ -55,5 +55,15 @@ describe("runClaude", () => {
     expect(results.size).toBe(1);
     expect(failures).toEqual([bad.transcriptPath]);
     process.exitCode = 0;
+  });
+});
+
+describe("writeMcpConfig", () => {
+  it("writes an absolute server path, because claude starts the server from another directory", () => {
+    const file = writeMcpConfig(tmp(), path.join("..", "uswds-mcp-control", "dist"));
+    const [serverJs] = JSON.parse(fs.readFileSync(file, "utf8")).mcpServers["uswds-mcp"].args;
+
+    expect(path.isAbsolute(serverJs)).toBe(true);
+    expect(serverJs).toBe(path.resolve("..", "uswds-mcp-control", "dist", "server.js"));
   });
 });
