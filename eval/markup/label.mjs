@@ -1,21 +1,22 @@
-// Blind labeling: a fresh headless Claude Code run per sample, given only README.md's labeling
-// guide, the sample, and the uswds-mcp tools. It never sees which condition produced the sample.
-// Every sample is labeled with the treatment server, so both conditions get the same labeler.
+// Labeling: a fresh headless Claude Code run per sample, given only README.md's labeling guide,
+// the sample, and the uswds-mcp tools. It isn't told the condition, and file tools are disallowed
+// so it can't read the samples' index.json, which records it. The sample itself can still hint at
+// it (see README.md#limits). Every sample is labeled with the treatment server, so both
+// conditions get the same labeler.
 //
 // Usage: ARM=<control|treatment> TRIAL=<n> TREATMENT_DIST=<dir> \
 //   node eval/markup/label.mjs <transcript-dir> [id ...] < /dev/null
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractGuide, parseLabels, sampleHash } from "./labels.mjs";
 import {
+  freshDir,
   isolatedClaudeArgs,
-  readJsonOrEmpty,
+  runAndMerge,
   runClaude,
-  runPool,
+  selectById,
   writeMcpConfig,
-  writeSortedJson,
 } from "./headless.mjs";
 
 const MODEL = "claude-opus-5-5";
@@ -31,12 +32,13 @@ const outFile = path.join(here, "labels", arm, `t${trial}.json`);
 const readme = fs.readFileSync(path.join(here, "README.md"), "utf8");
 const guide = extractGuide(readme);
 const index = JSON.parse(fs.readFileSync(path.join(samplesDir, "index.json"), "utf8"));
-const ids = Object.keys(index).filter((id) => !only.length || only.includes(id));
+const ids = selectById(Object.keys(index), only, (id) => id);
 const mcpConfig = writeMcpConfig(transcriptDir, dist);
 
 /**
  * Builds the labeling prompt for one sample. Lines are numbered so labels use 1-based lines.
  * @param {string} id sample id
+ * @param {string} source the sample's text
  * @returns {string}
  */
 function promptFor(id, source) {
@@ -67,7 +69,7 @@ function promptFor(id, source) {
 }
 
 /**
- * Labels one sample in a fresh empty directory, with no write tools.
+ * Labels one sample in a fresh empty directory, with no file or shell tools.
  * @param {string} id
  * @returns {Promise<{ sha256: string, labels: object[] }>} the labels the run returned, with the
  *   hash of the sample text they describe
@@ -75,11 +77,11 @@ function promptFor(id, source) {
  */
 function label(id) {
   const source = fs.readFileSync(path.join(samplesDir, index[id].file), "utf8");
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), `markup-label-${id}-`));
+  const cwd = freshDir(`markup-label-${id}-`);
   const args = [
     ...isolatedClaudeArgs(promptFor(id, source), MODEL, mcpConfig),
     "--disallowedTools",
-    "Bash,WebFetch,WebSearch,Agent,Write,Edit",
+    "Bash,WebFetch,WebSearch,Agent,Write,Edit,Read,Glob,Grep",
     "--output-format",
     "json",
   ];
@@ -88,12 +90,9 @@ function label(id) {
     transcriptPath: path.join(transcriptDir, `${id}.label.json`),
     parse: (stdout) => ({
       sha256: sampleHash(source),
-      labels: parseLabels(JSON.parse(stdout).result),
+      labels: parseLabels(JSON.parse(stdout).result, source.split("\n").length),
     }),
   });
 }
 
-const labels = readJsonOrEmpty(outFile);
-const { results } = await runPool(ids, 4, label, (id) => id);
-for (const [id, found] of results) labels[id] = found;
-writeSortedJson(outFile, labels);
+await runAndMerge(outFile, ids, label);

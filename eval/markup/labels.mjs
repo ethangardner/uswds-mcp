@@ -42,12 +42,13 @@ export function extractGuide(readme) {
 /**
  * Parses a labeler's reply into labels.
  * @param {string} reply the model's text: a JSON array, optionally in one ```json fence
+ * @param {number} lineCount lines in the labeled sample; a label past it points at nothing
  * @returns {{ line: number, category: string }[]} labels, each with at least a 1-based integer
- *   `line` and a known `category`
+ *   `line` within the sample and a known `category`
  * @throws if the reply is anything else, including prose around the array, because a malformed
  *   label would otherwise be saved and counted as a defect
  */
-export function parseLabels(reply) {
+export function parseLabels(reply, lineCount) {
   const text = reply.trim();
   const fenced = text.match(/^```(?:json)?\n([\s\S]*)\n```$/);
   const labels = JSON.parse(fenced ? fenced[1] : text);
@@ -58,6 +59,7 @@ export function parseLabels(reply) {
       typeof label === "object" &&
       Number.isInteger(label.line) &&
       label.line >= 1 &&
+      label.line <= lineCount &&
       CATEGORIES.includes(label.category);
     if (!ok) throw new Error(`invalid label: ${JSON.stringify(label)}`);
   }

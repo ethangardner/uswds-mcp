@@ -1,7 +1,11 @@
 // Shared plumbing for the eval scripts that drive headless Claude Code.
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+
+/** A run that hasn't exited after this long is treated as hung. */
+const DEFAULT_TIMEOUT_MS = 20 * 60 * 1000;
 
 /**
  * Writes an MCP config that enables only one built uswds-mcp server.
@@ -56,18 +60,33 @@ export function isolatedClaudeArgs(prompt, model, mcpConfig) {
  * @param {string} options.transcriptPath where raw stdout is written, even on failure
  * @param {(stdout: string) => R} options.parse turns stdout into the result; may throw
  * @param {string} [options.command] executable to run; overridable for tests
+ * @param {number} [options.timeoutMs] kill the run after this long (default 20 minutes)
  * @returns {Promise<R>}
- * @throws rejects on spawn errors (such as `claude` missing), nonzero exit, or a throw from `parse`
+ * @throws rejects on spawn errors (such as `claude` missing), nonzero exit, a timeout, or a throw
+ *   from `parse`
  */
-export function runClaude(args, { cwd, transcriptPath, parse, command = "claude" }) {
+export function runClaude(
+  args,
+  { cwd, transcriptPath, parse, command = "claude", timeoutMs = DEFAULT_TIMEOUT_MS },
+) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd, stdio: ["ignore", "pipe", "inherit"] });
     let buf = "";
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGKILL");
+    }, timeoutMs);
     child.stdout.on("data", (d) => (buf += d));
-    child.on("error", reject);
+    child.on("error", (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
     child.on("close", (code) => {
+      clearTimeout(timer);
       try {
         fs.writeFileSync(transcriptPath, buf);
+        if (timedOut) throw new Error(`claude timed out after ${timeoutMs} ms`);
         if (code !== 0) throw new Error(`claude exited ${code}`);
         resolve(parse(buf));
       } catch (err) {
@@ -85,16 +104,19 @@ export function runClaude(args, { cwd, transcriptPath, parse, command = "claude"
  * @param {number} concurrency
  * @param {(item: T) => Promise<R>} task
  * @param {(item: T) => string} name label for log lines
+ * @param {(item: T, result: R) => void} [onResult] called as each item succeeds
  * @returns {Promise<{ results: Map<T, R>, failures: string[] }>}
  */
-export async function runPool(items, concurrency, task, name) {
+export async function runPool(items, concurrency, task, name, onResult = () => {}) {
   const queue = [...items];
   const results = new Map();
   const failures = [];
   const worker = async () => {
     for (let item = queue.shift(); item; item = queue.shift()) {
       try {
-        results.set(item, await task(item));
+        const result = await task(item);
+        results.set(item, result);
+        onResult(item, result);
         console.log(`ok ${name(item)}`);
       } catch (err) {
         failures.push(name(item));
@@ -111,14 +133,127 @@ export async function runPool(items, concurrency, task, name) {
 }
 
 /**
+ * Runs `task` over `items` and merges each result into the JSON object in `file` under its key,
+ * writing the file as each item succeeds. An interrupted run then leaves the file matching
+ * whatever the finished items already wrote elsewhere (such as copied samples), instead of stale.
+ * @template T, R
+ * @param {string} file JSON object file; created if missing, existing keys kept
+ * @param {T[]} items
+ * @param {(item: T) => Promise<R>} task
+ * @param {{ key?: (item: T) => string, concurrency?: number }} [options] `key` names an item in
+ *   the file and in log lines (default: the item itself)
+ * @returns {Promise<string[]>} the keys of items that failed
+ */
+export async function runAndMerge(file, items, task, { key = String, concurrency = 4 } = {}) {
+  const merged = readJsonOrEmpty(file);
+  const { failures } = await runPool(items, concurrency, task, key, (item, result) => {
+    merged[key(item)] = result;
+    writeSortedJson(file, merged);
+  });
+  return failures;
+}
+
+/**
+ * The items whose id is in `only`, or all of them when `only` is empty.
+ * @template T
+ * @param {T[]} items
+ * @param {string[]} only ids from the command line
+ * @param {(item: T) => string} id
+ * @returns {T[]}
+ * @throws on an id no item has, so a typo fails instead of exiting 0 having done nothing
+ */
+export function selectById(items, only, id) {
+  const unknown = only.filter((o) => !items.some((i) => id(i) === o));
+  if (unknown.length) throw new Error(`unknown id: ${unknown.join(", ")}`);
+  return only.length ? items.filter((i) => only.includes(id(i))) : items;
+}
+
+/**
+ * A fresh, empty temp directory for one run.
+ * @param {string} prefix
+ * @returns {string}
+ */
+export const freshDir = (prefix) => fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+
+/**
+ * Splits a stream-json transcript into events and finds its result event.
+ * @param {string} stdout one JSON object per line
+ * @returns {{ events: object[], result: object }}
+ * @throws on a malformed line or when there is no result event, i.e. a truncated run
+ */
+export function parseStreamJson(stdout) {
+  const events = stdout
+    .split("\n")
+    .filter(Boolean)
+    .map((l) => JSON.parse(l));
+  const result = events.find((e) => e.type === "result");
+  if (!result) throw new Error("transcript has no result event");
+  return { events, result };
+}
+
+/**
+ * Counts items by a key.
+ * @template T
+ * @param {T[]} items
+ * @param {(item: T) => string} key
+ * @returns {Record<string, number>}
+ */
+export function countBy(items, key) {
+  const counts = {};
+  for (const item of items) counts[key(item)] = (counts[key(item)] ?? 0) + 1;
+  return counts;
+}
+
+/**
+ * Counts tool calls by name across a stream-json transcript.
+ * @param {object[]} events parsed stream-json lines
+ * @returns {Record<string, number>}
+ */
+export function countToolCalls(events) {
+  const uses = events
+    .filter((e) => e.type === "assistant")
+    .flatMap((e) => e.message.content.filter((c) => c.type === "tool_use"));
+  return countBy(uses, (c) => c.name);
+}
+
+/**
+ * Which build of the server a run used: the commit of the checkout `distDir` sits in, whether that
+ * checkout had uncommitted changes, and when `server.js` was built. The build time matters as
+ * much as the commit, since a `dist` older than the checkout's last commit doesn't contain it.
+ * @param {string} distDir the server's `dist` directory
+ * @returns {{ commit: string, dirty: boolean, builtAt: string }}
+ * @throws if `distDir` isn't inside a git checkout or has no `server.js`
+ */
+export function serverBuild(distDir) {
+  const git = (...args) =>
+    execFileSync("git", ["-C", path.resolve(distDir), ...args], { encoding: "utf8" }).trim();
+  return {
+    commit: git("rev-parse", "HEAD"),
+    dirty: git("status", "--porcelain") !== "",
+    builtAt: fs.statSync(path.join(distDir, "server.js")).mtime.toISOString(),
+  };
+}
+
+/**
  * Writes an object as pretty JSON with keys sorted, so reruns diff cleanly.
  * @param {string} file
  * @param {Record<string, unknown>} obj
  */
 export function writeSortedJson(file, obj) {
-  const sorted = Object.fromEntries(Object.entries(obj).sort(([a], [b]) => a.localeCompare(b)));
+  // Code-unit order: localeCompare would order case and punctuation by the host's ICU data.
+  const sorted = Object.fromEntries(
+    Object.entries(obj).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+  );
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(sorted, null, 2) + "\n");
+}
+
+/**
+ * The eval's prompts, from `prompts.json` beside this file.
+ * @returns {{ id: string, prompt: string }[]}
+ */
+export function readPrompts() {
+  return JSON.parse(fs.readFileSync(new URL("./prompts.json", import.meta.url), "utf8"));
 }
 
 /**

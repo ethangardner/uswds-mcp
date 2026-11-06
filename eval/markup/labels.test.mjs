@@ -9,7 +9,7 @@ describe("parseLabels", () => {
     ["a bare array", JSON.stringify([label]), [label]],
     ["a fenced array", "```json\n" + JSON.stringify([label]) + "\n```", [label]],
   ])("accepts %s", (_what, reply, expected) => {
-    expect(parseLabels(reply)).toEqual(expected);
+    expect(parseLabels(reply, 10)).toEqual(expected);
   });
 
   it.each([
@@ -20,8 +20,9 @@ describe("parseLabels", () => {
     ["a category the guide doesn't define", JSON.stringify([{ ...label, category: "nope" }])],
     ["a non-object element", JSON.stringify(["class"])],
     ["no JSON at all", "no defects"],
+    ["a line past the end of the sample", JSON.stringify([{ ...label, line: 11 }])],
   ])("rejects %s", (_what, reply) => {
-    expect(() => parseLabels(reply)).toThrow();
+    expect(() => parseLabels(reply, 10)).toThrow();
   });
 });
 
