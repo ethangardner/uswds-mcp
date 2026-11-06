@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readJsonOrEmpty } from "./headless.mjs";
+import { countBy, readJsonOrEmpty, readPrompts } from "./headless.mjs";
 import { sampleHash } from "./labels.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -43,29 +43,23 @@ export function loadRuns(arm, root = here) {
  * Checks that both conditions hold exactly one run for every prompt and trial. A failed
  * generation is skipped by the scripts, and a missing run would otherwise shrink one condition's
  * denominator without any sign.
- * @param {Run[]} control
- * @param {Run[]} treatment
+ * @param {Record<string, Run[]>} arms runs by condition name
  * @param {string[]} promptIds every prompt expected in each condition
  * @param {number} trials trials expected per prompt
  * @throws naming the condition and the missing, duplicated, or unexpected runs
  */
-export function assertComplete(control, treatment, promptIds, trials) {
+export function assertComplete(arms, promptIds, trials) {
   const expected = promptIds.flatMap((p) =>
     Array.from({ length: trials }, (_, i) => `${p}/t${i + 1}`),
   );
-  for (const [arm, runs] of [
-    ["control", control],
-    ["treatment", treatment],
-  ]) {
-    const counts = new Map();
-    for (const r of runs)
-      counts.set(`${r.prompt}/t${r.trial}`, (counts.get(`${r.prompt}/t${r.trial}`) ?? 0) + 1);
+  for (const [arm, runs] of Object.entries(arms)) {
+    const counts = countBy(runs, (r) => `${r.prompt}/t${r.trial}`);
     const problems = [
-      ["missing", expected.filter((k) => !counts.has(k))],
-      ["duplicated", [...counts].filter(([, n]) => n > 1).map(([k]) => k)],
-      ["unexpected", [...counts.keys()].filter((k) => !expected.includes(k))],
+      ["missing", expected.filter((k) => !counts[k])],
+      ["duplicated", Object.keys(counts).filter((k) => counts[k] > 1)],
+      ["unexpected", Object.keys(counts).filter((k) => !expected.includes(k))],
     ].filter(([, keys]) => keys.length);
-    if (problems.length || runs.length !== expected.length) {
+    if (problems.length) {
       const detail = problems.map(([what, keys]) => `${what}: ${keys.join(", ")}`).join("; ");
       throw new Error(`${arm}: ${runs.length} samples, expected ${expected.length}; ${detail}`);
     }
@@ -80,8 +74,7 @@ export function assertComplete(control, treatment, promptIds, trials) {
  */
 export function summarize(runs, tool = TOOL) {
   const defects = runs.flatMap((r) => r.labels);
-  const categories = {};
-  for (const { category } of defects) categories[category] = (categories[category] ?? 0) + 1;
+  const categories = countBy(defects, (d) => d.category);
   return {
     samples: runs.length,
     defects: defects.length,
@@ -103,23 +96,35 @@ function random(seed) {
   };
 }
 
+/** Defects in a run: the default quantity {@link bootstrapDiff} averages. */
+const defectCount = (r) => r.labels.length;
+
 /**
- * Treatment minus control defects per sample, with a percentile bootstrap interval that resamples
+ * Treatment minus control mean per sample, with a percentile bootstrap interval that resamples
  * whole prompts. Trials of one prompt are not independent (defects cluster on a few prompts), so
  * resampling samples would give an interval that is too narrow.
+ *
+ * The interval covers prompt sampling only. Labels are taken as fixed, so labeler variance and
+ * the one-label-per-occurrence counting rule are not in it.
  * @param {Run[]} control
  * @param {Run[]} treatment
- * @param {{ iterations?: number, seed?: number }} [options]
+ * @param {{ iterations?: number, seed?: number, perRun?: (r: Run) => number }} [options]
+ *   `perRun` is the quantity averaged; defects by default, or for example `1` for a sample with
+ *   any defect and `0` otherwise
  * @returns {{ diff: number, low: number, high: number }} `low` and `high` are the 2.5th and
  *   97.5th percentiles
  */
-export function bootstrapDiff(control, treatment, { iterations = 5000, seed = 1 } = {}) {
+export function bootstrapDiff(
+  control,
+  treatment,
+  { iterations = 5000, seed = 1, perRun = defectCount } = {},
+) {
   const prompts = [...new Set([...control, ...treatment].map((r) => r.prompt))];
   const totals = (runs) => {
     const byPrompt = new Map(prompts.map((p) => [p, { defects: 0, samples: 0 }]));
     for (const r of runs) {
       const t = byPrompt.get(r.prompt);
-      t.defects += r.labels.length;
+      t.defects += perRun(r);
       t.samples += 1;
     }
     return byPrompt;
@@ -141,24 +146,58 @@ export function bootstrapDiff(control, treatment, { iterations = 5000, seed = 1 
   };
 }
 
+/** Mean defects per sample for each prompt. */
+function meanByPrompt(runs) {
+  const sums = new Map();
+  for (const r of runs) {
+    const [defects, samples] = sums.get(r.prompt) ?? [0, 0];
+    sums.set(r.prompt, [defects + r.labels.length, samples + 1]);
+  }
+  return new Map([...sums].map(([p, [d, n]]) => [p, d / n]));
+}
+
+/**
+ * A sign test over prompts: how many had fewer mean defects with the tool, how many more, and how
+ * many the same, with the two-sided exact binomial p for improved vs. worsened (ties dropped).
+ * It uses only the direction per prompt, so unlike {@link bootstrapDiff} it doesn't depend on how
+ * many labels one mistake earns.
+ * @param {Run[]} control
+ * @param {Run[]} treatment
+ * @returns {{ improved: number, worsened: number, tied: number, p: number }}
+ */
+export function signTest(control, treatment) {
+  const [c, t] = [meanByPrompt(control), meanByPrompt(treatment)];
+  const signs = [...c.keys()].map((p) => Math.sign((t.get(p) ?? 0) - c.get(p)));
+  const improved = signs.filter((s) => s < 0).length;
+  const worsened = signs.filter((s) => s > 0).length;
+  const n = improved + worsened;
+  let tail = 0;
+  for (let k = 0, choose = 1; k <= Math.min(improved, worsened); k++) {
+    tail += choose / 2 ** n;
+    choose = (choose * (n - k)) / (k + 1);
+  }
+  return { improved, worsened, tied: signs.length - n, p: Math.min(1, 2 * tail) };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [control, treatment] = ["control", "treatment"].map((arm) => loadRuns(arm));
-  const prompts = JSON.parse(fs.readFileSync(path.join(here, "prompts.json"), "utf8"));
+  const arms = { control: loadRuns("control"), treatment: loadRuns("treatment") };
   assertComplete(
-    control,
-    treatment,
-    prompts.map((p) => p.id),
+    arms,
+    readPrompts().map((p) => p.id),
     TRIALS,
   );
   const rounded = (n) => Math.round(n * 1000) / 1000;
-  for (const [arm, runs] of [
-    ["control", control],
-    ["treatment", treatment],
-  ]) {
-    console.log(arm, JSON.stringify(summarize(runs)));
-  }
-  const { diff, low, high } = bootstrapDiff(control, treatment);
+  for (const [arm, runs] of Object.entries(arms)) console.log(arm, JSON.stringify(summarize(runs)));
+  const interval = (label, options) => {
+    const { diff, low, high } = bootstrapDiff(arms.control, arms.treatment, options);
+    console.log(
+      `treatment - control, ${label}: ${rounded(diff)} (95% CI ${rounded(low)} to ${rounded(high)})`,
+    );
+  };
+  interval("defects per sample");
+  interval("share of samples with a defect", { perRun: (r) => Number(r.labels.length > 0) });
+  const { improved, worsened, tied, p } = signTest(arms.control, arms.treatment);
   console.log(
-    `treatment - control: ${rounded(diff)} defects per sample (95% CI ${rounded(low)} to ${rounded(high)})`,
+    `prompts: ${improved} improved, ${worsened} worsened, ${tied} tied; sign test p = ${p.toPrecision(2)}`,
   );
 }
