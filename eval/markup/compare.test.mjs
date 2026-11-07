@@ -76,19 +76,21 @@ describe("bootstrapDiff", () => {
 describe("signTest", () => {
   /** `improved` prompts lose a defect, `worsened` gain one, `tied` stay at one. */
   const arms = (improved, worsened, tied) => {
-    const ids = (prefix, n) => Array.from({ length: n }, (_, i) => `${prefix}${i}`);
-    return {
-      control: [
-        ...grid(ids("i", improved), [1], 1),
-        ...grid(ids("w", worsened), [1]),
-        ...grid(ids("t", tied), [1], 1),
-      ],
-      treatment: [
-        ...grid(ids("i", improved), [1]),
-        ...grid(ids("w", worsened), [1], 1),
-        ...grid(ids("t", tied), [1], 1),
-      ],
-    };
+    // [prompt-id prefix, how many prompts, control defects, treatment defects]
+    const groups = [
+      ["i", improved, 1, 0],
+      ["w", worsened, 0, 1],
+      ["t", tied, 1, 1],
+    ];
+    const side = (column) =>
+      groups.flatMap((g) =>
+        grid(
+          Array.from({ length: g[1] }, (_, i) => `${g[0]}${i}`),
+          [1],
+          g[column],
+        ),
+      );
+    return { control: side(2), treatment: side(3) };
   };
 
   it("counts prompts that improved, worsened, or tied, by mean defects across trials", () => {

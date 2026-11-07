@@ -100,6 +100,21 @@ function random(seed) {
 const defectCount = (r) => r.labels.length;
 
 /**
+ * Sums `perRun` and counts samples for each prompt.
+ * @param {Run[]} runs
+ * @param {(r: Run) => number} [perRun]
+ * @returns {Map<string, { defects: number, samples: number }>} keyed by prompt id
+ */
+function totalsByPrompt(runs, perRun = defectCount) {
+  const byPrompt = new Map();
+  for (const r of runs) {
+    const t = byPrompt.get(r.prompt) ?? { defects: 0, samples: 0 };
+    byPrompt.set(r.prompt, { defects: t.defects + perRun(r), samples: t.samples + 1 });
+  }
+  return byPrompt;
+}
+
+/**
  * Treatment minus control mean per sample, with a percentile bootstrap interval that resamples
  * whole prompts. Trials of one prompt are not independent (defects cluster on a few prompts), so
  * resampling samples would give an interval that is too narrow.
@@ -120,18 +135,9 @@ export function bootstrapDiff(
   { iterations = 5000, seed = 1, perRun = defectCount } = {},
 ) {
   const prompts = [...new Set([...control, ...treatment].map((r) => r.prompt))];
-  const totals = (runs) => {
-    const byPrompt = new Map(prompts.map((p) => [p, { defects: 0, samples: 0 }]));
-    for (const r of runs) {
-      const t = byPrompt.get(r.prompt);
-      t.defects += perRun(r);
-      t.samples += 1;
-    }
-    return byPrompt;
-  };
-  const [c, t] = [totals(control), totals(treatment)];
+  const [c, t] = [totalsByPrompt(control, perRun), totalsByPrompt(treatment, perRun)];
   const mean = (byPrompt, picked) => {
-    const sum = (key) => picked.reduce((acc, p) => acc + byPrompt.get(p)[key], 0);
+    const sum = (key) => picked.reduce((acc, p) => acc + (byPrompt.get(p)?.[key] ?? 0), 0);
     return sum("defects") / sum("samples");
   };
   const next = random(seed);
@@ -146,16 +152,6 @@ export function bootstrapDiff(
   };
 }
 
-/** Mean defects per sample for each prompt. */
-function meanByPrompt(runs) {
-  const sums = new Map();
-  for (const r of runs) {
-    const [defects, samples] = sums.get(r.prompt) ?? [0, 0];
-    sums.set(r.prompt, [defects + r.labels.length, samples + 1]);
-  }
-  return new Map([...sums].map(([p, [d, n]]) => [p, d / n]));
-}
-
 /**
  * A sign test over prompts: how many had fewer mean defects with the tool, how many more, and how
  * many the same, with the two-sided exact binomial p for improved vs. worsened (ties dropped).
@@ -166,8 +162,9 @@ function meanByPrompt(runs) {
  * @returns {{ improved: number, worsened: number, tied: number, p: number }}
  */
 export function signTest(control, treatment) {
-  const [c, t] = [meanByPrompt(control), meanByPrompt(treatment)];
-  const signs = [...c.keys()].map((p) => Math.sign((t.get(p) ?? 0) - c.get(p)));
+  const mean = ({ defects, samples } = { defects: 0, samples: 1 }) => defects / samples;
+  const [c, t] = [totalsByPrompt(control), totalsByPrompt(treatment)];
+  const signs = [...c.keys()].map((p) => Math.sign(mean(t.get(p)) - mean(c.get(p))));
   const improved = signs.filter((s) => s < 0).length;
   const worsened = signs.filter((s) => s > 0).length;
   const n = improved + worsened;
