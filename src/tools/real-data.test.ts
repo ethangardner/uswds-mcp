@@ -5,6 +5,7 @@ import { loadAllContent } from "../loaders/index.js";
 import { getComponentTool } from "./get-component.js";
 import { searchTool } from "./search.js";
 import { getIconRecolorabilityTool } from "./get-icon-recolorability.js";
+import { getComponentMarkupTool } from "./get-component-markup.js";
 
 // These run only when the real sibling repos (~/devspace/uswds-site and
 // ~/devspace/uswds) are present, e.g. locally on a dev machine. They validate
@@ -13,6 +14,19 @@ import { getIconRecolorabilityTool } from "./get-icon-recolorability.js";
 const hasRealData = existsSync(SITE_ROOT) && existsSync(USWDS_SOURCE_ROOT);
 
 describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
+  it.each([
+    ["accordion", undefined, "usa-accordion", 'class="usa-accordion'],
+    ["accordion", "bordered", "usa-accordion~bordered", "usa-accordion--bordered"],
+    ["table", "compact", "usa-table--scrollable~compact", "usa-table--compact"],
+    ["text-input", "showcase", "usa-input--showcase", 'role="alert"'],
+  ])("get_component_markup(%s, %s) renders %s", async (slug, variant, expected, markup) => {
+    const store = await loadAllContent();
+    const result = await getComponentMarkupTool.handler({ slug, variant }, store);
+    const payload = JSON.parse(result.content[0].text);
+
+    expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
+  });
+
   it("get_component('accordion') returns real guidance", async () => {
     const store = await loadAllContent();
     const result = await getComponentTool.handler({ slug: "accordion" }, store);
