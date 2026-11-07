@@ -1,6 +1,7 @@
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { rm } from "node:fs/promises";
 import { USWDS_SOURCE_ROOT, USWDS_SOURCE_REF_OVERRIDE } from "../config.js";
 
 const execFileAsync = promisify(execFile);
@@ -150,4 +151,26 @@ export async function searchSource(
         text: rest.slice(lineEnd + 1),
       };
     });
+}
+
+/**
+ * Extract `relPaths` at `ref` into `dest` (`git archive | tar -x`), so tools that need a real
+ * file tree, such as twig's filesystem loader with its relative includes, can read it.
+ * `dest` must exist; it should be an empty temp directory. The intermediate archive is removed
+ * even when extraction fails.
+ */
+export async function materializeTree(
+  ref: string,
+  relPaths: string[],
+  dest: string,
+): Promise<void> {
+  relPaths.forEach(assertRelativePath);
+  // Absolute, because git runs with `-C USWDS_SOURCE_ROOT` and tar from this process's cwd.
+  const archive = path.join(path.resolve(dest), ".archive.tar");
+  try {
+    await git(["archive", "--format=tar", "-o", archive, ref, "--", ...relPaths]);
+    await execFileAsync("tar", ["-xf", archive, "-C", dest]);
+  } finally {
+    await rm(archive, { force: true });
+  }
 }
