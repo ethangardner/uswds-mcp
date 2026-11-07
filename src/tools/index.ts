@@ -1,5 +1,6 @@
 import { listComponentsTool } from "./list-components.js";
 import { getComponentTool } from "./get-component.js";
+import { getComponentMarkupTool } from "./get-component-markup.js";
 import { listPatternsTool } from "./list-patterns.js";
 import { getPatternTool } from "./get-pattern.js";
 import { listUtilitiesTool } from "./list-utilities.js";
@@ -32,6 +33,7 @@ export interface Tool {
 export const TOOLS: Tool[] = [
   listComponentsTool,
   getComponentTool,
+  getComponentMarkupTool,
   getSetupTool,
   listPatternsTool,
   getPatternTool,
