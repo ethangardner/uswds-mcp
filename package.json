@@ -6,6 +6,7 @@
   "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "dev": "tsx src/server.ts",
     "start": "node dist/server.js",
     "lint": "eslint src/",
@@ -20,6 +21,7 @@
     "glob": "^14.0.2",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.3.2",
+    "twig": "3.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

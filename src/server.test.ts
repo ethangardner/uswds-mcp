@@ -22,6 +22,7 @@ function minimalArgsFor(toolName: string): unknown {
     list_settings: {},
     get_setup: {},
     get_component: { slug: "accordion" },
+    get_component_markup: { slug: "accordion" },
     get_pattern: { slug: "create-account" },
     get_utility: { slug: "border" },
     get_settings: { category: "general" },

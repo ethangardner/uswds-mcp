@@ -1,4 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { createGitFixtureRepo, removeGitFixtureRepo } from "./test-support/git-fixture.js";
 import type * as GitSourceModule from "./git-source.js";
 
@@ -62,5 +65,37 @@ describe("git-source", () => {
   it("returns no matches (not an error) for a query that doesn't appear anywhere", async () => {
     const matches = await gitSource.searchSource("this-string-does-not-exist-anywhere");
     expect(matches).toEqual([]);
+  });
+
+  describe("materializeTree", () => {
+    let dest: string;
+
+    beforeAll(async () => {
+      dest = await mkdtemp(path.join(tmpdir(), "materialize-"));
+    });
+
+    afterAll(() => rm(dest, { recursive: true, force: true }));
+
+    it("extracts the requested paths at the ref and leaves no archive behind", async () => {
+      await gitSource.materializeTree("v1.0.0", ["packages/usa-accordion"], dest);
+
+      await expect(
+        readFile(path.join(dest, "packages/usa-accordion/src/index.js"), "utf8"),
+      ).resolves.toContain("export function init");
+      await expect(readdir(path.join(dest, "packages"))).resolves.toEqual(["usa-accordion"]);
+      await expect(readdir(dest)).resolves.toEqual(["packages"]);
+    });
+
+    it("leaves no archive behind when it fails", async () => {
+      await expect(gitSource.materializeTree("v1.0.0", ["packages/nope"], dest)).rejects.toThrow();
+
+      expect(await readdir(dest)).not.toContain(".archive.tar");
+    });
+
+    it("rejects paths outside the repo before touching git", async () => {
+      await expect(gitSource.materializeTree("v1.0.0", ["../etc"], dest)).rejects.toThrow(
+        /relative path/i,
+      );
+    });
   });
 });
