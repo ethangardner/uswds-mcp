@@ -1,0 +1,110 @@
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { getComponentMarkupTool } from "./get-component-markup.js";
+import { getComponentTool } from "./get-component.js";
+import { TOOLS } from "./index.js";
+import { NoGoldenMarkupError, readGolden, type Golden } from "../golden/markup.js";
+import type { Component, ContentStore } from "../types.js";
+
+vi.mock("../golden/markup.js", async (original) => ({
+  ...(await original<typeof import("../golden/markup.js")>()),
+  readGolden: vi.fn(),
+}));
+const read = vi.mocked(readGolden);
+
+const golden: Golden = {
+  package: "usa-accordion",
+  variant: "usa-accordion~bordered",
+  variants: ["usa-accordion", "usa-accordion~bordered"],
+  template: "packages/usa-accordion/src/usa-accordion.twig",
+  ref: "v3.14.0",
+  markup: '<div class="usa-accordion usa-accordion--bordered"></div>\n',
+};
+
+const store = {
+  components: new Map(
+    [
+      ["accordion", "usa-accordion"],
+      ["unrendered", "usa-unrendered"],
+      ["data-visualizations", ""],
+    ].map(([slug, pkg]) => [slug, { slug, package: pkg } as Component]),
+  ),
+} as ContentStore;
+
+const call = (args: unknown) => getComponentMarkupTool.handler(args, store);
+
+describe("get_component_markup", () => {
+  beforeEach(() => {
+    read.mockReset();
+    read.mockResolvedValue(golden);
+  });
+
+  it("is registered, and get_component points agents at it", () => {
+    expect(TOOLS).toContain(getComponentMarkupTool);
+    expect(getComponentTool.description).toContain("get_component_markup");
+  });
+
+  it.each([
+    /keep.*(classes|structure)/i,
+    /heading levels?.*outline/i,
+    /only one h1/i,
+    /availableVariants/,
+  ])("tells agents what to keep, adjust and pick: %s", (guidance) => {
+    expect(getComponentMarkupTool.description).toMatch(guidance);
+  });
+
+  it("returns the render with its provenance and the other variants", async () => {
+    const result = await call({ slug: "accordion", variant: "bordered" });
+
+    expect(read).toHaveBeenCalledWith("usa-accordion", { variant: "bordered" });
+    expect(JSON.parse(result.content[0].text)).toEqual({
+      component: "accordion",
+      package: "usa-accordion",
+      variant: "usa-accordion~bordered",
+      template: "packages/usa-accordion/src/usa-accordion.twig",
+      uswdsVersion: "v3.14.0",
+      markup: golden.markup,
+      availableVariants: golden.variants,
+    });
+  });
+
+  it.each([
+    [
+      "unrendered",
+      /^"unrendered" has no rendered markup \(package usa-unrendered\)\. Use get_component_source/,
+    ],
+    [
+      "data-visualizations",
+      /^"data-visualizations" has no rendered markup\. Use get_component_source/,
+    ],
+  ])("points %s, which has no render, at get_component_source", async (slug, message) => {
+    read.mockRejectedValue(new NoGoldenMarkupError("none"));
+
+    const result = await call({ slug });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(message);
+  });
+
+  it.each([
+    [{ slug: "nope" }, /not found.*accordion/],
+    [{}, /slug/],
+    [{ slug: 3 }, /slug/],
+  ])("returns isError for %j without rendering", async (args, message) => {
+    const result = await call(args);
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(message);
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  it("passes a render error's message on as an error result", async () => {
+    read.mockRejectedValue(new Error('"usa-accordion" has no variant "nope". Available: x.'));
+
+    const result = await call({ slug: "accordion", variant: "nope" });
+
+    expect(result).toMatchObject({
+      isError: true,
+      content: [{ text: expect.stringMatching(/no variant "nope"/) }],
+    });
+  });
+});
