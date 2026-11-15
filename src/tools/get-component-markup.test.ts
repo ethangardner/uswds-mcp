@@ -4,6 +4,7 @@ import { getComponentTool } from "./get-component.js";
 import { TOOLS } from "./index.js";
 import { NoGoldenMarkupError, readGolden, type Golden } from "../golden/markup.js";
 import type { Component, ContentStore } from "../types.js";
+import { buildTemplate } from "./test-support/fixture-store.js";
 
 vi.mock("../golden/markup.js", async (original) => ({
   ...(await original<typeof import("../golden/markup.js")>()),
@@ -28,6 +29,9 @@ const store = {
       ["data-visualizations", ""],
     ].map(([slug, pkg]) => [slug, { slug, package: pkg } as Component]),
   ),
+  templates: new Map([
+    ["landing", buildTemplate("landing", { permalink: "/templates/landing-page/" })],
+  ]),
 } as ContentStore;
 
 const call = (args: unknown) => getComponentMarkupTool.handler(args, store);
@@ -96,6 +100,20 @@ describe("get_component_markup", () => {
     expect(result.content[0].text).toMatch(message);
     expect(read).not.toHaveBeenCalled();
   });
+
+  it.each(["landing", "landing-page"])(
+    "points %s, a template, at get_template_markup without rendering",
+    async (slug) => {
+      const result = await call({ slug });
+
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toBe(
+        `"${slug}" is a page or form template, not a component. ` +
+          'Use get_template_markup with slug "landing" for its markup.',
+      );
+      expect(read).not.toHaveBeenCalled();
+    },
+  );
 
   it("passes a render error's message on as an error result", async () => {
     read.mockRejectedValue(new Error('"usa-accordion" has no variant "nope". Available: x.'));

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { search, makeExcerpt } from "./search-index.js";
+import { buildSearchIndex, search, makeExcerpt } from "./search-index.js";
 import type { SearchDocument } from "../types.js";
+import { buildTemplate, makeFixtureStore } from "../tools/test-support/fixture-store.js";
 
 const DOCS: SearchDocument[] = [
   {
@@ -51,6 +52,43 @@ describe("search (ranking)", () => {
   it("filters by content type", () => {
     const results = search(DOCS, "totally", "pattern");
     expect(results.map((r) => r.slug)).toEqual(["no-match"]);
+  });
+});
+
+describe("buildSearchIndex (templates)", () => {
+  const indexWith = (...templates: ReturnType<typeof buildTemplate>[]) =>
+    buildSearchIndex(makeFixtureStore({ templates: new Map(templates.map((t) => [t.slug, t])) }));
+
+  it("indexes a template's guidance, additional sections and components used", () => {
+    const [doc] = indexWith(
+      buildTemplate("landing", {
+        title: "Landing page",
+        lead: "A first impression.",
+        guidance: { about: "About text.", usability: "Usability text." },
+        additionalGuidance: [{ heading: "Component definitions", content: "Hero means x." }],
+        componentsUsed: ["Header", "Hero"],
+      }),
+    ).filter((d) => d.type === "template");
+
+    expect(doc).toMatchObject({
+      type: "template",
+      slug: "landing",
+      titleText: "landing page",
+      leadText: "a first impression.",
+      rawBody: "About text.\n\nUsability text.\n\nHero means x.\n\nHeader Hero",
+    });
+  });
+
+  it("ranks a component ahead of a template that scores the same", () => {
+    const index = indexWith(
+      buildTemplate("accordion-page", {
+        title: "Accordion",
+        lead: "Accordions allow users to control the visibility of sections of content.",
+        guidance: { about: "Uses an accordion." },
+      }),
+    );
+
+    expect(search(index, "accordion").map((r) => r.type)).toEqual(["component", "template"]);
   });
 });
 

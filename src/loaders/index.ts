@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { loadComponents } from "./components.js";
+import { loadTemplates } from "./templates.js";
 import { loadPatterns } from "./patterns.js";
 import { loadUtilities } from "./utilities.js";
 import { loadSettings, loadUtilityModules } from "./settings.js";
@@ -52,20 +53,30 @@ async function readUswdsVersion(): Promise<string> {
 }
 
 export async function loadAllContent(): Promise<ContentStore> {
-  const [components, patterns, utilities, settings, utilityModules, tokens, uswdsVersion] =
-    await Promise.all([
-      settle("components", loadComponents(), new Map()),
-      settle("patterns", loadPatterns(), new Map()),
-      settle("utilities", loadUtilities(), new Map()),
-      settle("settings", loadSettings(), new Map()),
-      settle("utility modules", loadUtilityModules(), []),
-      settle("tokens", loadTokens(), EMPTY_TOKENS),
-      readUswdsVersion(),
-    ]);
+  const [
+    components,
+    templates,
+    patterns,
+    utilities,
+    settings,
+    utilityModules,
+    tokens,
+    uswdsVersion,
+  ] = await Promise.all([
+    settle("components", loadComponents(), new Map()),
+    settle("templates", loadTemplates(), new Map()),
+    settle("patterns", loadPatterns(), new Map()),
+    settle("utilities", loadUtilities(), new Map()),
+    settle("settings", loadSettings(), new Map()),
+    settle("utility modules", loadUtilityModules(), []),
+    settle("tokens", loadTokens(), EMPTY_TOKENS),
+    readUswdsVersion(),
+  ]);
 
-  const searchIndex = buildSearchIndex({ components, patterns, utilities, settings });
+  const searchIndex = buildSearchIndex({ components, templates, patterns, utilities, settings });
   return {
     components,
+    templates,
     patterns,
     utilities,
     settings,
