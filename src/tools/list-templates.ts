@@ -11,7 +11,7 @@ export const listTemplatesTool = {
   description:
     "List all USWDS page and form templates with slug, title, category, summary, and URL. " +
     "Use this to find page skeletons (e.g. landing, documentation, 404) and composite forms " +
-    "(e.g. address-form, sign-in-form) before calling get_template.",
+    "(e.g. address-form, sign-in-form) before calling get_template or get_template_markup.",
   inputSchema: {
     type: "object" as const,
     properties: {
