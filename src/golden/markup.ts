@@ -75,18 +75,8 @@ export function goldenMarkup(
   const plans = new Map<string, Promise<{ root: string; cases: RenderCase[] }>>();
   const renders = new Map<string, Promise<string>>();
 
-  /**
-   * Render one component variant.
-   *
-   * @param pkg - A package name such as `usa-accordion`.
-   * @param options.variant - A variant id (`usa-accordion~bordered`) or a suffix of one
-   *   (`bordered`, see {@link resolveVariant}); defaults to the base variant, or the first one for
-   *   a package without it.
-   * @throws NoGoldenMarkupError if the package has no renders (page templates included).
-   * @throws If the USWDS source isn't available, the variant isn't one of the package's, the
-   *   suffix is ambiguous, or the template fails to render.
-   */
-  async function readGolden(pkg: string, options: { variant?: string } = {}): Promise<Golden> {
+  /** The source's renders for one package, base variant first, planned once per commit. */
+  async function packageCases(pkg: string) {
     let commit: string, ref: string;
     try {
       [commit, ref] = await Promise.all([source.commit(), source.ref()]);
@@ -100,13 +90,42 @@ export function goldenMarkup(
       return { root, cases: (await planRenders(root)).cases };
     });
 
-    const own = pkg === "templates" ? [] : cases.filter((c) => c.package === pkg);
+    const own = cases.filter((c) => c.package === pkg);
     if (!own.length) throw new NoGoldenMarkupError(`No markup is rendered for package "${pkg}".`);
     const ordered = [
       ...own.filter((c) => c.variant === pkg),
       ...own.filter((c) => c.variant !== pkg),
     ];
-    const variants = ordered.map((c) => c.variant);
+    return { commit, ref, root, ordered, variants: ordered.map((c) => c.variant) };
+  }
+
+  /**
+   * List a package's variant ids without rendering any, e.g. to pick one before rendering it.
+   *
+   * @param pkg - A package name such as `usa-accordion`, or `templates` for the page and form
+   *   templates.
+   * @returns The variant ids, base variant first.
+   * @throws NoGoldenMarkupError if the package has no renders.
+   * @throws If the USWDS source isn't available.
+   */
+  async function variantsOf(pkg: string): Promise<string[]> {
+    return (await packageCases(pkg)).variants;
+  }
+
+  /**
+   * Render one variant of a package.
+   *
+   * @param pkg - A package name such as `usa-accordion`, or `templates` for the page and form
+   *   templates.
+   * @param options.variant - A variant id (`usa-accordion~bordered`) or a suffix of one
+   *   (`bordered`, see {@link resolveVariant}); defaults to the base variant, or the first one for
+   *   a package without it.
+   * @throws NoGoldenMarkupError if the package has no renders.
+   * @throws If the USWDS source isn't available, the variant isn't one of the package's, the
+   *   suffix is ambiguous, or the template fails to render.
+   */
+  async function readGolden(pkg: string, options: { variant?: string } = {}): Promise<Golden> {
+    const { commit, ref, root, ordered, variants } = await packageCases(pkg);
     const id = options.variant ? resolveVariant(pkg, variants, options.variant) : variants[0];
     const found = ordered.find((c) => c.variant === id);
     if (!found) {
@@ -126,7 +145,7 @@ export function goldenMarkup(
     };
   }
 
-  return { readGolden };
+  return { readGolden, variantsOf };
 }
 
-export const { readGolden } = goldenMarkup();
+export const { readGolden, variantsOf } = goldenMarkup();

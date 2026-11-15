@@ -67,6 +67,17 @@ describe("goldenMarkup", () => {
     });
   });
 
+  it("renders template markup when requesting the templates package", async () => {
+    await expect(goldenMarkup(source()).readGolden("templates")).resolves.toEqual({
+      package: "templates",
+      variant: "usa-page",
+      variants: ["usa-page"],
+      template: "packages/templates/usa-page/usa-page.twig",
+      ref: "v9.9.9",
+      markup: "<body></body>\n",
+    });
+  });
+
   it.each(["usa-x~big", "big"])("renders the variant asked for as %s", async (variant) => {
     const golden = await goldenMarkup(source()).readGolden("usa-x", { variant });
 
@@ -84,14 +95,18 @@ describe("goldenMarkup", () => {
     expect(first.tree.mock.calls).toEqual([[COMMIT], ["b".repeat(40)]]);
   });
 
-  it.each([
-    ["an unknown package", "usa-nope"],
-    ["the page templates, which aren't components", "templates"],
-  ])("throws NoGoldenMarkupError for %s", async (_label, pkg) => {
-    await expect(goldenMarkup(source()).readGolden(pkg)).rejects.toBeInstanceOf(
-      NoGoldenMarkupError,
-    );
+  it("lists a package's variants, base first, without rendering any", async () => {
+    await expect(goldenMarkup(source()).variantsOf("usa-broken")).resolves.toEqual(["usa-broken"]);
   });
+
+  it.each(["readGolden", "variantsOf"] as const)(
+    "%s throws NoGoldenMarkupError for an unknown package",
+    async (method) => {
+      await expect(goldenMarkup(source())[method]("usa-nope")).rejects.toBeInstanceOf(
+        NoGoldenMarkupError,
+      );
+    },
+  );
 
   it("names the available variants when one doesn't exist", async () => {
     await expect(goldenMarkup(source()).readGolden("usa-x", { variant: "nope" })).rejects.toThrow(

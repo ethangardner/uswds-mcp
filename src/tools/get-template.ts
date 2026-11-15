@@ -27,7 +27,7 @@ export const getTemplateTool = {
     "Get the guidance for a USWDS page or form template: about, when to use, usability, " +
     "accessibility, implementation, related, any additional sections, and the components it " +
     "uses. Pass the template slug (e.g. 'landing', 'documentation', '404', 'address-form', " +
-    "'sign-in').",
+    "'sign-in'). For its markup and variants, call get_template_markup.",
   inputSchema: {
     type: "object" as const,
     properties: {
