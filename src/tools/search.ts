@@ -7,14 +7,17 @@ const schema = z.object({
   query: z
     .string()
     .describe("Search keywords, e.g. 'navigation menu', 'form validation', 'file upload'."),
-  type: z.enum(["component", "pattern", "utility", "setting", "all"]).optional().default("all"),
+  type: z
+    .enum(["component", "template", "pattern", "utility", "setting", "all"])
+    .optional()
+    .default("all"),
   limit: z.number().int().min(1).max(20).optional().default(10),
 });
 
 export const searchTool = {
   name: "search",
   description:
-    "Search across all USWDS documentation — components, patterns, utilities, and settings — by " +
+    "Search across all USWDS documentation — components, templates, patterns, utilities, and settings — by " +
     "keyword. Returns ranked results with excerpts. Useful for discovering what USWDS offers for " +
     "a given use case.",
   inputSchema: {
@@ -26,7 +29,7 @@ export const searchTool = {
       },
       type: {
         type: "string",
-        enum: ["component", "pattern", "utility", "setting", "all"],
+        enum: ["component", "template", "pattern", "utility", "setting", "all"],
         description: "Filter by content type. Defaults to 'all'.",
       },
       limit: {
