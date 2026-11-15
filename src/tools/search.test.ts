@@ -25,6 +25,15 @@ describe("searchTool", () => {
 
     expect(results.length).toBeGreaterThan(0);
     expect(results.every((r: { type: string }) => r.type === "pattern")).toBe(true);
+
+    const templateResult = searchTool.handler(
+      { query: "landing", type: "template" },
+      makeFixtureStore(),
+    );
+    const templateResults = JSON.parse(templateResult.content[0].text);
+    expect(templateResults.length).toBeGreaterThan(0);
+    expect(templateResults[0].type).toBe("template");
+    expect(templateResults[0].slug).toBe("landing");
   });
 
   it("throws on a missing required query", () => {

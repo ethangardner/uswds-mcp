@@ -1,31 +1,64 @@
 import type { ContentStore, ContentType, SearchDocument, SearchResult } from "../types.js";
 
+/**
+ * A search document for an item whose body is its guidance.
+ *
+ * @param parts - The body's paragraphs; empty ones are dropped.
+ */
+function guidanceDocument(
+  type: ContentType,
+  item: { slug: string; title: string; lead: string; permalink: string },
+  parts: Array<string | undefined>,
+): SearchDocument {
+  const rawBody = parts.filter(Boolean).join("\n\n");
+  return {
+    type,
+    slug: item.slug,
+    title: item.title,
+    permalink: item.permalink,
+    titleText: item.title.toLowerCase(),
+    leadText: item.lead.toLowerCase(),
+    bodyText: rawBody.toLowerCase(),
+    rawBody,
+  };
+}
+
 export function buildSearchIndex(
-  content: Pick<ContentStore, "components" | "patterns" | "utilities" | "settings">,
+  content: Pick<ContentStore, "components" | "templates" | "patterns" | "utilities" | "settings">,
 ): SearchDocument[] {
   const index: SearchDocument[] = [];
 
   for (const component of content.components.values()) {
-    const guidanceParts = [
-      component.guidance.whenToUse,
-      component.guidance.whenToConsiderSomethingElse,
-      component.guidance.usability,
-      component.guidance.accessibility,
-      component.guidance.implementation,
-      component.guidance.related,
-      component.variants.map((v) => `${v.variant} ${v.description}`).join(" "),
-    ].filter(Boolean);
-    const rawBody = guidanceParts.join("\n\n");
-    index.push({
-      type: "component",
-      slug: component.slug,
-      title: component.title,
-      permalink: component.permalink,
-      titleText: component.title.toLowerCase(),
-      leadText: component.lead.toLowerCase(),
-      bodyText: rawBody.toLowerCase(),
-      rawBody,
-    });
+    const g = component.guidance;
+    index.push(
+      guidanceDocument("component", component, [
+        g.whenToUse,
+        g.whenToConsiderSomethingElse,
+        g.usability,
+        g.accessibility,
+        g.implementation,
+        g.related,
+        component.variants.map((v) => `${v.variant} ${v.description}`).join(" "),
+      ]),
+    );
+  }
+
+  // After components, so a component wins a tie: search's sort keeps index order.
+  for (const template of content.templates.values()) {
+    const g = template.guidance;
+    index.push(
+      guidanceDocument("template", template, [
+        g.about,
+        g.whenToUse,
+        g.whenToConsiderSomethingElse,
+        g.usability,
+        g.accessibility,
+        g.implementation,
+        g.related,
+        ...(template.additionalGuidance ?? []).map((section) => section.content),
+        template.componentsUsed?.join(" "),
+      ]),
+    );
   }
 
   for (const pattern of content.patterns.values()) {

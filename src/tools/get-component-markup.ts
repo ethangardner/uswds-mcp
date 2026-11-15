@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { errorResult, jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
 import { NoGoldenMarkupError, readGolden } from "../golden/markup.js";
+import { findTemplate } from "../lib/template-lookup.js";
 
 const schema = z.object({
   slug: z.string(),
@@ -48,7 +49,16 @@ export const getComponentMarkupTool = {
     const { slug, variant } = parsed.data;
 
     const component = store.components.get(slug);
-    if (!component) return notFoundResult("Component", slug, store.components.keys());
+    if (!component) {
+      const template = findTemplate(store.templates, slug);
+      if (template) {
+        return errorResult(
+          `"${slug}" is a page or form template, not a component. ` +
+            `Use get_template_markup with slug "${template.slug}" for its markup.`,
+        );
+      }
+      return notFoundResult("Component", slug, store.components.keys());
+    }
 
     try {
       const golden = await readGolden(component.package, { variant });

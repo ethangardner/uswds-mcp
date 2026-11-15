@@ -41,7 +41,7 @@ async function main() {
   process.stderr.write("Loading USWDS documentation...\n");
   const store = await loadAllContent();
   process.stderr.write(
-    `Loaded ${store.components.size} components, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`,
+    `Loaded ${store.components.size} components, ${store.templates.size} templates, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`,
   );
 
   try {
