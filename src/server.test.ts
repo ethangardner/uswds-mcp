@@ -17,12 +17,14 @@ let TOOLS: typeof ToolsList;
 function minimalArgsFor(toolName: string): unknown {
   const args: Record<string, unknown> = {
     list_components: {},
+    list_templates: {},
     list_patterns: {},
     list_utilities: {},
     list_settings: {},
     get_setup: {},
     get_component: { slug: "accordion" },
     get_component_markup: { slug: "accordion" },
+    get_template: { slug: "landing" },
     get_pattern: { slug: "create-account" },
     get_utility: { slug: "border" },
     get_settings: { category: "general" },

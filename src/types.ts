@@ -177,7 +177,29 @@ export interface UtilityModule {
   defaultSize?: number;
 }
 
-export type ContentType = "component" | "pattern" | "utility" | "setting";
+export const TEMPLATE_CATEGORIES = ["Page templates", "Form templates"] as const;
+
+/** A guidance section a template's front matter adds beyond the standard ones. */
+export interface GuidanceSection {
+  heading: string;
+  content: string;
+}
+
+export interface Template {
+  slug: string;
+  title: string;
+  lead: string;
+  permalink: string;
+  category: (typeof TEMPLATE_CATEGORIES)[number];
+  type?: string;
+  package?: string;
+  guidance: ComponentGuidance;
+  /** Sections such as "Additional information" that the site lists in front matter. */
+  additionalGuidance?: GuidanceSection[];
+  componentsUsed?: string[];
+}
+
+export type ContentType = "component" | "pattern" | "utility" | "setting" | "template";
 
 export interface SearchResult {
   type: ContentType;
@@ -201,6 +223,7 @@ export interface SearchDocument {
 
 export interface ContentStore {
   components: Map<string, Component>;
+  templates: Map<string, Template>;
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
   settings: Map<string, SettingGroup>;

@@ -4,9 +4,51 @@ import type {
   Pattern,
   SearchDocument,
   SettingGroup,
+  Template,
   Utility,
   UtilityModule,
 } from "../../types.js";
+
+/**
+ * A page template with only what a test cares about filled in.
+ *
+ * @param slug - The template's slug; the permalink defaults to `/templates/<slug>/`.
+ * @param overrides - Fields to replace.
+ */
+export function buildTemplate(slug: string, overrides: Partial<Template> = {}): Template {
+  return {
+    slug,
+    title: slug,
+    lead: "",
+    permalink: `/templates/${slug}/`,
+    category: "Page templates",
+    guidance: {},
+    ...overrides,
+  };
+}
+
+const FIXTURE_TEMPLATES: Template[] = [
+  buildTemplate("landing", {
+    title: "Landing page",
+    lead: "A welcoming landing page layout.",
+    permalink: "/templates/landing-page/",
+    guidance: {
+      whenToUse: "Use as the homepage or main entry point.",
+      accessibility: "Ensure landmarks are clearly defined.",
+    },
+    componentsUsed: ["Header", "Hero", "Footer"],
+  }),
+  buildTemplate("address-form", {
+    title: "Address form",
+    lead: "Form template for capturing physical addresses.",
+    permalink: "/templates/form-templates/address-form/",
+    category: "Form templates",
+    package: "usa-form-templates",
+    guidance: {
+      whenToUse: "Use to collect standard US address fields.",
+    },
+  }),
+];
 
 const FIXTURE_COMPONENTS: Component[] = [
   {
@@ -211,6 +253,16 @@ const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
     rawBody: "$theme-border-width",
   },
   {
+    type: "template",
+    slug: "landing",
+    title: "Landing page",
+    permalink: "/templates/landing-page/",
+    titleText: "landing page",
+    leadText: "a welcoming landing page layout.",
+    bodyText: "use as the homepage or main entry point. ensure landmarks are clearly defined.",
+    rawBody: "Use as the homepage or main entry point. Ensure landmarks are clearly defined.",
+  },
+  {
     type: "setting",
     slug: "general",
     title: "General",
@@ -225,6 +277,7 @@ const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
 function makeFixtureContentStore(): ContentStore {
   return {
     components: new Map(FIXTURE_COMPONENTS.map((c) => [c.slug, c])),
+    templates: new Map(FIXTURE_TEMPLATES.map((t) => [t.slug, t])),
     patterns: new Map(FIXTURE_PATTERNS.map((p) => [p.slug, p])),
     utilities: new Map(FIXTURE_UTILITIES.map((u) => [u.slug, u])),
     settings: new Map(FIXTURE_SETTINGS.map((s) => [s.slug, s])),

@@ -12,6 +12,7 @@ export const SITE_ROOT = process.env.USWDS_SITE_ROOT ?? path.resolve(__dirname, 
 export const SITE_DIR = SITE_ROOT; // Alias for clarity in some contexts
 
 export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
+export const TEMPLATES_DIR = path.join(SITE_ROOT, "_templates");
 export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");
 export const UTILITIES_DIR = path.join(SITE_ROOT, "_utilities");
 export const TOKENS_DIR = path.join(SITE_ROOT, "_data/tokens");
