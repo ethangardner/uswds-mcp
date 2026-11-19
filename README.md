@@ -86,11 +86,12 @@ Requires `tsx` (included in devDependencies).
 (the default), the server resolves the most recent stable `vX.Y.Z` release tag in `USWDS_SOURCE_ROOT` at
 startup and uses that for the life of the process.
 
-`USWDS_DTCG_TOKENS_ROOT` — optional. Path to a DTCG token package root, the folder that contains `tokens/`
-(e.g. `~/devspace/uswds-elements-fork/packages/tokens`). The server reads every `tokens/**/*.json` file at
-startup and serves the tokens through `get_dtcg_tokens`. There's no default: when it's unset, or the folder
-has no `tokens/` directory or a broken alias, `get_dtcg_tokens` returns an error and the load failure is
-logged to stderr. The other tools are unaffected.
+`USWDS_DTCG_TOKENS_ROOT` — optional. Absolute path to a DTCG token package root, the folder that contains
+`tokens/` (e.g. `/home/<you>/devspace/uswds-elements-fork/packages/tokens`; MCP clients don't expand `~`).
+The server reads every `tokens/**/*.json` file at startup and serves the tokens through `get_dtcg_tokens`.
+There's no default. When it's unset or empty, `get_dtcg_tokens` returns an error. The same happens when the
+folder has no `tokens/` directory, invalid JSON, a path defined twice, or a broken alias, and the load failure
+is logged to stderr. The other tools are unaffected.
 
 ### USWDS source tools
 

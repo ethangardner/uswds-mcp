@@ -36,4 +36,5 @@ export const USWDS_SOURCE_REF_OVERRIDE = process.env.USWDS_SOURCE_REF;
 // Optional DTCG token package (e.g. uswds-elements-fork/packages/tokens).
 // Points at the package root; token JSON is read from its `tokens/` folder.
 // No default: when unset, the DTCG tools report that they aren't configured.
-export const USWDS_DTCG_TOKENS_ROOT = process.env.USWDS_DTCG_TOKENS_ROOT;
+// An empty value counts as unset, so it can't silently resolve to <cwd>/tokens.
+export const USWDS_DTCG_TOKENS_ROOT = process.env.USWDS_DTCG_TOKENS_ROOT || undefined;

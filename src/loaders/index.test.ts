@@ -10,6 +10,10 @@ vi.mock("./settings.js", () => ({
 }));
 vi.mock("./tokens.js", () => ({ loadTokens: vi.fn() }));
 vi.mock("./dtcg-tokens.js", () => ({ loadDtcgTokens: vi.fn() }));
+vi.mock("../config.js", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  USWDS_DTCG_TOKENS_ROOT: "/configured/tokens-package",
+}));
 vi.mock("../lib/search-index.js", () => ({ buildSearchIndex: vi.fn(() => []) }));
 
 const { loadComponents } = await import("./components.js");
@@ -84,6 +88,7 @@ describe("loadAllContent — one bad category must not take down the whole store
     vi.mocked(loadDtcgTokens).mockResolvedValue(dtcgTokens);
 
     expect((await loadAllContent()).dtcgTokens).toBe(dtcgTokens);
+    expect(loadDtcgTokens).toHaveBeenCalledWith("/configured/tokens-package");
   });
 
   it("degrades to no DTCG tokens when the package fails to load", async () => {
