@@ -104,6 +104,49 @@ describe("getTokenOverridesTool", () => {
     expect((await call(args)).isError).toBe(true);
   });
 
+  describe("format css", () => {
+    it("returns a :root block, its declarations, and the properties it references", async () => {
+      const md = { path: "border-radius.md", tier: "theme", value: { value: 0.25, unit: "rem" } };
+      const store = buildDtcgStore([...TOKENS, md]);
+      const name = "--usa-theme-button-border-radius";
+      const value = "var(--usa-theme-border-radius-md)";
+
+      expect(await json({ format: "css", path: "button" }, store)).toEqual({
+        format: "css",
+        code: `:root {\n  ${name}: ${value};\n}`,
+        declarations: [{ token: "button.border-radius", name, value }],
+        requires: ["--usa-theme-border-radius-md"],
+      });
+    });
+
+    it("doesn't need the USWDS source", async () => {
+      vi.mocked(loadSettingDefaults).mockRejectedValue(new Error("no checkout"));
+
+      expect((await call({ format: "css", path: "button" })).isError).toBeUndefined();
+    });
+
+    it("reports a filter that matches nothing as an error", async () => {
+      const result = await call({ format: "css", path: "buton" });
+
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("No DTCG tokens match");
+    });
+
+    it.each([
+      [MAX_FULL_RESULTS, true],
+      [MAX_FULL_RESULTS + 1, false],
+    ])("writes the block for %i selected tokens: %s", async (count, written) => {
+      const many = Array.from({ length: count }, (_, i) => ({
+        ...TOKENS[1],
+        path: `button.r${i}`,
+      }));
+      const data = await json({ format: "css" }, buildDtcgStore(many));
+
+      expect(data.code !== undefined).toBe(written);
+      expect(data.note === undefined).toBe(written);
+    });
+  });
+
   it("names the env var when no DTCG package is loaded", async () => {
     const result = await call({ format: "scss" }, makeFixtureStore({ dtcgTokens: null }));
 
