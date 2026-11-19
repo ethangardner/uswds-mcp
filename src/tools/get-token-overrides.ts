@@ -44,7 +44,8 @@ export const getTokenOverridesTool = {
     "block of the $theme-* settings whose values differ from the USWDS defaults, plus the USWDS " +
     'function call for each token (color("primary"), units(2), radius("md")) to use in custom ' +
     "styles instead of raw hex or rem values. Fork values with no USWDS token are not emitted; " +
-    "the USWDS default applies and they are listed in `fallbacks`. Pass `family` (a font role or " +
+    "the USWDS default applies and they are listed in `fallbacks`, with a warning when the " +
+    "fork's value differs from that default. Pass `family` (a font role or " +
     "type such as 'body' or 'sans') to get size() and line-height() calls; USWDS scales those " +
     "by the family's cap height, so they return a different number than the token's raw value " +
     "by design. Filter with tier or path to list function calls for fewer tokens; the " +

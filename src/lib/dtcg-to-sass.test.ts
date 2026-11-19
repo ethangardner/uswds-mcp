@@ -103,6 +103,7 @@ const DEFAULTS = new Map([
   ["$theme-text-color", '"ink"'],
   ["$theme-header-logo-text-width", "33%"],
   ["$theme-paragraph-margin-top", "1em"],
+  ["$theme-megamenu-columns", "3"],
   ["$theme-body-font-size", '"sm"'],
 ]);
 
@@ -187,7 +188,10 @@ describe("buildSassOverrides", () => {
     ],
     [
       "an alias with no USWDS token",
-      token("paragraph.margin-top", "theme", "$theme-paragraph-margin-top", "spacing.1em"),
+      token("paragraph.margin-top", "theme", "$theme-paragraph-margin-top", "spacing.1em", {
+        value: 1,
+        unit: "em",
+      }),
       "{spacing.1em}",
       "1em",
     ],
@@ -197,6 +201,30 @@ describe("buildSassOverrides", () => {
     expect(result.overrides).toEqual([]);
     expect(result.fallbacks).toEqual([
       { token: t.path, setting: t.sassVariable, forkValue, default: def },
+    ]);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it.each([
+    [
+      "a literal",
+      token("megamenu.columns", "component", "$theme-megamenu-columns", undefined, 4),
+      "4",
+      "3",
+    ],
+    [
+      "an alias with no USWDS token",
+      token("paragraph.margin-top", "theme", "$theme-paragraph-margin-top", "spacing.2em", {
+        value: 2,
+        unit: "em",
+      }),
+      "2em",
+      "1em",
+    ],
+  ])("warns when %s differs from the USWDS default it falls back to", (_, t, css, def) => {
+    expect(buildSassOverrides([t], DEFAULTS).warnings).toEqual([
+      `${t.sassVariable} (${t.path}): the fork's ${css} has no USWDS token, so the USWDS ` +
+        `default ${def} applies. Set it by hand if the project needs the fork's value.`,
     ]);
   });
 

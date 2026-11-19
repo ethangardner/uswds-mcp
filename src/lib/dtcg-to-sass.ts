@@ -130,6 +130,15 @@ function canonical(value: string): string {
   return halfStep(bare) ?? bare;
 }
 
+/** A resolved DTCG value as CSS: `{ value: 33, unit: "%" }` → `33%`, `3` → `3`. */
+function cssText(value: unknown): string {
+  if (typeof value === "object" && value !== null && "value" in value) {
+    const { value: n, unit = "" } = value as { value: unknown; unit?: string };
+    return `${String(n)}${unit}`;
+  }
+  return typeof value === "string" ? value : JSON.stringify(value);
+}
+
 export interface SassOverrides {
   code: string;
   overrides: Array<{ token: string; setting: string; value: string; default: string }>;
@@ -143,7 +152,8 @@ export interface SassOverrides {
  *
  * - The setting name always comes from `sassVariable`, never the token path.
  * - A token whose value has no USWDS token (a literal, or an alias like `spacing.1em`)
- *   falls back to the USWDS default and is listed in `fallbacks` instead of `overrides`.
+ *   falls back to the USWDS default and is listed in `fallbacks` instead of `overrides`,
+ *   with a warning when the fork's value differs from that default.
  * - Only settings that differ from the default are emitted.
  * - A token whose own path is a USWDS token family (theme and state tokens such as
  *   `color.primary`) gets a call by its own name, `color("primary")`, so custom styles follow
@@ -210,6 +220,14 @@ export function buildSassOverrides(
 
     if (value === undefined) {
       result.fallbacks.push({ token: t.path, setting, forkValue, default: def });
+      // Some settings feed Sass functions (megamenu columns), so a CSS value can't stand in.
+      const css = cssText(t.value);
+      if (canonical(css) !== canonical(def)) {
+        result.warnings.push(
+          `${setting} (${t.path}): the fork's ${css} has no USWDS token, so the USWDS default ` +
+            `${def} applies. Set it by hand if the project needs the fork's value.`,
+        );
+      }
       continue;
     }
     if (canonical(value) !== canonical(def)) {
