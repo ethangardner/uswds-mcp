@@ -1,6 +1,7 @@
 import type {
   Component,
   ContentStore,
+  DtcgToken,
   Pattern,
   SearchDocument,
   SettingGroup,
@@ -322,4 +323,9 @@ function makeFixtureContentStore(): ContentStore {
  */
 export function makeFixtureStore(overrides: Partial<ContentStore> = {}): ContentStore {
   return { ...makeFixtureContentStore(), ...overrides };
+}
+
+/** A fixture store whose DTCG package holds exactly `tokens`. */
+export function buildDtcgStore(tokens: DtcgToken[]): ContentStore {
+  return makeFixtureStore({ dtcgTokens: new Map(tokens.map((t) => [t.path, t])) });
 }

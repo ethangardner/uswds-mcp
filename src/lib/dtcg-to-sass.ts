@@ -2,6 +2,18 @@ import type { DtcgToken } from "../types.js";
 
 const q = (s: string) => `"${s}"`;
 
+/** A token as a Sass argument: numeric keys bare (`radius(0)` works, `radius("0")` doesn't). */
+const arg = (k: string) => (/^\d+$/.test(k) ? k : q(k));
+
+/** The key itself, for settings that take a bare number or keyword. */
+const raw = (k: string) => k;
+
+/** `05` → `0.5`, `205` → `2.5`; undefined for anything else. */
+function halfStep(key: string): string | undefined {
+  const half = /^(\d?)05$/.exec(key);
+  return half ? `${half[1] || "0"}.5` : undefined;
+}
+
 /** USWDS measure tokens are numbered 1–6 (`_properties.scss`); the DTCG tokens name them. */
 const MEASURE: Record<string, string> = {
   smaller: "1",
@@ -14,10 +26,11 @@ const MEASURE: Record<string, string> = {
 };
 
 /**
- * DTCG color names that USWDS spells differently. USWDS's `color()` and color settings know
- * `$theme-color-base-ink` only as `"ink"`; `color("base-ink")` fails to compile.
+ * DTCG color names that USWDS spells differently; the DTCG names fail to compile.
+ * USWDS knows `$theme-color-base-ink` only as `"ink"`, and has no `gray-100` grade:
+ * its `#000000` is `"black"`.
  */
-const USWDS_COLOR_NAMES: Record<string, string> = { "base-ink": "ink" };
+const USWDS_COLOR_NAMES: Record<string, string> = { "base-ink": "ink", "gray-100": "black" };
 
 /** `blue.vivid.60` → `blue-60v`; `blue.10` → `blue-10`; `base-ink` → `ink`. */
 function colorToken(key: string): string {
@@ -26,17 +39,13 @@ function colorToken(key: string): string {
 }
 
 /**
- * The USWDS spacing token for a DTCG spacing key, written the way USWDS defaults write it:
+ * The `units()` argument for a DTCG spacing key, written the way USWDS defaults write it:
  * half steps as numbers (`05` → `0.5`, which `units()` maps back to `"05"`), whole steps as
- * numbers, named sizes quoted. `em` and negative keys have no USWDS spacing token; the
- * settings that use them take raw CSS.
+ * numbers, named sizes and negatives quoted. `em` keys have no USWDS spacing token.
  */
-function spacingValue(key: string): string | undefined {
-  if (/em$|^neg-/.test(key)) return undefined;
-  const half = /^(\d?)05$/.exec(key);
-  if (half) return `${half[1] || "0"}.5`;
-  if (/^\d+$/.test(key)) return key;
-  return q(key);
+function spacingArg(key: string): string | undefined {
+  if (key.endsWith("em")) return undefined;
+  return halfStep(key) ?? arg(key);
 }
 
 interface Rule {
@@ -50,39 +59,40 @@ interface Rule {
 const RULES: Record<string, Rule> = {
   color: { value: (k) => q(colorToken(k)), call: (k) => `color(${q(colorToken(k))})` },
   spacing: {
-    value: spacingValue,
+    // The settings that use negative spacing (e.g. a sticky offset) take raw CSS, not a token.
+    value: (k) => (k.startsWith("neg-") ? undefined : spacingArg(k)),
     call: (k) => {
-      const v = spacingValue(k);
+      const v = spacingArg(k);
       return v === undefined ? null : `units(${v})`;
     },
   },
   breakpoint: { value: q, call: (k) => `units(${q(k)})` },
-  "border-radius": { value: q, call: (k) => `radius(${q(k)})` },
+  "border-radius": { value: arg, call: (k) => `radius(${arg(k)})` },
   "font-role": { value: q, call: (k) => `family(${q(k)})` },
   "font-type": { value: q, call: (k) => `family(${q(k)})` },
   // family() takes a role or type, not a typeface name.
   "font-family": { value: q, call: () => null },
   // size() and line-height() need a family the token doesn't carry.
   "type-scale": { value: q, call: (k, f) => (f ? `size(${q(f)}, ${q(k)})` : null) },
-  "line-height": { value: (k) => k, call: (k, f) => (f ? `line-height(${q(f)}, ${k})` : null) },
-  "font-weight": {
-    value: (k) => k,
-    call: (k) => `font-weight(${/^\d+$/.test(k) ? k : q(k)})`,
-  },
+  "line-height": { value: raw, call: (k, f) => (f ? `line-height(${q(f)}, ${k})` : null) },
+  "font-weight": { value: raw, call: (k) => `font-weight(${arg(k)})` },
   // System type-scale steps; size() takes the theme scale names instead.
-  "font-size": { value: (k) => k, call: () => null },
+  "font-size": { value: raw, call: () => null },
   measure: {
     value: (k) => MEASURE[k],
-    call: (k) => (MEASURE[k] ? `measure(${MEASURE[k]})` : null),
+    call: (k) => {
+      const n = MEASURE[k];
+      return n ? `measure(${n})` : null;
+    },
   },
-  "border-style": { value: (k) => k, call: () => null },
+  "border-style": { value: raw, call: () => null },
 };
 
 /** Splits `color.blue.10` into its rule and the key `blue.10`; undefined for an unknown root. */
-function ruleFor(path: string): [Rule, string] | undefined {
+function ruleFor(path: string): { rule: Rule; key: string } | undefined {
   const [root, ...rest] = path.split(".");
   const rule = RULES[root];
-  return rule ? [rule, rest.join(".")] : undefined;
+  return rule ? { rule, key: rest.join(".") } : undefined;
 }
 
 /**
@@ -94,7 +104,7 @@ function ruleFor(path: string): [Rule, string] | undefined {
  */
 export function sassValue(path: string): string | undefined {
   const found = ruleFor(path);
-  return found ? found[0].value(found[1]) : undefined;
+  return found?.rule.value(found.key);
 }
 
 /**
@@ -107,7 +117,7 @@ export function sassValue(path: string): string | undefined {
  */
 export function sassCall(path: string, family?: string): string | null {
   const found = ruleFor(path);
-  return found ? found[0].call(found[1], family) : null;
+  return found ? found.rule.call(found.key, family) : null;
 }
 
 /**
@@ -116,9 +126,7 @@ export function sassCall(path: string, family?: string): string | null {
  */
 function canonical(value: string): string {
   const bare = value.replace(/^["']|["']$/g, "");
-  const half = /^(\d?)05$/.exec(bare);
-  if (half) return `${half[1] || "0"}.5`;
-  return bare;
+  return halfStep(bare) ?? bare;
 }
 
 export interface SassOverrides {
@@ -150,8 +158,7 @@ export function buildSassOverrides(
   defaults: Map<string, string>,
   family?: string,
 ): SassOverrides {
-  const result: SassOverrides = {
-    code: "",
+  const result: Omit<SassOverrides, "code"> = {
     overrides: [],
     functions: [],
     fallbacks: [],
@@ -187,8 +194,8 @@ export function buildSassOverrides(
     }
   }
 
-  result.code = result.overrides.length
+  const code = result.overrides.length
     ? `@use "uswds" with (\n${result.overrides.map((o) => `  ${o.setting}: ${o.value}`).join(",\n")}\n);`
     : "// Every setting matches the USWDS default; no overrides needed.";
-  return result;
+  return { code, ...result };
 }

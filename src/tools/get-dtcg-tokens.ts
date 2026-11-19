@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ContentStore } from "../types.js";
+import type { ContentStore, DtcgToken } from "../types.js";
 import { errorResult, invalidArgsResult, jsonResult, type ToolResult } from "../lib/tool-result.js";
 
 export const TIERS = ["system", "theme", "state", "component"] as const;
@@ -18,9 +18,10 @@ export const DTCG_FILTER_PROPERTIES = {
   },
 };
 
-/** True when `tokenPath` is `path` itself or sits inside the group `path`. */
-export const matchesPath = (tokenPath: string, path: string) =>
-  tokenPath === path || tokenPath.startsWith(`${path}.`);
+/** True when `token` passes the optional `tier` and `path` filters (`path` is a token or a group). */
+export const matchesFilter = (token: DtcgToken, { tier, path }: z.infer<typeof dtcgFilterSchema>) =>
+  (!tier || token.tier === tier) &&
+  (!path || token.path === path || token.path.startsWith(`${path}.`));
 
 const schema = dtcgFilterSchema.extend({ sassVariable: z.string().optional() });
 
@@ -79,10 +80,7 @@ export const getDtcgTokensTool = {
     }
 
     const matches = tokens.filter(
-      (t) =>
-        (!tier || t.tier === tier) &&
-        (!path || matchesPath(t.path, path)) &&
-        (!sassVariable || t.sassVariable === sassVariable),
+      (t) => matchesFilter(t, { tier, path }) && (!sassVariable || t.sassVariable === sassVariable),
     );
     if (matches.length === 0) {
       return errorResult(

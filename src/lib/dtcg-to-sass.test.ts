@@ -10,6 +10,7 @@ describe("sassValue: the USWDS setting value for a referenced token", () => {
     ["color.base-lightest", '"base-lightest"'],
     ["color.white", '"white"'],
     ["color.base-ink", '"ink"'],
+    ["color.gray.100", '"black"'],
     ["spacing.05", "0.5"],
     ["spacing.105", "1.5"],
     ["spacing.205", "2.5"],
@@ -19,6 +20,7 @@ describe("sassValue: the USWDS setting value for a referenced token", () => {
     ["spacing.card-lg", '"card-lg"'],
     ["spacing.mobile-lg", '"mobile-lg"'],
     ["border-radius.md", '"md"'],
+    ["border-radius.0", "0"],
     ["font-role.ui", '"ui"'],
     ["font-type.sans", '"sans"'],
     ["font-family.source-sans-pro", '"source-sans-pro"'],
@@ -58,6 +60,9 @@ describe("sassCall: the USWDS function call for custom styles", () => {
     ["spacing.2px", undefined, 'units("2px")'],
     ["breakpoint.tablet", undefined, 'units("tablet")'],
     ["border-radius.md", undefined, 'radius("md")'],
+    ["border-radius.0", undefined, "radius(0)"],
+    ["color.gray.100", undefined, 'color("black")'],
+    ["spacing.neg-1px", undefined, 'units("neg-1px")'],
     ["font-role.ui", undefined, 'family("ui")'],
     ["font-type.serif", undefined, 'family("serif")'],
     ["font-weight.bold", undefined, 'font-weight("bold")'],
@@ -148,6 +153,20 @@ describe("buildSassOverrides", () => {
     ],
   ])("treats %s as unchanged", (_, t) => {
     expect(buildSassOverrides([t], DEFAULTS).overrides).toEqual([]);
+  });
+
+  it("separates several overrides with commas", () => {
+    const red = token("color.primary-dark", "theme", "$theme-color-primary", "color.red.vivid.70");
+    const pill = token(
+      "button.border-radius",
+      "component",
+      "$theme-button-border-radius",
+      "border-radius.lg",
+    );
+
+    expect(buildSassOverrides([red, pill], DEFAULTS).code).toBe(
+      '@use "uswds" with (\n  $theme-color-primary: "red-70v",\n  $theme-button-border-radius: "lg"\n);',
+    );
   });
 
   it("says so when nothing differs", () => {

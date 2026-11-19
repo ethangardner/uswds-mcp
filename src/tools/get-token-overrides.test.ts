@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { makeFixtureStore } from "./test-support/fixture-store.js";
+import { buildDtcgStore, makeFixtureStore } from "./test-support/fixture-store.js";
 import { MAX_FULL_RESULTS } from "./get-dtcg-tokens.js";
 import type { DtcgToken } from "../types.js";
 
@@ -24,10 +24,9 @@ const TOKENS: DtcgToken[] = [
   },
 ];
 
-const storeOf = (tokens: DtcgToken[]) =>
-  makeFixtureStore({ dtcgTokens: new Map(tokens.map((t) => [t.path, t])) });
-const call = (args: unknown, store = storeOf(TOKENS)) => getTokenOverridesTool.handler(args, store);
-const json = async (args: unknown, store?: ReturnType<typeof storeOf>) =>
+const call = (args: unknown, store = buildDtcgStore(TOKENS)) =>
+  getTokenOverridesTool.handler(args, store);
+const json = async (args: unknown, store?: ReturnType<typeof buildDtcgStore>) =>
   JSON.parse((await call(args, store)).content[0].text);
 
 beforeEach(() => {
@@ -35,6 +34,7 @@ beforeEach(() => {
     new Map([
       ["$theme-color-primary", '"blue-60v"'],
       ["$theme-button-border-radius", '"md"'],
+      ["$theme-body-font-size", '"sm"'],
     ]),
   );
 });
@@ -59,13 +59,13 @@ describe("getTokenOverridesTool", () => {
   });
 
   it("passes the family through to size() calls", async () => {
-    const store = storeOf([
+    const store = buildDtcgStore([
       {
         path: "body.font-size",
         tier: "theme",
         value: {},
         aliasOf: "type-scale.sm",
-        sassVariable: "$theme-color-primary",
+        sassVariable: "$theme-body-font-size",
       },
     ]);
 
@@ -74,23 +74,35 @@ describe("getTokenOverridesTool", () => {
     );
   });
 
-  it("leaves out the function list when too many tokens are selected", async () => {
-    const many = Array.from({ length: MAX_FULL_RESULTS + 1 }, (_, i) => ({
-      ...TOKENS[1],
-      path: `button.r${i}`,
-    }));
-    const data = await json({ format: "scss" }, storeOf(many));
+  it.each([
+    [MAX_FULL_RESULTS, true],
+    [MAX_FULL_RESULTS + 1, false],
+  ])("lists function calls for %i selected tokens: %s", async (count, listed) => {
+    const many = Array.from({ length: count }, (_, i) => ({ ...TOKENS[1], path: `button.r${i}` }));
+    const data = await json({ format: "scss" }, buildDtcgStore(many));
 
-    expect(data.functions).toBeUndefined();
-    expect(data.note).toContain("path");
+    expect(data.functions !== undefined).toBe(listed);
+    expect(data.note === undefined).toBe(listed);
   });
 
-  it.each([[{}], [{ format: "less" }], [{ format: "scss", path: "" }]])(
-    "rejects the invalid arguments %j",
-    async (args) => {
-      expect((await call(args)).isError).toBe(true);
+  it.each([[{ path: "buton" }], [{ tier: "system" }]])(
+    "reports %j, which selects no settings, as an error",
+    async (filter) => {
+      const result = await call({ format: "scss", ...filter });
+
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("No theme, state or component tokens");
     },
   );
+
+  it.each([
+    [{}],
+    [{ format: "less" }],
+    [{ format: "scss", path: "" }],
+    [{ format: "scss", family: "source-sans-pro" }],
+  ])("rejects the invalid arguments %j", async (args) => {
+    expect((await call(args)).isError).toBe(true);
+  });
 
   it("names the env var when no DTCG package is loaded", async () => {
     const result = await call({ format: "scss" }, makeFixtureStore({ dtcgTokens: null }));

@@ -18,7 +18,7 @@ vi.mock("./git-source.js", () => ({
 }));
 
 const { parseSettingDefaults, loadSettingDefaults } = await import("./uswds-setting-defaults.js");
-const { readSourceFile } = await import("./git-source.js");
+const { getSourceRef, readSourceFile } = await import("./git-source.js");
 
 describe("parseSettingDefaults", () => {
   it("reads each `$var: value !default;` declaration as written", () => {
@@ -54,11 +54,17 @@ describe("loadSettingDefaults", () => {
     );
   });
 
-  it("reads the source once per ref", async () => {
-    vi.mocked(readSourceFile).mockClear();
-    await loadSettingDefaults();
-    await loadSettingDefaults();
+  it("reads the two settings files once per ref", async () => {
+    const readsAt = async (ref: string) => {
+      vi.mocked(getSourceRef).mockResolvedValue(ref);
+      vi.mocked(readSourceFile).mockClear();
+      await loadSettingDefaults();
+      await loadSettingDefaults();
+      return vi.mocked(readSourceFile).mock.calls.length;
+    };
 
-    expect(readSourceFile).not.toHaveBeenCalled();
+    expect(await readsAt("v1.0.0")).toBe(2);
+    expect(await readsAt("v2.0.0")).toBe(2);
+    expect(await readsAt("v1.0.0")).toBe(0);
   });
 });

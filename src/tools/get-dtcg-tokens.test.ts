@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { getDtcgTokensTool, MAX_FULL_RESULTS } from "./get-dtcg-tokens.js";
-import { makeFixtureStore } from "./test-support/fixture-store.js";
+import { buildDtcgStore, makeFixtureStore } from "./test-support/fixture-store.js";
 import type { DtcgToken } from "../types.js";
 
 const TOKENS: DtcgToken[] = [
@@ -18,9 +18,7 @@ const TOKENS: DtcgToken[] = [
   { path: "legacy.gap", value: "1rem" },
 ];
 
-const storeOf = (tokens: DtcgToken[]) =>
-  makeFixtureStore({ dtcgTokens: new Map(tokens.map((t) => [t.path, t])) });
-const store = storeOf(TOKENS);
+const store = buildDtcgStore(TOKENS);
 const call = (args: unknown, s = store) => getDtcgTokensTool.handler(args, s);
 const json = (args: unknown, s = store) => JSON.parse(call(args, s).content[0].text);
 const paths = (args: unknown) => json(args).map((t: DtcgToken) => t.path);
@@ -75,7 +73,7 @@ describe("getDtcgTokensTool", () => {
       value: i,
     }));
 
-    expect(json({ path: "size" }, storeOf(many))).toEqual({
+    expect(json({ path: "size" }, buildDtcgStore(many))).toEqual({
       count: MAX_FULL_RESULTS + 1,
       paths: many.map((t) => t.path),
       note: expect.stringContaining("narrower path"),
