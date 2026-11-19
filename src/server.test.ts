@@ -31,6 +31,7 @@ function minimalArgsFor(toolName: string): unknown {
     get_settings: { category: "general" },
     get_design_tokens: { category: "color" },
     get_dtcg_tokens: {},
+    get_token_overrides: { format: "scss" },
     search: { query: "accordion" },
     check_contrast: { foreground: "#000000", background: "#ffffff" },
     list_uswds_source: {},

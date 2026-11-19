@@ -16,6 +16,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `get_settings`            | Full global theme settings for a category, incl. the utility-modules table                                         |
 | `get_design_tokens`       | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex, conversion, order, special) |
 | `get_dtcg_tokens`         | Tokens from a DTCG token package (`USWDS_DTCG_TOKENS_ROOT`) by tier, path, or USWDS Sass variable                  |
+| `get_token_overrides`     | Turn DTCG tokens into a `@use "uswds" with (...)` settings block and USWDS function calls                          |
 | `search`                  | Full-text search across all components, patterns, utilities, and settings                                          |
 | `list_uswds_source`       | Browse the USWDS source code tree (packages, stylesheets, etc.)                                                    |
 | `get_uswds_source_file`   | Get the raw content of any file from the USWDS source                                                              |
@@ -88,10 +89,12 @@ startup and uses that for the life of the process.
 
 `USWDS_DTCG_TOKENS_ROOT` — optional. Absolute path to a DTCG token package root, the folder that contains
 `tokens/` (e.g. `/home/<you>/devspace/uswds-elements-fork/packages/tokens`; MCP clients don't expand `~`).
-The server reads every `tokens/**/*.json` file at startup and serves the tokens through `get_dtcg_tokens`.
-There's no default. When it's unset or empty, `get_dtcg_tokens` returns an error. The same happens when the
+The server reads every `tokens/**/*.json` file at startup and serves the tokens through `get_dtcg_tokens`
+and `get_token_overrides`. There's no default. When it's unset or empty, both tools return an error. The same happens when the
 folder has no `tokens/` directory, invalid JSON, a path defined twice, or a broken alias, and the load failure
-is logged to stderr. The other tools are unaffected.
+is logged to stderr. The other tools are unaffected. `get_token_overrides` compares against the setting
+defaults in USWDS source (`packages/uswds-core/src/styles/settings/_settings-*.scss` at the resolved ref), so
+it also needs `USWDS_SOURCE_ROOT`.
 
 ### USWDS source tools
 

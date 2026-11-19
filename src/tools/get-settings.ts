@@ -24,7 +24,8 @@ export const getSettingsTool = {
     "Each entry includes the Sass variable name, default value, and description. The 'utilities' " +
     "category also includes the full utility-modules table (all 57 Sass utility modules with " +
     "their base class prefix), matching the page's Utility modules table. Use list_settings to " +
-    "see all categories, or get_component for per-component settings.",
+    "see all categories, or get_component for per-component settings. To set these from a " +
+    "DTCG token package, use get_token_overrides.",
   inputSchema: {
     type: "object" as const,
     properties: {

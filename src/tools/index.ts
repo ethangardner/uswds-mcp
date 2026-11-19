@@ -12,6 +12,7 @@ import { listSettingsTool } from "./list-settings.js";
 import { getSettingsTool } from "./get-settings.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { getDtcgTokensTool } from "./get-dtcg-tokens.js";
+import { getTokenOverridesTool } from "./get-token-overrides.js";
 import { searchTool } from "./search.js";
 import { listUswdsSourceTool } from "./list-uswds-source.js";
 import { getUswdsSourceFileTool } from "./get-uswds-source-file.js";
@@ -50,6 +51,7 @@ export const TOOLS: Tool[] = [
   getSettingsTool,
   getDesignTokensTool,
   getDtcgTokensTool,
+  getTokenOverridesTool,
   searchTool,
   listUswdsSourceTool,
   getUswdsSourceFileTool,

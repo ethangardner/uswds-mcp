@@ -2,13 +2,27 @@ import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { errorResult, invalidArgsResult, jsonResult, type ToolResult } from "../lib/tool-result.js";
 
-const TIERS = ["system", "theme", "state", "component"] as const;
+export const TIERS = ["system", "theme", "state", "component"] as const;
 
-const schema = z.object({
+/** The `tier` and `path` filters shared by the DTCG tools. */
+export const dtcgFilterSchema = z.object({
   tier: z.enum(TIERS).optional(),
   path: z.string().min(1).optional(),
-  sassVariable: z.string().optional(),
 });
+
+export const DTCG_FILTER_PROPERTIES = {
+  tier: { type: "string", enum: [...TIERS], description: "Only tokens in this tier." },
+  path: {
+    type: "string",
+    description: "A token path or a group prefix, e.g. 'color.primary' or 'button'.",
+  },
+};
+
+/** True when `tokenPath` is `path` itself or sits inside the group `path`. */
+export const matchesPath = (tokenPath: string, path: string) =>
+  tokenPath === path || tokenPath.startsWith(`${path}.`);
+
+const schema = dtcgFilterSchema.extend({ sassVariable: z.string().optional() });
 
 /**
  * Above this many matches the tool returns paths only. A full record averages about 200 bytes,
@@ -16,7 +30,7 @@ const schema = z.object({
  */
 export const MAX_FULL_RESULTS = 50;
 
-const NOT_LOADED =
+export const NOT_LOADED =
   "No DTCG token package is loaded. Set USWDS_DTCG_TOKENS_ROOT to the package root (the folder " +
   "that contains tokens/, e.g. uswds-elements-fork/packages/tokens) and restart the server. If " +
   "it is already set, the server's stderr has the load error.";
@@ -36,11 +50,7 @@ export const getDtcgTokensTool = {
   inputSchema: {
     type: "object" as const,
     properties: {
-      tier: { type: "string", enum: [...TIERS], description: "Only tokens in this tier." },
-      path: {
-        type: "string",
-        description: "A token path or a group prefix, e.g. 'color.primary' or 'button'.",
-      },
+      ...DTCG_FILTER_PROPERTIES,
       sassVariable: {
         type: "string",
         description: "The USWDS Sass variable a token ports, e.g. '$theme-color-primary'.",
@@ -71,7 +81,7 @@ export const getDtcgTokensTool = {
     const matches = tokens.filter(
       (t) =>
         (!tier || t.tier === tier) &&
-        (!path || t.path === path || t.path.startsWith(`${path}.`)) &&
+        (!path || matchesPath(t.path, path)) &&
         (!sassVariable || t.sassVariable === sassVariable),
     );
     if (matches.length === 0) {
