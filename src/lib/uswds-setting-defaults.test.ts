@@ -18,7 +18,7 @@ vi.mock("./git-source.js", () => ({
 }));
 
 const { parseSettingDefaults, loadSettingDefaults } = await import("./uswds-setting-defaults.js");
-const { getSourceRef, readSourceFile } = await import("./git-source.js");
+const { getSourceRef, listSourceFiles, readSourceFile } = await import("./git-source.js");
 
 describe("parseSettingDefaults", () => {
   it("reads each `$var: value !default;` declaration as written", () => {
@@ -52,6 +52,14 @@ describe("loadSettingDefaults", () => {
         ["$theme-megamenu-columns", "3"],
       ]),
     );
+  });
+
+  it("rejects a ref with no settings, naming the ref, instead of caching nothing", async () => {
+    vi.mocked(getSourceRef).mockResolvedValue("v2.13.3");
+    vi.mocked(listSourceFiles).mockResolvedValueOnce([]);
+
+    await expect(loadSettingDefaults()).rejects.toThrow("v2.13.3");
+    expect((await loadSettingDefaults()).size).toBe(2);
   });
 
   it("reads the two settings files once per ref", async () => {

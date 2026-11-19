@@ -1,5 +1,6 @@
 import type { DtcgToken } from "../types.js";
 
+/** Quotes a token name as a Sass string: `md` → `"md"`. */
 const q = (s: string) => `"${s}"`;
 
 /** A token as a Sass argument: numeric keys bare (`radius(0)` works, `radius("0")` doesn't). */
@@ -164,6 +165,7 @@ export function buildSassOverrides(
     fallbacks: [],
     warnings: [],
   };
+  const seen = new Map<string, { token: string; shown: string }>();
 
   for (const t of tokens) {
     if (t.tier === "system" || !t.sassVariable) continue;
@@ -172,6 +174,13 @@ export function buildSassOverrides(
     if (def === undefined) {
       result.warnings.push(
         `${setting} (${t.path}) isn't a setting in this USWDS release; skipped.`,
+      );
+      continue;
+    }
+    if (t.sassKey) {
+      result.warnings.push(
+        `${setting} (${t.path}) sets only the map key ${t.sassKey}; skipped. ` +
+          "Set that key in the map yourself.",
       );
       continue;
     }
@@ -184,8 +193,22 @@ export function buildSassOverrides(
     });
 
     const value = t.aliasOf ? sassValue(t.aliasOf) : undefined;
+    const forkValue = t.aliasOf ? `{${t.aliasOf}}` : t.value;
+    // Sass rejects a `with` block that configures one variable twice.
+    const shown = value ?? JSON.stringify(forkValue);
+    const first = seen.get(setting);
+    if (first) {
+      if (first.shown !== shown) {
+        result.warnings.push(
+          `${setting} is set by both ${first.token} (${first.shown}) and ${t.path} (${shown}); ` +
+            `kept ${first.token}.`,
+        );
+      }
+      continue;
+    }
+    seen.set(setting, { token: t.path, shown });
+
     if (value === undefined) {
-      const forkValue = t.aliasOf ? `{${t.aliasOf}}` : t.value;
       result.fallbacks.push({ token: t.path, setting, forkValue, default: def });
       continue;
     }

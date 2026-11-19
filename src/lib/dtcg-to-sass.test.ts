@@ -212,6 +212,34 @@ describe("buildSassOverrides", () => {
     ]);
   });
 
+  it("emits a setting once when two tokens port it, and warns when they disagree", () => {
+    const again = token("color.brand", "theme", "$theme-color-primary", "color.blue.vivid.60");
+    const result = buildSassOverrides([primary, again], DEFAULTS);
+
+    expect(result.overrides.map((o) => o.token)).toEqual(["color.primary"]);
+    expect(result.warnings).toEqual([
+      '$theme-color-primary is set by both color.primary ("red-60v") and color.brand ("blue-60v"); kept color.primary.',
+    ]);
+  });
+
+  it("emits a setting once, without a warning, when two tokens agree on it", () => {
+    const same = { ...primary, path: "color.brand" };
+    const result = buildSassOverrides([primary, same], DEFAULTS);
+
+    expect(result.overrides).toHaveLength(1);
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("warns about and skips a token that sets one key of a map setting", () => {
+    const entry = { ...primary, sassKey: "card" };
+    const result = buildSassOverrides([entry], DEFAULTS);
+
+    expect(result.overrides).toEqual([]);
+    expect(result.warnings).toEqual([
+      "$theme-color-primary (color.primary) sets only the map key card; skipped. Set that key in the map yourself.",
+    ]);
+  });
+
   it("ignores system tokens, which aren't $theme-* settings", () => {
     const gap = token("column-gap.05", "system", "$system-column-gaps", "spacing.05");
 

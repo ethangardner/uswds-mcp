@@ -23,7 +23,8 @@ const cache = new Map<string, Promise<Map<string, string>>>();
  * includes settings the uswds-site settings data doesn't document.
  *
  * @returns Defaults keyed by variable; cached per ref.
- * @throws If the USWDS source checkout can't be read.
+ * @throws If the USWDS source checkout can't be read, or the ref has no settings (e.g. a
+ *   USWDS 2 tag). That failure isn't cached, so the next call retries.
  */
 export async function loadSettingDefaults(): Promise<Map<string, string>> {
   const ref = await getSourceRef();
@@ -32,6 +33,10 @@ export async function loadSettingDefaults(): Promise<Map<string, string>> {
     const parsed = await Promise.all(
       files.map(async (f) => parseSettingDefaults(await readSourceFile(f))),
     );
-    return new Map(parsed.flatMap((m) => [...m]));
+    const defaults = new Map(parsed.flatMap((m) => [...m]));
+    if (defaults.size === 0) {
+      throw new Error(`No USWDS setting defaults found in ${SETTINGS_DIR} at ${ref}.`);
+    }
+    return defaults;
   });
 }

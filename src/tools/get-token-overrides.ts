@@ -49,7 +49,7 @@ export const getTokenOverridesTool = {
     "by the family's cap height, so they return a different number than the token's raw value " +
     "by design. Filter with tier or path to list function calls for fewer tokens; the " +
     "@use block then covers only those tokens, so build the block for a project from an " +
-    'unfiltered call (Sass allows one @use "uswds" per file). Note: compiled official USWDS CSS doesn\'t read --usa-* custom ' +
+    "unfiltered call (Sass configures a module only once per compilation). Note: compiled official USWDS CSS doesn't read --usa-* custom " +
     "properties, so don't hand those to a Sass project unless the user asks for CSS variables.",
   inputSchema: {
     type: "object" as const,
