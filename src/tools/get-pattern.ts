@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
-import { getSourceRef } from "../lib/git-source.js";
+import { getSourceRefOrNull } from "../lib/git-source.js";
 
 // Individual pattern docs don't cover spacing/composition conventions for combining
 // multiple fieldsets/sections in one form. The real examples live in USWDS's own
@@ -57,7 +57,7 @@ export const getPatternTool = {
     const payload = {
       ...pattern,
       ...(relatedTemplates ? { relatedTemplates } : {}),
-      _meta: { resolvedRef: await getSourceRef() },
+      _meta: { resolvedRef: await getSourceRefOrNull() },
     };
 
     // Add prominent annotation if conditional guidance exists

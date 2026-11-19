@@ -1,8 +1,12 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { createGitFixtureRepo, removeGitFixtureRepo } from "./test-support/git-fixture.js";
+import {
+  createGitFixtureRepo,
+  fixtureGit,
+  removeGitFixtureRepo,
+} from "./test-support/git-fixture.js";
 import type * as GitSourceModule from "./git-source.js";
 
 let sourceRoot: string;
@@ -65,6 +69,27 @@ describe("git-source", () => {
   it("returns no matches (not an error) for a query that doesn't appear anywhere", async () => {
     const matches = await gitSource.searchSource("this-string-does-not-exist-anywhere");
     expect(matches).toEqual([]);
+  });
+
+  it("retries the ref lookup after a failure, then keeps the ref it found", async () => {
+    // A fresh module and repo, so the tag changes and the cached ref don't leak into other tests.
+    const root = await createGitFixtureRepo();
+    process.env.USWDS_SOURCE_ROOT = root;
+    vi.resetModules();
+    try {
+      const source = await import("./git-source.js");
+      await fixtureGit(root, "tag", "-d", "v1.0.0");
+      await expect(source.getSourceRef()).rejects.toThrow(/no stable version tags/i);
+
+      await fixtureGit(root, "tag", "v1.0.0");
+      await expect(source.getSourceRef()).resolves.toBe("v1.0.0");
+
+      await fixtureGit(root, "tag", "v1.0.1");
+      await expect(source.getSourceRef()).resolves.toBe("v1.0.0");
+    } finally {
+      process.env.USWDS_SOURCE_ROOT = sourceRoot;
+      await removeGitFixtureRepo(root);
+    }
   });
 
   describe("materializeTree", () => {

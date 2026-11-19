@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -6,6 +7,7 @@ import { loadAllContent } from "./loaders/index.js";
 import { TOOLS } from "./tools/index.js";
 import { errorResult } from "./lib/tool-result.js";
 import { getSourceRef, resolveSourceCommit } from "./lib/git-source.js";
+import { assertSiteRoot } from "./config.js";
 import type { ContentStore } from "./types.js";
 
 export function createMcpServer(store: ContentStore): Server {
@@ -38,6 +40,7 @@ export function createMcpServer(store: ContentStore): Server {
 }
 
 async function main() {
+  await assertSiteRoot();
   process.stderr.write("Loading USWDS documentation...\n");
   const store = await loadAllContent();
   process.stderr.write(
@@ -59,11 +62,22 @@ async function main() {
   await server.connect(transport);
 }
 
-// Only run the server when this file is executed directly (`node dist/server.js`
-// / `tsx src/server.ts`), not when it's imported as a module — e.g. by tests
-// that just want createMcpServer() without spinning up a real stdio server
-// against real on-disk content.
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+/**
+ * Whether `argv1`, the script node was asked to run, is the module at `moduleUrl`. Compares real
+ * paths because npm and npx start a package's bin through a symlink in node_modules/.bin.
+ */
+export function isEntryPoint(argv1: string | undefined, moduleUrl: string): boolean {
+  if (!argv1) return false;
+  try {
+    return realpathSync(argv1) === realpathSync(fileURLToPath(moduleUrl));
+  } catch {
+    return false;
+  }
+}
+
+// Only run the server when this file is executed directly, not when tests import
+// createMcpServer() from it.
+if (isEntryPoint(process.argv[1], import.meta.url)) {
   main().catch((err) => {
     process.stderr.write(`Fatal error: ${err}\n`);
     process.exit(1);

@@ -1,4 +1,5 @@
 import path from "node:path";
+import { stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,3 +33,22 @@ export const USWDS_SOURCE_ROOT =
 // resolves the most recent stable vX.Y.Z release tag at startup, so the
 // server always tracks the latest USWDS release without code changes.
 export const USWDS_SOURCE_REF_OVERRIDE = process.env.USWDS_SOURCE_REF;
+
+/**
+ * Fail fast when `root` isn't a uswds-site checkout. Without this, a misconfigured server starts with
+ * no content and answers "not found" to everything, with nothing saying why.
+ *
+ * @throws Error naming USWDS_SITE_ROOT and the path it tried.
+ */
+export async function assertSiteRoot(root = SITE_ROOT): Promise<void> {
+  const componentsDir = path.join(root, "_components");
+  const found = await stat(componentsDir).then(
+    (s) => s.isDirectory(),
+    () => false,
+  );
+  if (found) return;
+  throw new Error(
+    `USWDS_SITE_ROOT must point at a uswds-site checkout, but ${componentsDir} isn't a readable directory. ` +
+      `Clone https://github.com/uswds/uswds-site and set USWDS_SITE_ROOT to its path.`,
+  );
+}

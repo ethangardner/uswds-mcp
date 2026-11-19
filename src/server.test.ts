@@ -1,13 +1,18 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { rm, symlink } from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { createGitFixtureRepo, removeGitFixtureRepo } from "./lib/test-support/git-fixture.js";
 import { makeFixtureStore } from "./tools/test-support/fixture-store.js";
-import type { createMcpServer as CreateMcpServer } from "./server.js";
+import { writeTree } from "./lib/test-support/file-tree.js";
+import type { createMcpServer as CreateMcpServer, isEntryPoint as IsEntryPoint } from "./server.js";
 import type { TOOLS as ToolsList } from "./tools/index.js";
 
 let sourceRoot: string;
 let createMcpServer: typeof CreateMcpServer;
+let isEntryPoint: typeof IsEntryPoint;
 let TOOLS: typeof ToolsList;
 
 // Minimal valid input for each tool, so the "call every tool" pass below can
@@ -55,7 +60,7 @@ async function connectedClient() {
 beforeAll(async () => {
   sourceRoot = await createGitFixtureRepo();
   process.env.USWDS_SOURCE_ROOT = sourceRoot;
-  ({ createMcpServer } = await import("./server.js"));
+  ({ createMcpServer, isEntryPoint } = await import("./server.js"));
   ({ TOOLS } = await import("./tools/index.js"));
 });
 
@@ -105,5 +110,30 @@ describe("MCP server wiring (in-memory transport)", () => {
     const result = await client.callTool({ name: "not_a_real_tool", arguments: {} });
 
     expect(result.isError).toBe(true);
+  });
+});
+
+describe("isEntryPoint", () => {
+  let dir: string;
+
+  beforeAll(async () => {
+    // other.js exists, so its case is decided by comparing paths; missing.js is never written.
+    dir = await writeTree({ "server.js": "", "other.js": "" });
+    // npm and npx start a package's bin through a symlink like this one in node_modules/.bin.
+    await symlink(path.join(dir, "server.js"), path.join(dir, "bin-link"));
+  });
+
+  afterAll(() => rm(dir, { recursive: true, force: true }));
+
+  it.each([
+    ["server.js", true],
+    ["bin-link", true],
+    ["other.js", false],
+    ["missing.js", false],
+    [undefined, false],
+  ])("treats %s as the entry point: %s", (name, expected) => {
+    const argv1 = name && path.join(dir, name);
+
+    expect(isEntryPoint(argv1, pathToFileURL(path.join(dir, "server.js")).href)).toBe(expected);
   });
 });

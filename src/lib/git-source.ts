@@ -3,6 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { rm } from "node:fs/promises";
 import { USWDS_SOURCE_ROOT, USWDS_SOURCE_REF_OVERRIDE } from "../config.js";
+import { memo } from "./memo.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -10,6 +11,9 @@ const execFileAsync = promisify(execFile);
 export class SourceFileNotFoundError extends Error {}
 
 const STABLE_VERSION_TAG = /^v\d+\.\d+\.\d+$/;
+
+/** Upper bound on one git call. A search regex with backreferences can otherwise backtrack without bound. */
+const GIT_TIMEOUT_MS = 10_000;
 
 function assertRelativePath(relPath: string): void {
   if (path.isAbsolute(relPath) || relPath.split("/").some((seg) => seg === "..")) {
@@ -19,16 +23,34 @@ function assertRelativePath(relPath: string): void {
   }
 }
 
-async function git(args: string[]): Promise<string> {
+/**
+ * Run git in USWDS_SOURCE_ROOT and return stdout.
+ *
+ * @param timeoutMs - Kill git (SIGKILL, so it can't outlive the call) after this long.
+ * @throws Error with git's stderr as the message and its exit `code`, or a "timed out" error
+ *   flagged `timedOut: true`.
+ */
+async function git(args: string[], timeoutMs = GIT_TIMEOUT_MS): Promise<string> {
   try {
     const { stdout } = await execFileAsync("git", ["-C", USWDS_SOURCE_ROOT, ...args], {
       maxBuffer: 64 * 1024 * 1024,
+      timeout: timeoutMs,
+      killSignal: "SIGKILL",
     });
     return stdout;
   } catch (err) {
-    const e = err as { code?: number; stderr?: string };
+    const e = err as { code?: number; stderr?: string; killed?: boolean };
+    if (e.killed) {
+      const timeout = new Error(`git ${args[0]} timed out after ${timeoutMs} ms.`, { cause: err });
+      throw Object.assign(timeout, { timedOut: true });
+    }
     throw Object.assign(new Error(e.stderr?.trim() || String(err)), { code: e.code });
   }
+}
+
+/** Whether `err` is git() giving up on a call that ran past its timeout. */
+function isTimedOut(err: unknown): boolean {
+  return (err as { timedOut?: boolean }).timedOut === true;
 }
 
 /**
@@ -48,21 +70,33 @@ async function resolveLatestVersionTag(): Promise<string> {
   return tag;
 }
 
-let cachedRef: Promise<string> | undefined;
+// One key, but memo() rather than a plain variable: it forgets a rejection, so a failed lookup
+// isn't replayed for the life of the process.
+const refCache = new Map<string, Promise<string>>();
 
 /**
  * The git ref source tools read from for the lifetime of this process.
  * Uses USWDS_SOURCE_REF if set (pin to a specific tag/branch/commit);
  * otherwise resolves to the most recent stable release tag, so the server
  * tracks new USWDS releases automatically as new tags are fetched.
+ * A failed lookup isn't cached, so a later `git fetch --tags` takes effect without a restart.
  */
 export function getSourceRef(): Promise<string> {
-  if (!cachedRef) {
-    cachedRef = USWDS_SOURCE_REF_OVERRIDE
+  return memo(refCache, "ref", () =>
+    USWDS_SOURCE_REF_OVERRIDE
       ? Promise.resolve(USWDS_SOURCE_REF_OVERRIDE)
-      : resolveLatestVersionTag();
-  }
-  return cachedRef;
+      : resolveLatestVersionTag(),
+  );
+}
+
+/**
+ * The active source ref, or null when the source repo can't be read. For tools that serve
+ * uswds-site docs and report the ref only as metadata, so they keep working without the repo.
+ * Failures aren't cached, so without the repo each call retries the lookup: one failing `git tag`,
+ * which returns in a few milliseconds.
+ */
+export function getSourceRefOrNull(): Promise<string | null> {
+  return getSourceRef().catch(() => null);
 }
 
 let cachedCommit: string | undefined;
@@ -82,7 +116,8 @@ export async function readSourceFile(relPath: string): Promise<string> {
   const ref = await getSourceRef();
   try {
     return await git(["show", `${ref}:${relPath}`]);
-  } catch {
+  } catch (err) {
+    if (isTimedOut(err)) throw err;
     throw new SourceFileNotFoundError(`"${relPath}" not found in USWDS source at ${ref}.`);
   }
 }
@@ -95,7 +130,8 @@ export async function listSourceEntries(relPath?: string): Promise<string[]> {
   try {
     const out = await git(["ls-tree", "--name-only", target]);
     return out.split("\n").filter(Boolean);
-  } catch {
+  } catch (err) {
+    if (isTimedOut(err)) throw err;
     throw new SourceFileNotFoundError(`"${relPath}" not found in USWDS source at ${ref}.`);
   }
 }
@@ -114,11 +150,18 @@ export interface SourceMatch {
   text: string;
 }
 
-/** Search file contents at the active source ref using `git grep`. */
+/**
+ * Search file contents at the active source ref using `git grep` (basic regex).
+ *
+ * @param timeoutMs - Give up after this long; a pattern with backreferences can backtrack without bound.
+ * @returns Every match, or `[]` when nothing matches.
+ * @throws Error when git fails or the search times out.
+ */
 export async function searchSource(
   query: string,
   relPath?: string,
   ignoreCase = true,
+  timeoutMs = GIT_TIMEOUT_MS,
 ): Promise<SourceMatch[]> {
   const ref = await getSourceRef();
   const args = ["grep", "-n", "-I", "--no-color"];
@@ -131,9 +174,16 @@ export async function searchSource(
 
   let out: string;
   try {
-    out = await git(args);
+    out = await git(args, timeoutMs);
   } catch (err) {
     if ((err as { code?: number }).code === 1) return []; // no matches
+    if (isTimedOut(err)) {
+      throw new Error(
+        `Search timed out after ${timeoutMs} ms. Simplify the pattern (avoid backreferences and ` +
+          `repeated ".*"), or narrow it with "path".`,
+        { cause: err },
+      );
+    }
     throw err;
   }
 

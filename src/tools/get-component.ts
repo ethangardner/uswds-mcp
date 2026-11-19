@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
-import { getSourceRef } from "../lib/git-source.js";
+import { getSourceRefOrNull } from "../lib/git-source.js";
 
 // Individual component docs don't cover spacing/composition conventions for combining
 // multiple instances (e.g. several fieldsets in one form). The real examples live in
@@ -60,7 +60,7 @@ export const getComponentTool = {
       _meta: {
         uswdsVersion: store.uswdsVersion,
         cdnBase: `https://unpkg.com/@uswds/uswds@${store.uswdsVersion}/dist`,
-        resolvedRef: await getSourceRef(),
+        resolvedRef: await getSourceRefOrNull(),
       },
     };
 

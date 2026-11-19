@@ -6,6 +6,26 @@ import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
 
+/** Run git in the fixture repo at `root`. */
+export function fixtureGit(root: string, ...args: string[]) {
+  return execFileAsync("git", ["-C", root, ...args]);
+}
+
+/** Stage everything in the fixture repo at `root` and commit it under a fixed test identity. */
+async function commitFixture(root: string, message: string): Promise<void> {
+  await fixtureGit(root, "add", "-A");
+  await fixtureGit(
+    root,
+    "-c",
+    "user.email=test@example.com",
+    "-c",
+    "user.name=Test",
+    "commit",
+    "-m",
+    message,
+  );
+}
+
 /**
  * Builds a throwaway local git repo shaped like the real USWDS source tree,
  * tagged v1.0.0, so the git-shell-out tools (list_uswds_source,
@@ -51,11 +71,9 @@ export async function createGitFixtureRepo(): Promise<string> {
     ".usa-button { color: blue; }\n",
   );
 
-  const git = (args: string[]) => execFileAsync("git", ["-C", root, ...args]);
   await execFileAsync("git", ["init", "-b", "main", root]);
-  await git(["add", "-A"]);
-  await git(["-c", "user.email=test@example.com", "-c", "user.name=Test", "commit", "-m", "init"]);
-  await git(["tag", "v1.0.0"]);
+  await commitFixture(root, "init");
+  await fixtureGit(root, "tag", "v1.0.0");
 
   return root;
 }
