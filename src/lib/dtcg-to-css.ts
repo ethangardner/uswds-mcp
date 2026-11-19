@@ -16,34 +16,77 @@ export function cssName({ path, tier }: Pick<DtcgToken, "path" | "tier">): strin
   return `--usa-${theme}${path.replaceAll(".", "-")}`;
 }
 
-/** Quotes a font family name that contains a space, as Style Dictionary's fontFamily/css does. */
-const fontName = (name: string) => (name.includes(" ") ? `'${name}'` : name);
+/**
+ * Quotes one font family name the way Style Dictionary's fontFamily/css does: a name with
+ * whitespace is wrapped in single quotes unless it's already quoted, and apostrophes in an
+ * unquoted name are escaped.
+ */
+function fontName(raw: string): string {
+  const name = raw.trim();
+  if (/^(['"]).*\1$/.test(name)) return name;
+  const escaped = name.replace(/'/g, "\\'");
+  return /\s/.test(escaped) ? `'${escaped}'` : escaped;
+}
+
+/** A font stack from an array or a comma-separated string. */
+const fontStack = (value: unknown) =>
+  (Array.isArray(value) ? value : String(value).split(",")).map(String).map(fontName).join(", ");
+
+/** `{ value: 0.25, unit: "rem" }` → `0.25rem`. */
+const dimension = (v: { value: number; unit?: string }) => `${v.value}${v.unit ?? ""}`;
 
 /**
- * Writes a resolved DTCG value as CSS, like the fork's `getTokenValueWithUnit` plus the
- * fontFamily and shadow transforms its build applies.
- *
- * - Dimension → `0.25rem`; color → its hex, or `rgba()` when alpha is below 1.
- * - Font stack → names joined with `, `, quoted when they contain a space.
- * - Shadow → `offsetX offsetY blur spread color`.
+ * A DTCG color as its hex, or `rgba()` from the hex when alpha is below 1. The hex is the
+ * sRGB form in every color space, so it's used instead of `components`.
  */
-function literal(value: unknown): string {
-  if (Array.isArray(value))
-    return value.map((v) => (typeof v === "string" ? fontName(v) : literal(v))).join(", ");
-  if (typeof value !== "object" || value === null) return String(value);
+function color(path: string, v: { hex?: string; alpha?: number }): string {
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(v.hex ?? "");
+  if (!hex) throw new Error(`${path}: color has no hex`);
+  const alpha = v.alpha ?? 1;
+  if (alpha >= 1) return v.hex!;
+  const [r, g, b] = hex.slice(1).map((h) => parseInt(h, 16));
+  return `rgba(${r},${g},${b},${alpha})`;
+}
 
-  const v = value as Record<string, unknown>;
-  if ("unit" in v) return `${String(v.value)}${String(v.unit ?? "")}`;
-  if ("hex" in v) {
-    const alpha = (v.alpha as number | undefined) ?? 1;
-    if (alpha >= 1) return String(v.hex);
-    const [r, g, b] = (v.components as number[]).map((c) => Math.round(c * 255));
-    return `rgba(${r},${g},${b},${alpha})`;
+interface Shadow {
+  color: { hex?: string; alpha?: number };
+  offsetX: { value: number; unit?: string };
+  offsetY: { value: number; unit?: string };
+  blur: { value: number; unit?: string };
+  spread: { value: number; unit?: string };
+  inset?: boolean;
+}
+
+/** One shadow, or a layered list, as Style Dictionary's shadow/css/shorthand writes it. */
+function shadow(path: string, value: Shadow | Shadow[]): string {
+  const one = (s: Shadow) =>
+    `${s.inset ? "inset " : ""}${[s.offsetX, s.offsetY, s.blur, s.spread].map(dimension).join(" ")} ${color(path, s.color)}`;
+  return Array.isArray(value) ? value.map(one).join(", ") : one(value);
+}
+
+/**
+ * Writes a token's resolved value as CSS, choosing the format by its `$type`, like the fork's
+ * `getTokenValueWithUnit` plus the fontFamily/css and shadow/css/shorthand transforms its
+ * build applies.
+ *
+ * @throws For a null value (which would silently break every `var()` using it, as the fork's
+ *   build also refuses), a color without a hex, or a composite type this can't write, so a
+ *   broken declaration is never returned.
+ */
+function literal({ path, type, value }: DtcgToken): string {
+  if (value === null || value === undefined) throw new Error(`${path}: $value is null`);
+  switch (type) {
+    case "fontFamily":
+      return fontStack(value);
+    case "shadow":
+      return shadow(path, value as Shadow | Shadow[]);
+    case "color":
+      return color(path, value as { hex?: string });
+    case "dimension":
+      return dimension(value as { value: number; unit?: string });
   }
-  if ("offsetX" in v) {
-    return [v.offsetX, v.offsetY, v.blur, v.spread, v.color].map(literal).join(" ");
-  }
-  return JSON.stringify(value);
+  if (typeof value === "string" || typeof value === "number") return String(value);
+  throw new Error(`${path}: can't write a ${type ?? "untyped"} value as CSS`);
 }
 
 export interface CssDeclarations {
@@ -68,18 +111,17 @@ export function buildCssDeclarations(
   selected: DtcgToken[],
   all: Map<string, DtcgToken>,
 ): CssDeclarations {
+  const refs: string[] = [];
   const declarations = selected.map((t) => {
     // The fork's build keeps references only above the system tier (outputReferences).
     const target = t.aliasOf && t.tier !== "system" ? all.get(t.aliasOf) : undefined;
-    const value = target ? `var(${cssName(target)})` : literal(t.value);
+    if (target) refs.push(cssName(target));
+    const value = target ? `var(${cssName(target)})` : literal(t);
     return { token: t.path, name: cssName(t), value };
   });
 
   const declared = new Set(declarations.map((d) => d.name));
-  const referenced = declarations.flatMap((d) =>
-    [...d.value.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]),
-  );
-  const requires = [...new Set(referenced)].filter((name) => !declared.has(name));
+  const requires = [...new Set(refs)].filter((name) => !declared.has(name));
 
   const code = `:root {\n${declarations.map((d) => `  ${d.name}: ${d.value};`).join("\n")}\n}`;
   return { code, declarations, requires };

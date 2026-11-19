@@ -30,70 +30,120 @@ const valueOf = (token: DtcgToken, others: DtcgToken[] = []) => {
   return buildCssDeclarations([token], all).declarations[0].value;
 };
 
+const black = (alpha?: number) => ({
+  colorSpace: "srgb",
+  components: [0, 0, 0],
+  alpha,
+  hex: "#000000",
+});
+const px = (value: number) => ({ value, unit: "px" });
+
 describe("buildCssDeclarations values", () => {
   it.each([
-    ["a dimension", { value: { value: 0.25, unit: "rem" } }, "0.25rem"],
-    ["a percentage", { value: { value: 33, unit: "%" } }, "33%"],
-    ["a number", { value: 3 }, "3"],
-    ["a keyword", { value: "dashed" }, "dashed"],
+    ["a dimension", "dimension", { value: 0.25, unit: "rem" }, "0.25rem"],
+    ["a percentage", "dimension", { value: 33, unit: "%" }, "33%"],
+    ["a number", "number", 3, "3"],
+    ["a keyword", "strokeStyle", "dashed", "dashed"],
+    ["an opaque color", "color", { components: [0, 0.3686, 0.6353], hex: "#005ea2" }, "#005ea2"],
+    ["a translucent color", "color", black(0.1), "rgba(0,0,0,0.1)"],
     [
-      "an opaque color",
-      { value: { colorSpace: "srgb", components: [0, 0.3686, 0.6353], hex: "#005ea2" } },
-      "#005ea2",
-    ],
-    [
-      "a translucent color",
-      { value: { colorSpace: "srgb", components: [0, 0, 0], alpha: 0.1, hex: "#000000" } },
-      "rgba(0,0,0,0.1)",
-    ],
-    [
-      "a translucent color, rounding each channel",
-      { value: { components: [0.1, 0.5, 1], alpha: 0.5, hex: "#1a80ff" } },
+      "a translucent color from its hex, whatever the color space",
+      "color",
+      { colorSpace: "display-p3", components: [0.9, 0.1, 0.1], alpha: 0.5, hex: "#1a80ff" },
       "rgba(26,128,255,0.5)",
     ],
     [
-      "a font stack, quoting names with spaces",
-      { value: ["Source Sans Pro Web", "Helvetica Neue", "Helvetica", "sans-serif"] },
-      "'Source Sans Pro Web', 'Helvetica Neue', Helvetica, sans-serif",
+      "a font stack, quoting names with whitespace",
+      "fontFamily",
+      ["Source Sans Pro Web", "Helvetica\tNeue", "Helvetica", "sans-serif"],
+      "'Source Sans Pro Web', 'Helvetica\tNeue', Helvetica, sans-serif",
+    ],
+    [
+      "a font name that is already quoted",
+      "fontFamily",
+      ['"Source Sans Pro"'],
+      '"Source Sans Pro"',
+    ],
+    ["a font name with an apostrophe", "fontFamily", ["O'Neil Sans"], "'O\\'Neil Sans'"],
+    [
+      "a font stack written as one string",
+      "fontFamily",
+      "Public Sans, Arial",
+      "'Public Sans', Arial",
     ],
     [
       "a shadow",
+      "shadow",
       {
-        value: {
-          color: { components: [0, 0, 0], alpha: 0.1, hex: "#000000" },
-          offsetX: { value: 0, unit: "px" },
-          offsetY: { value: 1, unit: "px" },
-          blur: { value: 0.25, unit: "rem" },
-          spread: { value: 0, unit: "px" },
-        },
+        color: black(0.1),
+        offsetX: px(0),
+        offsetY: px(1),
+        blur: { value: 0.25, unit: "rem" },
+        spread: px(0),
       },
       "0px 1px 0.25rem 0px rgba(0,0,0,0.1)",
     ],
-  ])("writes %s", (_, extra, expected) => {
-    expect(valueOf(tok("x.y", "system", extra))).toBe(expected);
+    [
+      "inset and layered shadows",
+      "shadow",
+      [
+        { color: black(), offsetX: px(0), offsetY: px(1), blur: px(2), spread: px(0), inset: true },
+        { color: black(0.5), offsetX: px(0), offsetY: px(2), blur: px(4), spread: px(0) },
+      ],
+      "inset 0px 1px 2px 0px #000000, 0px 2px 4px 0px rgba(0,0,0,0.5)",
+    ],
+  ])("writes %s", (_, type, value, expected) => {
+    expect(valueOf(tok("x.y", "system", { type, value }))).toBe(expected);
+  });
+
+  it.each([
+    ["a null value", "dimension", null, "x.y: $value is null"],
+    [
+      "a type it can't write",
+      "cubicBezier",
+      [0.4, 0, 0.2, 1],
+      "x.y: can't write a cubicBezier value",
+    ],
+    [
+      "a composite of another type",
+      "typography",
+      { fontSize: px(16) },
+      "x.y: can't write a typography value",
+    ],
+    ["a color without a hex", "color", { components: [0, 0, 0] }, "x.y: color has no hex"],
+  ])("rejects %s instead of writing broken CSS", (_, type, value, message) => {
+    expect(() => valueOf(tok("x.y", "system", { type, value }))).toThrow(message);
   });
 
   it("resolves a system token's alias to its value, as the fork's build does", () => {
-    const target = tok("spacing.1", "system", { value: { value: 0.5, unit: "rem" } });
+    const value = { value: 0.5, unit: "rem" };
+    const target = tok("spacing.1", "system", { type: "dimension", value });
     const token = tok("border-width.1", "system", {
+      type: "dimension",
       aliasOf: "spacing.1",
-      value: { value: 0.5, unit: "rem" },
+      value,
     });
 
     expect(valueOf(token, [target])).toBe("0.5rem");
   });
 
-  it("writes an alias as var() of the target's name, so overrides flow through the tiers", () => {
-    const target = tok("border-radius.md", "theme");
-    const token = tok("button.border-radius", "component", { aliasOf: "border-radius.md" });
+  it.each([["component"], [undefined]])(
+    "keeps a %s token's alias as var() of the target's name, as the build does above system",
+    (tier) => {
+      const target = tok("border-radius.md", "theme");
+      const token = tok("button.border-radius", tier as string, { aliasOf: "border-radius.md" });
 
-    expect(valueOf(token, [target])).toBe("var(--usa-theme-border-radius-md)");
-  });
+      expect(valueOf(token, [target])).toBe("var(--usa-theme-border-radius-md)");
+    },
+  );
 });
 
 describe("buildCssDeclarations", () => {
   const md = tok("border-radius.md", "theme", { aliasOf: "spacing.05" });
-  const spacing = tok("spacing.05", "system", { value: { value: 0.25, unit: "rem" } });
+  const spacing = tok("spacing.05", "system", {
+    type: "dimension",
+    value: { value: 0.25, unit: "rem" },
+  });
   const button = tok("button.border-radius", "component", { aliasOf: "border-radius.md" });
   const all = new Map([md, spacing, button].map((t) => [t.path, t]));
 

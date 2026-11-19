@@ -5,7 +5,7 @@ import type { DtcgToken } from "../types.js";
 
 vi.mock("../lib/uswds-setting-defaults.js", () => ({ loadSettingDefaults: vi.fn() }));
 const { loadSettingDefaults } = await import("../lib/uswds-setting-defaults.js");
-const { getTokenOverridesTool } = await import("./get-token-overrides.js");
+const { getTokenOverridesTool, MAX_CSS_RESULTS } = await import("./get-token-overrides.js");
 
 const TOKENS: DtcgToken[] = [
   {
@@ -75,27 +75,6 @@ describe("getTokenOverridesTool", () => {
   });
 
   it.each([
-    [MAX_FULL_RESULTS, true],
-    [MAX_FULL_RESULTS + 1, false],
-  ])("lists function calls for %i selected tokens: %s", async (count, listed) => {
-    const many = Array.from({ length: count }, (_, i) => ({ ...TOKENS[1], path: `button.r${i}` }));
-    const data = await json({ format: "scss" }, buildDtcgStore(many));
-
-    expect(data.functions !== undefined).toBe(listed);
-    expect(data.note === undefined).toBe(listed);
-  });
-
-  it.each([[{ path: "buton" }], [{ tier: "system" }]])(
-    "reports %j, which selects no settings, as an error",
-    async (filter) => {
-      const result = await call({ format: "scss", ...filter });
-
-      expect(result.isError).toBe(true);
-      expect(result.content[0].text).toContain("No theme, state or component tokens");
-    },
-  );
-
-  it.each([
     [{}],
     [{ format: "less" }],
     [{ format: "scss", path: "" }],
@@ -104,46 +83,76 @@ describe("getTokenOverridesTool", () => {
     expect((await call(args)).isError).toBe(true);
   });
 
-  describe("format css", () => {
-    it("returns a :root block, its declarations, and the properties it references", async () => {
-      const md = { path: "border-radius.md", tier: "theme", value: { value: 0.25, unit: "rem" } };
-      const store = buildDtcgStore([...TOKENS, md]);
-      const name = "--usa-theme-button-border-radius";
-      const value = "var(--usa-theme-border-radius-md)";
+  describe.each([
+    ["scss", "functions", MAX_FULL_RESULTS],
+    ["css", "code", MAX_CSS_RESULTS],
+  ])("format %s", (format, listedKey, max) => {
+    it.each([
+      [max, true],
+      [max + 1, false],
+    ])(`lists ${listedKey} for %i selected tokens: %s`, async (count, listed) => {
+      const many = Array.from({ length: count }, (_, i) => ({
+        ...TOKENS[1],
+        path: `button.r${i}`,
+        aliasOf: undefined,
+        type: "number",
+        value: i,
+      }));
+      const data = await json({ format }, buildDtcgStore(many));
 
+      expect(data[listedKey] !== undefined).toBe(listed);
+      expect(data.note === undefined).toBe(listed);
+      if (!listed) expect(data.note).toContain('"button"');
+    });
+  });
+
+  it.each([
+    ["scss", { path: "buton" }, "No theme, state or component tokens"],
+    ["scss", { tier: "system" }, "No theme, state or component tokens"],
+    ["css", { path: "buton" }, "No DTCG tokens match"],
+  ])("reports a %s selection of %j as an error", async (format, filter, message) => {
+    const result = await call({ format, ...filter });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain(message);
+  });
+
+  describe("format css", () => {
+    const md = { path: "border-radius.md", tier: "theme", value: { value: 0.25, unit: "rem" } };
+    const store = buildDtcgStore([...TOKENS, md]);
+
+    it("returns a :root block and the properties it references", async () => {
       expect(await json({ format: "css", path: "button" }, store)).toEqual({
         format: "css",
-        code: `:root {\n  ${name}: ${value};\n}`,
-        declarations: [{ token: "button.border-radius", name, value }],
+        code: ":root {\n  --usa-theme-button-border-radius: var(--usa-theme-border-radius-md);\n}",
         requires: ["--usa-theme-border-radius-md"],
       });
+    });
+
+    it("rejects family, which only scss uses", async () => {
+      const result = await call({ format: "css", path: "button", family: "body" }, store);
+
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("`family` applies only to format 'scss'");
     });
 
     it("doesn't need the USWDS source", async () => {
       vi.mocked(loadSettingDefaults).mockRejectedValue(new Error("no checkout"));
 
-      expect((await call({ format: "css", path: "button" })).isError).toBeUndefined();
+      expect((await call({ format: "css", path: "button" }, store)).isError).toBeUndefined();
     });
 
-    it("reports a filter that matches nothing as an error", async () => {
-      const result = await call({ format: "css", path: "buton" });
+    it("reports a value it can't write as CSS", async () => {
+      const curve = {
+        path: "ease.out",
+        tier: "system",
+        type: "cubicBezier",
+        value: [0.4, 0, 0.2, 1],
+      };
+      const result = await call({ format: "css", path: "ease" }, buildDtcgStore([curve]));
 
       expect(result.isError).toBe(true);
-      expect(result.content[0].text).toContain("No DTCG tokens match");
-    });
-
-    it.each([
-      [MAX_FULL_RESULTS, true],
-      [MAX_FULL_RESULTS + 1, false],
-    ])("writes the block for %i selected tokens: %s", async (count, written) => {
-      const many = Array.from({ length: count }, (_, i) => ({
-        ...TOKENS[1],
-        path: `button.r${i}`,
-      }));
-      const data = await json({ format: "css" }, buildDtcgStore(many));
-
-      expect(data.code !== undefined).toBe(written);
-      expect(data.note === undefined).toBe(written);
+      expect(result.content[0].text).toContain("ease.out: can't write a cubicBezier value");
     });
   });
 

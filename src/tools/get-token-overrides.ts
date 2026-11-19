@@ -14,6 +14,26 @@ import {
 
 const FORMATS = ["scss", "css"] as const;
 
+/**
+ * Above this many tokens the css format returns a note instead of the block. A declaration is
+ * about 70 bytes, so 200 keeps a response near 14 KB and fits a whole theme (100) or
+ * component (128) tier; the system tier (706) needs a path.
+ */
+export const MAX_CSS_RESULTS = 200;
+
+/**
+ * A note for a selection too large to list, naming the groups one level below `path` (or
+ * the top-level groups) so the next call can narrow to one.
+ */
+function tooMany(paths: string[], max: number, listed: string, path?: string): string {
+  const depth = path ? path.split(".").length + 1 : 1;
+  const groups = [...new Set(paths.map((p) => p.split(".").slice(0, depth).join(".")))];
+  return (
+    `${paths.length} tokens selected; ${listed} only for ${max} or fewer. Pass a narrower ` +
+    `path, one of: ${groups.map((g) => `"${g}"`).join(", ")}.`
+  );
+}
+
 /** The font roles and types size() and line-height() accept (uswds-core `$project-cap-heights`). */
 const FAMILIES = [
   "ui",
@@ -54,7 +74,9 @@ export const getTokenOverridesTool = {
     "module only once per compilation.\n" +
     "- 'css': for a project themed with CSS custom properties (USWDS Elements, @uswds/tokens, or a " +
     "Sass project whose author wants runtime variables). Returns a `:root { --usa-*: … }` block " +
-    "for the selected tokens, named as @uswds/tokens names them. Aliases stay var() references so " +
+    "for the selected tokens, named as @uswds/tokens names them. It writes the fork's own " +
+    "values, not a diff against anything, so pasting it changes nothing where @uswds/tokens is " +
+    "already loaded; edit the values to override. Aliases stay var() references so " +
     "overrides flow through the tiers; `requires` lists referenced properties the block doesn't " +
     "declare, which @uswds/tokens CSS provides. Select tokens with tier or path. Compiled official " +
     "USWDS CSS doesn't read --usa-* properties, so in an official-USWDS project the author must " +
@@ -85,6 +107,9 @@ export const getTokenOverridesTool = {
     if (!store.dtcgTokens) return errorResult(NOT_LOADED);
 
     const { format, family, ...filter } = parsed.data;
+    if (format === "css" && family) {
+      return errorResult("`family` applies only to format 'scss'; css has no size() calls.");
+    }
     const tokens = [...store.dtcgTokens.values()].filter((t) => matchesFilter(t, filter));
 
     if (format === "css") {
@@ -94,16 +119,18 @@ export const getTokenOverridesTool = {
             "arguments to list the groups.",
         );
       }
-      if (tokens.length > MAX_FULL_RESULTS) {
-        return jsonResult({
-          format,
-          count: tokens.length,
-          note:
-            `${tokens.length} tokens selected; the block is written for ${MAX_FULL_RESULTS} or ` +
-            'fewer. Pass a tier or a narrower path, e.g. "button".',
-        });
+      if (tokens.length > MAX_CSS_RESULTS) {
+        const paths = tokens.map((t) => t.path);
+        const note = tooMany(paths, MAX_CSS_RESULTS, "the block is written", filter.path);
+        return jsonResult({ format, count: tokens.length, note });
       }
-      return jsonResult({ format, ...buildCssDeclarations(tokens, store.dtcgTokens) });
+      try {
+        // `declarations` repeats the block line by line, so only the block is returned.
+        const { code, requires } = buildCssDeclarations(tokens, store.dtcgTokens);
+        return jsonResult({ format, code, requires });
+      } catch (err) {
+        return errorResult(err instanceof Error ? err.message : String(err));
+      }
     }
 
     let defaults: Map<string, string>;
@@ -124,13 +151,9 @@ export const getTokenOverridesTool = {
       );
     }
     if (functions.length > MAX_FULL_RESULTS) {
-      return jsonResult({
-        format,
-        ...rest,
-        note:
-          `${functions.length} tokens selected; function calls are listed only for ` +
-          `${MAX_FULL_RESULTS} or fewer. Pass a tier or a narrower path, e.g. "button".`,
-      });
+      const paths = functions.map((f) => f.token);
+      const note = tooMany(paths, MAX_FULL_RESULTS, "function calls are listed", filter.path);
+      return jsonResult({ format, ...rest, note });
     }
     return jsonResult({ format, ...rest, functions });
   },
