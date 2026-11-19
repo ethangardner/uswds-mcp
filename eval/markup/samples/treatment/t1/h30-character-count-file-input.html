@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit feedback</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
+</head>
+<body>
+  <main id="main-content" class="grid-container padding-y-4">
+    <form class="usa-form usa-form--large" action="#" method="post" enctype="multipart/form-data">
+      <h1>Submit feedback</h1>
+
+      <div class="usa-character-count">
+        <div class="usa-form-group">
+          <label class="usa-label" for="feedback-message">Your feedback</label>
+          <span id="feedback-message-hint" class="usa-hint">Tell us about your experience.</span>
+          <textarea
+            class="usa-textarea usa-character-count__field"
+            id="feedback-message"
+            name="feedback-message"
+            maxlength="500"
+            rows="5"
+            aria-describedby="feedback-message-info feedback-message-hint"></textarea>
+        </div>
+        <span id="feedback-message-info" class="usa-character-count__message">You can enter up to 500 characters</span>
+      </div>
+
+      <div class="usa-form-group">
+        <label class="usa-label" for="feedback-attachment">Attachment (optional)</label>
+        <span id="feedback-attachment-hint" class="usa-hint">Upload a PDF or an image (PNG, JPG, GIF).</span>
+        <input
+          id="feedback-attachment"
+          class="usa-file-input"
+          type="file"
+          name="feedback-attachment"
+          accept=".pdf,application/pdf,image/*"
+          aria-describedby="feedback-attachment-hint">
+      </div>
+
+      <button type="submit" class="usa-button">Submit feedback</button>
+    </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+</body>
+</html>

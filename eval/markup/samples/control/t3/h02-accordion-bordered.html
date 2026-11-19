@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benefit types</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/css/uswds.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/js/uswds-init.min.js"></script>
+</head>
+<body>
+  <main id="main-content" class="grid-container padding-y-4">
+    <h1>Benefit types</h1>
+
+    <div class="usa-accordion usa-accordion--bordered usa-accordion--multiselectable" data-allow-multiple>
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="benefit-health">
+          Health benefits
+        </button>
+      </h2>
+      <div id="benefit-health" class="usa-accordion__content usa-prose">
+        <p>Health benefits help cover the cost of medical care, including doctor visits, prescriptions, hospital stays, and preventive services.</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-retirement">
+          Retirement benefits
+        </button>
+      </h2>
+      <div id="benefit-retirement" class="usa-accordion__content usa-prose" hidden>
+        <p>Retirement benefits provide regular income after you stop working, based on your work history and contributions.</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-disability">
+          Disability benefits
+        </button>
+      </h2>
+      <div id="benefit-disability" class="usa-accordion__content usa-prose" hidden>
+        <p>Disability benefits offer financial support if a medical condition prevents you from working for an extended period.</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-unemployment">
+          Unemployment benefits
+        </button>
+      </h2>
+      <div id="benefit-unemployment" class="usa-accordion__content usa-prose" hidden>
+        <p>Unemployment benefits provide temporary income if you lose your job through no fault of your own while you look for new work.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/js/uswds.min.js"></script>
+</body>
+</html>

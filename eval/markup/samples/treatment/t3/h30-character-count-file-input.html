@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="usa-js-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit feedback</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <h1>Submit feedback</h1>
+
+      <form class="usa-form usa-form--large" action="#" method="post" enctype="multipart/form-data">
+        <div class="usa-character-count">
+          <div class="usa-form-group">
+            <label class="usa-label" for="feedback-message">Your feedback</label>
+            <span id="feedback-message-hint" class="usa-hint">Tell us about your experience. Please do not include personal information.</span>
+            <textarea
+              class="usa-textarea usa-character-count__field"
+              id="feedback-message"
+              name="feedback-message"
+              maxlength="500"
+              rows="5"
+              aria-describedby="feedback-message-info feedback-message-hint"
+            ></textarea>
+          </div>
+          <span id="feedback-message-info" class="usa-character-count__message">You can enter up to 500 characters</span>
+        </div>
+
+        <div class="usa-form-group">
+          <label class="usa-label" for="feedback-attachment">Attachment (optional)</label>
+          <span id="feedback-attachment-hint" class="usa-hint">Upload a PDF or an image (for example, a screenshot).</span>
+          <input
+            id="feedback-attachment"
+            class="usa-file-input"
+            type="file"
+            name="feedback-attachment"
+            accept=".pdf,application/pdf,image/*"
+            aria-describedby="feedback-attachment-hint"
+          />
+        </div>
+
+        <input class="usa-button" type="submit" value="Submit feedback" />
+      </form>
+    </main>
+
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+  </body>
+</html>
