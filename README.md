@@ -15,6 +15,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `list_settings`           | List global theme settings groups (general, color, spacing, typography, utilities)                                 |
 | `get_settings`            | Full global theme settings for a category, incl. the utility-modules table                                         |
 | `get_design_tokens`       | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex, conversion, order, special) |
+| `get_dtcg_tokens`         | Tokens from a DTCG token package (`USWDS_DTCG_TOKENS_ROOT`) by tier, path, or USWDS Sass variable                  |
 | `search`                  | Full-text search across all components, patterns, utilities, and settings                                          |
 | `list_uswds_source`       | Browse the USWDS source code tree (packages, stylesheets, etc.)                                                    |
 | `get_uswds_source_file`   | Get the raw content of any file from the USWDS source                                                              |
@@ -84,6 +85,12 @@ Requires `tsx` (included in devDependencies).
 `USWDS_SOURCE_REF` — optional. Pins source reads to a specific git ref (tag, branch, or commit). If unset
 (the default), the server resolves the most recent stable `vX.Y.Z` release tag in `USWDS_SOURCE_ROOT` at
 startup and uses that for the life of the process.
+
+`USWDS_DTCG_TOKENS_ROOT` — optional. Path to a DTCG token package root, the folder that contains `tokens/`
+(e.g. `~/devspace/uswds-elements-fork/packages/tokens`). The server reads every `tokens/**/*.json` file at
+startup and serves the tokens through `get_dtcg_tokens`. There's no default: when it's unset, or the folder
+has no `tokens/` directory or a broken alias, `get_dtcg_tokens` returns an error and the load failure is
+logged to stderr. The other tools are unaffected.
 
 ### USWDS source tools
 

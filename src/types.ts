@@ -144,6 +144,26 @@ export interface TokenStore {
   typography: Record<string, unknown>;
 }
 
+/** One token from a DTCG token tree, flattened, with its alias chain resolved. */
+export interface DtcgToken {
+  /** Dot path from the tree root, e.g. `color.primary`. */
+  path: string;
+  /** `$type`, inherited from the nearest group that sets it. */
+  type?: string;
+  /** `$extensions.uswds.tier`: system, theme, state or component. */
+  tier?: string;
+  /** The final `$value` after following every alias. */
+  value: unknown;
+  /** The path this token's `$value` references directly, when it's an alias. */
+  aliasOf?: string;
+  description?: string;
+  /** The USWDS Sass variable the token ports (ADR-0012 in uswds-elements). */
+  sassVariable?: string;
+  /** The map key inside `sassVariable`, when the value only exists as a map entry. */
+  sassKey?: string;
+  formula?: string;
+}
+
 export interface SettingMapEntry {
   key: string;
   description?: string;
@@ -229,6 +249,8 @@ export interface ContentStore {
   settings: Map<string, SettingGroup>;
   utilityModules: UtilityModule[];
   tokens: TokenStore;
+  /** Tokens from USWDS_DTCG_TOKENS_ROOT; null when it isn't set or didn't load. */
+  dtcgTokens: Map<string, DtcgToken> | null;
   uswdsVersion: string;
   searchIndex: SearchDocument[];
 }

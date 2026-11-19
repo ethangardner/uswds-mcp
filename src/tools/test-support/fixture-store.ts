@@ -310,6 +310,7 @@ function makeFixtureContentStore(): ContentStore {
         family: { sans: "Public Sans" },
       },
     },
+    dtcgTokens: null,
     uswdsVersion: "3.9.0",
     searchIndex: FIXTURE_SEARCH_INDEX,
   };

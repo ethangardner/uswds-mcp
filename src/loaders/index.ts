@@ -5,8 +5,9 @@ import { loadPatterns } from "./patterns.js";
 import { loadUtilities } from "./utilities.js";
 import { loadSettings, loadUtilityModules } from "./settings.js";
 import { loadTokens } from "./tokens.js";
+import { loadDtcgTokens } from "./dtcg-tokens.js";
 import { buildSearchIndex } from "../lib/search-index.js";
-import { SITE_ROOT } from "../config.js";
+import { SITE_ROOT, USWDS_DTCG_TOKENS_ROOT } from "../config.js";
 import type { ContentStore, TokenStore } from "../types.js";
 
 const EMPTY_TOKENS: TokenStore = {
@@ -61,6 +62,7 @@ export async function loadAllContent(): Promise<ContentStore> {
     settings,
     utilityModules,
     tokens,
+    dtcgTokens,
     uswdsVersion,
   ] = await Promise.all([
     settle("components", loadComponents(), new Map()),
@@ -70,6 +72,7 @@ export async function loadAllContent(): Promise<ContentStore> {
     settle("settings", loadSettings(), new Map()),
     settle("utility modules", loadUtilityModules(), []),
     settle("tokens", loadTokens(), EMPTY_TOKENS),
+    settle("DTCG tokens", loadDtcgTokens(USWDS_DTCG_TOKENS_ROOT), null),
     readUswdsVersion(),
   ]);
 
@@ -82,6 +85,7 @@ export async function loadAllContent(): Promise<ContentStore> {
     settings,
     utilityModules,
     tokens,
+    dtcgTokens,
     uswdsVersion,
     searchIndex,
   };
