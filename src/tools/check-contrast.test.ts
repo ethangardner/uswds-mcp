@@ -8,24 +8,30 @@ function ratioOf(foreground: string, background: string) {
 }
 
 describe("checkContrastTool", () => {
-  it("computes the exact WCAG contrast ratio for black on white (21:1)", () => {
-    const payload = ratioOf("#000000", "#ffffff");
-    expect(payload.ratio).toBe(21);
-  });
+  // Each row pins the ratio and every pass/fail flag. 0a0a0a's channels fall below the sRGB linear
+  // threshold, and 005ea2, 1b1b1b and 565c65 would cross it if the threshold were mistyped;
+  // 8d9297 and 777777 sit between the large-text and normal-text thresholds.
+  it.each([
+    ["000000", 21, { normalAA: true, normalAAA: true, largeAA: true, largeAAA: true }],
+    ["0a0a0a", 19.8, { normalAA: true, normalAAA: true, largeAA: true, largeAAA: true }],
+    ["1b1b1b", 17.22, { normalAA: true, normalAAA: true, largeAA: true, largeAAA: true }],
+    ["565c65", 6.74, { normalAA: true, normalAAA: false, largeAA: true, largeAAA: true }],
+    ["005ea2", 6.72, { normalAA: true, normalAAA: false, largeAA: true, largeAAA: true }],
+    ["767676", 4.54, { normalAA: true, normalAAA: false, largeAA: true, largeAAA: true }],
+    ["777777", 4.48, { normalAA: false, normalAAA: false, largeAA: true, largeAAA: false }],
+    ["ff0000", 4, { normalAA: false, normalAAA: false, largeAA: true, largeAAA: false }],
+    ["8d9297", 3.14, { normalAA: false, normalAAA: false, largeAA: true, largeAAA: false }],
+  ])("#%s on white is %s:1", (foreground, ratio, flags) => {
+    const payload = ratioOf(foreground, "ffffff");
 
-  it("computes the exact ratio for the canonical WebAIM 'just clears AA' gray", () => {
-    const payload = ratioOf("#767676", "#ffffff");
-    expect(payload.ratio).toBe(4.54);
-    expect(payload.normalText.aa).toBe(true);
-    expect(payload.normalText.aaa).toBe(false);
-  });
-
-  it("distinguishes normal/large/UI-component pass thresholds for a mid-contrast pair", () => {
-    const payload = ratioOf("#ff0000", "#ffffff");
-    expect(payload.ratio).toBe(4);
-    expect(payload.normalText.aa).toBe(false);
-    expect(payload.largeText.aa).toBe(true);
-    expect(payload.uiComponentsAndGraphics.aa).toBe(true);
+    expect(payload.ratio).toBe(ratio);
+    expect({
+      normalAA: payload.normalText.aa,
+      normalAAA: payload.normalText.aaa,
+      largeAA: payload.largeText.aa,
+      largeAAA: payload.largeText.aaa,
+    }).toEqual(flags);
+    expect(payload.uiComponentsAndGraphics.aa).toBe(flags.largeAA);
   });
 
   it("returns a ratio of exactly 1 for identical colors", () => {
