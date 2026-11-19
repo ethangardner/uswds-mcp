@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social Security number – text input error state</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3/dist/css/uswds.min.css" />
+  </head>
+  <body>
+    <main id="main-content" class="grid-container padding-y-4">
+      <form class="usa-form" novalidate>
+        <div class="usa-form-group usa-form-group--error">
+          <label class="usa-label usa-label--error" for="ssn">Social Security number</label>
+          <div class="usa-hint" id="ssn-hint">For example, 123-45-6789</div>
+          <span class="usa-error-message" id="ssn-error-message" role="alert">
+            Enter a valid 9-digit Social Security number
+          </span>
+          <input
+            class="usa-input usa-input--error"
+            id="ssn"
+            name="ssn"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="11"
+            aria-describedby="ssn-hint ssn-error-message"
+            aria-invalid="true"
+            value="123-45-67"
+          />
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
