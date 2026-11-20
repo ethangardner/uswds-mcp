@@ -4,45 +4,28 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createGitFixtureRepo, removeGitFixtureRepo } from "./lib/test-support/git-fixture.js";
 import { makeFixtureStore } from "./tools/test-support/fixture-store.js";
 import type { createMcpServer as CreateMcpServer } from "./server.js";
-import type { TOOLS as ToolsList } from "./tools/index.js";
 
 let sourceRoot: string;
 let createMcpServer: typeof CreateMcpServer;
-let TOOLS: typeof ToolsList;
 
-// Minimal valid input for each tool, so the "call every tool" pass below can
-// dispatch without a schema-validation rejection. Keyed by tool name so a new
-// tool added to TOOLS without an entry here fails loudly instead of silently
-// skipping coverage.
-function minimalArgsFor(toolName: string): unknown {
-  const args: Record<string, unknown> = {
-    list_components: {},
-    list_templates: {},
-    list_patterns: {},
-    list_utilities: {},
-    list_settings: {},
-    get_setup: {},
-    get_component: { slug: "accordion" },
-    get_component_markup: { slug: "accordion" },
-    get_template: { slug: "landing" },
-    get_template_markup: { slug: "landing" },
-    get_pattern: { slug: "create-account" },
-    get_utility: { slug: "border" },
-    get_settings: { category: "general" },
-    get_design_tokens: { category: "color" },
-    search: { query: "accordion" },
-    check_contrast: { foreground: "#000000", background: "#ffffff" },
-    list_uswds_source: {},
-    get_uswds_source_file: { path: "packages/usa-accordion/src/index.js" },
-    search_uswds_source: { query: "place-icon" },
-    get_component_source: { slug: "accordion" },
-    get_icon_recolorability: { slug: "accordion" },
-  };
-  if (!(toolName in args)) {
-    throw new Error(`No minimal test input registered for tool "${toolName}" in server.test.ts`);
-  }
-  return args[toolName];
-}
+// Minimal valid input for each tool, keyed by the exact set of tools the server should expose:
+// a tool registered without an entry here, or an entry for a tool that's gone, fails the
+// list_tools test.
+const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
+  list_components: {},
+  list_templates: {},
+  list_patterns: {},
+  list_utilities: {},
+  get_component: { slug: "accordion" },
+  get_component_markup: { slug: "accordion" },
+  get_template: { slug: "landing" },
+  get_template_markup: { slug: "landing" },
+  get_pattern: { slug: "create-account" },
+  get_utility: { slug: "border" },
+  get_design_tokens: { category: "color" },
+  search: { query: "accordion" },
+  check_contrast: { foreground: "#000000", background: "#ffffff" },
+};
 
 async function connectedClient() {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
@@ -56,7 +39,6 @@ beforeAll(async () => {
   sourceRoot = await createGitFixtureRepo();
   process.env.USWDS_SOURCE_ROOT = sourceRoot;
   ({ createMcpServer } = await import("./server.js"));
-  ({ TOOLS } = await import("./tools/index.js"));
 });
 
 afterAll(async () => {
@@ -65,12 +47,12 @@ afterAll(async () => {
 });
 
 describe("MCP server wiring (in-memory transport)", () => {
-  it("list_tools returns exactly the registered tools with a valid schema shape", async () => {
+  it("list_tools returns exactly the expected tool set with a valid schema shape", async () => {
     const client = await connectedClient();
 
     const { tools } = await client.listTools();
 
-    expect(tools.map((t) => t.name).sort()).toEqual(TOOLS.map((t) => t.name).sort());
+    expect(tools.map((t) => t.name).sort()).toEqual(Object.keys(MINIMAL_ARGS).sort());
     for (const tool of tools) {
       expect(tool.inputSchema.type).toBe("object");
       expect(typeof tool.description).toBe("string");
@@ -81,11 +63,8 @@ describe("MCP server wiring (in-memory transport)", () => {
   it("calling every registered tool with minimal valid input dispatches without an uncaught exception", async () => {
     const client = await connectedClient();
 
-    for (const tool of TOOLS) {
-      const result = await client.callTool({
-        name: tool.name,
-        arguments: minimalArgsFor(tool.name),
-      });
+    for (const [name, args] of Object.entries(MINIMAL_ARGS)) {
+      const result = await client.callTool({ name, arguments: args });
 
       // This asserts protocol-level well-formedness only — that the JSON-RPC
       // round trip never throws and every tool always returns a well-formed

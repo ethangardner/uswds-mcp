@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { ZodError } from "zod";
 import { searchTool } from "./search.js";
 import { makeFixtureStore } from "./test-support/fixture-store.js";
 
@@ -34,6 +35,12 @@ describe("searchTool", () => {
     expect(templateResults.length).toBeGreaterThan(0);
     expect(templateResults[0].type).toBe("template");
     expect(templateResults[0].slug).toBe("landing");
+  });
+
+  it("rejects the removed 'setting' type", () => {
+    expect(() => searchTool.handler({ query: "a", type: "setting" }, makeFixtureStore())).toThrow(
+      ZodError,
+    );
   });
 
   it("throws on a missing required query", () => {

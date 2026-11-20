@@ -74,13 +74,13 @@ describe("get_component_markup", () => {
   it.each([
     [
       "unrendered",
-      /^"unrendered" has no rendered markup \(package usa-unrendered\)\. Use get_component_source/,
+      /^"unrendered" has no rendered markup \(package usa-unrendered\)\. Use get_component for its guidance/,
     ],
     [
       "data-visualizations",
-      /^"data-visualizations" has no rendered markup\. Use get_component_source/,
+      /^"data-visualizations" has no rendered markup\. Use get_component for its guidance/,
     ],
-  ])("points %s, which has no render, at get_component_source", async (slug, message) => {
+  ])("points %s, which has no render, at get_component", async (slug, message) => {
     read.mockRejectedValue(new NoGoldenMarkupError("none"));
 
     const result = await call({ slug });

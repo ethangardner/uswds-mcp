@@ -6,9 +6,6 @@ import { USWDS_SOURCE_ROOT, USWDS_SOURCE_REF_OVERRIDE } from "../config.js";
 
 const execFileAsync = promisify(execFile);
 
-/** Thrown when a path doesn't exist in the USWDS source tree at the resolved ref. */
-export class SourceFileNotFoundError extends Error {}
-
 const STABLE_VERSION_TAG = /^v\d+\.\d+\.\d+$/;
 
 function assertRelativePath(relPath: string): void {
@@ -26,8 +23,8 @@ async function git(args: string[]): Promise<string> {
     });
     return stdout;
   } catch (err) {
-    const e = err as { code?: number; stderr?: string };
-    throw Object.assign(new Error(e.stderr?.trim() || String(err)), { code: e.code });
+    const e = err as { stderr?: string };
+    throw new Error(e.stderr?.trim() || String(err), { cause: err });
   }
 }
 
@@ -51,7 +48,8 @@ async function resolveLatestVersionTag(): Promise<string> {
 let cachedRef: Promise<string> | undefined;
 
 /**
- * The git ref source tools read from for the lifetime of this process.
+ * The git ref the golden renders and the guidance tools' `resolvedRef` use for the lifetime
+ * of this process.
  * Uses USWDS_SOURCE_REF if set (pin to a specific tag/branch/commit);
  * otherwise resolves to the most recent stable release tag, so the server
  * tracks new USWDS releases automatically as new tags are fetched.
@@ -74,83 +72,6 @@ export async function resolveSourceCommit(): Promise<string> {
     cachedCommit = (await git(["rev-parse", `${ref}^{commit}`])).trim();
   }
   return cachedCommit;
-}
-
-/** Read a file's content as it exists at the active source ref. */
-export async function readSourceFile(relPath: string): Promise<string> {
-  assertRelativePath(relPath);
-  const ref = await getSourceRef();
-  try {
-    return await git(["show", `${ref}:${relPath}`]);
-  } catch {
-    throw new SourceFileNotFoundError(`"${relPath}" not found in USWDS source at ${ref}.`);
-  }
-}
-
-/** List immediate entries (files and directories) of a directory at the active source ref. Omit relPath for the repo root. */
-export async function listSourceEntries(relPath?: string): Promise<string[]> {
-  if (relPath) assertRelativePath(relPath);
-  const ref = await getSourceRef();
-  const target = relPath ? `${ref}:${relPath}` : ref;
-  try {
-    const out = await git(["ls-tree", "--name-only", target]);
-    return out.split("\n").filter(Boolean);
-  } catch {
-    throw new SourceFileNotFoundError(`"${relPath}" not found in USWDS source at ${ref}.`);
-  }
-}
-
-/** Recursively list all file paths under a directory at the active source ref. */
-export async function listSourceFiles(relPath: string): Promise<string[]> {
-  assertRelativePath(relPath);
-  const ref = await getSourceRef();
-  const out = await git(["ls-tree", "-r", "--name-only", ref, "--", relPath]);
-  return out.split("\n").filter(Boolean);
-}
-
-export interface SourceMatch {
-  file: string;
-  line: number;
-  text: string;
-}
-
-/** Search file contents at the active source ref using `git grep`. */
-export async function searchSource(
-  query: string,
-  relPath?: string,
-  ignoreCase = true,
-): Promise<SourceMatch[]> {
-  const ref = await getSourceRef();
-  const args = ["grep", "-n", "-I", "--no-color"];
-  if (ignoreCase) args.push("-i");
-  args.push("-e", query, ref);
-  if (relPath) {
-    assertRelativePath(relPath);
-    args.push("--", relPath);
-  }
-
-  let out: string;
-  try {
-    out = await git(args);
-  } catch (err) {
-    if ((err as { code?: number }).code === 1) return []; // no matches
-    throw err;
-  }
-
-  const prefix = `${ref}:`;
-  return out
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => {
-      const rest = line.slice(prefix.length);
-      const fileEnd = rest.indexOf(":");
-      const lineEnd = rest.indexOf(":", fileEnd + 1);
-      return {
-        file: rest.slice(0, fileEnd),
-        line: Number(rest.slice(fileEnd + 1, lineEnd)),
-        text: rest.slice(lineEnd + 1),
-      };
-    });
 }
 
 /**

@@ -50,7 +50,7 @@ async function main() {
     process.stderr.write(`USWDS source pinned to ${ref} (${commit.slice(0, 7)})\n`);
   } catch (err) {
     process.stderr.write(
-      `Warning: could not resolve USWDS source ref — source tools will fail. ${String(err)}\n`,
+      `Warning: could not resolve USWDS source ref — golden renders will fail. ${String(err)}\n`,
     );
   }
 
