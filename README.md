@@ -6,16 +6,12 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 
 | Tool                   | Description                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `search`               | Full-text search across components, templates, patterns, and utilities                                             |
-| `list_components`      | List all 45+ components with name, description, package, status, and URL                                           |
+| `search`               | Keyword search across components, templates, patterns, and utilities; with no query, lists every item of a type    |
 | `get_component`        | Full component docs: guidance, variants, SCSS settings, package info                                               |
 | `get_component_markup` | The markup USWDS's own Twig template renders for a component variant (golden render)                               |
-| `list_templates`       | List page and form templates                                                                                       |
 | `get_template`         | Full template guidance, including the components it uses                                                           |
 | `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                               |
-| `list_patterns`        | List UX patterns with user story and description                                                                   |
 | `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                                |
-| `list_utilities`       | List all CSS utility modules                                                                                       |
 | `get_utility`          | Full utility documentation with all CSS variables                                                                  |
 | `get_design_tokens`    | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex, conversion, order, special) |
 | `check_contrast`       | WCAG contrast ratio + AA/AAA pass/fail for two hex colors                                                          |

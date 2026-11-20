@@ -6,7 +6,7 @@ const schema = z.object({
   slug: z
     .string()
     .describe(
-      "Utility slug, e.g. 'border', 'color', 'flex', 'margin-and-padding'. Use list_utilities to find slugs.",
+      "Utility slug, e.g. 'border', 'color', 'flex', 'margin-and-padding'. Use search to find slugs.",
     ),
 });
 

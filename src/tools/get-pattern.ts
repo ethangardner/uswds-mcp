@@ -5,9 +5,7 @@ import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { PATTERN_RELATED_TEMPLATES } from "../lib/related-templates.js";
 
 const schema = z.object({
-  slug: z
-    .string()
-    .describe("Pattern slug derived from its permalink. Use list_patterns to find slugs."),
+  slug: z.string().describe("Pattern slug derived from its permalink. Use search to find slugs."),
 });
 
 export const getPatternTool = {
@@ -22,7 +20,7 @@ export const getPatternTool = {
     properties: {
       slug: {
         type: "string",
-        description: "Pattern slug. Use list_patterns to find slugs.",
+        description: "Pattern slug. Use search to find slugs.",
       },
     },
     required: ["slug"],
