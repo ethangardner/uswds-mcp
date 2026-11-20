@@ -3,10 +3,8 @@ import type {
   ContentStore,
   Pattern,
   SearchDocument,
-  SettingGroup,
   Template,
   Utility,
-  UtilityModule,
 } from "../../types.js";
 
 /**
@@ -148,59 +146,6 @@ const FIXTURE_UTILITIES: Utility[] = [
   },
 ];
 
-const FIXTURE_SETTINGS: SettingGroup[] = [
-  {
-    slug: "general",
-    name: "General",
-    description: "General theme settings.",
-    contents: [{ name: "Namespace", var: "$theme-namespace", default: "usa", type: "string" }],
-  },
-  {
-    slug: "color",
-    name: "Color",
-    description: "Color theme settings.",
-    contents: [
-      {
-        name: "Primary family",
-        var: "$theme-color-primary-family",
-        default: "blue",
-        type: "string",
-      },
-    ],
-  },
-  {
-    slug: "spacing",
-    name: "Spacing",
-    description: "Spacing theme settings.",
-    contents: [{ name: "Spacing unit", var: "$theme-spacing-unit", default: "2", type: "number" }],
-  },
-  {
-    slug: "typography",
-    name: "Typography",
-    description: "Typography theme settings.",
-    contents: [
-      {
-        name: "Font role sans",
-        var: "$theme-font-role-sans",
-        default: "public-sans",
-        type: "string",
-      },
-    ],
-  },
-  {
-    slug: "utilities",
-    name: "Utilities",
-    description: "Utility module settings.",
-    contents: [
-      { name: "Utilities output", var: "$theme-utility-output", default: "true", type: "boolean" },
-    ],
-  },
-];
-
-const FIXTURE_UTILITY_MODULES: UtilityModule[] = [
-  { name: "Border", base: "border", defaultSize: 1 },
-];
-
 const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
   {
     type: "component",
@@ -262,16 +207,6 @@ const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
     bodyText: "use as the homepage or main entry point. ensure landmarks are clearly defined.",
     rawBody: "Use as the homepage or main entry point. Ensure landmarks are clearly defined.",
   },
-  {
-    type: "setting",
-    slug: "general",
-    title: "General",
-    permalink: "/documentation/settings/",
-    titleText: "general",
-    leadText: "general theme settings.",
-    bodyText: "namespace $theme-namespace",
-    rawBody: "Namespace $theme-namespace",
-  },
 ];
 
 function makeFixtureContentStore(): ContentStore {
@@ -280,8 +215,6 @@ function makeFixtureContentStore(): ContentStore {
     templates: new Map(FIXTURE_TEMPLATES.map((t) => [t.slug, t])),
     patterns: new Map(FIXTURE_PATTERNS.map((p) => [p.slug, p])),
     utilities: new Map(FIXTURE_UTILITIES.map((u) => [u.slug, u])),
-    settings: new Map(FIXTURE_SETTINGS.map((s) => [s.slug, s])),
-    utilityModules: FIXTURE_UTILITY_MODULES,
     tokens: {
       color: {
         basic: { "primary-color": "#005ea2" },

@@ -4,24 +4,21 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 
 ## Tools
 
-| Tool                      | Description                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `list_components`         | List all 45+ components with name, description, package, status, and URL                                           |
-| `get_component`           | Full component docs: guidance, variants, SCSS settings, package info                                               |
-| `list_patterns`           | List UX patterns with user story and description                                                                   |
-| `get_pattern`             | Full pattern guidance including do's/don'ts and accessibility notes                                                |
-| `list_utilities`          | List all CSS utility modules                                                                                       |
-| `get_utility`             | Full utility documentation with all CSS variables                                                                  |
-| `list_settings`           | List global theme settings groups (general, color, spacing, typography, utilities)                                 |
-| `get_settings`            | Full global theme settings for a category, incl. the utility-modules table                                         |
-| `get_design_tokens`       | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex, conversion, order, special) |
-| `search`                  | Full-text search across all components, patterns, utilities, and settings                                          |
-| `list_uswds_source`       | Browse the USWDS source code tree (packages, stylesheets, etc.)                                                    |
-| `get_uswds_source_file`   | Get the raw content of any file from the USWDS source                                                              |
-| `search_uswds_source`     | Grep the USWDS source code for a string or pattern                                                                 |
-| `get_component_source`    | Get a component's SCSS/JS/Twig source, grouped by category                                                         |
-| `check_contrast`          | WCAG contrast ratio + AA/AAA pass/fail for two hex colors                                                          |
-| `get_icon_recolorability` | Classify a component's icons as CSS-recolorable (mask-image) or not (static background-image)                      |
+| Tool                   | Description                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `search`               | Full-text search across components, templates, patterns, and utilities                                             |
+| `list_components`      | List all 45+ components with name, description, package, status, and URL                                           |
+| `get_component`        | Full component docs: guidance, variants, SCSS settings, package info                                               |
+| `get_component_markup` | The markup USWDS's own Twig template renders for a component variant (golden render)                               |
+| `list_templates`       | List page and form templates                                                                                       |
+| `get_template`         | Full template guidance, including the components it uses                                                           |
+| `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                               |
+| `list_patterns`        | List UX patterns with user story and description                                                                   |
+| `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                                |
+| `list_utilities`       | List all CSS utility modules                                                                                       |
+| `get_utility`          | Full utility documentation with all CSS variables                                                                  |
+| `get_design_tokens`    | Design tokens by category (color, spacing, typography, shadow, opacity, z-index, flex, conversion, order, special) |
+| `check_contrast`       | WCAG contrast ratio + AA/AAA pass/fail for two hex colors                                                          |
 
 ## Setup
 
@@ -85,14 +82,12 @@ Requires `tsx` (included in devDependencies).
 (the default), the server resolves the most recent stable `vX.Y.Z` release tag in `USWDS_SOURCE_ROOT` at
 startup and uses that for the life of the process.
 
-### USWDS source tools
+### Golden renders
 
-The `list_uswds_source`, `get_uswds_source_file`, `search_uswds_source`, and `get_component_source` tools read
-file content directly from git history via `git show`/`git ls-tree`/`git grep` against the resolved ref. This
-means they return the code at the latest released USWDS version **regardless of which branch is currently
-checked out** in `USWDS_SOURCE_ROOT` — no `git checkout` of your working copy is needed or performed, and tags
-are repo-wide so they aren't affected by the checked-out branch either.
+`get_component_markup` and `get_template_markup` render USWDS's Twig templates from the source at the resolved
+ref. The source is read from git history (`git archive` of `packages/` at that ref), so the renders come from the
+latest released USWDS version **regardless of which branch is currently checked out** in `USWDS_SOURCE_ROOT`.
 
-The resolved ref and commit are logged to stderr on startup, and included as a `ref` field in every source
-tool's response. If a newer USWDS version has been released upstream but isn't showing up, run
-`git fetch --tags` in `USWDS_SOURCE_ROOT` — the server picks up new tags the next time it starts.
+The resolved ref and commit are logged to stderr on startup, and each render reports the ref as `uswdsVersion`. If a
+newer USWDS version has been released upstream but isn't showing up, run `git fetch --tags` in
+`USWDS_SOURCE_ROOT` — the server picks up new tags the next time it starts.

@@ -2,22 +2,7 @@ import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { getSourceRef } from "../lib/git-source.js";
-
-// Individual component docs don't cover spacing/composition conventions for combining
-// multiple instances (e.g. several fieldsets in one form). The real examples live in
-// USWDS's own template fixtures, which aren't otherwise discoverable from get_component.
-const RELATED_TEMPLATES: Record<string, Array<{ path: string; note: string }>> = {
-  form: [
-    {
-      path: "packages/templates/usa-name-form.twig",
-      note: "USWDS's own composition example — shows spacing conventions when combining multiple form sections",
-    },
-    {
-      path: "packages/templates/usa-address-form.twig",
-      note: "USWDS's own composition example for an address form with multiple fieldsets",
-    },
-  ],
-};
+import { COMPONENT_RELATED_TEMPLATES } from "../lib/related-templates.js";
 
 const schema = z.object({
   slug: z
@@ -52,7 +37,7 @@ export const getComponentTool = {
       return notFoundResult("Component", slug, store.components.keys());
     }
 
-    const relatedTemplates = RELATED_TEMPLATES[slug];
+    const relatedTemplates = COMPONENT_RELATED_TEMPLATES[slug];
 
     const payload = {
       ...component,
