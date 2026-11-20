@@ -15,10 +15,6 @@ const execFileAsync = promisify(execFile);
 // a tool registered without an entry here, or an entry for a tool that's gone, fails the
 // list_tools test.
 const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
-  list_components: {},
-  list_templates: {},
-  list_patterns: {},
-  list_utilities: {},
   get_component: { slug: "accordion" },
   get_component_markup: { slug: "accordion" },
   get_template: { slug: "landing" },
