@@ -17,8 +17,8 @@ export const searchTool = {
   description:
     "Search USWDS components, templates, patterns, and utilities by keyword, or list them. With a " +
     "query, returns up to `limit` ranked results with excerpts. Without one, lists every item of " +
-    "`type`, keyed by type: summaries for components, templates and patterns, and full entries " +
-    "for utilities. Use the slugs with get_component, get_template, get_pattern or get_utility.",
+    "`type`, keyed by type: summaries, except that type 'utility' lists full entries with their " +
+    "classes. Use the slugs with get_component, get_template, get_pattern or get_utility.",
   inputSchema: {
     type: "object" as const,
     properties: {
@@ -44,7 +44,9 @@ export const searchTool = {
     const { query, type, limit } = schema.parse(args ?? {});
     if (!query.trim()) {
       const types = type === "all" ? CONTENT_TYPES : [type];
-      return jsonResult(Object.fromEntries(types.map((t) => [t, LISTINGS[t](store)])));
+      return jsonResult(
+        Object.fromEntries(types.map((t) => [t, LISTINGS[t](store, type === "all")])),
+      );
     }
     return jsonResult(search(store.searchIndex, query, type, limit));
   },
