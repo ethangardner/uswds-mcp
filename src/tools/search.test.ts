@@ -11,36 +11,25 @@ const slugs = (items: Array<{ slug: string }>) => items.map((s) => s.slug);
 
 describe("searchTool", () => {
   it("defaults to type 'all' and limit 10 when omitted", () => {
-    const result = searchTool.handler({ query: "a" }, makeFixtureStore());
-    const results = JSON.parse(result.content[0].text);
+    const results = run({ query: "a" });
 
-    const types = new Set(results.map((r: { type: string }) => r.type));
-    expect(types.size).toBeGreaterThan(1);
+    expect(new Set(results.map((r: { type: string }) => r.type)).size).toBeGreaterThan(1);
     expect(results.length).toBeLessThanOrEqual(10);
   });
 
   it("respects an explicit limit", () => {
-    const result = searchTool.handler({ query: "a", limit: 2 }, makeFixtureStore());
-    const results = JSON.parse(result.content[0].text);
-
-    expect(results.length).toBeLessThanOrEqual(2);
+    expect(run({ query: "a", limit: 2 }).length).toBeLessThanOrEqual(2);
   });
 
   it("filters by type", () => {
-    const result = searchTool.handler({ query: "a", type: "pattern" }, makeFixtureStore());
-    const results = JSON.parse(result.content[0].text);
+    const results = run({ query: "a", type: "pattern" });
 
     expect(results.length).toBeGreaterThan(0);
     expect(results.every((r: { type: string }) => r.type === "pattern")).toBe(true);
-
-    const templateResult = searchTool.handler(
-      { query: "landing", type: "template" },
-      makeFixtureStore(),
-    );
-    const templateResults = JSON.parse(templateResult.content[0].text);
-    expect(templateResults.length).toBeGreaterThan(0);
-    expect(templateResults[0].type).toBe("template");
-    expect(templateResults[0].slug).toBe("landing");
+    expect(run({ query: "landing", type: "template" })[0]).toMatchObject({
+      type: "template",
+      slug: "landing",
+    });
   });
 
   it("rejects the removed 'setting' type", () => {
@@ -57,6 +46,12 @@ describe("searchTool with no query lists every item of the type", () => {
       expect(Object.keys(run(args))).toEqual(["component", "template", "pattern", "utility"]);
     },
   );
+
+  it("lists utilities as summaries when listing every type, to keep that response small", () => {
+    const [utility] = run({}).utility;
+
+    expect(Object.keys(utility).sort()).toEqual(["lead", "permalink", "slug", "title"]);
+  });
 
   it("lists only the requested type, and ignores limit", () => {
     const listing = run({ type: "component", limit: 1 });
