@@ -5,7 +5,8 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprot
 import { loadAllContent } from "./loaders/index.js";
 import { TOOLS } from "./tools/index.js";
 import { errorResult } from "./lib/tool-result.js";
-import { getSourceRef, resolveSourceCommit } from "./lib/git-source.js";
+import { ensurePinnedTree } from "./lib/pinned-tree.js";
+import { SITE_PIN, SOURCE_PIN, USWDS_VERSION, pinnedTreeDir } from "./config.js";
 import type { ContentStore } from "./types.js";
 
 export function createMcpServer(store: ContentStore): Server {
@@ -38,21 +39,27 @@ export function createMcpServer(store: ContentStore): Server {
 }
 
 async function main() {
-  process.stderr.write("Loading USWDS documentation...\n");
+  // Settled, not raced: exiting while the other fetch runs would leave its staging directory.
+  const fetches = await Promise.allSettled(
+    [SOURCE_PIN, SITE_PIN].map((pin) => ensurePinnedTree(pin, pinnedTreeDir(pin))),
+  );
+  const problems = fetches.flatMap((f) =>
+    f.status === "rejected" ? [String(f.reason.message)] : [],
+  );
+  if (problems.length) {
+    process.stderr.write(
+      `uswds-mcp can't get USWDS ${USWDS_VERSION} and won't start. It fetches the pinned commits ` +
+        `once, on first start, so it needs git and network access then:\n` +
+        problems.map((p) => `- ${p}\n`).join(""),
+    );
+    process.exit(1);
+  }
+
+  process.stderr.write(`Loading USWDS ${USWDS_VERSION} documentation...\n`);
   const store = await loadAllContent();
   process.stderr.write(
     `Loaded ${store.components.size} components, ${store.templates.size} templates, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`,
   );
-
-  try {
-    const ref = await getSourceRef();
-    const commit = await resolveSourceCommit();
-    process.stderr.write(`USWDS source pinned to ${ref} (${commit.slice(0, 7)})\n`);
-  } catch (err) {
-    process.stderr.write(
-      `Warning: could not resolve USWDS source ref — golden renders will fail. ${String(err)}\n`,
-    );
-  }
 
   const server = createMcpServer(store);
   const transport = new StdioServerTransport();

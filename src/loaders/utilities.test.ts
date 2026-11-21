@@ -1,14 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Utility } from "../types.js";
 
 let siteRoot: string;
+let cleanup: () => Promise<void>;
 let loadUtilities: () => Promise<Map<string, Utility>>;
 
 beforeAll(async () => {
-  siteRoot = await mkdtemp(path.join(tmpdir(), "uswds-mcp-utilities-"));
+  ({ siteRoot, cleanup } = await pinnedSiteFixture());
   const utilitiesDir = path.join(siteRoot, "_utilities");
   await mkdir(utilitiesDir, { recursive: true });
 
@@ -23,13 +24,11 @@ beforeAll(async () => {
     ["---", "title: [Unterminated", "permalink: /utilities/bad/", "---", "Body."].join("\n"),
   );
 
-  process.env.USWDS_SITE_ROOT = siteRoot;
   ({ loadUtilities } = await import("./utilities.js"));
 });
 
 afterAll(async () => {
-  delete process.env.USWDS_SITE_ROOT;
-  await rm(siteRoot, { recursive: true, force: true });
+  await cleanup();
 });
 
 describe("loadUtilities — resilience to malformed front matter", () => {

@@ -1,3 +1,4 @@
+import { releaseTag } from "../config.js";
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import {
@@ -6,7 +7,6 @@ import {
   notFoundResult,
   type ToolResult,
 } from "../lib/tool-result.js";
-import { getSourceRef } from "../lib/git-source.js";
 import { findTemplate } from "../lib/template-lookup.js";
 
 /** The `slug` argument of the template tools. */
@@ -48,7 +48,7 @@ export const getTemplateTool = {
       ...template,
       _meta: {
         uswdsVersion: store.uswdsVersion,
-        resolvedRef: await getSourceRef(),
+        resolvedRef: releaseTag(store.uswdsVersion),
       },
     });
   },

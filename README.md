@@ -37,10 +37,7 @@ Add to `~/.claude/settings.json` (user-level) or `.claude/settings.json` (projec
   "mcpServers": {
     "uswds-docs": {
       "command": "node",
-      "args": ["/home/ethan/devspace/uswds-mcp/dist/server.js"],
-      "env": {
-        "USWDS_SITE_ROOT": "/home/ethan/devspace/uswds-site"
-      }
+      "args": ["/home/ethan/devspace/uswds-mcp/dist/server.js"]
     }
   }
 }
@@ -55,10 +52,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
   "mcpServers": {
     "uswds-docs": {
       "command": "node",
-      "args": ["/home/ethan/devspace/uswds-mcp/dist/server.js"],
-      "env": {
-        "USWDS_SITE_ROOT": "/home/ethan/devspace/uswds-site"
-      }
+      "args": ["/home/ethan/devspace/uswds-mcp/dist/server.js"]
     }
   }
 }
@@ -72,22 +66,27 @@ npm run dev
 
 Requires `tsx` (included in devDependencies).
 
-## Configuration
+## Where the content comes from
 
-`USWDS_SITE_ROOT` — path to the uswds-site repo root. Defaults to the `uswds-site` sibling directory (`../uswds-site` relative to this project's parent, i.e. `~/devspace/uswds-site`).
+The server serves one pinned USWDS release, set in `src/config.ts`:
 
-`USWDS_SOURCE_ROOT` — path to a local clone of the [uswds](https://github.com/uswds/uswds) repo. Defaults to the `uswds` sibling directory (`~/devspace/uswds`).
+| Repo                                                                  | Commit    | What it provides                                                            |
+| --------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------- |
+| [ethangardner/uswds](https://github.com/ethangardner/uswds)           | `92391c3` | `packages/`, which the golden renders come from; the `v3.14.0` tag          |
+| [ethangardner/uswds-site](https://github.com/ethangardner/uswds-site) | `ff93f88` | the guidance, templates, patterns, utilities and tokens; the 3.14.0 release |
 
-`USWDS_SOURCE_REF` — optional. Pins source reads to a specific git ref (tag, branch, or commit). If unset
-(the default), the server resolves the most recent stable `vX.Y.Z` release tag in `USWDS_SOURCE_ROOT` at
-startup and uses that for the life of the process.
+On first start, the server fetches only the folders it reads from each commit (about 19 MB on disk) with git into
+`$XDG_CACHE_HOME/uswds-mcp/`, or `~/.cache/uswds-mcp/` when `XDG_CACHE_HOME` isn't set. Each commit gets its own
+folder, which never changes once fetched, so later starts read the cache without touching the network. The first
+start needs git and network access; without them, it exits 1 and says why:
 
-### Golden renders
+```
+uswds-mcp can't get USWDS 3.14.0 and won't start. It fetches the pinned commits once, on first start, so it needs git and network access then:
+- uswds: couldn't fetch https://github.com/ethangardner/uswds.git at 92391c3b1bf536d15fe85846c16c2c0937049b16. fatal: unable to access 'https://github.com/ethangardner/uswds.git/': Could not resolve host: github.com
+```
 
-`get_component_markup` and `get_template_markup` render USWDS's Twig templates from the source at the resolved
-ref. The source is read from git history (`git archive` of `packages/` at that ref), so the renders come from the
-latest released USWDS version **regardless of which branch is currently checked out** in `USWDS_SOURCE_ROOT`.
+Each golden render reports the release's tag (e.g. `v3.14.0`) as `uswdsVersion`, and the guidance tools report it as
+`resolvedRef`.
 
-The resolved ref and commit are logged to stderr on startup, and each render reports the ref as `uswdsVersion`. If a
-newer USWDS version has been released upstream but isn't showing up, run `git fetch --tags` in
-`USWDS_SOURCE_ROOT` — the server picks up new tags the next time it starts.
+To move to a new USWDS release, change `USWDS_VERSION`, `SOURCE_PIN.commit` and `SITE_PIN.commit` together in
+`src/config.ts`. The next start fetches the new commits; old cache folders can be deleted.

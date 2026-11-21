@@ -1,21 +1,6 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createGitFixtureRepo, removeGitFixtureRepo } from "../lib/test-support/git-fixture.js";
+import { describe, it, expect } from "vitest";
 import { makeFixtureStore } from "./test-support/fixture-store.js";
-import type { getComponentTool as GetComponentTool } from "./get-component.js";
-
-let sourceRoot: string;
-let getComponentTool: typeof GetComponentTool;
-
-beforeAll(async () => {
-  sourceRoot = await createGitFixtureRepo();
-  process.env.USWDS_SOURCE_ROOT = sourceRoot;
-  ({ getComponentTool } = await import("./get-component.js"));
-});
-
-afterAll(async () => {
-  delete process.env.USWDS_SOURCE_ROOT;
-  await removeGitFixtureRepo(sourceRoot);
-});
+import { getComponentTool } from "./get-component.js";
 
 describe("getComponentTool", () => {
   it("returns full docs merged with _meta including the resolved source ref", async () => {
@@ -23,7 +8,7 @@ describe("getComponentTool", () => {
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload.title).toBe("Button");
-    expect(payload._meta.resolvedRef).toBe("v1.0.0");
+    expect(payload._meta.resolvedRef).toBe("v3.9.0");
     expect(payload._meta.uswdsVersion).toBe("3.9.0");
     expect(payload._meta.cdnBase).toContain("3.9.0");
   });
