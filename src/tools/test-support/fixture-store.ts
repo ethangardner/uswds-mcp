@@ -209,40 +209,19 @@ const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
   },
 ];
 
+/** Token files as the site has them, keyed by category. */
+export const FIXTURE_TOKENS = {
+  spacing: "positive:\n  small:\n    - token: '205'\n      value: 20px\n",
+  "typesetting/size": "system:\n  - token: micro\n    value: 10px\n",
+};
+
 function makeFixtureContentStore(): ContentStore {
   return {
     components: new Map(FIXTURE_COMPONENTS.map((c) => [c.slug, c])),
     templates: new Map(FIXTURE_TEMPLATES.map((t) => [t.slug, t])),
     patterns: new Map(FIXTURE_PATTERNS.map((p) => [p.slug, p])),
     utilities: new Map(FIXTURE_UTILITIES.map((u) => [u.slug, u])),
-    tokens: {
-      color: {
-        basic: { "primary-color": "#005ea2" },
-        grayscale: { "gray-10": "#1b1b1b" },
-        state: { "error-dark": "#b50909" },
-        theme: { primary: "#005ea2" },
-        required: { black: "#000000", white: "#ffffff" },
-        system: {
-          blue: { "blue-40": "#2672de" },
-          "blue-vivid": { "blue-40v": "#0050d8" },
-        },
-      },
-      spacing: {
-        positive: { "2": "1rem" },
-        negative: { "neg-2": "-1rem" },
-      },
-      shadow: [{ token: "shadow-1", value: "0 1px 2px rgba(0,0,0,.15)" }],
-      opacity: [{ token: "opacity-40", value: "0.4" }],
-      zIndex: [{ token: "z-top", value: "500" }],
-      flex: [{ token: "flex-1", value: "1" }],
-      conversion: [{ token: "2px", value: "0.125rem" }],
-      order: [{ token: "order-first", value: "-1" }],
-      special: { auto: "auto", none: "none" },
-      typography: {
-        size: { "sans-3": "0.87rem" },
-        family: { sans: "Public Sans" },
-      },
-    },
+    tokens: new Map(Object.entries(FIXTURE_TOKENS)),
     uswdsVersion: "3.9.0",
     searchIndex: FIXTURE_SEARCH_INDEX,
   };

@@ -21,9 +21,8 @@ const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
   get_template_markup: { slug: "landing" },
   get_pattern: { slug: "create-account" },
   get_utility: { slug: "border" },
-  get_design_tokens: { category: "color" },
+  get_design_tokens: { category: "spacing" },
   search: { query: "accordion" },
-  check_contrast: { foreground: "#000000", background: "#ffffff" },
 };
 
 async function connectedClient() {

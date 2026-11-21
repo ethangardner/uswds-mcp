@@ -112,38 +112,6 @@ export interface Utility {
   utilities: UtilityEntry[];
 }
 
-export interface DesignToken {
-  token: string;
-  value?: string | number;
-  default?: string;
-  setting?: string;
-}
-
-export type TokenCategory =
-  | "color"
-  | "spacing"
-  | "typography"
-  | "shadow"
-  | "opacity"
-  | "z-index"
-  | "flex"
-  | "conversion"
-  | "order"
-  | "special";
-
-export interface TokenStore {
-  color: Record<string, unknown>;
-  spacing: Record<string, unknown>;
-  shadow: unknown[];
-  opacity: unknown[];
-  zIndex: unknown[];
-  flex: unknown[];
-  conversion: unknown[];
-  order: unknown[];
-  special: Record<string, unknown>;
-  typography: Record<string, unknown>;
-}
-
 export const TEMPLATE_CATEGORIES = ["Page templates", "Form templates"] as const;
 
 /** A guidance section a template's front matter adds beyond the standard ones. */
@@ -195,7 +163,8 @@ export interface ContentStore {
   templates: Map<string, Template>;
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
-  tokens: TokenStore;
+  /** The site's `_data/tokens` YAML files, unparsed, keyed by category (e.g. `typesetting/size`). */
+  tokens: Map<string, string>;
   /** The pinned USWDS version, without the `v`, e.g. `3.14.0`. */
   uswdsVersion: string;
   searchIndex: SearchDocument[];
