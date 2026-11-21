@@ -6,7 +6,6 @@ import { getPatternTool } from "./get-pattern.js";
 import { getUtilityTool } from "./get-utility.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
-import { checkContrastTool } from "./check-contrast.js";
 import type { ContentStore } from "../types.js";
 import type { ToolResult } from "../lib/tool-result.js";
 
@@ -30,5 +29,4 @@ export const TOOLS: Tool[] = [
   getUtilityTool,
   getDesignTokensTool,
   searchTool,
-  checkContrastTool,
 ];
