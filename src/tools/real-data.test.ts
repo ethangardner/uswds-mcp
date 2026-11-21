@@ -13,9 +13,8 @@ import {
 } from "../lib/related-templates.js";
 
 // These run only when the pinned trees are cached (the server fetches them on first start), e.g.
-// locally on a dev machine. They validate
-// actual content/relevance, not just plumbing — Tier 1's fixture-backed tests
-// already cover the plumbing and run everywhere, including CI.
+// locally on a dev machine. They validate actual content/relevance, not just plumbing — Tier 1's
+// fixture-backed tests already cover the plumbing and run everywhere, including CI.
 const hasRealData = existsSync(SITE_ROOT) && existsSync(USWDS_SOURCE_ROOT);
 
 describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {

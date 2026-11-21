@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, onTestFinished } from "vitest";
 import { rm } from "node:fs/promises";
 import path from "node:path";
 import { writeTree } from "../lib/test-support/file-tree.js";
@@ -84,12 +84,12 @@ describe("goldenMarkup", () => {
       "packages/usa-y/src/usa-y.twig": "<p>{{ text }}</p>",
       "packages/usa-y/src/content/usa-y~big.json": '{ "text": "big" }',
     });
+    onTestFinished(() => rm(own, { recursive: true, force: true }));
     const golden = goldenMarkup(own);
     const first = await golden.readGolden("usa-y", { variant: "big" });
     await rm(path.join(own, "packages/usa-y/src/content"), { recursive: true });
 
     await expect(golden.readGolden("usa-y", { variant: "big" })).resolves.toEqual(first);
-    await rm(own, { recursive: true, force: true });
   });
 
   it("lists a package's variants, base first, without rendering any", async () => {
@@ -122,12 +122,12 @@ describe("goldenMarkup", () => {
 
   it("retries planning after a failure, so a source that appears later renders", async () => {
     const later = path.join(root, "..", `${path.basename(root)}-later`);
+    onTestFinished(() => rm(later, { recursive: true, force: true }));
     const golden = goldenMarkup(later);
     await expect(golden.variantsOf("usa-z")).rejects.toThrow(/isn't available/);
     await writeTree({ "packages/usa-z/src/usa-z.twig": "<p></p>" }, later);
 
     await expect(golden.variantsOf("usa-z")).resolves.toEqual(["usa-z"]);
-    await rm(later, { recursive: true, force: true });
   });
 
   it("reports a missing USWDS source without its path", async () => {
