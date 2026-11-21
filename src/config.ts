@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 
@@ -32,14 +33,19 @@ export const SITE_PIN: Pin = {
 };
 
 /**
- * Where a pin's files are cached: one directory per commit, so a cached tree never changes.
+ * Where a pin's files are cached: one directory per commit and set of paths, so a cached tree
+ * never changes, and adding a path to a pin fetches it instead of reusing a tree without it.
  *
  * @param cacheHome - Defaults to `XDG_CACHE_HOME`, else `~/.cache`.
+ * @returns `<cacheHome>/uswds-mcp/<name>-<commit>-<8 hex digits of the paths' hash>`.
  */
 export const pinnedTreeDir = (
   pin: Pin,
   cacheHome = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"),
-) => path.join(cacheHome, "uswds-mcp", `${pin.name}-${pin.commit}`);
+) => {
+  const pathsHash = createHash("sha256").update(pin.paths.join("\0")).digest("hex").slice(0, 8);
+  return path.join(cacheHome, "uswds-mcp", `${pin.name}-${pin.commit}-${pathsHash}`);
+};
 
 export const SITE_ROOT = pinnedTreeDir(SITE_PIN);
 export const SITE_DIR = SITE_ROOT; // Alias for clarity in some contexts
