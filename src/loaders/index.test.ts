@@ -42,7 +42,16 @@ describe("loadAllContent — one bad category must not take down the whole store
     spy.mockRestore();
   });
 
-  it("still rejects if every category fails (nothing left to serve)", async () => {
+  it("falls back to empty tokens when the token load fails", async () => {
+    vi.mocked(loadTokens).mockRejectedValue(new Error("malformed token data"));
+
+    const store = await loadAllContent();
+
+    expect(store.tokens).toEqual(EMPTY_TOKENS);
+    expect(store.components.size).toBe(1);
+  });
+
+  it("still resolves if every category fails (nothing left to serve)", async () => {
     vi.mocked(loadComponents).mockRejectedValue(new Error("boom"));
     vi.mocked(loadUtilities).mockRejectedValue(new Error("boom"));
 
