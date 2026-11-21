@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { rm } from "node:fs/promises";
 import { writeTree } from "../lib/test-support/file-tree.js";
+import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Template } from "../types.js";
 
 /** A site page: YAML front matter, then the body. */
@@ -10,71 +10,74 @@ const LANDING = "_templates/page-templates/landing";
 const ADDRESS = "_templates/form-templates/address";
 
 let siteRoot: string;
+let cleanup: () => Promise<void>;
 let templates: Map<string, Template>;
 
 beforeAll(async () => {
-  siteRoot = await writeTree({
-    [`${LANDING}/landing.html`]: page(
-      [
+  ({ siteRoot, cleanup } = await pinnedSiteFixture());
+  await writeTree(
+    {
+      [`${LANDING}/landing.html`]: page(
+        [
+          "type: template",
+          "title: Landing page",
+          "permalink: /templates/landing-page/",
+          "lead: A welcoming landing page.",
+          "layout: component",
+          "component:",
+          "  package: false",
+          "guidance:",
+          "  - heading: Components used in this template",
+          "    path: /guidance/components-used.md",
+          "  - heading: Component definitions",
+          "    path: /guidance/definitions.md",
+        ],
+        "Landing page markdown body.",
+      ),
+      [`${LANDING}/guidance/accessibility.md`]: "Accessibility notes.",
+      [`${LANDING}/guidance/when-to-use.md`]: "When to use it.",
+      [`${LANDING}/guidance/usability.md`]: "Usability notes.",
+      [`${LANDING}/guidance/definitions.md`]: "Hero: the top section.",
+      [`${LANDING}/guidance/components-used.md`]:
+        "- [Extended header](/components/header/)\n- Hero\n* [Footer](/components/footer/)",
+      [`${LANDING}/template-landing.html`]: page([
+        "title: Demo Landing",
+        "permalink: /templates/landing/",
+        "layout: demo",
+      ]),
+      "_templates/page-templates/overview.md": page([
+        "title: Templates",
+        "permalink: /templates/",
+        "layout: styleguide",
+      ]),
+      "_templates/page-templates/bad/bad.md": page([
+        "title: [Unterminated",
+        "permalink: /templates/bad/",
+        "layout: component",
+      ]),
+      [`${ADDRESS}/address-form.md`]: page([
         "type: template",
-        "title: Landing page",
-        "permalink: /templates/landing-page/",
-        "lead: A welcoming landing page.",
+        "title: Address form",
+        "permalink: /templates/form-templates/address-form/",
+        "lead: Collect a mailing address.",
         "layout: component",
         "component:",
-        "  package: false",
+        "  package: usa-form-templates",
         "guidance:",
-        "  - heading: Components used in this template",
-        "    path: /guidance/components-used.md",
-        "  - heading: Component definitions",
-        "    path: /guidance/definitions.md",
-      ],
-      "Landing page markdown body.",
-    ),
-    [`${LANDING}/guidance/accessibility.md`]: "Accessibility notes.",
-    [`${LANDING}/guidance/when-to-use.md`]: "When to use it.",
-    [`${LANDING}/guidance/usability.md`]: "Usability notes.",
-    [`${LANDING}/guidance/definitions.md`]: "Hero: the top section.",
-    [`${LANDING}/guidance/components-used.md`]:
-      "- [Extended header](/components/header/)\n- Hero\n* [Footer](/components/footer/)",
-    [`${LANDING}/template-landing.html`]: page([
-      "title: Demo Landing",
-      "permalink: /templates/landing/",
-      "layout: demo",
-    ]),
-    "_templates/page-templates/overview.md": page([
-      "title: Templates",
-      "permalink: /templates/",
-      "layout: styleguide",
-    ]),
-    "_templates/page-templates/bad/bad.md": page([
-      "title: [Unterminated",
-      "permalink: /templates/bad/",
-      "layout: component",
-    ]),
-    [`${ADDRESS}/address-form.md`]: page([
-      "type: template",
-      "title: Address form",
-      "permalink: /templates/form-templates/address-form/",
-      "lead: Collect a mailing address.",
-      "layout: component",
-      "component:",
-      "  package: usa-form-templates",
-      "guidance:",
-      "  - heading: Additional information",
-      "    path: guidance/additional-information.md",
-    ]),
-    [`${ADDRESS}/guidance/additional-information.md`]: "Use ZIP+4 when you can.",
-  });
+        "  - heading: Additional information",
+        "    path: guidance/additional-information.md",
+      ]),
+      [`${ADDRESS}/guidance/additional-information.md`]: "Use ZIP+4 when you can.",
+    },
+    siteRoot,
+  );
 
-  process.env.USWDS_SITE_ROOT = siteRoot;
   const { loadTemplates } = await import("./templates.js");
   templates = await loadTemplates();
 });
 
 afterAll(async () => {
-  delete process.env.USWDS_SITE_ROOT;
-  await rm(siteRoot, { recursive: true, force: true });
+  await cleanup();
 });
 
 describe("loadTemplates", () => {

@@ -1,7 +1,7 @@
+import { releaseTag } from "../config.js";
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
-import { getSourceRef } from "../lib/git-source.js";
 import { PATTERN_RELATED_TEMPLATES } from "../lib/related-templates.js";
 
 const schema = z.object({
@@ -40,7 +40,7 @@ export const getPatternTool = {
     const payload = {
       ...pattern,
       ...(relatedTemplates ? { relatedTemplates } : {}),
-      _meta: { resolvedRef: await getSourceRef() },
+      _meta: { resolvedRef: releaseTag(store.uswdsVersion) },
     };
 
     // Add prominent annotation if conditional guidance exists

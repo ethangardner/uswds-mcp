@@ -1,14 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Component } from "../types.js";
 
 let siteRoot: string;
+let cleanup: () => Promise<void>;
 let loadComponents: () => Promise<Map<string, Component>>;
 
 beforeAll(async () => {
-  siteRoot = await mkdtemp(path.join(tmpdir(), "uswds-mcp-site-"));
+  ({ siteRoot, cleanup } = await pinnedSiteFixture());
 
   await mkdir(path.join(siteRoot, "_components/good"), { recursive: true });
   await mkdir(path.join(siteRoot, "_components/bad"), { recursive: true });
@@ -48,14 +49,11 @@ beforeAll(async () => {
   // Deliberately NOT creating _data/packages.yml or _data/lifecycle-status.yml —
   // exercises the "required metadata file is missing" crash path.
 
-  process.env.USWDS_SITE_ROOT = siteRoot;
-
   ({ loadComponents } = await import("./components.js"));
 });
 
 afterAll(async () => {
-  delete process.env.USWDS_SITE_ROOT;
-  await rm(siteRoot, { recursive: true, force: true });
+  await cleanup();
 });
 
 describe("loadComponents — resilience to malformed/missing external content", () => {

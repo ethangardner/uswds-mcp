@@ -1,7 +1,9 @@
-import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { rm } from "node:fs/promises";
+import path from "node:path";
 import { writeTree } from "../lib/test-support/file-tree.js";
 import { NoGoldenMarkupError, goldenMarkup, resolveVariant } from "./markup.js";
+import { USWDS_VERSION } from "../config.js";
 
 describe("resolveVariant", () => {
   const variants = [
@@ -36,13 +38,6 @@ describe("resolveVariant", () => {
 
 describe("goldenMarkup", () => {
   let root: string;
-  const COMMIT = "a".repeat(40);
-  /** A source whose commit and ref can be swapped per test; `tree` always serves the fixture. */
-  const source = (commit = COMMIT) => ({
-    commit: vi.fn(async () => commit),
-    ref: vi.fn(async () => "v9.9.9"),
-    tree: vi.fn(async () => root),
-  });
 
   beforeAll(async () => {
     root = await writeTree({
@@ -57,65 +52,67 @@ describe("goldenMarkup", () => {
   afterAll(() => rm(root, { recursive: true, force: true }));
 
   it("renders the base variant, with where it came from and the variants, base first", async () => {
-    await expect(goldenMarkup(source()).readGolden("usa-x")).resolves.toEqual({
+    await expect(goldenMarkup(root).readGolden("usa-x")).resolves.toEqual({
       package: "usa-x",
       variant: "usa-x",
       variants: ["usa-x", "usa-x~big"],
       template: "packages/usa-x/src/usa-x.twig",
-      ref: "v9.9.9",
+      ref: `v${USWDS_VERSION}`,
       markup: '<div class="usa-x ">base</div>\n',
     });
   });
 
   it("renders template markup when requesting the templates package", async () => {
-    await expect(goldenMarkup(source()).readGolden("templates")).resolves.toEqual({
+    await expect(goldenMarkup(root).readGolden("templates")).resolves.toEqual({
       package: "templates",
       variant: "usa-page",
       variants: ["usa-page"],
       template: "packages/templates/usa-page/usa-page.twig",
-      ref: "v9.9.9",
+      ref: `v${USWDS_VERSION}`,
       markup: "<body></body>\n",
     });
   });
 
   it.each(["usa-x~big", "big"])("renders the variant asked for as %s", async (variant) => {
-    const golden = await goldenMarkup(source()).readGolden("usa-x", { variant });
+    const golden = await goldenMarkup(root).readGolden("usa-x", { variant });
 
     expect(golden.markup).toBe('<div class="usa-x usa-x--big">base</div>\n');
   });
 
-  it("plans and renders once per commit, and again when the commit changes", async () => {
-    const first = source();
-    const golden = goldenMarkup(first);
-    await golden.readGolden("usa-x");
-    await golden.readGolden("usa-x", { variant: "big" });
-    first.commit.mockResolvedValue("b".repeat(40));
-    await golden.readGolden("usa-x");
+  it("plans and renders once, so later calls don't read the tree's files again", async () => {
+    const own = await writeTree({
+      "packages/usa-y/src/usa-y.twig": "<p>{{ text }}</p>",
+      "packages/usa-y/src/content/usa-y~big.json": '{ "text": "big" }',
+    });
+    const golden = goldenMarkup(own);
+    const first = await golden.readGolden("usa-y", { variant: "big" });
+    await rm(path.join(own, "packages/usa-y/src/content"), { recursive: true });
 
-    expect(first.tree.mock.calls).toEqual([[COMMIT], ["b".repeat(40)]]);
+    await expect(golden.readGolden("usa-y", { variant: "big" })).resolves.toEqual(first);
+    await rm(own, { recursive: true, force: true });
   });
 
   it("lists a package's variants, base first, without rendering any", async () => {
-    await expect(goldenMarkup(source()).variantsOf("usa-broken")).resolves.toEqual(["usa-broken"]);
+    await expect(goldenMarkup(root).variantsOf("usa-broken")).resolves.toEqual(["usa-broken"]);
   });
 
   it.each(["readGolden", "variantsOf"] as const)(
     "%s throws NoGoldenMarkupError for an unknown package",
     async (method) => {
-      await expect(goldenMarkup(source())[method]("usa-nope")).rejects.toBeInstanceOf(
+      await expect(goldenMarkup(root)[method]("usa-nope")).rejects.toBeInstanceOf(
         NoGoldenMarkupError,
       );
     },
   );
 
   it("names the available variants when one doesn't exist", async () => {
-    await expect(goldenMarkup(source()).readGolden("usa-x", { variant: "nope" })).rejects.toThrow(
+    await expect(goldenMarkup(root).readGolden("usa-x", { variant: "nope" })).rejects.toThrow(
       /^"usa-x" has no variant "nope"\. Available: usa-x, usa-x~big\.$/,
     );
   });
 
-  it("reports a render failure by template, without the extracted tree's path", async () => {
-    const error = await goldenMarkup(source())
+  it("reports a render failure by template, without the source path", async () => {
+    const error = await goldenMarkup(root)
       .readGolden("usa-broken")
       .catch((e: Error) => e);
 
@@ -123,13 +120,18 @@ describe("goldenMarkup", () => {
     expect(String(error)).not.toContain(root);
   });
 
-  it("reports a missing USWDS source without its path", async () => {
-    const missing = {
-      ...source(),
-      commit: vi.fn(async () => Promise.reject(new Error("/srv/uswds: not a git repo"))),
-    };
+  it("retries planning after a failure, so a source that appears later renders", async () => {
+    const later = path.join(root, "..", `${path.basename(root)}-later`);
+    const golden = goldenMarkup(later);
+    await expect(golden.variantsOf("usa-z")).rejects.toThrow(/isn't available/);
+    await writeTree({ "packages/usa-z/src/usa-z.twig": "<p></p>" }, later);
 
-    await expect(goldenMarkup(missing).readGolden("usa-x")).rejects.toThrow(
+    await expect(golden.variantsOf("usa-z")).resolves.toEqual(["usa-z"]);
+    await rm(later, { recursive: true, force: true });
+  });
+
+  it("reports a missing USWDS source without its path", async () => {
+    await expect(goldenMarkup(path.join(root, "nope")).readGolden("usa-x")).rejects.toThrow(
       /^The USWDS source isn't available, so no markup can be rendered\.$/,
     );
   });

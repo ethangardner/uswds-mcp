@@ -1,14 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Pattern } from "../types.js";
 
 let siteRoot: string;
+let cleanup: () => Promise<void>;
 let loadPatterns: () => Promise<Map<string, Pattern>>;
 
 beforeAll(async () => {
-  siteRoot = await mkdtemp(path.join(tmpdir(), "uswds-mcp-patterns-"));
+  ({ siteRoot, cleanup } = await pinnedSiteFixture());
   const patternsDir = path.join(siteRoot, "pages/patterns");
   await mkdir(patternsDir, { recursive: true });
 
@@ -37,13 +38,11 @@ beforeAll(async () => {
     ].join("\n"),
   );
 
-  process.env.USWDS_SITE_ROOT = siteRoot;
   ({ loadPatterns } = await import("./patterns.js"));
 });
 
 afterAll(async () => {
-  delete process.env.USWDS_SITE_ROOT;
-  await rm(siteRoot, { recursive: true, force: true });
+  await cleanup();
 });
 
 describe("loadPatterns — resilience to malformed front matter", () => {

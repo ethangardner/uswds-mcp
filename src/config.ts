@@ -1,14 +1,47 @@
+import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+/** The USWDS release the server serves. Changing it means changing both pins below too. */
+export const USWDS_VERSION = "3.14.0";
 
-// This project is a standalone sibling of uswds-site (both under ~/devspace/).
-// dist/server.js is at uswds-mcp/dist/server.js
-// src/config.ts is at uswds-mcp/src/config.ts
-// Either way, ../../uswds-site reaches the sibling repo from uswds-mcp/
-export const SITE_ROOT = process.env.USWDS_SITE_ROOT ?? path.resolve(__dirname, "../../uswds-site");
+/** A repo at one commit, of which only `paths` are fetched. */
+export interface Pin {
+  /** Names the cache directory, e.g. `uswds-site`. */
+  name: string;
+  url: string;
+  /** A full commit SHA. */
+  commit: string;
+  /** Repo-relative directories to fetch. */
+  paths: string[];
+}
+
+/** The USWDS source at the v3.14.0 tag's commit; the golden renders come from its packages/. */
+export const SOURCE_PIN: Pin = {
+  name: "uswds",
+  url: "https://github.com/ethangardner/uswds.git",
+  commit: "92391c3b1bf536d15fe85846c16c2c0937049b16",
+  paths: ["packages"],
+};
+
+/** uswds-site at its 3.14.0 release merge; the guidance comes from it. */
+export const SITE_PIN: Pin = {
+  name: "uswds-site",
+  url: "https://github.com/ethangardner/uswds-site.git",
+  commit: "ff93f88c4b48de4564177b5689c92e7498046d85",
+  paths: ["_components", "_templates", "_utilities", "_data", "_includes", "pages/patterns"],
+};
+
+/**
+ * Where a pin's files are cached: one directory per commit, so a cached tree never changes.
+ *
+ * @param cacheHome - Defaults to `XDG_CACHE_HOME`, else `~/.cache`.
+ */
+export const pinnedTreeDir = (
+  pin: Pin,
+  cacheHome = process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"),
+) => path.join(cacheHome, "uswds-mcp", `${pin.name}-${pin.commit}`);
+
+export const SITE_ROOT = pinnedTreeDir(SITE_PIN);
 export const SITE_DIR = SITE_ROOT; // Alias for clarity in some contexts
 
 export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
@@ -20,13 +53,7 @@ export const SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings/components");
 export const PACKAGES_FILE = path.join(SITE_ROOT, "_data/packages.yml");
 export const LIFECYCLE_FILE = path.join(SITE_ROOT, "_data/lifecycle-status.yml");
 
-// uswds-mcp is also a sibling of the uswds (source) repo under ~/devspace/.
-// The golden renders extract `packages/` with `git archive` at a git ref,
-// so the checkout's currently-checked-out branch doesn't matter.
-export const USWDS_SOURCE_ROOT =
-  process.env.USWDS_SOURCE_ROOT ?? path.resolve(__dirname, "../../uswds");
+export const USWDS_SOURCE_ROOT = pinnedTreeDir(SOURCE_PIN);
 
-// Optional pin/override (tag, branch, or commit). If unset, git-source.ts
-// resolves the most recent stable vX.Y.Z release tag at startup, so the
-// server always tracks the latest USWDS release without code changes.
-export const USWDS_SOURCE_REF_OVERRIDE = process.env.USWDS_SOURCE_REF;
+/** The uswds repo's tag for a release, e.g. `v3.14.0` for `3.14.0`. */
+export const releaseTag = (version: string) => `v${version}`;

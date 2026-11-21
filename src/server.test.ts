@@ -1,12 +1,15 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { createGitFixtureRepo, removeGitFixtureRepo } from "./lib/test-support/git-fixture.js";
+import { execFile } from "node:child_process";
+import { rm } from "node:fs/promises";
+import path from "node:path";
+import { promisify } from "node:util";
+import { writeTree } from "./lib/test-support/file-tree.js";
 import { makeFixtureStore } from "./tools/test-support/fixture-store.js";
-import type { createMcpServer as CreateMcpServer } from "./server.js";
+import { createMcpServer } from "./server.js";
 
-let sourceRoot: string;
-let createMcpServer: typeof CreateMcpServer;
+const execFileAsync = promisify(execFile);
 
 // Minimal valid input for each tool, keyed by the exact set of tools the server should expose:
 // a tool registered without an entry here, or an entry for a tool that's gone, fails the
@@ -34,17 +37,6 @@ async function connectedClient() {
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
   return client;
 }
-
-beforeAll(async () => {
-  sourceRoot = await createGitFixtureRepo();
-  process.env.USWDS_SOURCE_ROOT = sourceRoot;
-  ({ createMcpServer } = await import("./server.js"));
-});
-
-afterAll(async () => {
-  delete process.env.USWDS_SOURCE_ROOT;
-  await removeGitFixtureRepo(sourceRoot);
-});
 
 describe("MCP server wiring (in-memory transport)", () => {
   it("list_tools returns exactly the expected tool set with a valid schema shape", async () => {
@@ -84,5 +76,31 @@ describe("MCP server wiring (in-memory transport)", () => {
     const result = await client.callTool({ name: "not_a_real_tool", arguments: {} });
 
     expect(result.isError).toBe(true);
+  });
+});
+
+describe("starting the server", () => {
+  let dir: string;
+  beforeEach(async () => {
+    dir = await writeTree({ "not-a-dir": "" });
+  });
+  afterEach(() => rm(dir, { recursive: true, force: true }));
+
+  it("exits 1 before loading content when the pinned trees can't be fetched", async () => {
+    // A cache under a regular file can't be created, so this fails without touching the network.
+    const err = await execFileAsync("node_modules/.bin/tsx", ["src/server.ts"], {
+      env: { ...process.env, XDG_CACHE_HOME: path.join(dir, "not-a-dir") },
+      timeout: 10_000,
+    }).catch((e: unknown) => e);
+
+    expect(err).toMatchObject({
+      code: 1,
+      stderr: expect.stringMatching(
+        /won't start.*\n- uswds: couldn't fetch .*\n- uswds-site: couldn't fetch /s,
+      ),
+    });
+    expect((err as { stderr: string }).stderr).not.toMatch(
+      /Loading USWDS|failed to load|could not load/,
+    );
   });
 });

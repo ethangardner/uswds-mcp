@@ -196,6 +196,7 @@ export interface ContentStore {
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
   tokens: TokenStore;
+  /** The pinned USWDS version, without the `v`, e.g. `3.14.0`. */
   uswdsVersion: string;
   searchIndex: SearchDocument[];
 }
