@@ -1,5 +1,5 @@
-import { releaseTag } from "../config.js";
 import { z } from "zod";
+import { releaseTag } from "../config.js";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { PATTERN_RELATED_TEMPLATES } from "../lib/related-templates.js";
