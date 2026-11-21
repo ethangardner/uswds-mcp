@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Pin } from "../config.js";
@@ -59,6 +59,20 @@ describe("ensurePinnedTree", () => {
       undefined,
     );
     await expect(readdir(dest)).resolves.toEqual([]);
+  });
+
+  it("removes staging folders a killed fetch left behind, but not one still in use", async () => {
+    const stale = `${dest}.tmp-killed`;
+    const live = `${dest}.tmp-running`;
+    await Promise.all([mkdir(stale, { recursive: true }), mkdir(live, { recursive: true })]);
+    const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000);
+    await utimes(stale, twoHoursAgo, twoHoursAgo);
+
+    await ensurePinnedTree(pin, dest);
+
+    await expect(readdir(path.dirname(dest))).resolves.toEqual(
+      [path.basename(dest), path.basename(live)].sort(),
+    );
   });
 
   it("handles two fetches of the same pin at once", async () => {
