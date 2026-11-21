@@ -1,21 +1,6 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createGitFixtureRepo, removeGitFixtureRepo } from "../lib/test-support/git-fixture.js";
+import { describe, it, expect } from "vitest";
 import { makeFixtureStore } from "./test-support/fixture-store.js";
-import type { getTemplateTool as GetTemplateTool } from "./get-template.js";
-
-let sourceRoot: string;
-let getTemplateTool: typeof GetTemplateTool;
-
-beforeAll(async () => {
-  sourceRoot = await createGitFixtureRepo();
-  process.env.USWDS_SOURCE_ROOT = sourceRoot;
-  ({ getTemplateTool } = await import("./get-template.js"));
-});
-
-afterAll(async () => {
-  delete process.env.USWDS_SOURCE_ROOT;
-  await removeGitFixtureRepo(sourceRoot);
-});
+import { getTemplateTool } from "./get-template.js";
 
 describe("getTemplateTool", () => {
   it("returns full template documentation with guidance and metadata", async () => {
@@ -28,7 +13,7 @@ describe("getTemplateTool", () => {
     expect(data.guidance.accessibility).toBe("Ensure landmarks are clearly defined.");
     expect(data.componentsUsed).toEqual(["Header", "Hero", "Footer"]);
     expect(data._meta.uswdsVersion).toBe("3.9.0");
-    expect(data._meta.resolvedRef).toBe("v1.0.0");
+    expect(data._meta.resolvedRef).toBe("v3.9.0");
   });
 
   it.each([

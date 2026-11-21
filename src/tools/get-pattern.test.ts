@@ -1,21 +1,6 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { createGitFixtureRepo, removeGitFixtureRepo } from "../lib/test-support/git-fixture.js";
+import { describe, it, expect } from "vitest";
 import { makeFixtureStore } from "./test-support/fixture-store.js";
-import type { getPatternTool as GetPatternTool } from "./get-pattern.js";
-
-let sourceRoot: string;
-let getPatternTool: typeof GetPatternTool;
-
-beforeAll(async () => {
-  sourceRoot = await createGitFixtureRepo();
-  process.env.USWDS_SOURCE_ROOT = sourceRoot;
-  ({ getPatternTool } = await import("./get-pattern.js"));
-});
-
-afterAll(async () => {
-  delete process.env.USWDS_SOURCE_ROOT;
-  await removeGitFixtureRepo(sourceRoot);
-});
+import { getPatternTool } from "./get-pattern.js";
 
 describe("getPatternTool", () => {
   it("returns full pattern doc with resolvedRef and no banner when there is no conditional guidance", async () => {
@@ -25,7 +10,7 @@ describe("getPatternTool", () => {
     expect(result.content[0].text).not.toContain("CONDITIONAL GUIDANCE");
     const payload = JSON.parse(result.content[0].text);
     expect(payload.title).toBe("Create an account");
-    expect(payload._meta.resolvedRef).toBe("v1.0.0");
+    expect(payload._meta.resolvedRef).toBe("v3.9.0");
   });
 
   it("prepends a CONDITIONAL GUIDANCE banner into the same text block when conditionalGuidance is non-empty", async () => {

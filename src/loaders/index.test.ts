@@ -69,3 +69,9 @@ describe("loadAllContent — one bad category must not take down the whole store
     expect(store.templates.size).toBe(0);
   });
 });
+
+describe("loadAllContent — version", () => {
+  it("reports the pinned USWDS version", async () => {
+    await expect(loadAllContent()).resolves.toMatchObject({ uswdsVersion: "3.14.0" });
+  });
+});

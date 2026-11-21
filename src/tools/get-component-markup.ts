@@ -38,7 +38,7 @@ export const getComponentMarkupTool = {
     },
     required: ["slug"],
   },
-  /** Render the component's variant from the server's USWDS source, at the source ref. */
+  /** Render the component's variant from the server's USWDS source, at the pinned version. */
   async handler(args: unknown, store: ContentStore): Promise<ToolResult> {
     const parsed = schema.safeParse(args);
     if (!parsed.success) {
