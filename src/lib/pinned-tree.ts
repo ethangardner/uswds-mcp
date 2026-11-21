@@ -1,11 +1,31 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { Pin } from "../config.js";
 
 const execFileAsync = promisify(execFile);
+
+/** Older than any real fetch, so a staging directory this old was left by a killed one. */
+const STALE_STAGING_MS = 60 * 60 * 1000;
+
+/**
+ * Remove `dest`'s staging directories left behind by a fetch that was killed, e.g. by an MCP
+ * client closing during a first start. Recent ones are left alone, since another process may
+ * still be fetching into them.
+ *
+ * @param dest - The cache directory whose `<dest>.tmp-*` siblings to clean up.
+ */
+async function removeStaleStaging(dest: string): Promise<void> {
+  const prefix = `${path.basename(dest)}.tmp-`;
+  const names = await readdir(path.dirname(dest)).catch(() => []);
+  for (const name of names.filter((n) => n.startsWith(prefix))) {
+    const dir = path.join(path.dirname(dest), name);
+    const { mtimeMs } = await stat(dir);
+    if (Date.now() - mtimeMs > STALE_STAGING_MS) await rm(dir, { recursive: true, force: true });
+  }
+}
 
 /**
  * Make sure `dest` holds `pin.paths` of `pin.url` at `pin.commit`, fetching them if it doesn't.
@@ -19,6 +39,7 @@ const execFileAsync = promisify(execFile);
  *   left behind, so the next call fetches again.
  */
 export async function ensurePinnedTree(pin: Pin, dest: string): Promise<void> {
+  await removeStaleStaging(dest);
   if (existsSync(dest)) return;
   let staging = "";
   // No prompts: a bad URL must fail startup, not wait for credentials on a stdio server.
