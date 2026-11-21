@@ -22,8 +22,11 @@ async function removeStaleStaging(dest: string): Promise<void> {
   const names = await readdir(path.dirname(dest)).catch(() => []);
   for (const name of names.filter((n) => n.startsWith(prefix))) {
     const dir = path.join(path.dirname(dest), name);
-    const { mtimeMs } = await stat(dir);
-    if (Date.now() - mtimeMs > STALE_STAGING_MS) await rm(dir, { recursive: true, force: true });
+    // Gone since readdir: another process renamed or removed it, so there's nothing to clean.
+    const st = await stat(dir).catch(() => undefined);
+    if (st && Date.now() - st.mtimeMs > STALE_STAGING_MS) {
+      await rm(dir, { recursive: true, force: true });
+    }
   }
 }
 
