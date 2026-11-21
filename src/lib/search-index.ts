@@ -24,7 +24,7 @@ function guidanceDocument(
 }
 
 export function buildSearchIndex(
-  content: Pick<ContentStore, "components" | "templates" | "patterns" | "utilities" | "settings">,
+  content: Pick<ContentStore, "components" | "templates" | "patterns" | "utilities">,
 ): SearchDocument[] {
   const index: SearchDocument[] = [];
 
@@ -86,23 +86,6 @@ export function buildSearchIndex(
       leadText: utility.lead.toLowerCase(),
       bodyText: varText.toLowerCase(),
       rawBody: varText,
-    });
-  }
-
-  for (const group of content.settings.values()) {
-    const bodyParts = group.contents.map((item) =>
-      [item.name, item.var, item.description].filter(Boolean).join(" "),
-    );
-    const rawBody = bodyParts.join("\n");
-    index.push({
-      type: "setting",
-      slug: group.slug,
-      title: group.name,
-      permalink: "/documentation/settings/",
-      titleText: group.name.toLowerCase(),
-      leadText: (group.description ?? "").toLowerCase(),
-      bodyText: rawBody.toLowerCase(),
-      rawBody,
     });
   }
 

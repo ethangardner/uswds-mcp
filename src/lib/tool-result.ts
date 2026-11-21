@@ -12,10 +12,6 @@ export function jsonResult(data: unknown): ToolResult {
   return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
 }
 
-export function textResult(text: string): ToolResult {
-  return { content: [{ type: "text", text }] };
-}
-
 export function errorResult(text: string): ToolResult {
   return { content: [{ type: "text", text }], isError: true };
 }

@@ -144,39 +144,6 @@ export interface TokenStore {
   typography: Record<string, unknown>;
 }
 
-export interface SettingMapEntry {
-  key: string;
-  description?: string;
-  value: string | number | boolean;
-  type: string;
-}
-
-export interface SettingItem {
-  name: string;
-  description?: string;
-  var?: string;
-  default?: string | number;
-  type: string;
-  subsection?: string;
-  usage?: string;
-  map?: SettingMapEntry[];
-  /** Hand-maintained caveats not present in the underlying settings data — see src/lib/settings-notes.ts */
-  notes?: string[];
-}
-
-export interface SettingGroup {
-  slug: string;
-  name: string;
-  description?: string;
-  contents: SettingItem[];
-}
-
-export interface UtilityModule {
-  name: string;
-  base: string;
-  defaultSize?: number;
-}
-
 export const TEMPLATE_CATEGORIES = ["Page templates", "Form templates"] as const;
 
 /** A guidance section a template's front matter adds beyond the standard ones. */
@@ -199,7 +166,9 @@ export interface Template {
   componentsUsed?: string[];
 }
 
-export type ContentType = "component" | "pattern" | "utility" | "setting" | "template";
+/** The kinds of content the store holds and search indexes. */
+export const CONTENT_TYPES = ["component", "template", "pattern", "utility"] as const;
+export type ContentType = (typeof CONTENT_TYPES)[number];
 
 export interface SearchResult {
   type: ContentType;
@@ -226,8 +195,6 @@ export interface ContentStore {
   templates: Map<string, Template>;
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
-  settings: Map<string, SettingGroup>;
-  utilityModules: UtilityModule[];
   tokens: TokenStore;
   uswdsVersion: string;
   searchIndex: SearchDocument[];

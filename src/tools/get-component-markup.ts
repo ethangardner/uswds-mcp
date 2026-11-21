@@ -75,7 +75,7 @@ export const getComponentMarkupTool = {
       if (err instanceof NoGoldenMarkupError) {
         const pkg = component.package ? ` (package ${component.package})` : "";
         return errorResult(
-          `"${slug}" has no rendered markup${pkg}. Use get_component_source for its template.`,
+          `"${slug}" has no rendered markup${pkg}. Use get_component for its guidance.`,
         );
       }
       return errorResult(err instanceof Error ? err.message : String(err));
