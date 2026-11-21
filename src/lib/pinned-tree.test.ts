@@ -1,6 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, readdir, rm, utimes, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  symlink,
+  utimes,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Pin } from "../config.js";
@@ -73,6 +82,17 @@ describe("ensurePinnedTree", () => {
     await expect(readdir(path.dirname(dest))).resolves.toEqual(
       [path.basename(dest), path.basename(live)].sort(),
     );
+  });
+
+  it("skips a staging folder that is gone by the time cleanup checks its age", async () => {
+    // A dangling symlink is listed by readdir but fails stat with ENOENT, like a folder
+    // another process renamed or removed between the two calls.
+    await mkdir(path.dirname(dest), { recursive: true });
+    await symlink(path.join(cache, "gone"), `${dest}.tmp-gone`);
+
+    await ensurePinnedTree(pin, dest);
+
+    expect(existsSync(path.join(dest, INDEX))).toBe(true);
   });
 
   it("handles two fetches of the same pin at once", async () => {
