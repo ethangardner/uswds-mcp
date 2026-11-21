@@ -58,9 +58,9 @@ export async function ensurePinnedTree(pin: Pin, dest: string): Promise<void> {
     await rename(staging, dest);
   } catch (err) {
     if (staging) await rm(staging, { recursive: true, force: true });
-    // Another process renamed its copy of the same commit into place first.
-    const code = (err as NodeJS.ErrnoException).code;
-    if ((code === "ENOTEMPTY" || code === "EEXIST") && existsSync(dest)) return;
+    // Another process renamed its copy into place first. Renames are atomic, so `dest` is
+    // complete whatever this process's own error was (ENOTEMPTY on Linux, EPERM on Windows).
+    if (existsSync(dest)) return;
     const detail = (err as { stderr?: string }).stderr?.trim() || String(err);
     throw new Error(`${pin.name}: couldn't fetch ${pin.url} at ${pin.commit}. ${detail}`, {
       cause: err,
