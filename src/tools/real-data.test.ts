@@ -6,6 +6,7 @@ import { getComponentTool } from "./get-component.js";
 import { searchTool } from "./search.js";
 import { getComponentMarkupTool } from "./get-component-markup.js";
 import { getTemplateMarkupTool } from "./get-template-markup.js";
+import { getDesignTokensTool } from "./get-design-tokens.js";
 import type { ContentStore } from "../types.js";
 import {
   COMPONENT_RELATED_TEMPLATES,
@@ -34,6 +35,12 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
+  });
+
+  it("get_design_tokens('spacing') returns the site's spacing scale", () => {
+    const result = getDesignTokensTool.handler({ category: "spacing" }, store);
+
+    expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
   });
 
   it("get_component('accordion') returns real guidance", async () => {

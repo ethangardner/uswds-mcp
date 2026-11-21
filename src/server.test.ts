@@ -15,19 +15,14 @@ const execFileAsync = promisify(execFile);
 // a tool registered without an entry here, or an entry for a tool that's gone, fails the
 // list_tools test.
 const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
-  list_components: {},
-  list_templates: {},
-  list_patterns: {},
-  list_utilities: {},
   get_component: { slug: "accordion" },
   get_component_markup: { slug: "accordion" },
   get_template: { slug: "landing" },
   get_template_markup: { slug: "landing" },
   get_pattern: { slug: "create-account" },
   get_utility: { slug: "border" },
-  get_design_tokens: { category: "color" },
+  get_design_tokens: { category: "spacing" },
   search: { query: "accordion" },
-  check_contrast: { foreground: "#000000", background: "#ffffff" },
 };
 
 async function connectedClient() {

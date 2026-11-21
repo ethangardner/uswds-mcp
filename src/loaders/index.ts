@@ -5,21 +5,7 @@ import { loadUtilities } from "./utilities.js";
 import { loadTokens } from "./tokens.js";
 import { buildSearchIndex } from "../lib/search-index.js";
 import { USWDS_VERSION } from "../config.js";
-import type { ContentStore, TokenStore } from "../types.js";
-
-/** The token store a failed token load falls back to. */
-export const EMPTY_TOKENS: TokenStore = {
-  color: {},
-  spacing: {},
-  shadow: [],
-  opacity: [],
-  zIndex: [],
-  flex: [],
-  conversion: [],
-  order: [],
-  special: {},
-  typography: {},
-};
+import type { ContentStore } from "../types.js";
 
 /**
  * Runs one content category's loader in isolation: a malformed file in one
@@ -43,7 +29,7 @@ export async function loadAllContent(): Promise<ContentStore> {
     settle("templates", loadTemplates(), new Map()),
     settle("patterns", loadPatterns(), new Map()),
     settle("utilities", loadUtilities(), new Map()),
-    settle("tokens", loadTokens(), EMPTY_TOKENS),
+    settle("tokens", loadTokens(), new Map()),
   ]);
 
   const searchIndex = buildSearchIndex({ components, templates, patterns, utilities });
