@@ -2,44 +2,27 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Component } from "../types.js";
 
 vi.mock("./components.js", () => ({ loadComponents: vi.fn() }));
+vi.mock("./templates.js", () => ({ loadTemplates: vi.fn() }));
 vi.mock("./patterns.js", () => ({ loadPatterns: vi.fn() }));
 vi.mock("./utilities.js", () => ({ loadUtilities: vi.fn() }));
-vi.mock("./settings.js", () => ({
-  loadSettings: vi.fn(),
-  loadUtilityModules: vi.fn(),
-}));
 vi.mock("./tokens.js", () => ({ loadTokens: vi.fn() }));
 vi.mock("../lib/search-index.js", () => ({ buildSearchIndex: vi.fn(() => []) }));
 
 const { loadComponents } = await import("./components.js");
+const { loadTemplates } = await import("./templates.js");
 const { loadPatterns } = await import("./patterns.js");
 const { loadUtilities } = await import("./utilities.js");
-const { loadSettings, loadUtilityModules } = await import("./settings.js");
 const { loadTokens } = await import("./tokens.js");
-const { loadAllContent } = await import("./index.js");
-
-const EMPTY_TOKENS = {
-  color: {},
-  spacing: {},
-  shadow: [],
-  opacity: [],
-  zIndex: [],
-  flex: [],
-  conversion: [],
-  order: [],
-  special: {},
-  typography: {},
-};
+const { loadAllContent, EMPTY_TOKENS } = await import("./index.js");
 
 describe("loadAllContent — one bad category must not take down the whole store", () => {
   beforeEach(() => {
     vi.mocked(loadComponents).mockResolvedValue(
       new Map<string, Component>([["banner", { slug: "banner" } as Component]]),
     );
+    vi.mocked(loadTemplates).mockResolvedValue(new Map());
     vi.mocked(loadPatterns).mockRejectedValue(new Error("malformed pattern content"));
     vi.mocked(loadUtilities).mockResolvedValue(new Map());
-    vi.mocked(loadSettings).mockResolvedValue(new Map());
-    vi.mocked(loadUtilityModules).mockResolvedValue([]);
     vi.mocked(loadTokens).mockResolvedValue(EMPTY_TOKENS);
   });
 
@@ -62,10 +45,19 @@ describe("loadAllContent — one bad category must not take down the whole store
     spy.mockRestore();
   });
 
-  it("still rejects if every category fails (nothing left to serve)", async () => {
+  it("falls back to empty tokens when the token load fails", async () => {
+    vi.mocked(loadTokens).mockRejectedValue(new Error("malformed token data"));
+
+    const store = await loadAllContent();
+
+    expect(store.tokens).toEqual(EMPTY_TOKENS);
+    expect(store.components.size).toBe(1);
+  });
+
+  it("still resolves if every category fails (nothing left to serve)", async () => {
     vi.mocked(loadComponents).mockRejectedValue(new Error("boom"));
+    vi.mocked(loadTemplates).mockRejectedValue(new Error("boom"));
     vi.mocked(loadUtilities).mockRejectedValue(new Error("boom"));
-    vi.mocked(loadSettings).mockRejectedValue(new Error("boom"));
 
     const store = await loadAllContent();
     // Even in the worst case, loadAllContent resolves with empty categories
@@ -74,5 +66,6 @@ describe("loadAllContent — one bad category must not take down the whole store
     expect(store.components.size).toBe(0);
     expect(store.patterns.size).toBe(0);
     expect(store.utilities.size).toBe(0);
+    expect(store.templates.size).toBe(0);
   });
 });

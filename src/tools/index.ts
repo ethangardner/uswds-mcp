@@ -8,17 +8,9 @@ import { listPatternsTool } from "./list-patterns.js";
 import { getPatternTool } from "./get-pattern.js";
 import { listUtilitiesTool } from "./list-utilities.js";
 import { getUtilityTool } from "./get-utility.js";
-import { listSettingsTool } from "./list-settings.js";
-import { getSettingsTool } from "./get-settings.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
-import { listUswdsSourceTool } from "./list-uswds-source.js";
-import { getUswdsSourceFileTool } from "./get-uswds-source-file.js";
-import { searchUswdsSourceTool } from "./search-uswds-source.js";
-import { getComponentSourceTool } from "./get-component-source.js";
-import { getSetupTool } from "./get-setup.js";
 import { checkContrastTool } from "./check-contrast.js";
-import { getIconRecolorabilityTool } from "./get-icon-recolorability.js";
 import type { ContentStore } from "../types.js";
 import type { ToolResult } from "../lib/tool-result.js";
 
@@ -40,19 +32,11 @@ export const TOOLS: Tool[] = [
   listTemplatesTool,
   getTemplateTool,
   getTemplateMarkupTool,
-  getSetupTool,
   listPatternsTool,
   getPatternTool,
   listUtilitiesTool,
   getUtilityTool,
-  listSettingsTool,
-  getSettingsTool,
   getDesignTokensTool,
   searchTool,
-  listUswdsSourceTool,
-  getUswdsSourceFileTool,
-  searchUswdsSourceTool,
-  getComponentSourceTool,
   checkContrastTool,
-  getIconRecolorabilityTool,
 ];

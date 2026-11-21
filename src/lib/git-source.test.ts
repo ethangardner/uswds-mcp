@@ -29,44 +29,6 @@ describe("git-source", () => {
     expect(commit).toMatch(/^[0-9a-f]{40}$/);
   });
 
-  it("reads a file's content at the resolved ref", async () => {
-    const content = await gitSource.readSourceFile("packages/usa-accordion/src/index.js");
-    expect(content).toContain("export function init");
-  });
-
-  it("throws SourceFileNotFoundError for a path that doesn't exist at the ref", async () => {
-    await expect(gitSource.readSourceFile("nope.txt")).rejects.toBeInstanceOf(
-      gitSource.SourceFileNotFoundError,
-    );
-  });
-
-  it("rejects absolute paths and path traversal before touching git", async () => {
-    await expect(gitSource.readSourceFile("/etc/passwd")).rejects.toThrow(/relative path/i);
-    await expect(gitSource.readSourceFile("../../etc/passwd")).rejects.toThrow(/relative path/i);
-  });
-
-  it("lists immediate entries of a directory", async () => {
-    const entries = await gitSource.listSourceEntries("packages");
-    expect(entries.sort()).toEqual(["usa-accordion", "usa-button"]);
-  });
-
-  it("recursively lists files under a directory", async () => {
-    const files = await gitSource.listSourceFiles("packages/usa-accordion");
-    expect(files).toContain("packages/usa-accordion/src/index.js");
-    expect(files).toContain("packages/usa-accordion/src/styles/_usa-accordion.scss");
-  });
-
-  it("searches file contents via git grep", async () => {
-    const matches = await gitSource.searchSource("place-icon");
-    expect(matches.length).toBeGreaterThan(0);
-    expect(matches[0].file).toContain("_usa-accordion.scss");
-  });
-
-  it("returns no matches (not an error) for a query that doesn't appear anywhere", async () => {
-    const matches = await gitSource.searchSource("this-string-does-not-exist-anywhere");
-    expect(matches).toEqual([]);
-  });
-
   describe("materializeTree", () => {
     let dest: string;
 
@@ -92,8 +54,8 @@ describe("git-source", () => {
       expect(await readdir(dest)).not.toContain(".archive.tar");
     });
 
-    it("rejects paths outside the repo before touching git", async () => {
-      await expect(gitSource.materializeTree("v1.0.0", ["../etc"], dest)).rejects.toThrow(
+    it.each(["../etc", "/etc"])("rejects %s, outside the repo, before touching git", async (p) => {
+      await expect(gitSource.materializeTree("v1.0.0", [p], dest)).rejects.toThrow(
         /relative path/i,
       );
     });
