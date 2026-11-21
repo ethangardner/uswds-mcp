@@ -8,7 +8,7 @@ const schema = z.object({
   slug: z
     .string()
     .describe(
-      "Component slug, e.g. 'accordion', 'button', 'date-picker'. Use list_components to find slugs.",
+      "Component slug, e.g. 'accordion', 'button', 'date-picker'. Use search to find slugs.",
     ),
 });
 

@@ -13,7 +13,7 @@ import { findTemplate } from "../lib/template-lookup.js";
 export const TEMPLATE_SLUG_PROPERTY = {
   type: "string",
   description:
-    "Template slug from list_templates, e.g. 'landing', 'documentation', '404', " +
+    "Template slug from search, e.g. 'landing', 'documentation', '404', " +
     "'address-form', 'sign-in'.",
 };
 
