@@ -53,4 +53,27 @@ describe("getComponentTool", () => {
   it("rejects a missing slug", async () => {
     await expect(getComponentTool.handler({}, makeFixtureStore())).rejects.toThrow();
   });
+
+  it("documents relatedTemplates in its tool description", () => {
+    expect(getComponentTool.description).toContain("relatedTemplates");
+  });
+
+  it("attaches relatedTemplates when the component composes multi-field forms", async () => {
+    const store = makeFixtureStore();
+    store.components.set("form", {
+      slug: "form",
+      title: "Form",
+      lead: "Forms allow users to enter data.",
+      permalink: "/components/form/",
+      package: "usa-form",
+      status: "recommended",
+      variants: [],
+      settings: [],
+      guidance: {},
+    });
+    const result = await getComponentTool.handler({ slug: "form" }, store);
+    const payload = JSON.parse(result.content[0].text);
+    expect(payload.relatedTemplates).toBeDefined();
+    expect(payload.relatedTemplates[0].template).toBe("name-form");
+  });
 });

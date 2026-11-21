@@ -18,7 +18,8 @@ export const getComponentTool = {
     "Get complete documentation for a single USWDS component including guidance, variants, " +
     "SCSS settings, and package info. Pass the component slug (e.g. 'accordion', 'button'). " +
     "To write markup for the component, start from get_component_markup (USWDS's own render) " +
-    "rather than from memory.",
+    "rather than from memory. For components that compose multi-field forms (e.g. form), " +
+    "check the relatedTemplates field for full-page form templates.",
   inputSchema: {
     type: "object" as const,
     properties: {
