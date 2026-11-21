@@ -1,7 +1,6 @@
-import { getSourceRef, resolveSourceCommit } from "../lib/git-source.js";
+import { USWDS_SOURCE_ROOT, USWDS_VERSION, releaseTag } from "../config.js";
 import { memo } from "../lib/memo.js";
 import { planRenders, renderCase, type RenderCase } from "./render.js";
-import { packagesTree } from "./source-tree.js";
 
 /** A package's render, with where it came from. */
 export interface Golden {
@@ -12,20 +11,13 @@ export interface Golden {
   variants: string[];
   /** The USWDS Twig template the render came from. */
   template: string;
-  /** The USWDS ref the markup was rendered from. */
+  /** The pinned release's tag, e.g. `v3.14.0`. */
   ref: string;
   markup: string;
 }
 
 /** The package has no renders, so callers can point agents elsewhere. */
 export class NoGoldenMarkupError extends Error {}
-
-/** Where renders come from; the default is the server's USWDS source clone. */
-export interface GoldenSource {
-  commit: () => Promise<string>;
-  ref: () => Promise<string>;
-  tree: (commit: string) => Promise<string>;
-}
 
 /**
  * Resolve a requested variant to one of a package's variant ids. Tried in order, and the first
@@ -63,32 +55,29 @@ export function resolveVariant(
 }
 
 /**
- * Component renders from USWDS's own Twig templates at the source's current commit. Each
- * commit's tree is planned once and each render made once; a new commit (the source ref moved)
- * plans afresh. Error messages never include filesystem paths.
+ * Component renders from USWDS's own Twig templates in the cached source tree at the pinned
+ * commit, which never changes once fetched. The tree is planned once and each render made once.
+ * Error messages never include filesystem paths.
  *
- * @param source - Where renders come from; tests pass a fixture.
+ * @param root - The directory containing `packages/`; tests pass a fixture.
  */
-export function goldenMarkup(
-  source: GoldenSource = { commit: resolveSourceCommit, ref: getSourceRef, tree: packagesTree },
-) {
-  const plans = new Map<string, Promise<{ root: string; cases: RenderCase[] }>>();
+export function goldenMarkup(root = USWDS_SOURCE_ROOT) {
+  const ref = releaseTag(USWDS_VERSION);
+  const plans = new Map<string, Promise<RenderCase[]>>();
   const renders = new Map<string, Promise<string>>();
 
-  /** The source's renders for one package, base variant first, planned once per commit. */
+  /** The source's renders for one package, base variant first. */
   async function packageCases(pkg: string) {
-    let commit: string, ref: string;
-    try {
-      [commit, ref] = await Promise.all([source.commit(), source.ref()]);
-    } catch (err) {
-      throw new Error("The USWDS source isn't available, so no markup can be rendered.", {
-        cause: err,
-      });
-    }
-    const { root, cases } = await memo(plans, commit, async () => {
-      const root = await source.tree(commit);
-      return { root, cases: (await planRenders(root)).cases };
-    });
+    const cases = await memo(plans, root, () =>
+      planRenders(root).then(
+        (p) => p.cases,
+        (err: unknown) => {
+          throw new Error("The USWDS source isn't available, so no markup can be rendered.", {
+            cause: err,
+          });
+        },
+      ),
+    );
 
     const own = cases.filter((c) => c.package === pkg);
     if (!own.length) throw new NoGoldenMarkupError(`No markup is rendered for package "${pkg}".`);
@@ -96,7 +85,7 @@ export function goldenMarkup(
       ...own.filter((c) => c.variant === pkg),
       ...own.filter((c) => c.variant !== pkg),
     ];
-    return { commit, ref, root, ordered, variants: ordered.map((c) => c.variant) };
+    return { ordered, variants: ordered.map((c) => c.variant) };
   }
 
   /**
@@ -125,7 +114,7 @@ export function goldenMarkup(
    *   suffix is ambiguous, or the template fails to render.
    */
   async function readGolden(pkg: string, options: { variant?: string } = {}): Promise<Golden> {
-    const { commit, ref, root, ordered, variants } = await packageCases(pkg);
+    const { ordered, variants } = await packageCases(pkg);
     const id = options.variant ? resolveVariant(pkg, variants, options.variant) : variants[0];
     const found = ordered.find((c) => c.variant === id);
     if (!found) {
@@ -134,7 +123,7 @@ export function goldenMarkup(
       );
     }
 
-    const markup = await memo(renders, `${commit}:${found.id}`, () => renderCase(root, found));
+    const markup = await memo(renders, found.id, () => renderCase(root, found));
     return {
       package: pkg,
       variant: found.variant,

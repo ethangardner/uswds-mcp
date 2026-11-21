@@ -7,35 +7,45 @@ import { promisify } from "node:util";
 const execFileAsync = promisify(execFile);
 
 /**
- * Builds a throwaway local git repo shaped like the real USWDS source tree,
- * tagged v1.0.0, so src/lib/git-source.ts and the golden-render code can be
- * exercised for real — no network access or the actual ~/devspace/uswds
- * checkout required.
+ * Builds a throwaway local git repo shaped like the real USWDS source tree, so pinned fetches can
+ * run against real git without the network. It serves any commit and partial clones, as GitHub
+ * does.
  *
- * Contains two packages: usa-accordion (a script) and usa-button (styles).
+ * Contains packages/usa-accordion/src/index.js and a top-level README.md, outside `packages/`.
+ *
+ * @returns The repo's path and its one commit's SHA.
  */
-export async function createGitFixtureRepo(): Promise<string> {
+export async function createGitFixtureRepo(): Promise<{ root: string; commit: string }> {
   const root = await mkdtemp(path.join(tmpdir(), "uswds-mcp-source-"));
 
   await mkdir(path.join(root, "packages/usa-accordion/src"), { recursive: true });
-  await mkdir(path.join(root, "packages/usa-button/src/styles"), { recursive: true });
-
   await writeFile(
     path.join(root, "packages/usa-accordion/src/index.js"),
     "export function init() {}\n",
   );
-  await writeFile(
-    path.join(root, "packages/usa-button/src/styles/_usa-button.scss"),
-    ".usa-button { color: blue; }\n",
-  );
+  await writeFile(path.join(root, "README.md"), "# USWDS\n");
 
-  const git = (args: string[]) => execFileAsync("git", ["-C", root, ...args]);
   await execFileAsync("git", ["init", "-b", "main", root]);
-  await git(["add", "-A"]);
-  await git(["-c", "user.email=test@example.com", "-c", "user.name=Test", "commit", "-m", "init"]);
-  await git(["tag", "v1.0.0"]);
+  await fixtureGit(root, "config", "uploadpack.allowAnySHA1InWant", "true");
+  await fixtureGit(root, "config", "uploadpack.allowFilter", "true");
+  await fixtureGit(root, "add", "-A");
+  await fixtureGit(root, "commit", "-m", "init");
 
-  return root;
+  const { stdout } = await fixtureGit(root, "rev-parse", "HEAD");
+  return { root, commit: stdout.trim() };
+}
+
+/** Run git in `root` with a fixed author, so commits work without a git identity. */
+export function fixtureGit(root: string, ...args: string[]) {
+  return execFileAsync("git", [
+    "-C",
+    root,
+    "-c",
+    "user.email=test@example.com",
+    "-c",
+    "user.name=Test",
+    ...args,
+  ]);
 }
 
 export async function removeGitFixtureRepo(root: string): Promise<void> {
