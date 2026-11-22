@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en" class="usa-js-loading">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign in | Example Agency</title>
-    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.min.css" />
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Agency Name</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css">
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
   </head>
   <body>
     <a class="usa-skipnav" href="#main-content">Skip to main content</a>
@@ -14,61 +14,51 @@
       <div class="usa-nav-container">
         <div class="usa-navbar">
           <div class="usa-logo">
-            <em class="usa-logo__text"><a href="/" title="Example Agency home">Example Agency</a></em>
+            <em class="usa-logo__text"><a href="/" title="Agency Name">Agency Name</a></em>
           </div>
         </div>
       </div>
     </header>
 
-    <main id="main-content" class="grid-container padding-y-6">
-      <div class="grid-row flex-justify-center">
-        <div class="tablet:grid-col-8 desktop:grid-col-5">
-          <div class="bg-base-lightest padding-x-4 padding-y-4 radius-md">
-            <form class="usa-form margin-x-auto" action="/signin" method="post">
-              <h1 class="usa-prose margin-top-0 font-heading-xl">Sign in</h1>
-              <p class="usa-hint">All fields are required.</p>
+    <main id="main-content">
+      <div class="bg-base-lightest">
+        <section class="grid-container usa-section">
+          <div class="grid-row flex-justify-center">
+            <div class="grid-col-12 tablet:grid-col-8 desktop:grid-col-6">
+              <div class="bg-white padding-y-3 padding-x-5 border border-base-lighter">
+                <h1 class="margin-bottom-0">Sign in</h1>
 
-              <label class="usa-label" for="email">Email address</label>
-              <input
-                class="usa-input"
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="username"
-                autocapitalize="off"
-                autocorrect="off"
-                spellcheck="false"
-                required
-              />
+                <form class="usa-form" action="#" method="post">
+                  <fieldset class="usa-fieldset">
+                    <legend class="usa-legend usa-legend--large">Access your account</legend>
+                    <p class="usa-hint">All fields are required.</p>
 
-              <label class="usa-label" for="password">Password</label>
-              <input
-                class="usa-input"
-                id="password"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                required
-              />
+                    <label class="usa-label" for="email">Email address</label>
+                    <input class="usa-input" id="email" name="email" type="email"
+                      autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
 
-              <button
-                type="button"
-                class="usa-show-password usa-button usa-button--unstyled margin-top-1"
-                aria-controls="password"
-                data-show-text="Show password"
-                data-hide-text="Hide password"
-              >
-                Show password
-              </button>
+                    <label class="usa-label" for="password-sign-in">Password</label>
+                    <input class="usa-input" id="password-sign-in" name="password" type="password"
+                      autocomplete="current-password" required>
 
-              <input class="usa-button margin-top-3 width-full" type="submit" value="Sign in" />
+                    <button type="button" class="usa-show-password"
+                      aria-controls="password-sign-in"
+                      data-show-text="Show password"
+                      data-hide-text="Hide password">Show password</button>
 
-              <p class="margin-top-2 margin-bottom-0">
-                <a class="usa-link" href="/forgot-password">Forgot password?</a>
+                    <button type="submit" class="usa-button">Sign in</button>
+
+                    <p><a class="usa-link" href="#">Forgot password?</a></p>
+                  </fieldset>
+                </form>
+              </div>
+              <p class="text-center">
+                Don’t have an account?
+                <a class="usa-link" href="#">Create your account now</a>.
               </p>
-            </form>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </main>
 
@@ -77,32 +67,37 @@
         <a href="#">Return to top</a>
       </div>
       <div class="usa-footer__primary-section">
-        <div class="grid-container">
-          <nav class="usa-footer__nav" aria-label="Footer navigation">
-            <ul class="grid-row grid-gap">
-              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                <a class="usa-footer__primary-link" href="/about">About</a>
-              </li>
-              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                <a class="usa-footer__primary-link" href="/contact">Contact us</a>
-              </li>
-              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                <a class="usa-footer__primary-link" href="/privacy">Privacy policy</a>
-              </li>
-              <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                <a class="usa-footer__primary-link" href="/accessibility">Accessibility</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-      <div class="usa-footer__secondary-section">
-        <div class="grid-container">
-          <p class="margin-0">An official website of Example Agency.</p>
+        <div class="usa-footer__primary-container grid-row">
+          <div class="mobile-lg:grid-col-8">
+            <nav class="usa-footer__nav" aria-label="Footer navigation">
+              <ul class="grid-row grid-gap">
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="#">Privacy policy</a>
+                </li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="#">Accessibility</a>
+                </li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="#">Terms of use</a>
+                </li>
+                <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
+                  <a class="usa-footer__primary-link" href="#">Contact us</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="mobile-lg:grid-col-4">
+            <address class="usa-footer__address">
+              <div class="usa-footer__contact-info grid-row grid-gap">
+                <div class="grid-col-auto"><a href="tel:+18005555555">(800) 555-5555</a></div>
+                <div class="grid-col-auto"><a href="mailto:info@agency.gov">info@agency.gov</a></div>
+              </div>
+            </address>
+          </div>
         </div>
       </div>
     </footer>
 
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
   </body>
 </html>

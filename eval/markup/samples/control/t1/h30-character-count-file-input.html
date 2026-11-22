@@ -1,65 +1,35 @@
-<!doctype html>
-<html lang="en" class="usa-js-loading">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Submit feedback</title>
+<form class="usa-form" action="#" method="post" enctype="multipart/form-data">
+  <fieldset class="usa-fieldset">
+    <legend class="usa-legend usa-legend--large">Submit feedback</legend>
 
-    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.css" />
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.js"></script>
-  </head>
-  <body>
-    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
+    <div class="usa-character-count">
+      <div class="usa-form-group">
+        <label class="usa-label" for="feedback-message">Your feedback</label>
+        <span id="feedback-message-hint" class="usa-hint">Tell us about your experience. Do not include personal information such as your Social Security number.</span>
+        <textarea
+          class="usa-textarea usa-character-count__field"
+          id="feedback-message"
+          name="feedback-message"
+          maxlength="500"
+          rows="5"
+          aria-describedby="feedback-message-info feedback-message-hint"></textarea>
+      </div>
+      <span id="feedback-message-info" class="usa-character-count__message">You can enter up to 500 characters</span>
+    </div>
 
-    <main id="main-content" class="grid-container padding-y-4">
-      <form class="usa-form usa-form--large" action="/feedback" method="post" enctype="multipart/form-data">
-        <fieldset class="usa-fieldset">
-          <legend class="usa-legend usa-legend--large">Submit feedback</legend>
-          <p class="usa-hint">Required fields are marked with an asterisk (<abbr title="required" class="usa-hint usa-hint--required">*</abbr>).</p>
+    <div class="usa-form-group">
+      <label class="usa-label" for="feedback-attachments">Attachments (optional)</label>
+      <span class="usa-hint" id="feedback-attachments-hint">Select PDF or image files</span>
+      <input
+        id="feedback-attachments"
+        class="usa-file-input"
+        type="file"
+        name="feedback-attachments"
+        aria-describedby="feedback-attachments-hint"
+        accept=".pdf,application/pdf,image/*"
+        multiple>
+    </div>
 
-          <div class="usa-character-count">
-            <div class="usa-form-group">
-              <label class="usa-label" for="feedback-message">
-                Your feedback <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
-              </label>
-              <span id="feedback-message-hint" class="usa-hint">
-                Tell us what worked well and what could be improved.
-              </span>
-              <textarea
-                class="usa-textarea usa-character-count__field"
-                id="feedback-message"
-                name="feedback"
-                maxlength="500"
-                rows="5"
-                required
-                aria-describedby="feedback-message-info feedback-message-hint"
-              ></textarea>
-            </div>
-            <span id="feedback-message-info" class="usa-character-count__message usa-sr-only">
-              You can enter up to 500 characters
-            </span>
-          </div>
-
-          <div class="usa-form-group">
-            <label class="usa-label" for="feedback-attachment">Attachment</label>
-            <div class="usa-hint" id="feedback-attachment-hint">
-              Optional. Upload a PDF or an image (JPG, PNG, GIF, or WebP).
-            </div>
-            <input
-              id="feedback-attachment"
-              class="usa-file-input"
-              type="file"
-              name="attachment"
-              accept=".pdf,application/pdf,image/*"
-              aria-describedby="feedback-attachment-hint"
-            />
-          </div>
-
-          <button type="submit" class="usa-button">Submit feedback</button>
-        </fieldset>
-      </form>
-    </main>
-
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
-  </body>
-</html>
+    <button type="submit" class="usa-button">Submit feedback</button>
+  </fieldset>
+</form>

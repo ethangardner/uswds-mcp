@@ -1,58 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="usa-js-loading">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Community Resilience Program | Example Agency</title>
-    <meta name="description" content="Plan, fund, and build stronger communities with the Community Resilience Program." />
-
-    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.min.css" />
-    <!-- Must load synchronously, before first paint -->
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Grants Program | Example Agency</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css">
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
   </head>
   <body>
     <a class="usa-skipnav" href="#main-content">Skip to main content</a>
 
-    <!-- Official government website banner -->
     <section class="usa-banner" aria-label="Official website of the United States government">
       <div class="usa-accordion">
         <header class="usa-banner__header">
           <div class="usa-banner__inner">
             <div class="grid-col-auto">
-              <img aria-hidden="true" class="usa-banner__header-flag" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/us_flag_small.png" alt="" />
+              <img aria-hidden="true" class="usa-banner__header-flag" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/us_flag_small.png" alt="">
             </div>
             <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
               <p class="usa-banner__header-text">An official website of the United States government</p>
               <p class="usa-banner__header-action">Here’s how you know</p>
             </div>
-            <button
-              type="button"
-              class="usa-accordion__button usa-banner__button"
-              aria-expanded="false"
-              aria-controls="gov-banner-content"
-            >
+            <button type="button" class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner-default">
               <span class="usa-banner__button-text">Here’s how you know</span>
             </button>
           </div>
         </header>
-        <div class="usa-banner__content usa-accordion__content" id="gov-banner-content">
+        <div class="usa-banner__content usa-accordion__content" id="gov-banner-default">
           <div class="grid-row grid-gap-lg">
-            <div class="usa-banner__guidance-gov tablet:grid-col-6">
-              <img class="usa-banner__icon usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/icon-dot-gov.svg" role="img" alt="" aria-hidden="true" />
+            <div class="usa-banner__guidance tablet:grid-col-6">
+              <img class="usa-banner__icon usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/icon-dot-gov.svg" role="img" alt="" aria-hidden="true">
               <div class="usa-media-block__body">
-                <p>
-                  <strong>Official websites use .gov</strong><br />
-                  A <strong>.gov</strong> website belongs to an official government organization in the United States.
-                </p>
+                <p><strong>Official websites use .gov</strong><br>A <strong>.gov</strong> website belongs to an official government organization in the United States.</p>
               </div>
             </div>
-            <div class="usa-banner__guidance-ssl tablet:grid-col-6">
-              <img class="usa-banner__icon usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/icon-https.svg" role="img" alt="" aria-hidden="true" />
+            <div class="usa-banner__guidance tablet:grid-col-6">
+              <img class="usa-banner__icon usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/icon-https.svg" role="img" alt="" aria-hidden="true">
               <div class="usa-media-block__body">
-                <p>
-                  <strong>Secure .gov websites use HTTPS</strong><br />
-                  A <strong>lock</strong> (<span class="icon-lock"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img" aria-labelledby="banner-lock-title banner-lock-description" focusable="false"><title id="banner-lock-title">Lock</title><desc id="banner-lock-description">Locked padlock icon</desc><path fill="#000000" fill-rule="evenodd" d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z" /></svg></span> or <strong>https://</strong>) means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
-                </p>
+                <p><strong>Secure .gov websites use HTTPS</strong><br>A <strong>lock</strong> (
+                  <span class="icon-lock">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img" aria-labelledby="banner-lock-description" focusable="false">
+                      <title id="banner-lock-title">Lock</title>
+                      <desc id="banner-lock-description">Locked padlock icon</desc>
+                      <path fill="#000000" fill-rule="evenodd" d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z"/>
+                    </svg>
+                  </span>
+                  ) or <strong>https://</strong> means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.</p>
               </div>
             </div>
           </div>
@@ -61,87 +54,72 @@
     </section>
 
     <div class="usa-overlay"></div>
-
-    <!-- Header -->
     <header class="usa-header usa-header--basic">
       <div class="usa-nav-container">
         <div class="usa-navbar">
           <div class="usa-logo">
-            <em class="usa-logo__text"><a href="/" title="Community Resilience Program">Community Resilience Program</a></em>
+            <em class="usa-logo__text">
+              <a href="/" title="Community Grants Program">Community Grants Program</a>
+            </em>
           </div>
-          <button type="button" class="usa-menu-btn">Menu</button>
         </div>
-        <nav aria-label="Primary navigation" class="usa-nav">
-          <button type="button" class="usa-nav__close">
-            <img src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons/close.svg" role="img" alt="Close" />
-          </button>
-          <ul class="usa-nav__primary usa-accordion">
-            <li class="usa-nav__primary-item">
-              <a href="#about" class="usa-nav-link usa-current"><span>About</span></a>
-            </li>
-            <li class="usa-nav__primary-item">
-              <a href="#services" class="usa-nav-link"><span>Services</span></a>
-            </li>
-            <li class="usa-nav__primary-item">
-              <a href="#contact" class="usa-nav-link"><span>Contact</span></a>
-            </li>
-          </ul>
-        </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- Hero -->
-      <section class="usa-hero" aria-label="Introduction" style="background-image: url('https://unpkg.com/@uswds/uswds@3.13.0/dist/img/hero.png');">
+      <section class="usa-hero" aria-label="Introduction">
         <div class="grid-container">
           <div class="usa-hero__callout">
             <h1 class="usa-hero__heading">
-              <span class="usa-hero__heading--alt">Stronger together:</span>Build a more resilient community
+              <span class="usa-hero__heading--alt">Funding for local projects:</span>Invest in your community’s future
             </h1>
-            <p>
-              Find planning tools, funding, and expert support to prepare your community for what comes next.
-            </p>
-            <a class="usa-button" href="#services">Get started</a>
+            <p>Our grants help neighborhoods build stronger infrastructure, services, and opportunities. Check your eligibility and apply online.</p>
+            <a class="usa-button" href="#apply">Start your application</a>
           </div>
         </div>
       </section>
 
-      <!-- Graphic list -->
-      <section class="usa-graphic-list padding-y-4 tablet:padding-y-8" id="services" aria-labelledby="services-heading">
+      <section class="usa-graphic-list usa-section usa-section--dark" aria-labelledby="how-it-works">
         <div class="grid-container">
-          <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-4" id="services-heading">How we help</h2>
-
-          <div class="usa-graphic-list__row">
+          <h2 id="how-it-works" class="font-heading-xl margin-top-0 margin-bottom-4">How the program works</h2>
+          <div class="usa-graphic-list__row grid-row grid-gap">
             <div class="usa-media-block tablet:grid-col">
-              <img class="usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons/assignment.svg" width="64" height="64" alt="" />
+              <img class="usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/circle-124.png" alt="">
               <div class="usa-media-block__body">
-                <h3 class="usa-graphic-list__heading">Plan</h3>
-                <p>Use step-by-step guides and templates to assess local risks and write a resilience plan.</p>
+                <h3 class="usa-graphic-list__heading">Check your eligibility.</h3>
+                <p>Answer a few short questions to find out whether your organization and project qualify for funding.</p>
               </div>
             </div>
             <div class="usa-media-block tablet:grid-col">
-              <img class="usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons/attach_money.svg" width="64" height="64" alt="" />
+              <img class="usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/circle-124.png" alt="">
               <div class="usa-media-block__body">
-                <h3 class="usa-graphic-list__heading">Fund</h3>
-                <p>Explore grants and low-cost financing, and check your eligibility in a few minutes.</p>
+                <h3 class="usa-graphic-list__heading">Submit your proposal.</h3>
+                <p>Complete the online application with your project goals, budget, and timeline. Save your progress as you go.</p>
               </div>
             </div>
             <div class="usa-media-block tablet:grid-col">
-              <img class="usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons/groups.svg" width="64" height="64" alt="" />
+              <img class="usa-media-block__img" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/circle-124.png" alt="">
               <div class="usa-media-block__body">
-                <h3 class="usa-graphic-list__heading">Connect</h3>
-                <p>Work with regional advisors and peer communities who have done this before.</p>
+                <h3 class="usa-graphic-list__heading">Track your award.</h3>
+                <p>Follow your application status and receive updates from program staff through each stage of review.</p>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="apply" class="usa-section" aria-labelledby="apply-heading">
+        <div class="grid-container">
+          <h2 id="apply-heading" class="font-heading-xl margin-y-0">Ready to get started?</h2>
+          <p class="usa-intro">Applications take about 30 minutes. Gather your organization details and a short project description before you begin.</p>
+          <a class="usa-button usa-button--big" href="#apply">Apply now</a>
         </div>
       </section>
     </main>
 
-    <!-- Slim footer -->
-    <footer class="usa-footer usa-footer--slim" id="contact">
+    <footer class="usa-footer usa-footer--slim">
       <div class="grid-container usa-footer__return-to-top">
-        <a href="#main-content">Return to top</a>
+        <a href="#">Return to top</a>
       </div>
       <div class="usa-footer__primary-section">
         <div class="usa-footer__primary-container grid-row">
@@ -149,28 +127,32 @@
             <nav class="usa-footer__nav" aria-label="Footer navigation">
               <ul class="grid-row grid-gap">
                 <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                  <a class="usa-footer__primary-link" href="#about">About</a>
+                  <a class="usa-footer__primary-link" href="#">About the program</a>
                 </li>
                 <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                  <a class="usa-footer__primary-link" href="#services">Services</a>
+                  <a class="usa-footer__primary-link" href="#">Eligibility</a>
                 </li>
                 <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                  <a class="usa-footer__primary-link" href="/privacy">Privacy policy</a>
+                  <a class="usa-footer__primary-link" href="#">Frequently asked questions</a>
                 </li>
                 <li class="mobile-lg:grid-col-6 desktop:grid-col-auto usa-footer__primary-content">
-                  <a class="usa-footer__primary-link" href="/accessibility">Accessibility</a>
+                  <a class="usa-footer__primary-link" href="#">Privacy policy</a>
                 </li>
               </ul>
             </nav>
           </div>
           <div class="mobile-lg:grid-col-4">
             <address class="usa-footer__address">
-              <div class="usa-footer__contact-info grid-row grid-gap">
-                <div class="grid-col-auto">
-                  <a href="tel:+18005550100">(800) 555-0100</a>
+              <div class="grid-row grid-gap">
+                <div class="grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto">
+                  <div class="usa-footer__contact-info">
+                    <a href="tel:1-800-555-5555">(800) 555-0199</a>
+                  </div>
                 </div>
-                <div class="grid-col-auto">
-                  <a href="mailto:info@example.gov">info@example.gov</a>
+                <div class="grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto">
+                  <div class="usa-footer__contact-info">
+                    <a href="mailto:grants@example.gov">grants@example.gov</a>
+                  </div>
                 </div>
               </div>
             </address>
@@ -181,13 +163,16 @@
         <div class="grid-container">
           <div class="usa-footer__logo grid-row grid-gap-2">
             <div class="grid-col-auto">
-              <p class="usa-footer__logo-heading margin-0">Example Agency</p>
+              <img class="usa-footer__logo-img" src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/logo-img.png" alt="">
+            </div>
+            <div class="grid-col-auto">
+              <p class="usa-footer__logo-heading">Example Agency</p>
             </div>
           </div>
         </div>
       </div>
     </footer>
 
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
   </body>
 </html>

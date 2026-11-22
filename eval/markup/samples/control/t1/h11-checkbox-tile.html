@@ -1,53 +1,50 @@
-<fieldset class="usa-fieldset">
-  <legend class="usa-legend">How did you hear about us?</legend>
-  <span class="usa-hint">Select all that apply.</span>
-
-  <div class="usa-checkbox">
-    <input
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      id="hear-search"
-      type="checkbox"
-      name="hear-about-us"
-      value="search"
-    />
-    <label class="usa-checkbox__label" for="hear-search">Search engine</label>
-  </div>
-
-  <div class="usa-checkbox">
-    <input
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      id="hear-social"
-      type="checkbox"
-      name="hear-about-us"
-      value="social"
-    />
-    <label class="usa-checkbox__label" for="hear-social">
-      Social media
-      <span class="usa-checkbox__label-description">
-        For example, Facebook, Instagram, LinkedIn, or X.
-      </span>
-    </label>
-  </div>
-
-  <div class="usa-checkbox">
-    <input
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      id="hear-friend"
-      type="checkbox"
-      name="hear-about-us"
-      value="friend"
-    />
-    <label class="usa-checkbox__label" for="hear-friend">Friend or colleague</label>
-  </div>
-
-  <div class="usa-checkbox">
-    <input
-      class="usa-checkbox__input usa-checkbox__input--tile"
-      id="hear-other"
-      type="checkbox"
-      name="hear-about-us"
-      value="other"
-    />
-    <label class="usa-checkbox__label" for="hear-other">Other</label>
-  </div>
-</fieldset>
+<form class="usa-form">
+  <fieldset class="usa-fieldset">
+    <legend class="usa-legend">How did you hear about us?</legend>
+    <div class="usa-checkbox">
+      <input
+        class="usa-checkbox__input usa-checkbox__input--tile"
+        id="hear-search"
+        type="checkbox"
+        name="how-heard"
+        value="search-engine"
+      >
+      <label class="usa-checkbox__label" for="hear-search">
+        Search engine
+        <span class="usa-checkbox__label-description">
+          For example, Google, Bing, or DuckDuckGo.
+        </span>
+      </label>
+    </div>
+    <div class="usa-checkbox">
+      <input
+        class="usa-checkbox__input usa-checkbox__input--tile"
+        id="hear-social"
+        type="checkbox"
+        name="how-heard"
+        value="social-media"
+      >
+      <label class="usa-checkbox__label" for="hear-social">Social media</label>
+    </div>
+    <div class="usa-checkbox">
+      <input
+        class="usa-checkbox__input usa-checkbox__input--tile"
+        id="hear-friend"
+        type="checkbox"
+        name="how-heard"
+        value="friend-or-colleague"
+      >
+      <label class="usa-checkbox__label" for="hear-friend">Friend or colleague</label>
+    </div>
+    <div class="usa-checkbox">
+      <input
+        class="usa-checkbox__input usa-checkbox__input--tile"
+        id="hear-other"
+        type="checkbox"
+        name="how-heard"
+        value="other"
+      >
+      <label class="usa-checkbox__label" for="hear-other">Other</label>
+    </div>
+  </fieldset>
+</form>
