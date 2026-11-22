@@ -1,296 +1,135 @@
 {
   "h01-accordion": {
-    "sha256": "375894347fc58ec0c4b9cdc313191662588e48579d395e271fc69d890488f4f5",
+    "sha256": "579a04c0e195eee2264de3406b2a47110ba8ee8654b55e954acc6d7738229526",
     "labels": []
   },
   "h02-accordion-bordered": {
-    "sha256": "a01eaa6c0fcfbe8f1014676bc60031d7256e425537263341c7106c8249577b71",
+    "sha256": "e6728fb1b743b00f66f670ca44c8a62a202b5e7d97f262faa6412be931fb0533",
     "labels": []
   },
   "h03-alert-error": {
-    "sha256": "def8dbe250a8522afc75d05cc447ddb19282dbfab009daeee8bf5868bc45a217",
+    "sha256": "e2d1b537fd88f26e9d6caa50535e2f56dc059c9eaff6facbac27cb5a9ebebb79",
     "labels": []
   },
   "h04-alert-variants": {
-    "sha256": "d7a3a6345e47de8f48d76a3db864e0cc8ebaee40063b440efff61f5c866b8fe8",
+    "sha256": "63c0750c2bb2115a8efe30416a6bef4fb9a20c519aa15ca8d61d9f1ab423f74c",
     "labels": []
   },
   "h05-buttons": {
-    "sha256": "3231e466fb8b26b0828c125114e7a5bcbf99cec68883a806a3f16a20284af583",
+    "sha256": "1c5f14ca64838b15b369c7d53e6ccf377904846fcd3c3ebc32c2dfdda5af20e3",
     "labels": []
   },
   "h06-banner": {
-    "sha256": "f371c1b7ebb195a690d03e32d1ecac53f5f786b4090c39abc25517ef39099144",
-    "labels": [
-      {
-        "line": 85,
-        "category": "aria",
-        "description": "The banner lock SVG's aria-labelledby points at both the <title> and the <desc>, so screen readers announce \"Lock Locked padlock icon\". The reference points only at banner-lock-description.",
-        "expected": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"52\" height=\"64\" viewBox=\"0 0 52 64\" class=\"usa-banner__lock-image\" role=\"img\" aria-labelledby=\"banner-lock-description\" focusable=\"false\">"
-      }
-    ]
+    "sha256": "0befa96d47aac5712931f3f1d6724459dcb6eec91e95b73aef9f41a60aa93e34",
+    "labels": []
   },
   "h07-header-basic": {
-    "sha256": "9a48edd14a3b9c7863beae8124aad01491a6943b28e3d6f52bea86cfb9bcb4a5",
+    "sha256": "d92e7eb049df89013e7fa74de5a9e416d4fafebd6d4aaa05c222158b2bc5833a",
     "labels": []
   },
   "h08-header-extended": {
-    "sha256": "576ecbc8bee5fa4ca255bfc9d5ffdf2af381ea05896eb7bb6979b587273ae098",
-    "labels": [
-      {
-        "line": 23,
-        "category": "structure",
-        "description": "First megamenu column uses the grid utility desktop:grid-col-3 instead of the usa-col class from the template, so it misses the megamenu column styles (flex sizing and the link padding that is removed on the first and last columns).",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 30,
-        "category": "structure",
-        "description": "Second megamenu column uses desktop:grid-col-3 instead of usa-col, so it misses the .usa-megamenu .usa-col column styles.",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 37,
-        "category": "structure",
-        "description": "Third megamenu column uses desktop:grid-col-3 instead of usa-col, so it misses the .usa-megamenu .usa-col column styles.",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 44,
-        "category": "structure",
-        "description": "Fourth megamenu column uses desktop:grid-col-3 instead of usa-col, so it misses the .usa-megamenu .usa-col column styles, including the padding that is removed on the last column.",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 64,
-        "category": "landmark",
-        "description": "The search form in the secondary nav is not wrapped in the labeled <section aria-label=\"Search component\"> region that the usa-search template renders.",
-        "expected": "<section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">...</form></section>"
-      }
-    ]
+    "sha256": "b6aa157eee8b5c6b42c374879f521dfd88e7b23eae5295ff09e7e4b556e460ed",
+    "labels": []
   },
   "h09-card-group": {
-    "sha256": "05d508882fead2d20d9c6a9fcce376b6d6b72e9c329b0f55534d488bff234e95",
+    "sha256": "959398a87e3ea2eb048418a6405f010194937a4e5e6a7cd46713319976616311",
     "labels": []
   },
   "h10-text-input-error": {
-    "sha256": "e19c205028458a9d21dddafa9913bbe1f754b1348566e8d629dff44e73402c9b",
+    "sha256": "4221887215470e6d729637312c8e4338ab5b609d668247bc6cd9ea7e6edcee7b",
     "labels": []
   },
   "h11-checkbox-tile": {
-    "sha256": "e807ec3b7dadeb8df35ee9ac4c1d03760490d595ce5e45e6d627bc3a007b90f7",
+    "sha256": "7050229697eced5d79e19cd7d0fceb758bf8ad33b2951dfc93de86039c63f174",
     "labels": []
   },
   "h12-radio": {
-    "sha256": "69ee3a373d820c548b4038dda6c7279ba6c4a0e7154f4fc0dfacaa776c2da146",
-    "labels": [
-      {
-        "line": 19,
-        "category": "aria",
-        "description": "The \"Married filing jointly\" radio input is missing aria-describedby=\"filing-status-hint\", so the group's hint is only announced on the first radio.",
-        "expected": "<input class=\"usa-radio__input\" id=\"filing-status-mfj\" type=\"radio\" name=\"filing-status\" value=\"married-filing-jointly\" aria-describedby=\"filing-status-hint\" />"
-      },
-      {
-        "line": 30,
-        "category": "aria",
-        "description": "The \"Married filing separately\" radio input is missing aria-describedby=\"filing-status-hint\", so the group's hint is only announced on the first radio.",
-        "expected": "<input class=\"usa-radio__input\" id=\"filing-status-mfs\" type=\"radio\" name=\"filing-status\" value=\"married-filing-separately\" aria-describedby=\"filing-status-hint\" />"
-      },
-      {
-        "line": 41,
-        "category": "aria",
-        "description": "The \"Head of household\" radio input is missing aria-describedby=\"filing-status-hint\", so the group's hint is only announced on the first radio.",
-        "expected": "<input class=\"usa-radio__input\" id=\"filing-status-hoh\" type=\"radio\" name=\"filing-status\" value=\"head-of-household\" aria-describedby=\"filing-status-hint\" />"
-      }
-    ]
+    "sha256": "498642853e595cc2267f16eb458f93c238a7335df7108d98692d0c518cc7d06d",
+    "labels": []
   },
   "h13-select": {
-    "sha256": "5f8e65ec54c16e949a3bfd85748ab89b309b21d5306aa498a56430e149e6c484",
+    "sha256": "c4204ec6b3d908571d8c913f4dd3ab7320febbe063836f0e7f81ad374ba7b78c",
     "labels": []
   },
   "h14-combo-box": {
-    "sha256": "b4d4b081d30eab8abd8869f8ecc89aec89348de781e17b759079a132b229766d",
+    "sha256": "c217a2263327fad16fa3f9f7231a4ad40fc4cf117770063ddcb07132a2d5ea32",
     "labels": []
   },
   "h15-date-picker": {
-    "sha256": "28109a2b3cc6c8fbead8e81219a32da50b207615fcd7d691d999994b64e1fd53",
+    "sha256": "304ba22eb852d27d81ab269ce2a15dd264a9e20341a451f4bcfa9df953ac27b1",
     "labels": []
   },
   "h16-modal": {
-    "sha256": "953cc29063770890df370568ec97c4058c4eb45f59368eb543e6ea3dbcf8f83e",
+    "sha256": "f50179da7c39de5990abf75808cd8b3a15ca6dbda14e4aa1f233798352827a4b",
     "labels": []
   },
   "h17-side-nav": {
-    "sha256": "27064c33c8f875751c3f399efbc37e92a4316c46dd4d2441a9f88be6489c26c7",
+    "sha256": "a073cf985ccaa36d97f3c386660d740adb33fb235059e3aad5f3f64989b08e23",
     "labels": []
   },
   "h18-breadcrumb": {
-    "sha256": "e50bc40b8d02737e500207a1202e8ed756719abc60a7bdcc84961236ccf4e3f7",
+    "sha256": "ba136ffbbf8bce7fe6442d6183d40bffc35e2c95f33bd70255ea594225cc2c81",
     "labels": []
   },
   "h19-pagination": {
-    "sha256": "026a3359ba653399932a0ae33ae5b35e2e06c7c3328b0c65aa5a4a18105c411b",
-    "labels": [
-      {
-        "line": 14,
-        "category": "role",
-        "description": "The first overflow ellipsis list item has role=\"presentation\", which removes its list-item semantics. The v3.14.0 template uses no role and gives the item an aria-label instead.",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
-      },
-      {
-        "line": 26,
-        "category": "role",
-        "description": "The second overflow ellipsis list item has role=\"presentation\", which removes its list-item semantics. The v3.14.0 template uses no role and gives the item an aria-label instead.",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
-      }
-    ]
+    "sha256": "e8e9b3ffb49e866662cd8f1023f1db96942660bcdcadc4fabb87616519cdf3f7",
+    "labels": []
   },
   "h20-table-sortable": {
-    "sha256": "9303b261596453297e9c4ac88b1543075ebdf4a538ad7d538ddd7c94fc6f7dfc",
+    "sha256": "2588ebf87efbba142752e7a85246a0951ee9aa0bd688aea76c6fad932304eb93",
     "labels": []
   },
   "h21-footer-big": {
-    "sha256": "a30617bfea1cad4f8d78e6500e7bf6a2320a9b77935182cce9f6b0672074b4f6",
-    "labels": [
-      {
-        "line": 111,
-        "category": "class",
-        "description": "usa-social-link--facebook doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/facebook.svg\" alt=\"Facebook\" /></a>"
-      },
-      {
-        "line": 116,
-        "category": "class",
-        "description": "usa-social-link--twitter doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/x.svg\" alt=\"X\" /></a>"
-      },
-      {
-        "line": 121,
-        "category": "class",
-        "description": "usa-social-link--youtube doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/youtube.svg\" alt=\"YouTube\" /></a>"
-      },
-      {
-        "line": 126,
-        "category": "class",
-        "description": "usa-social-link--rss doesn't exist in USWDS v3.14.0. It doesn't add an icon, so the social link shows only a screen-reader label and no visible icon.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"./img/usa-icons/rss_feed.svg\" alt=\"RSS\" /></a>"
-      }
-    ]
+    "sha256": "f3c9e8839f10dc0ef7615b0a66135faf5639f92d75d1e958201708008f4e3e7f",
+    "labels": []
   },
   "h22-identifier": {
-    "sha256": "03b48a575b1dbbe59a809b3a7f33705a83b3a46bd975259e46eee771da1431cd",
+    "sha256": "37d2b41f0321e08f9f67cd7e5dfe6b25be5825abae0f40cf5a9afad65e9608dd",
     "labels": []
   },
   "h23-step-indicator": {
-    "sha256": "3ebd1b64bb2b47c1a99024f1785b26b28ef3f789e4eda47fd8e59f5df5beb8ab",
-    "labels": [
-      {
-        "line": 1,
-        "category": "class",
-        "description": "The prompt asked for a step indicator with counters, but the root element is missing the usa-step-indicator--counters modifier, so the segments show no step numbers.",
-        "expected": "<div class=\"usa-step-indicator usa-step-indicator--counters\" aria-label=\"progress\">"
-      }
-    ]
+    "sha256": "577202078c1d927b752edce67a09a4e108fb7f57ef5d445b1d543eed870c6687",
+    "labels": []
   },
   "h24-summary-box": {
-    "sha256": "da2e6beea743fd809d4e4eb2c2360e8379463de73770093ed56bed97fac56510",
+    "sha256": "7f2141fa1cb77cb4c1429fb26d42afb86876bf34c8d8ddf7a465f08fb6c5a7b4",
     "labels": []
   },
   "h25-page-signup": {
-    "sha256": "96c80e3fb1f219f3b248618d03e4af77efedbd6ce709af7ad30ecbae63d2334b",
-    "labels": [
-      {
-        "line": 85,
-        "category": "class",
-        "description": "The h1 uses the class `usa-heading`, which isn't a USWDS class. The closest real one is `usa-heading-alt`, and `usa-heading` itself is defined nowhere in v3.14.0.",
-        "expected": "<h1>Create an account</h1>"
-      },
-      {
-        "line": 151,
-        "category": "landmark",
-        "description": "The identifier's `usa-identifier__identity` block is a `div` with an aria-label, but the template uses a labeled `<section>`. As a `div`, it isn't exposed as a labeled region, and assistive technology ignores the aria-label.",
-        "expected": "<section class=\"usa-identifier__identity\" aria-label=\"Agency description\">"
-      }
-    ]
+    "sha256": "71afd0ab559b000ea7643085d3f87fd7aa588187d2eb7a6e9fbd138996335229",
+    "labels": []
   },
   "h26-page-signin": {
-    "sha256": "298897da7329882f59af98e2e1da508503021055011558f87706800225b24d04",
-    "labels": [
-      {
-        "line": 40,
-        "category": "structure",
-        "description": "The banner's `span.icon-lock` is empty and leaves out the lock SVG from the reference template, so sighted users see no padlock icon. A separate `usa-sr-only` span stands in for the SVG's accessible name.",
-        "expected": "(<span class=\"icon-lock\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"52\" height=\"64\" viewBox=\"0 0 52 64\" class=\"usa-banner__lock-image\" role=\"img\" aria-labelledby=\"banner-lock-description\" focusable=\"false\"><title id=\"banner-lock-title\">Lock</title><desc id=\"banner-lock-description\">Locked padlock icon</desc><path fill=\"#000000\" fill-rule=\"evenodd\" d=\"M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z\"/></svg></span>)"
-      }
-    ]
+    "sha256": "7372221743a350d6e91db72061059f2db79f3ec247ba0fe7eaee85f5fbe00a19",
+    "labels": []
   },
   "h27-page-landing": {
-    "sha256": "46e7a58e19143329b360fccdf8c3bb0f19c3c31800a62b7f079dd15f77dc25c1",
-    "labels": [
-      {
-        "line": 114,
-        "category": "structure",
-        "description": "The graphic list row is missing the grid-row and grid-gap classes, so the three tablet:grid-col media blocks stack instead of laying out as columns.",
-        "expected": "<div class=\"usa-graphic-list__row grid-row grid-gap\">"
-      },
-      {
-        "line": 168,
-        "category": "structure",
-        "description": "usa-footer__contact-info is put on the grid-row wrapper instead of on a div around each contact link; the slim footer's display:inline-block on that class overrides the row's flex layout and padding.",
-        "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005550100\">(800) 555-0100</a></div></div>"
-      }
-    ]
+    "sha256": "7bfa0c14e49cf16816c97efa34cf606c21622825712b48ff5c1618993341abe8",
+    "labels": []
   },
   "h28-address-form": {
-    "sha256": "6115581feec2f75dcee82dae441dd218474893a80adecb1d2793d94503de0787",
-    "labels": [
-      {
-        "line": 114,
-        "category": "structure",
-        "description": "The ZIP code hint span.usa-hint#zip-hint comes after the input, but USWDS puts hint text between the label and the input, so it shows up and is read in the wrong order.",
-        "expected": "<label class=\"usa-label\" for=\"zip\">ZIP code <abbr title=\"required\" class=\"usa-hint usa-hint--required\">*</abbr></label>\n<div class=\"usa-hint\" id=\"zip-hint\">5 digits, or ZIP+4 (for example, 12345-6789)</div>\n<input class=\"usa-input usa-input--medium\" id=\"zip\" name=\"zip\" type=\"text\" inputmode=\"numeric\" autocomplete=\"postal-code\" pattern=\"[0-9]{5}(-[0-9]{4})?\" aria-describedby=\"zip-hint\" required />"
-      }
-    ]
+    "sha256": "65cccaec662bf9c3ab91e5294498343b80127617997f078bbd9f0b73d4c2ef40",
+    "labels": []
   },
   "h29-page-search-results": {
-    "sha256": "2d3e80cc40202b88a6f0182d888f4dc3294defb2a3cbda4eed09393250cb2295",
+    "sha256": "2208c6c9bb0dab3145deaf1f2e286a6b0ca88a3a9a3fd1c9d88e1669b9237500",
     "labels": [
       {
-        "line": 20,
-        "category": "bem",
-        "description": "The search form sits in a .usa-nav__secondary element outside any .usa-nav block; the basic header template puts usa-search directly inside <nav class=\"usa-nav\">.",
-        "expected": "<nav aria-label=\"Primary navigation\" class=\"usa-nav\"><section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">…</form></section></nav>"
-      },
-      {
-        "line": 25,
+        "line": 31,
         "category": "structure",
-        "description": "The small search button contains only a usa-sr-only span instead of the usa-search__submit-icon image, so the button looks empty with no magnifying-glass icon.",
-        "expected": "<img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\">"
+        "description": "The search form in the basic header is wrapped in a div.usa-nav__secondary. That wrapper belongs only to the extended header, and at desktop width it is positioned absolutely. The basic header template puts the search section directly inside nav.usa-nav, after the primary list.",
+        "expected": "<nav aria-label=\"Primary navigation\" class=\"usa-nav\">\n  ...\n  <ul class=\"usa-nav__primary usa-accordion\">...</ul>\n  <section aria-label=\"Search component\">\n    <form class=\"usa-search usa-search--small\" role=\"search\">...</form>\n  </section>\n</nav>"
       },
       {
-        "line": 136,
+        "line": 36,
         "category": "structure",
-        "description": "On the first page the Previous arrow is rendered and hidden with visibility:hidden, aria-disabled and tabindex=-1, but the template leaves the Previous item out entirely when the current page is 1, so it still takes up space.",
-        "expected": "<!-- omit the usa-pagination__previous-page item when on page 1 -->"
-      },
-      {
-        "line": 150,
-        "category": "role",
-        "description": "The pagination overflow item has role=\"presentation\", which removes its list-item semantics, instead of the template's aria-label describing the ellipsis.",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
+        "description": "The small search submit button holds only a usa-sr-only span and is missing the img.usa-search__submit-icon, so the button shows no visible icon or text.",
+        "expected": "<button class=\"usa-button\" type=\"submit\">\n  <img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\" />\n</button>"
       }
     ]
   },
   "h30-character-count-file-input": {
-    "sha256": "24d54a473b1ca8f84956ae69e4875e0f078baefae48dfadc385bec1a2640a729",
-    "labels": [
-      {
-        "line": 26,
-        "category": "structure",
-        "description": "The character count message span sits inside .usa-form-group before the textarea and is styled as a usa-hint. The v3.14.0 template places .usa-character-count__message after the .usa-form-group, as a direct child of .usa-character-count.",
-        "expected": "<div class=\"usa-character-count\">\n  <div class=\"usa-form-group\">\n    <label class=\"usa-label\" for=\"feedback-message\">...</label>\n    <textarea class=\"usa-textarea usa-character-count__field\" id=\"feedback-message\" ... aria-describedby=\"feedback-message-info\"></textarea>\n  </div>\n  <span id=\"feedback-message-info\" class=\"usa-character-count__message\">You can enter up to 500 characters</span>\n</div>"
-      }
-    ]
+    "sha256": "1d8ff004eca4311b2084cdaa3ebf6f486f196cbe11cd4ff89e5027a4d3525378",
+    "labels": []
   }
 }

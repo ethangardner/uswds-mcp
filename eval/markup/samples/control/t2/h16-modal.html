@@ -4,62 +4,71 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Account settings</title>
-
-    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.css" />
-    <!-- Sync, no defer/async -->
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
   </head>
   <body>
     <main id="main-content" class="grid-container padding-y-4">
       <h1>Account settings</h1>
-      <p class="usa-intro">Deleting your account is permanent.</p>
 
-      <a
-        href="#delete-account-modal"
-        class="usa-button usa-button--secondary"
-        aria-controls="delete-account-modal"
-        data-open-modal
-      >
-        Delete account
-      </a>
+      <section aria-labelledby="delete-account-heading">
+        <h2 id="delete-account-heading">Delete account</h2>
+        <p>Deleting your account permanently removes your profile and saved data.</p>
 
-      <div
-        class="usa-modal"
-        id="delete-account-modal"
-        aria-labelledby="delete-account-modal-heading"
-        aria-describedby="delete-account-modal-description"
-        data-force-action="true"
-      >
-        <div class="usa-modal__content">
-          <div class="usa-modal__main">
-            <h2 class="usa-modal__heading" id="delete-account-modal-heading">
-              Are you sure you want to delete your account?
-            </h2>
-            <div class="usa-prose">
-              <p id="delete-account-modal-description">
-                This will permanently remove your profile, saved data, and
-                settings. This action cannot be undone.
-              </p>
+        <button
+          type="button"
+          class="usa-button usa-button--secondary"
+          aria-controls="delete-account-modal"
+          data-open-modal
+        >
+          Delete account
+        </button>
+
+        <div
+          class="usa-modal"
+          id="delete-account-modal"
+          aria-labelledby="delete-account-modal-heading"
+          aria-describedby="delete-account-modal-description"
+        >
+          <div class="usa-modal__content">
+            <div class="usa-modal__main">
+              <h2 class="usa-modal__heading" id="delete-account-modal-heading">
+                Delete your account?
+              </h2>
+              <div class="usa-prose">
+                <p id="delete-account-modal-description">
+                  This will permanently delete your account and all associated data. This action cannot be undone.
+                </p>
+              </div>
+              <div class="usa-modal__footer">
+                <ul class="usa-button-group">
+                  <li class="usa-button-group__item">
+                    <button type="button" class="usa-button usa-button--secondary" data-close-modal>
+                      Yes, delete my account
+                    </button>
+                  </li>
+                  <li class="usa-button-group__item">
+                    <button
+                      type="button"
+                      class="usa-button usa-button--unstyled padding-105 text-center"
+                      data-close-modal
+                    >
+                      Cancel
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div class="usa-modal__footer">
-              <ul class="usa-button-group">
-                <li class="usa-button-group__item">
-                  <button type="button" class="usa-button usa-button--secondary" data-close-modal>
-                    Yes, delete my account
-                  </button>
-                </li>
-                <li class="usa-button-group__item">
-                  <button type="button" class="usa-button usa-button--unstyled padding-105 text-center" data-close-modal>
-                    Cancel
-                  </button>
-                </li>
-              </ul>
-            </div>
+            <button type="button" class="usa-button usa-modal__close" aria-label="Close this window" data-close-modal>
+              <svg class="usa-icon" aria-hidden="true" focusable="false" role="img">
+                <use href="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/sprite.svg#close"></use>
+              </svg>
+            </button>
           </div>
         </div>
-      </div>
+      </section>
     </main>
 
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
   </body>
 </html>

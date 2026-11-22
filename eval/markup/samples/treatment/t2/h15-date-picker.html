@@ -5,16 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Date of birth</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
 </head>
 <body>
   <main id="main-content" class="grid-container padding-y-4">
-    <form class="usa-form">
+    <form>
       <div class="usa-form-group">
         <label class="usa-label" id="date-of-birth-label" for="date-of-birth">Date of birth</label>
         <div class="usa-hint" id="date-of-birth-hint">mm/dd/yyyy</div>
-        <!-- data-max-date is the latest selectable date (YYYY-MM-DD); set it to today's date when rendering -->
-        <div class="usa-date-picker" data-max-date="2026-10-28">
+        <div class="usa-date-picker" data-max-date="2026-11-21">
           <input
             class="usa-input"
             id="date-of-birth"
@@ -22,11 +20,24 @@
             type="text"
             aria-labelledby="date-of-birth-label"
             aria-describedby="date-of-birth-hint"
-            autocomplete="bday">
+            autocomplete="bday"
+            required>
         </div>
       </div>
     </form>
   </main>
+
+  <script>
+    // Keep the maximum selectable date current: today's date, so no future dates.
+    (function () {
+      var d = new Date();
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      document.querySelector(".usa-date-picker").setAttribute(
+        "data-max-date",
+        d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+      );
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
 </body>
 </html>

@@ -1,56 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Benefit types</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
-  </head>
-  <body>
-    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
-    <main id="main-content" class="grid-container padding-y-4">
-      <h1>Benefit types</h1>
-      <p class="usa-intro">Select a section to learn about a type of benefit. You can open more than one section at a time.</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types of Benefits</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
+</head>
+<body>
+  <main id="main-content" class="grid-container padding-y-4">
+    <h1>Types of benefits</h1>
 
-      <div class="usa-accordion usa-accordion--bordered usa-accordion--multiselectable" data-allow-multiple>
-        <h2 class="usa-accordion__heading">
-          <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="benefit-health">
-            Health benefits
-          </button>
-        </h2>
-        <div id="benefit-health" class="usa-accordion__content usa-prose">
-          <p>Health benefits help cover the cost of medical care, including doctor visits, hospital stays, prescription drugs, and preventive services.</p>
-        </div>
-
-        <h2 class="usa-accordion__heading">
-          <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-retirement">
-            Retirement benefits
-          </button>
-        </h2>
-        <div id="benefit-retirement" class="usa-accordion__content usa-prose" hidden>
-          <p>Retirement benefits provide regular income after you stop working, based on your work history and the age at which you choose to claim.</p>
-        </div>
-
-        <h2 class="usa-accordion__heading">
-          <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-disability">
-            Disability benefits
-          </button>
-        </h2>
-        <div id="benefit-disability" class="usa-accordion__content usa-prose" hidden>
-          <p>Disability benefits provide financial support if a medical condition keeps you from working for a year or more.</p>
-        </div>
-
-        <h2 class="usa-accordion__heading">
-          <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-unemployment">
-            Unemployment benefits
-          </button>
-        </h2>
-        <div id="benefit-unemployment" class="usa-accordion__content usa-prose" hidden>
-          <p>Unemployment benefits provide temporary income if you lose your job through no fault of your own while you look for new work.</p>
-        </div>
+    <div class="usa-accordion usa-accordion--bordered usa-accordion--multiselectable" data-allow-multiple>
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="benefit-retirement">
+          Retirement benefits
+        </button>
+      </h2>
+      <div id="benefit-retirement" class="usa-accordion__content usa-prose">
+        <p>Retirement benefits provide monthly income based on your work history and earnings. You can claim as early as age 62, but waiting until your full retirement age or later increases your monthly payment.</p>
       </div>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
-  </body>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-disability">
+          Disability benefits
+        </button>
+      </h2>
+      <div id="benefit-disability" class="usa-accordion__content usa-prose" hidden>
+        <p>Disability benefits help people who can no longer work because of a severe medical condition expected to last at least one year or to result in death.</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-survivors">
+          Survivor benefits
+        </button>
+      </h2>
+      <div id="benefit-survivors" class="usa-accordion__content usa-prose" hidden>
+        <p>Survivor benefits are paid to eligible family members of a worker who has died, including widows, widowers, children, and dependent parents.</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-healthcare">
+          Health care benefits
+        </button>
+      </h2>
+      <div id="benefit-healthcare" class="usa-accordion__content usa-prose" hidden>
+        <p>Health care benefits, such as Medicare, help cover hospital stays, doctor visits, and prescription drugs for people age 65 or older and some younger people with disabilities.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+</body>
 </html>
