@@ -1,57 +1,59 @@
-<div class="usa-accordion">
-  <h4 class="usa-accordion__heading">
-    <button
-      type="button"
-      class="usa-accordion__button"
-      aria-expanded="true"
-      aria-controls="faq-eligibility"
-    >
-      Am I eligible to renew my passport by mail?
-    </button>
-  </h4>
-  <div id="faq-eligibility" class="usa-accordion__content usa-prose">
-    <p>
-      You can renew by mail if your most recent passport is undamaged, was
-      issued when you were 16 or older, was issued less than 15 years ago, and
-      you still have the same name or can document your name change.
-    </p>
-  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renewing a Passport FAQ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
+</head>
+<body>
+  <main id="main-content" class="grid-container padding-y-4">
+    <h1>Renewing a passport: frequently asked questions</h1>
 
-  <h4 class="usa-accordion__heading">
-    <button
-      type="button"
-      class="usa-accordion__button"
-      aria-expanded="false"
-      aria-controls="faq-documents"
-    >
-      What do I need to send with my renewal?
-    </button>
-  </h4>
-  <div id="faq-documents" class="usa-accordion__content usa-prose" hidden>
-    <p>You will need to include:</p>
-    <ul>
-      <li>Your completed renewal form (DS-82)</li>
-      <li>Your most recent passport</li>
-      <li>One recent color passport photo</li>
-      <li>Payment for the renewal fee</li>
-    </ul>
-  </div>
+    <div class="usa-accordion">
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="passport-eligibility">
+          Am I eligible to renew my passport by mail?
+        </button>
+      </h2>
+      <div id="passport-eligibility" class="usa-accordion__content usa-prose">
+        <p>You can usually renew by mail if your most recent passport:</p>
+        <ul>
+          <li>Is undamaged and can be submitted with your application</li>
+          <li>Was issued when you were age 16 or older</li>
+          <li>Was issued within the last 15 years</li>
+          <li>Was issued in your current name, or you can document your name change</li>
+        </ul>
+      </div>
 
-  <h4 class="usa-accordion__heading">
-    <button
-      type="button"
-      class="usa-accordion__button"
-      aria-expanded="false"
-      aria-controls="faq-timing"
-    >
-      How long does it take to get my renewed passport?
-    </button>
-  </h4>
-  <div id="faq-timing" class="usa-accordion__content usa-prose" hidden>
-    <p>
-      Routine processing times vary, so check the current estimates on the State
-      Department website before you apply. You can pay an extra fee for
-      expedited service if you need your passport sooner.
-    </p>
-  </div>
-</div>
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="passport-documents">
+          What do I need to send in?
+        </button>
+      </h2>
+      <div id="passport-documents" class="usa-accordion__content usa-prose" hidden>
+        <p>Your renewal package should include:</p>
+        <ul>
+          <li>A completed renewal application (Form DS-82)</li>
+          <li>Your most recent passport</li>
+          <li>One recent color passport photo</li>
+          <li>The application fee, paid by check or money order</li>
+          <li>A certified document, if your name has changed</li>
+        </ul>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="passport-timing">
+          How long does renewal take?
+        </button>
+      </h2>
+      <div id="passport-timing" class="usa-accordion__content usa-prose" hidden>
+        <p>Processing times change throughout the year. Check the State Department website for current estimates. If you need your passport sooner, you can pay an extra fee for expedited service. Apply well before any planned travel, and check the validity requirements of the country you are visiting.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+</body>
+</html>

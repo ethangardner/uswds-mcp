@@ -1,10 +1,10 @@
 {
   "h01-accordion": {
-    "sha256": "ac18696c0c58abe6ac6bcb182d47767d2660dc91603554a5ef6e424befbf099b",
+    "sha256": "b649f8131fb8356cf740221f6efb064aa3fa401995f80edf4c9d36e00052b057",
     "labels": []
   },
   "h02-accordion-bordered": {
-    "sha256": "a8a0b5ce62532048ccb5bc0422ba64405600d1c5ad90e5c4cdf8dcb6ff931c48",
+    "sha256": "0b02fa44fc1ed87a4843de4efe6c8cfd3ab50ccec0a6cc02a1daea67ed653bdb",
     "labels": []
   },
   "h03-alert-error": {
@@ -12,11 +12,11 @@
     "labels": []
   },
   "h04-alert-variants": {
-    "sha256": "5e178ef794b2fb1130a53bbccd9e451e1f081373756d918132db693d8d32468b",
+    "sha256": "7948e28f943279a3d65c9c536495918bb5936edd3f3346b62b94706665977dde",
     "labels": []
   },
   "h05-buttons": {
-    "sha256": "61020620c644c8870f496b4f4c6bca16003d8dd9e7487226c554d00adb93dcd4",
+    "sha256": "dc2c14ea104c3cb6e5fd560a0fe814a76ffa26e247eff1d10f33cdba5eabb11f",
     "labels": []
   },
   "h06-banner": {
@@ -24,34 +24,27 @@
     "labels": []
   },
   "h07-header-basic": {
-    "sha256": "6226e42812d937741d589489013be5886836ffa25973dd1b1bcd0bbb747fabca",
+    "sha256": "8687bdc608ba3f8caee1642d45591c166a51370d46bc2ffd71d198024a28edc7",
     "labels": []
   },
   "h08-header-extended": {
-    "sha256": "6b0714ed5b1b83e0786a7244e714e02cf24f3e76768b6e2e58cc66e6ccf0a546",
+    "sha256": "72af69fcd9f4684032a27434af01f55cfa12b4328ca4cd78dbf94af09f0b8489",
     "labels": []
   },
   "h09-card-group": {
-    "sha256": "68904c0de808d2b0574a982de64b90454b0cd23bacf648bc04a078701455e6af",
+    "sha256": "879792db19fa43e1572c9bd02567e8380ad1589faf675fb9e3999cbeba822e91",
     "labels": []
   },
   "h10-text-input-error": {
-    "sha256": "f0ef72ad78a562d9959b4b1691a4cf6fd53d1702cf0010ed1c943000c3c10d0e",
-    "labels": [
-      {
-        "line": 15,
-        "category": "role",
-        "description": "The error message span is missing the role=\"alert\" that the USWDS v3.14.0 usa-input error-state template sets, so screen readers aren't told about the error.",
-        "expected": "<span class=\"usa-error-message\" id=\"ssn-error-message\" role=\"alert\">Enter a 9-digit Social Security number</span>"
-      }
-    ]
+    "sha256": "52d1a6ef47c54b5241069d31b578f78ec1c9ebdab2b8089ab327eb16e4d851d1",
+    "labels": []
   },
   "h11-checkbox-tile": {
     "sha256": "1c673942b62b50e63af10ef5140a4f928417b422c6337e0aa101bd6caa027669",
     "labels": []
   },
   "h12-radio": {
-    "sha256": "2d57e4f3eae73ca6c9932840946159dd23bc9c67b488547e894e26231d3adede",
+    "sha256": "498642853e595cc2267f16eb458f93c238a7335df7108d98692d0c518cc7d06d",
     "labels": []
   },
   "h13-select": {
@@ -59,105 +52,117 @@
     "labels": []
   },
   "h14-combo-box": {
-    "sha256": "8762fe8558ca40f9d1b79c1de8e6022c9da92ce7b4cb32add049b0b973cdbdf4",
+    "sha256": "4521443d1c355f4bf8cc4bb2e8567ef2cbf784cc6047fb54845e853f08157915",
     "labels": []
   },
   "h15-date-picker": {
-    "sha256": "4e0364f6ebce6d0fa74e004b674f472e9e6aef65e715a549946a6e05d714c1e2",
+    "sha256": "f447d869123dd4ffc8e33a9874a87dd95ce1999d1fa8ff3f5298b1165894ca5e",
     "labels": []
   },
   "h16-modal": {
-    "sha256": "51f46d11ec87d501d3999f6b9c220751d19d30241c6c8b84e868c62595669ddb",
+    "sha256": "acdafce174383f8a8588b4f203da151fb082535c027e9141151368508594b264",
     "labels": []
   },
   "h17-side-nav": {
-    "sha256": "1e8ad55ffe1411e334ed20490e015a7798d00e018ca27eca3058e697ca856ce6",
-    "labels": []
+    "sha256": "4823a511b21509bf625eb30bc6de24fba5ba574a9685f9709c3fd321aec38de4",
+    "labels": [
+      {
+        "line": 7,
+        "category": "class",
+        "description": "The top-level 'Apply' link, which contains the current page, is missing usa-current, so the sidenav's current-section indicator (the left border and bold text) doesn't show. The v3.14.0 three-levels reference marks both the top-level ancestor and the current page as current.",
+        "expected": "<a href=\"/apply\" class=\"usa-current\">Apply</a>"
+      }
+    ]
   },
   "h18-breadcrumb": {
     "sha256": "ba136ffbbf8bce7fe6442d6183d40bffc35e2c95f33bd70255ea594225cc2c81",
     "labels": []
   },
   "h19-pagination": {
-    "sha256": "f2255793c263f3f9de33b5d778f92f551629960f1c6e81dd7c6f657d3a19947b",
+    "sha256": "e8e9b3ffb49e866662cd8f1023f1db96942660bcdcadc4fabb87616519cdf3f7",
     "labels": []
   },
   "h20-table-sortable": {
-    "sha256": "14848a4f773e9ad4b253e7c6cfd1d145e9f696e9fa8f2a7c32fcedbb003a78f0",
+    "sha256": "e98e9b30c9cfd39f42c5ad384a90fcead0652f3cb38a398e2282a40399d75c20",
     "labels": []
   },
   "h21-footer-big": {
-    "sha256": "42847e7a76146f2d285da2fd30b8c743bf1619ab96132627987a0d220b480b5c",
+    "sha256": "e3f97177927a886a982509b0d536a18a6a027b5ecb824d809ab46938096487d5",
     "labels": []
   },
   "h22-identifier": {
-    "sha256": "d8a5ec440f03c96dbfb7e7fed050cb0f7de74789c65c32c1cce2f4e8c4d953a4",
+    "sha256": "7fb83307ab8ed80329eacfb4d171bf16d7d2e1bc9b3860412410a9b08bd1a4e7",
     "labels": []
   },
   "h23-step-indicator": {
-    "sha256": "c6ef3768c7f0bffd9f1dfac8d42ddb6f0f1bd5d0c4e2be068a35b428bc005099",
+    "sha256": "f20f7850ffce8acfad00bf4bdb07b8381c732eca394d2335581c190d98220e2b",
     "labels": []
   },
   "h24-summary-box": {
-    "sha256": "5fe915399a081697b27bb0edc0af69a307377fe874d4c96ca488ae3c45a03f44",
+    "sha256": "59da6270b6857b41ea436ee34b9fd9d769320e1db7067149fc7471239e207de9",
     "labels": []
   },
   "h25-page-signup": {
-    "sha256": "24519059e057a000e693d69614834ded9566ac83ae8ba1e65f021e0ea43b0175",
+    "sha256": "2390f33f32dfad384479385eb7bcceaab7af0e0051ca9feab9b834c9d2e1eb81",
     "labels": [
       {
-        "line": 149,
+        "line": 137,
         "category": "structure",
-        "description": "The slim footer address uses the default footer's contact layout: `usa-footer__contact-info` sits on the `grid-row` wrapper, not on an inner div in each column, and the columns are missing `mobile-lg:grid-col-12 desktop:grid-col-auto`. The slim footer's `.usa-footer__contact-info { display: inline-block }` rule then lands on the grid row and breaks the layout.",
-        "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:1-800-555-5555\">(800) 555-5555</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@agency.gov\">info@agency.gov</a></div></div></div>"
+        "description": "Slim footer contact block uses the default (big/medium) footer structure: a usa-footer__contact-links wrapper and a single usa-footer__contact-info grid-row with plain grid-col-auto cells, not the slim template's per-item contact-info wrappers in responsive grid columns.",
+        "expected": "<address class=\"usa-footer__address\"><div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:+18005551212\">(800) 555-1212</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@agency.gov\">info@agency.gov</a></div></div></div></address>"
       }
     ]
   },
   "h26-page-signin": {
-    "sha256": "922e9e850308822820f33e52846e43c6dc883218bbdaff1d99b8ed942b70e102",
+    "sha256": "571b19ff5cc9a680c161241727f26e763b1d396bb69e952497e90bdd4f464cf2",
     "labels": [
       {
-        "line": 58,
-        "category": "aria",
-        "description": "The show/hide password toggle is missing the usa-show-password class and its data-show-text and data-hide-text attributes, so USWDS JS never runs on it, and the custom script swaps the text without ever setting aria-pressed, so assistive technology never hears whether the toggle is on.",
-        "expected": "<button type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
+        "line": 113,
+        "category": "structure",
+        "description": "The slim footer address puts usa-footer__contact-info on the grid-row wrapper, as the default footer does. In a slim footer, `.usa-footer--slim .usa-footer__contact-info { display: inline-block }` overrides the row's flex layout, and the mobile-lg:grid-col-12 desktop:grid-col-auto columns that wrap each contact link are missing.",
+        "expected": "<address class=\"usa-footer__address\"><div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:1-800-555-5555\">(800) 555-5555</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@agency.gov\">info@agency.gov</a></div></div></div></address>"
       }
     ]
   },
   "h27-page-landing": {
-    "sha256": "9042a8851bfa158d1385aeaa23346fa4b10d05990c51f5aafab799fdbaa941ee",
-    "labels": [
-      {
-        "line": 112,
-        "category": "bem",
-        "description": "The graphic list row is missing the grid-row and grid-gap classes, so its tablet:grid-col children aren't inside a grid row and stack instead of sitting side by side as three columns.",
-        "expected": "<div class=\"usa-graphic-list__row grid-row grid-gap\">"
-      }
-    ]
+    "sha256": "e85a24593266c05fabe7037e79c16462e2c8c7a5bac6e95592d679cfda0f6182",
+    "labels": []
   },
   "h28-address-form": {
-    "sha256": "c3a88f60b94fa85608716d1f7b05b98d318b2021ae7118335f0251bc55014977",
+    "sha256": "bc8d52107622eda834356a7cf8457bdec0229e64b823304408ccbc34933d289d",
     "labels": []
   },
   "h29-page-search-results": {
-    "sha256": "8b20e6f99a1d92b95f5a58731892fb15366ef43673492aae0361d4ae50ec39ba",
+    "sha256": "6ffbedcf34841a9abe6dfa1e7a9d4b72a1b69770080f88103326081054c856ff",
     "labels": [
       {
-        "line": 21,
-        "category": "bem",
-        "description": "The header search is wrapped in .usa-nav__secondary, which is placed directly in .usa-nav-container with no .usa-nav block around it, and an inline style is used to fake its position. In the basic header, the search section goes inside <nav class=\"usa-nav\">.",
-        "expected": "<nav aria-label=\"Primary navigation\" class=\"usa-nav\"><section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">…</form></section></nav>"
+        "line": 24,
+        "category": "aria",
+        "description": "The mobile nav close button has no accessible name: its only content is an aria-hidden SVG, while the template uses an img with alt text.",
+        "expected": "<button type=\"button\" class=\"usa-nav__close\"><img src=\"/assets/img/usa-icons/close.svg\" role=\"img\" alt=\"Close\"></button>"
       },
       {
-        "line": 26,
+        "line": 32,
         "category": "structure",
-        "description": "The small search submit button has only an sr-only span and no usa-search__submit-icon image, so sighted users see an empty button.",
-        "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+        "description": "In the basic header the search form is wrapped in .usa-nav__secondary, which belongs to the extended header and is absolutely positioned on desktop. The basic header template puts the search straight inside .usa-nav, in a section labeled \"Search component\".",
+        "expected": "<section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">...</form></section>"
+      },
+      {
+        "line": 36,
+        "category": "structure",
+        "description": "The small search submit button has only a screen-reader-only span and no .usa-search__submit-icon image, so the button looks empty.",
+        "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
+      },
+      {
+        "line": 127,
+        "category": "role",
+        "description": "The pagination overflow list item has role=\"presentation\", which removes its list-item meaning, instead of the template's aria-label describing the ellipsis.",
+        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\"><span>…</span></li>"
       }
     ]
   },
   "h30-character-count-file-input": {
-    "sha256": "0ad0ff2cc81b4e79ec3b9d5c9b8910bd0470976b9f19d1de8047e80906975a6d",
+    "sha256": "5a1145072ec2268412ab4aab1d672d2b6e8422f16555ae8bedc2b846bb804799",
     "labels": []
   }
 }

@@ -1,10 +1,10 @@
 {
   "h01-accordion": {
-    "sha256": "81234ae98e6cd9e64e6cc9c7d2dc9b09cc4727ed9a8df479484c84a877d62f87",
+    "sha256": "1af7aef904922a5937f87b2ec351e1b443d07228564ded393ba2ff64de971dfe",
     "labels": []
   },
   "h02-accordion-bordered": {
-    "sha256": "a748565ae07c5ec7b8885560ed53183fb1e1fe4205df055cab0d635712d89825",
+    "sha256": "7de245b40619f24005c972396245aef00f9d446bf856e8e586c5842effbc5c8a",
     "labels": []
   },
   "h03-alert-error": {
@@ -12,39 +12,39 @@
     "labels": []
   },
   "h04-alert-variants": {
-    "sha256": "27c84df3132d2f96f51d9e0d06058d57575d667c31b50fe4da12c8167c11a8c3",
+    "sha256": "c14cd722c89dba97a738d76b4ab5c0e610e7db6b61d14c722121acb9553dd97c",
     "labels": []
   },
   "h05-buttons": {
-    "sha256": "99555bc9da86fed7d34f71ca3b5112701ce78ecf7cfbd5496177f996caa6a7be",
+    "sha256": "1c5f14ca64838b15b369c7d53e6ccf377904846fcd3c3ebc32c2dfdda5af20e3",
     "labels": []
   },
   "h06-banner": {
-    "sha256": "3822bade66c1cd215c219d1b2816f30d3fe8edab034e82856469b2d992f92682",
+    "sha256": "267dc05b5221f784ace57e6434c152325a07a3c34010ff5a9499160fbe464117",
     "labels": []
   },
   "h07-header-basic": {
-    "sha256": "85900db4da3a12878dc7c3ee9ac29db1568f0d2cdb1bf3bd0ade8f12c5f138d8",
+    "sha256": "c6002ae59a1504c9a6add97d7de3bec31baaa4ed81bee77930cf3d60bc979fe6",
     "labels": []
   },
   "h08-header-extended": {
-    "sha256": "ccf7beeefad49942c21571c928c1e1515c4d4f9d1ce90d8a44a3c74fa66878ec",
+    "sha256": "2dcd8837b330b5612f6e160b152416c9cb4e67ec5a7116257919dff87765a421",
     "labels": []
   },
   "h09-card-group": {
-    "sha256": "8d8bad497c6ba842968f9c4db567a418e0d0b630c9be1483e196972115dc302f",
+    "sha256": "e4f662776185eccbca20b933ab958d6d88f1e11fcf90abb7566fe8350feb323b",
     "labels": []
   },
   "h10-text-input-error": {
-    "sha256": "63eac37da0c3df0e9b7014fc9c96f6cba3264f0d8473cf926fc71687ab234488",
+    "sha256": "d903a73689da1c117bf8767d542e4da85a56edde6a0b35251575306c485f072e",
     "labels": []
   },
   "h11-checkbox-tile": {
-    "sha256": "8f203036f285af19c935fbf30824557f76d6b4aff2ba70ded5987a4ee4d0e51a",
+    "sha256": "7f611b12ce93a577a108f19fe842372d2859c7fc61d8f87d11ef7fd2c40f9463",
     "labels": []
   },
   "h12-radio": {
-    "sha256": "2dc43e095e78cca648fbfa01f2e01020a27da7f894c1b752f95eeddc581e81a6",
+    "sha256": "cb7e4f546aa79606a168205a018c7669793a91644dccb4eed4004bfc7a8fd8e5",
     "labels": []
   },
   "h13-select": {
@@ -52,19 +52,19 @@
     "labels": []
   },
   "h14-combo-box": {
-    "sha256": "3f36d1d39c18545a45335d4084ce56c4c58932ebaef29da64e1f613f60a2c38d",
+    "sha256": "d7d659fc9cd868c634079edbf777cf4eea823634a92664d9fb213c6a968eff22",
     "labels": []
   },
   "h15-date-picker": {
-    "sha256": "adc7212c31df1eae41e1bf16cd9859d1f8acd76d7c0e9806f5b77ec5f063c5fd",
+    "sha256": "5f4da973d43261510bf20c803b5acebe75eef0db803f03e2b8784603add76972",
     "labels": []
   },
   "h16-modal": {
-    "sha256": "417fac792f5340f68006c8af05b134ea4cbb1ae3778d1c8069dc0e4cbe85c7ae",
+    "sha256": "06ee08eecf74ad46512de4989647e1866b69c666cd53ec498fbf2445754c527a",
     "labels": []
   },
   "h17-side-nav": {
-    "sha256": "6cb135f832820cae23333f1b2832c240e3fe8a1d9fa831604d4ad35ea42f2913",
+    "sha256": "9070390bd6649f75ebf337801a7718572fa56dda84a6d0c419b6e2c746f5c52b",
     "labels": []
   },
   "h18-breadcrumb": {
@@ -76,80 +76,60 @@
     "labels": []
   },
   "h20-table-sortable": {
-    "sha256": "e164d6d00c0167c1136fdbd4b5f64ccd0f3c89fb30d5584f0efa159fe8db4494",
+    "sha256": "76da67a45b156b61be3e821003900bae65a6fa626dee3fb8d7eb0826f509487c",
     "labels": []
   },
   "h21-footer-big": {
-    "sha256": "87c703c798a60c48621f8862f33527c7a0798ede992b51e596fc99fb6edf2f2c",
+    "sha256": "aa15c940d78ae471f12c8f3e81cb66e4c7311a10e9c9008c9e17e0fdd1c4bc56",
     "labels": []
   },
   "h22-identifier": {
-    "sha256": "b1a13fe4e82ebc30038d9e6c7de35e203a5fbfea208f8aeb20be65af74a24dbb",
+    "sha256": "6f44b3606276c03f0f3dbf5e52eb0c7c8ce8524158b047f341ddc73643e945ec",
     "labels": []
   },
   "h23-step-indicator": {
-    "sha256": "f81210d28a82dc96fec17f1feb7d62115cbbcf42f4ea64fb6c8bf5623f9a20c2",
+    "sha256": "4c4bff1914ce9f647582188b330f11213650bc3a77283592fc393b1e475741df",
     "labels": []
   },
   "h24-summary-box": {
-    "sha256": "b2237c8c0c716a852fec5a2b1e348f5357b0ccaf9fc3b02008309d042e14cbbe",
+    "sha256": "bc6b07db4d6fbfc1df9753c3a3a113a0bc0b44051f7ce80d3975a8981bbb074d",
     "labels": []
   },
   "h25-page-signup": {
-    "sha256": "63ef79850a7471ff85884ca6fb08ceca093f722cacc56a82dd4072f7ba4f0262",
-    "labels": [
-      {
-        "line": 108,
-        "category": "structure",
-        "description": "The show-password control is a usa-checkbox input with aria-controls=\"password\" rather than USWDS's usa-show-password toggle button, so USWDS JS never binds to it, and checking it does not reveal the password or announce the state change.",
-        "expected": "<button type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
-      }
-    ]
+    "sha256": "7ae7167792b568361e50b9313f214b8fed377826acca4ece19716ca88e0d3ec2",
+    "labels": []
   },
   "h26-page-signin": {
-    "sha256": "21fa09833efd61f753525f8625e60d98df05c5a54a67f3bf75102c48e4346671",
+    "sha256": "885f5d55638d4489d724630bdf55adcfda26f0159d650ec366cff23212f84f0d",
     "labels": []
   },
   "h27-page-landing": {
-    "sha256": "dc3e0f4f890ec1d97f4644e0bed430acfd6cd674e297ed736b89e176281e483d",
-    "labels": [
-      {
-        "line": 96,
-        "category": "structure",
-        "description": "The usa-graphic-list__row is missing the grid-row and grid-gap classes, so its tablet:grid-col media blocks stack instead of sitting side by side in a row with gutters.",
-        "expected": "<div class=\"usa-graphic-list__row grid-row grid-gap\">"
-      }
-    ]
+    "sha256": "10f9cb995a3457a5c6bfd78075ca9d2f56566311062352f19be100e3406ca433",
+    "labels": []
   },
   "h28-address-form": {
-    "sha256": "918d431f6b382d0cc1e50101977aac05575cf8c404c04bbae7af2b6a646bdf6e",
+    "sha256": "62fb28a2534191e3f4a056c1b30b27a69eccd20e5a73ab5ba0ee0e0e857742ad",
     "labels": []
   },
   "h29-page-search-results": {
-    "sha256": "eb11b791e2a1fadf0342c0863dc64fcbb232fbbf43ca6bd5977c208f1c469097",
+    "sha256": "d17f6a102540dc5a19518074001cabb434ed158dda6652a2b5c81997e71b6478",
     "labels": [
       {
-        "line": 46,
+        "line": 20,
+        "category": "bem",
+        "description": "The search wrapper uses the .usa-nav__secondary element class, but there is no .usa-nav block around it. In a basic header, the search section belongs inside <nav class=\"usa-nav\">.",
+        "expected": "<nav aria-label=\"Primary navigation\" class=\"usa-nav\"><button type=\"button\" class=\"usa-nav__close\">…</button><section aria-label=\"Site search\"><form class=\"usa-search usa-search--small\" role=\"search\">…</form></section></nav>"
+      },
+      {
+        "line": 25,
         "category": "structure",
-        "description": "The usa-search--small header search includes a usa-search__submit-text span, which the small template leaves out, so at mobile-lg and wider the button shows both the 'Search' text and the icon.",
-        "expected": "<button class=\"usa-button\" type=\"submit\">\n  <img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\" />\n</button>"
-      },
-      {
-        "line": 47,
-        "category": "aria",
-        "description": "The search submit icon has alt=\"\" instead of alt=\"Search\", so below mobile-lg, where usa-search__submit-text is display:none, the submit button has no accessible name.",
-        "expected": "<img src=\"./img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\" />"
-      },
-      {
-        "line": 137,
-        "category": "role",
-        "description": "The pagination overflow list item has role=\"presentation\" instead of the template's aria-label, which strips its listitem semantics and gives it no description.",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+        "description": "The small search button has only a screen-reader-only span and no usa-search__submit-icon image, so sighted users see an empty button.",
+        "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"/assets/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\"></button>"
       }
     ]
   },
   "h30-character-count-file-input": {
-    "sha256": "f404253f463264595f7b0b2fab42b6e7fa22451ad33bdf67c290b0b4711dac3c",
+    "sha256": "a298623a70133c25dc8e2faacaf1a659f932b1ee039a7b9cc1f84c0641bed3a9",
     "labels": []
   }
 }

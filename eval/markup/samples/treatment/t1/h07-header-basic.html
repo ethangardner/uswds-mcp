@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Benefits Finder</title>
-  <!-- Adjust paths to where USWDS is installed in your project -->
-  <script src="./js/uswds-init.min.js"></script>
-  <link rel="stylesheet" href="./css/uswds.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds-init.min.js"></script>
 </head>
 <body>
   <a class="usa-skipnav" href="#main-content">Skip to main content</a>
@@ -24,17 +23,17 @@
       </div>
       <nav aria-label="Primary navigation" class="usa-nav">
         <button type="button" class="usa-nav__close">
-          <img src="./img/usa-icons/close.svg" role="img" alt="Close">
+          <img src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/img/usa-icons/close.svg" role="img" alt="Close">
         </button>
         <ul class="usa-nav__primary usa-accordion">
           <li class="usa-nav__primary-item">
-            <a href="/find-benefits" class="usa-nav__link usa-current"><span>Find benefits</span></a>
+            <a href="/find-benefits" class="usa-nav-link usa-current"><span>Find benefits</span></a>
           </li>
           <li class="usa-nav__primary-item">
-            <a href="/eligibility" class="usa-nav__link"><span>Check eligibility</span></a>
+            <a href="/eligibility" class="usa-nav-link"><span>Check eligibility</span></a>
           </li>
           <li class="usa-nav__primary-item">
-            <a href="/help" class="usa-nav__link"><span>Get help</span></a>
+            <a href="/help" class="usa-nav-link"><span>Get help</span></a>
           </li>
         </ul>
       </nav>
@@ -42,9 +41,11 @@
   </header>
 
   <main id="main-content">
+    <div class="grid-container padding-y-4">
+      <h1>Benefits Finder</h1>
+    </div>
   </main>
 
-  <!-- Required for the mobile menu button to work -->
-  <script src="./js/uswds.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
 </body>
 </html>
