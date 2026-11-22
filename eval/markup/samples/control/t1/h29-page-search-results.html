@@ -1,203 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="usa-js-loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Search results for “water quality” | Example Agency</title>
-    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.min.css" />
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.min.js"></script>
+    <title>Search results for “small business” | Example Agency</title>
+    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.14.0/dist/css/uswds.css" />
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds-init.js"></script>
   </head>
   <body>
     <a class="usa-skipnav" href="#main-content">Skip to main content</a>
 
+    <!-- Icon sprite for pagination arrows -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="navigate_before" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+      <symbol id="navigate_next" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+    </svg>
+
     <div class="usa-overlay"></div>
-    <header class="usa-header usa-header--extended">
-      <div class="usa-navbar">
-        <div class="usa-logo">
-          <em class="usa-logo__text"><a href="/" title="Example Agency">Example Agency</a></em>
+    <header class="usa-header usa-header--basic">
+      <div class="usa-nav-container">
+        <div class="usa-navbar">
+          <div class="usa-logo">
+            <em class="usa-logo__text"><a href="/" title="Example Agency">Example Agency</a></em>
+          </div>
+          <button type="button" class="usa-menu-btn">Menu</button>
         </div>
-        <button type="button" class="usa-menu-btn">Menu</button>
-      </div>
-      <nav aria-label="Primary navigation" class="usa-nav">
-        <div class="usa-nav__inner">
+        <nav aria-label="Primary navigation" class="usa-nav">
           <button type="button" class="usa-nav__close">
-            <img src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons/close.svg" role="img" alt="Close" />
+            <img src="https://unpkg.com/@uswds/uswds@3.14.0/dist/img/usa-icons/close.svg" role="img" alt="Close" />
           </button>
           <ul class="usa-nav__primary usa-accordion">
-            <li class="usa-nav__primary-item">
-              <a class="usa-nav-link" href="/topics"><span>Topics</span></a>
-            </li>
-            <li class="usa-nav__primary-item">
-              <a class="usa-nav-link" href="/data"><span>Data</span></a>
-            </li>
-            <li class="usa-nav__primary-item">
-              <a class="usa-nav-link" href="/about"><span>About us</span></a>
-            </li>
+            <li class="usa-nav__primary-item"><a href="/programs" class="usa-nav__link"><span>Programs</span></a></li>
+            <li class="usa-nav__primary-item"><a href="/resources" class="usa-nav__link"><span>Resources</span></a></li>
+            <li class="usa-nav__primary-item"><a href="/about" class="usa-nav__link"><span>About us</span></a></li>
           </ul>
           <div class="usa-nav__secondary">
-            <form class="usa-search usa-search--small" role="search" action="/search" method="get">
-              <label class="usa-sr-only" for="search-field">Search</label>
-              <input class="usa-input" id="search-field" type="search" name="q" value="water quality" />
-              <button class="usa-button" type="submit">
-                <img
-                  src="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/usa-icons-bg/search--white.svg"
-                  class="usa-search__submit-icon"
-                  alt="Search"
-                />
-              </button>
-            </form>
+            <section aria-label="Search component">
+              <form class="usa-search usa-search--small" role="search" action="/search" method="get">
+                <label class="usa-sr-only" for="header-search-field">Search</label>
+                <input class="usa-input" id="header-search-field" type="search" name="q" value="small business" />
+                <button class="usa-button" type="submit">
+                  <span class="usa-sr-only">Search</span>
+                </button>
+              </form>
+            </section>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </header>
 
-    <main id="main-content">
-      <div class="grid-container">
-        <nav class="usa-breadcrumb" aria-label="Breadcrumbs">
-          <ol class="usa-breadcrumb__list">
-            <li class="usa-breadcrumb__list-item">
-              <a class="usa-breadcrumb__link" href="/"><span>Home</span></a>
-            </li>
-            <li class="usa-breadcrumb__list-item usa-current" aria-current="page">
-              <span>Search results</span>
-            </li>
-          </ol>
-        </nav>
+    <main id="main-content" class="grid-container padding-bottom-4">
+      <nav class="usa-breadcrumb" aria-label="Breadcrumbs">
+        <ol class="usa-breadcrumb__list">
+          <li class="usa-breadcrumb__list-item">
+            <a href="/" class="usa-breadcrumb__link"><span>Home</span></a>
+          </li>
+          <li class="usa-breadcrumb__list-item usa-current" aria-current="page">
+            <span>Search results</span>
+          </li>
+        </ol>
+      </nav>
 
-        <h1 class="margin-top-2">Search results</h1>
-        <p class="usa-intro" aria-live="polite">
-          Showing 1–5 of 47 results for <strong>“water quality”</strong>
-        </p>
+      <h1>Search results for “small business”</h1>
+      <p class="usa-intro" role="status">Showing 1–5 of 118 results</p>
 
-        <ul class="usa-collection margin-bottom-4">
-          <li class="usa-collection__item">
-            <div class="usa-collection__body">
-              <h2 class="usa-collection__heading">
-                <a class="usa-link" href="/reports/drinking-water-2026">Drinking water quality report, 2026</a>
-              </h2>
-              <p class="usa-collection__description">
-                Annual summary of contaminant testing results across public water systems, including trends since 2015.
-              </p>
-              <ul class="usa-collection__meta" aria-label="More information">
-                <li class="usa-collection__meta-item">Report</li>
-                <li class="usa-collection__meta-item">
-                  <time datetime="2026-09-15">September 15, 2026</time>
-                </li>
-              </ul>
-            </div>
+      <ul class="usa-collection">
+        <li class="usa-collection__item">
+          <div class="usa-collection__body">
+            <h2 class="usa-collection__heading">
+              <a class="usa-link" href="/news/wosb-dashboard">Women-owned small business dashboard</a>
+            </h2>
+            <p class="usa-collection__description">Explore contracting data for Women-Owned Small Businesses (WOSBs), including award totals by agency and fiscal year.</p>
+            <ul class="usa-collection__meta" aria-label="More information">
+              <li class="usa-collection__meta-item">By Constance Lu</li>
+              <li class="usa-collection__meta-item"><time datetime="2026-09-30">September 30, 2026</time></li>
+            </ul>
+            <ul class="usa-collection__meta" aria-label="Topics">
+              <li class="usa-collection__meta-item usa-tag usa-tag--new">New</li>
+              <li class="usa-collection__meta-item usa-tag">Contracting</li>
+            </ul>
+          </div>
+        </li>
+        <li class="usa-collection__item">
+          <div class="usa-collection__body">
+            <h2 class="usa-collection__heading">
+              <a class="usa-link" href="/guides/small-business-set-asides">Understanding small business set-asides</a>
+            </h2>
+            <p class="usa-collection__description">A plain-language guide to how set-aside programs reserve federal contracts for qualifying small businesses.</p>
+            <ul class="usa-collection__meta" aria-label="More information">
+              <li class="usa-collection__meta-item">By Eric L. Miller</li>
+              <li class="usa-collection__meta-item"><time datetime="2026-08-17">August 17, 2026</time></li>
+            </ul>
+            <ul class="usa-collection__meta" aria-label="Topics">
+              <li class="usa-collection__meta-item usa-tag">Guide</li>
+              <li class="usa-collection__meta-item usa-tag">Set-asides</li>
+            </ul>
+          </div>
+        </li>
+        <li class="usa-collection__item">
+          <div class="usa-collection__body">
+            <h2 class="usa-collection__heading">
+              <a class="usa-link" href="/programs/loans">Small business loan programs</a>
+            </h2>
+            <p class="usa-collection__description">Compare loan options, eligibility requirements, and how to apply for financing through approved lenders.</p>
+            <ul class="usa-collection__meta" aria-label="More information">
+              <li class="usa-collection__meta-item">By Sondra Ainsworth</li>
+              <li class="usa-collection__meta-item"><time datetime="2026-07-02">July 2, 2026</time></li>
+            </ul>
+            <ul class="usa-collection__meta" aria-label="Topics">
+              <li class="usa-collection__meta-item usa-tag">Financing</li>
+            </ul>
+          </div>
+        </li>
+        <li class="usa-collection__item">
+          <div class="usa-collection__body">
+            <h2 class="usa-collection__heading">
+              <a class="usa-link" href="/news/quarterly-update">Quarterly update on small business goals</a>
+            </h2>
+            <p class="usa-collection__description">Third-quarter progress highlights milestones and accomplishments supporting small business participation in federal procurement.</p>
+            <ul class="usa-collection__meta" aria-label="More information">
+              <li class="usa-collection__meta-item">By Eric L. Miller</li>
+              <li class="usa-collection__meta-item"><time datetime="2026-06-11">June 11, 2026</time></li>
+            </ul>
+            <ul class="usa-collection__meta" aria-label="Topics">
+              <li class="usa-collection__meta-item usa-tag">Quarterly update</li>
+              <li class="usa-collection__meta-item usa-tag">Success story</li>
+            </ul>
+          </div>
+        </li>
+        <li class="usa-collection__item">
+          <div class="usa-collection__body">
+            <h2 class="usa-collection__heading">
+              <a class="usa-link" href="/resources/certification-faq">Small business certification: frequently asked questions</a>
+            </h2>
+            <p class="usa-collection__description">Answers to common questions about certification, size standards, and renewal timelines.</p>
+            <ul class="usa-collection__meta" aria-label="More information">
+              <li class="usa-collection__meta-item">By Constance Lu</li>
+              <li class="usa-collection__meta-item"><time datetime="2026-05-04">May 4, 2026</time></li>
+            </ul>
+            <ul class="usa-collection__meta" aria-label="Topics">
+              <li class="usa-collection__meta-item usa-tag">FAQ</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+
+      <nav aria-label="Pagination" class="usa-pagination">
+        <ul class="usa-pagination__list">
+          <li class="usa-pagination__item usa-pagination__arrow">
+            <a href="?q=small+business&amp;page=1" class="usa-pagination__link usa-pagination__previous-page" aria-label="Previous page">
+              <svg class="usa-icon" aria-hidden="true" role="img"><use href="#navigate_before"></use></svg>
+              <span class="usa-pagination__link-text">Previous</span>
+            </a>
           </li>
-          <li class="usa-collection__item">
-            <div class="usa-collection__body">
-              <h2 class="usa-collection__heading">
-                <a class="usa-link" href="/guidance/testing-private-wells">Testing private wells for common contaminants</a>
-              </h2>
-              <p class="usa-collection__description">
-                Guidance for homeowners on how often to test, what to test for, and how to find a certified laboratory.
-              </p>
-              <ul class="usa-collection__meta" aria-label="More information">
-                <li class="usa-collection__meta-item">Guidance</li>
-                <li class="usa-collection__meta-item">
-                  <time datetime="2026-07-02">July 2, 2026</time>
-                </li>
-              </ul>
-            </div>
+          <li class="usa-pagination__item usa-pagination__page-no">
+            <a href="?q=small+business&amp;page=1" class="usa-pagination__button usa-current" aria-label="Page 1" aria-current="page">1</a>
           </li>
-          <li class="usa-collection__item">
-            <div class="usa-collection__body">
-              <h2 class="usa-collection__heading">
-                <a class="usa-link" href="/data/watershed-monitoring">Watershed monitoring data explorer</a>
-              </h2>
-              <p class="usa-collection__description">
-                Search and download stream, lake, and groundwater measurements collected at monitoring stations nationwide.
-              </p>
-              <ul class="usa-collection__meta" aria-label="More information">
-                <li class="usa-collection__meta-item">Dataset</li>
-                <li class="usa-collection__meta-item">
-                  <time datetime="2026-05-20">May 20, 2026</time>
-                </li>
-              </ul>
-            </div>
+          <li class="usa-pagination__item usa-pagination__page-no">
+            <a href="?q=small+business&amp;page=2" class="usa-pagination__button" aria-label="Page 2">2</a>
           </li>
-          <li class="usa-collection__item">
-            <div class="usa-collection__body">
-              <h2 class="usa-collection__heading">
-                <a class="usa-link" href="/news/new-lead-pipe-funding">New funding announced for lead pipe replacement</a>
-              </h2>
-              <p class="usa-collection__description">
-                Communities can apply for grants to replace lead service lines and improve tap water safety.
-              </p>
-              <ul class="usa-collection__meta" aria-label="More information">
-                <li class="usa-collection__meta-item">News release</li>
-                <li class="usa-collection__meta-item">
-                  <time datetime="2026-03-11">March 11, 2026</time>
-                </li>
-              </ul>
-            </div>
+          <li class="usa-pagination__item usa-pagination__page-no">
+            <a href="?q=small+business&amp;page=3" class="usa-pagination__button" aria-label="Page 3">3</a>
           </li>
-          <li class="usa-collection__item">
-            <div class="usa-collection__body">
-              <h2 class="usa-collection__heading">
-                <a class="usa-link" href="/faq/boil-water-advisories">Frequently asked questions about boil water advisories</a>
-              </h2>
-              <p class="usa-collection__description">
-                What an advisory means, how long it lasts, and the steps to take to make water safe to drink.
-              </p>
-              <ul class="usa-collection__meta" aria-label="More information">
-                <li class="usa-collection__meta-item">FAQ</li>
-                <li class="usa-collection__meta-item">
-                  <time datetime="2025-11-30">November 30, 2025</time>
-                </li>
-              </ul>
-            </div>
+          <li class="usa-pagination__item usa-pagination__overflow" aria-label="ellipsis indicating non-visible pages">
+            <span>…</span>
+          </li>
+          <li class="usa-pagination__item usa-pagination__page-no">
+            <a href="?q=small+business&amp;page=24" class="usa-pagination__button" aria-label="Last page, page 24">24</a>
+          </li>
+          <li class="usa-pagination__item usa-pagination__arrow">
+            <a href="?q=small+business&amp;page=2" class="usa-pagination__link usa-pagination__next-page" aria-label="Next page">
+              <span class="usa-pagination__link-text">Next</span>
+              <svg class="usa-icon" aria-hidden="true" role="img"><use href="#navigate_next"></use></svg>
+            </a>
           </li>
         </ul>
-
-        <nav aria-label="Pagination" class="usa-pagination margin-bottom-6">
-          <ul class="usa-pagination__list">
-            <li class="usa-pagination__item usa-pagination__arrow">
-              <a href="?q=water+quality&amp;page=1" class="usa-pagination__link usa-pagination__previous-page" aria-label="Previous page" hidden>
-                <svg class="usa-icon" aria-hidden="true" role="img">
-                  <use href="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/sprite.svg#navigate_before"></use>
-                </svg>
-                <span class="usa-pagination__link-text">Previous</span>
-              </a>
-            </li>
-            <li class="usa-pagination__item usa-pagination__page-no">
-              <a href="?q=water+quality&amp;page=1" class="usa-pagination__button usa-current" aria-label="Page 1" aria-current="page">1</a>
-            </li>
-            <li class="usa-pagination__item usa-pagination__page-no">
-              <a href="?q=water+quality&amp;page=2" class="usa-pagination__button" aria-label="Page 2">2</a>
-            </li>
-            <li class="usa-pagination__item usa-pagination__page-no">
-              <a href="?q=water+quality&amp;page=3" class="usa-pagination__button" aria-label="Page 3">3</a>
-            </li>
-            <li class="usa-pagination__item usa-pagination__overflow" role="presentation">
-              <span>…</span>
-            </li>
-            <li class="usa-pagination__item usa-pagination__page-no">
-              <a href="?q=water+quality&amp;page=10" class="usa-pagination__button" aria-label="Last page, page 10">10</a>
-            </li>
-            <li class="usa-pagination__item usa-pagination__arrow">
-              <a href="?q=water+quality&amp;page=2" class="usa-pagination__link usa-pagination__next-page" aria-label="Next page">
-                <span class="usa-pagination__link-text">Next</span>
-                <svg class="usa-icon" aria-hidden="true" role="img">
-                  <use href="https://unpkg.com/@uswds/uswds@3.13.0/dist/img/sprite.svg#navigate_next"></use>
-                </svg>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+      </nav>
     </main>
 
-    <footer class="usa-footer usa-footer--slim">
-      <div class="usa-footer__primary-section">
-        <div class="grid-container">
-          <p class="margin-y-2">Example Agency</p>
-        </div>
-      </div>
-    </footer>
-
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
+    <script src="https://unpkg.com/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
   </body>
 </html>

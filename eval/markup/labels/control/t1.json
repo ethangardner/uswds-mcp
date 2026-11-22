@@ -1,315 +1,168 @@
 {
   "h01-accordion": {
-    "sha256": "76ca6232d8ce15c818b1fea115db5738070062b4516f971b638191251528f842",
+    "sha256": "03fc03530b03e6afa7be018c9c4703ef3befb2f049c41beaa971f112074ca6a0",
     "labels": []
   },
   "h02-accordion-bordered": {
-    "sha256": "68c63d8e5176ae9b12b4a3e86ed5f9de2c7b0ece4550f409b355e2977c0c7ce9",
+    "sha256": "cf8db2a918f7a2ccf8a31b297246daeadd2336111ca11c262d673e30e9f02f83",
     "labels": []
   },
   "h03-alert-error": {
-    "sha256": "b75d14c23840b20e63207e340d50c0e339e659eb704d21b671d0ea2c2b56085a",
+    "sha256": "e2d1b537fd88f26e9d6caa50535e2f56dc059c9eaff6facbac27cb5a9ebebb79",
     "labels": []
   },
   "h04-alert-variants": {
-    "sha256": "c512a556431c80986cf17dcaf5460bad8f86f4385e0ee733f7c73c188f8aa996",
+    "sha256": "9744467f7c35fda1ec811b1709cf5ef5ab6eba1842e998bf5584fe1ae5048992",
     "labels": []
   },
   "h05-buttons": {
-    "sha256": "d1107add60845066c95c2bd2a9fe8897c39eef626d24ff3c9867d283ac48c739",
+    "sha256": "1d4c8e6dacbbfb678a3fe949f5ba28589836d1141acabcfb57261273199366b8",
     "labels": []
   },
   "h06-banner": {
-    "sha256": "a253f8118a383aadbf3caa1b7331b4d440ab28d48cebf32c0486c02c249e8071",
-    "labels": [
-      {
-        "line": 85,
-        "category": "aria",
-        "description": "The banner lock SVG's aria-labelledby points at both the title and the desc, so screen readers hear the name \"Lock Locked padlock icon\" instead of the reference name \"Locked padlock icon\".",
-        "expected": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"52\" height=\"64\" viewBox=\"0 0 52 64\" class=\"usa-banner__lock-image\" role=\"img\" aria-labelledby=\"banner-lock-description\" focusable=\"false\">"
-      }
-    ]
+    "sha256": "59409f21b17f9d519b86ceb11d1dd284c7368a332d2d539790c3923242460b82",
+    "labels": []
   },
   "h07-header-basic": {
-    "sha256": "fa02df5196764a20e0336af4c774ba76f57c8bb9730fed50e5f0fb1428b0d229",
+    "sha256": "a2e3e483aac2e878939cb1fd6ad800e97af8d1e2509566e3725f1c12403aad76",
     "labels": []
   },
   "h08-header-extended": {
-    "sha256": "c1f88e050298e27cc33fcbc3f8d80abb67ddb82f5dfd63b004d919de2bb1bf1a",
-    "labels": [
-      {
-        "line": 37,
-        "category": "structure",
-        "description": "The first megamenu column uses `desktop:grid-col-3` instead of `usa-col`, so the `.usa-megamenu .usa-col` flex and link-padding styles don't apply.",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 45,
-        "category": "structure",
-        "description": "The second megamenu column uses `desktop:grid-col-3` instead of `usa-col`, so the `.usa-megamenu .usa-col` flex and link-padding styles don't apply.",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 53,
-        "category": "structure",
-        "description": "The third megamenu column uses `desktop:grid-col-3` instead of `usa-col`, so the `.usa-megamenu .usa-col` flex and link-padding styles don't apply.",
-        "expected": "<div class=\"usa-col\">"
-      },
-      {
-        "line": 61,
-        "category": "structure",
-        "description": "The fourth megamenu column uses `desktop:grid-col-3` instead of `usa-col`, so the `.usa-megamenu .usa-col` flex and link-padding styles don't apply.",
-        "expected": "<div class=\"usa-col\">"
-      }
-    ]
+    "sha256": "9ddbaa03a4ae66f662e9b954064a7a5a3f9ffa5958c2e355693e81a3c7b31ba6",
+    "labels": []
   },
   "h09-card-group": {
-    "sha256": "39bb66ad49e84afe658ef572855273c4b14431aaf571c1445c21d37e6e77af31",
+    "sha256": "3f8f1dda0f895d95d0cb2ddd35b0e5c58a99b2f6139fffab2de5c6ff37606ee8",
     "labels": []
   },
   "h10-text-input-error": {
-    "sha256": "7398cfe42e05d5f11e44d9325c3f5597edae91e0ad8ae3d06a844a2d5c6530ad",
+    "sha256": "d3214be8a6f5b6034651ced9dec084d56c3e066db2fe6b15bd8dee4e4b826e67",
     "labels": []
   },
   "h11-checkbox-tile": {
-    "sha256": "942af759445b69d54d263908cd19c6a01f9a0293f9b1168bfd14d9223ab4cc83",
+    "sha256": "34b168af44470d25c329215399ee1af41a43318718b6552b32f1dc77f5971bed",
     "labels": []
   },
   "h12-radio": {
-    "sha256": "47c79d0de90ee0160dfad18ce13e927b2a58b790b69dceb009adeff4ec046053",
-    "labels": [
-      {
-        "line": 19,
-        "category": "aria",
-        "description": "The \"Married filing jointly\" radio input lacks aria-describedby=\"filing-status-hint\", so the group hint is linked only to the first radio and is not announced for this option.",
-        "expected": "<input class=\"usa-radio__input usa-radio__input--tile\" id=\"filing-status-mfj\" type=\"radio\" name=\"filing-status\" value=\"married-filing-jointly\" aria-describedby=\"filing-status-hint\" />"
-      },
-      {
-        "line": 29,
-        "category": "aria",
-        "description": "The \"Married filing separately\" radio input lacks aria-describedby=\"filing-status-hint\", so the group hint is linked only to the first radio and is not announced for this option.",
-        "expected": "<input class=\"usa-radio__input usa-radio__input--tile\" id=\"filing-status-mfs\" type=\"radio\" name=\"filing-status\" value=\"married-filing-separately\" aria-describedby=\"filing-status-hint\" />"
-      },
-      {
-        "line": 39,
-        "category": "aria",
-        "description": "The \"Head of household\" radio input lacks aria-describedby=\"filing-status-hint\", so the group hint is linked only to the first radio and is not announced for this option.",
-        "expected": "<input class=\"usa-radio__input usa-radio__input--tile\" id=\"filing-status-hoh\" type=\"radio\" name=\"filing-status\" value=\"head-of-household\" aria-describedby=\"filing-status-hint\" />"
-      }
-    ]
+    "sha256": "2d57e4f3eae73ca6c9932840946159dd23bc9c67b488547e894e26231d3adede",
+    "labels": []
   },
   "h13-select": {
-    "sha256": "e57be92cac796135cc308f165e27da8836ec7164603452eedc401810442f68bb",
+    "sha256": "c4204ec6b3d908571d8c913f4dd3ab7320febbe063836f0e7f81ad374ba7b78c",
     "labels": []
   },
   "h14-combo-box": {
-    "sha256": "44dee6e56f981ea8d2cadbb457e2e87c9cbcbf24adcb1b65957e0517d30bc7c7",
+    "sha256": "a3902e4dcbe8a04bafeb047ebe3052e76f4be8834c927322a13b57e4b5037208",
     "labels": []
   },
   "h15-date-picker": {
-    "sha256": "a885b64a643a56800eaf4629d477beb809a2fb57afc98a588e189bb0c3ab582c",
-    "labels": [
-      {
-        "line": 21,
-        "category": "aria",
-        "description": "The date picker input puts the label id in aria-describedby (\"dob-label dob-hint\") and has no aria-labelledby, so screen readers read the label again as part of the description; the template points aria-labelledby at the label and aria-describedby at the hint only.",
-        "expected": "aria-labelledby=\"dob-label\"\n              aria-describedby=\"dob-hint\""
-      }
-    ]
+    "sha256": "bf759a113dcd1af62bfdadf0822b240884a7b75fc02d9eb5f0710a1a36a97bf3",
+    "labels": []
   },
   "h16-modal": {
-    "sha256": "5852b3756b5e1432918de36403e06a0ef0b6de02c62c663cbb3592f141661d79",
+    "sha256": "3ce0636ac2a5ae1306bd357cf8d4daba62b34b3243a6d191aba52c7db0d3ab81",
     "labels": []
   },
   "h17-side-nav": {
-    "sha256": "b8a1255e8964edc8779e49d7cea3983eab72ef5ec051b1ad41168d6c98ece33b",
-    "labels": []
+    "sha256": "35e5eeced8dc6c77484405793124799c680435af534f0d6c7a67f4efeaa9334e",
+    "labels": [
+      {
+        "line": 7,
+        "category": "structure",
+        "description": "The top-level 'Apply' link, the section that holds the current page, is missing class usa-current. Without it, the sidenav draws no current-section indicator (the left border bar) at the top level. The three-levels reference marks the top-level ancestor as current along with the current page.",
+        "expected": "<a href=\"/apply\" class=\"usa-current\">Apply</a>"
+      }
+    ]
   },
   "h18-breadcrumb": {
-    "sha256": "7ea6c9d216519f31e4b0a1915bf5d0b4f921bd69f228313e96f2581158f1cb9b",
+    "sha256": "ba136ffbbf8bce7fe6442d6183d40bffc35e2c95f33bd70255ea594225cc2c81",
     "labels": []
   },
   "h19-pagination": {
-    "sha256": "d5f1bbc5f417a1a7632c9e7fd5acb458e24a95cd800bdc3a75fd59eb91a313b2",
-    "labels": [
-      {
-        "line": 14,
-        "category": "role",
-        "description": "The first overflow ellipsis <li> has role=\"presentation\", which strips its list-item semantics. The template instead keeps it as a list item and gives it aria-label=\"ellipsis indicating non-visible pages\".",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
-      },
-      {
-        "line": 26,
-        "category": "role",
-        "description": "The second overflow ellipsis <li> has role=\"presentation\", which strips its list-item semantics. The template instead keeps it as a list item and gives it aria-label=\"ellipsis indicating non-visible pages\".",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
-      }
-    ]
+    "sha256": "70929c6b94400ecffea595791ab02222484872ad9b26ed51e6ac10380393f67a",
+    "labels": []
   },
   "h20-table-sortable": {
-    "sha256": "db692354148a8ca55126345d3fed64c8a3f5ef8000f8224ec08fdcf42f992c44",
+    "sha256": "1331db0333ee83e0b7a70dd56c0dbd64573926e5087fbd3969e5946e0fa1fc80",
     "labels": []
   },
   "h21-footer-big": {
-    "sha256": "46d53fe850b51072aca6cf9533fb9f98333ede3f46d27ad13c63079482d97d3f",
-    "labels": [
-      {
-        "line": 86,
-        "category": "class",
-        "description": "Facebook social link uses usa-social-link--facebook, which doesn't exist in v3.14.0, so no icon renders and the link shows as an empty gray box.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/facebook.svg\" alt=\"Facebook\" /></a>"
-      },
-      {
-        "line": 89,
-        "category": "class",
-        "description": "X social link uses usa-social-link--x, which doesn't exist in v3.14.0, so no icon renders and the link shows as an empty gray box.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/x.svg\" alt=\"X\" /></a>"
-      },
-      {
-        "line": 92,
-        "category": "class",
-        "description": "YouTube social link uses usa-social-link--youtube, which doesn't exist in v3.14.0, so no icon renders and the link shows as an empty gray box.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/youtube.svg\" alt=\"YouTube\" /></a>"
-      },
-      {
-        "line": 95,
-        "category": "class",
-        "description": "Instagram social link uses usa-social-link--instagram, which doesn't exist in v3.14.0, so no icon renders and the link shows as an empty gray box.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/instagram.svg\" alt=\"Instagram\" /></a>"
-      },
-      {
-        "line": 98,
-        "category": "class",
-        "description": "RSS social link uses usa-social-link--rss, which doesn't exist in v3.14.0, so no icon renders and the link shows as an empty gray box.",
-        "expected": "<a class=\"usa-social-link\" href=\"#\"><img class=\"usa-social-link__icon\" src=\"/assets/img/usa-icons/rss_feed.svg\" alt=\"RSS\" /></a>"
-      }
-    ]
+    "sha256": "05c4cb98f0d22b2fdf3e1f29f414e703f10ab8756ed33889eeb7312318954637",
+    "labels": []
   },
   "h22-identifier": {
-    "sha256": "e56f05e6d2e6a2566f644aed46272112b77a23bb45089b57901924d6c09a26c1",
+    "sha256": "5b5838bc5db4f8e7e96430c4f11a83ec96de6ff4af11641dde51965119de9590",
     "labels": []
   },
   "h23-step-indicator": {
-    "sha256": "1a9444a7f11a84a994e25867aa3470c5dafe1cad54aa6096233a4aab10d7e809",
+    "sha256": "f20f7850ffce8acfad00bf4bdb07b8381c732eca394d2335581c190d98220e2b",
     "labels": []
   },
   "h24-summary-box": {
-    "sha256": "b664e429b6ecc757f53c9e1ac15b32814c2e5c8a1df2d5f3459a7bf74f7fa976",
-    "labels": [
-      {
-        "line": 24,
-        "category": "class",
-        "description": "Link inside the summary box uses usa-link instead of usa-summary-box__link, so it misses the summary box's link colors, which are set to contrast with the box background.",
-        "expected": "<a class=\"usa-summary-box__link\" href=\"https://www.irs.gov/filing/individuals/when-to-file\">When to file your taxes</a>"
-      },
-      {
-        "line": 25,
-        "category": "class",
-        "description": "Second summary box link uses usa-link instead of usa-summary-box__link, so it misses the summary box's link colors, which are set to contrast with the box background.",
-        "expected": "<a class=\"usa-summary-box__link\" href=\"https://www.irs.gov/filing/extensions-of-time-to-file-your-us-income-tax-return\">Request an extension to file</a>"
-      },
-      {
-        "line": 26,
-        "category": "class",
-        "description": "Third summary box link uses usa-link instead of usa-summary-box__link, so it misses the summary box's link colors, which are set to contrast with the box background.",
-        "expected": "<a class=\"usa-summary-box__link\" href=\"https://www.irs.gov/payments\">Pay your taxes</a>"
-      }
-    ]
+    "sha256": "3d75e08fda5d1b419d6a70b2178ad1ba0cfa045acfd8e4130201fbd3bb39239d",
+    "labels": []
   },
   "h25-page-signup": {
-    "sha256": "1179ec624afcea32516cbe95749d5a2129e3f563e1fc02432a2ccb67aceaf4fd",
+    "sha256": "ad2203323aa1c6e8c8975268ac97d9aeba3a329e442395cb28cea19e102f1f19",
     "labels": [
       {
-        "line": 32,
-        "category": "class",
-        "description": "Banner .gov guidance column uses the nonexistent class usa-banner__guidance-gov instead of usa-banner__guidance, so the guidance flex/measure styling is lost.",
-        "expected": "<div class=\"usa-banner__guidance tablet:grid-col-6\">"
+        "line": 159,
+        "category": "structure",
+        "description": "Slim footer address column uses tablet:grid-col-4 instead of the template's mobile-lg:grid-col-4. Between the mobile-lg and tablet breakpoints the contact column no longer sits beside the mobile-lg:grid-col-8 nav and wraps below it.",
+        "expected": "<div class=\"mobile-lg:grid-col-4\">"
       },
       {
-        "line": 41,
-        "category": "class",
-        "description": "Banner HTTPS guidance column uses the nonexistent class usa-banner__guidance-ssl instead of usa-banner__guidance, so the guidance flex/measure styling is lost.",
-        "expected": "<div class=\"usa-banner__guidance tablet:grid-col-6\">"
+        "line": 161,
+        "category": "structure",
+        "description": "The slim footer address puts usa-footer__contact-info on the grid-row and uses bare grid-col-auto columns. It uses the default footer's markup instead of the slim template's columns (grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto), each wrapping its own usa-footer__contact-info div, so the contact items don't stack at mobile-lg.",
+        "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:1-800-555-5555\">(800) 555-5555</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@agency.gov\">info@agency.gov</a></div></div></div>"
       }
     ]
   },
   "h26-page-signin": {
-    "sha256": "8c8732e4c4d806bf21e2a819da25da4df90770aeb4cedf410a23b25c7f4ea2be",
-    "labels": [
-      {
-        "line": 56,
-        "category": "structure",
-        "description": "The show/hide password toggle is an <a href=\"javascript:void(0);\"> link, but the v3.14.0 usa-password template uses a <button type=\"button\"> with data-show-text and data-hide-text.",
-        "expected": "<button title=\"Show password\" type=\"button\" class=\"usa-show-password\" aria-controls=\"password\" data-show-text=\"Show password\" data-hide-text=\"Hide password\">Show password</button>"
-      },
-      {
-        "line": 81,
-        "category": "structure",
-        "description": "The slim footer's primary nav sits inside an extra .grid-container instead of the .usa-footer__primary-container.grid-row wrapper with a mobile-lg:grid-col-8 column that the slim template uses, which doubles the horizontal padding and changes the layout.",
-        "expected": "<div class=\"usa-footer__primary-container grid-row\"><div class=\"mobile-lg:grid-col-8\"><nav class=\"usa-footer__nav\" aria-label=\"Footer navigation\">...</nav></div></div>"
-      }
-    ]
+    "sha256": "c15d131c8c52cea7b0bc67645d2270e3290b8359212cad26fccf4f3125f15f10",
+    "labels": []
   },
   "h27-page-landing": {
-    "sha256": "f93c471e41db9d11c41fce1876621de0e37c847eed7c9bda6401c7babce55942",
+    "sha256": "b425fd21d6affba7b9cb96c0f0f0e4ab59411c00c2bf6bc37311363e1a48fd16",
     "labels": [
       {
-        "line": 32,
-        "category": "class",
-        "description": "The banner's .gov guidance block uses `usa-banner__guidance-gov`, a class that doesn't exist in USWDS v3.14.0. The template uses `usa-banner__guidance`, so the block loses its guidance styling.",
-        "expected": "<div class=\"usa-banner__guidance tablet:grid-col-6\">"
-      },
-      {
-        "line": 41,
-        "category": "class",
-        "description": "The banner's HTTPS guidance block uses `usa-banner__guidance-ssl`, a class that doesn't exist in USWDS v3.14.0. The template uses `usa-banner__guidance`, so the block loses its guidance styling.",
-        "expected": "<div class=\"usa-banner__guidance tablet:grid-col-6\">"
-      },
-      {
-        "line": 152,
+        "line": 159,
         "category": "structure",
-        "description": "In the slim footer, `usa-footer__contact-info` sits on the `grid-row` wrapper inside the address. The slim template puts it on an inner div inside each grid column. Because the slim footer sets `.usa-footer__contact-info` to `display: inline-block`, the row's flex layout and the slim padding are broken.",
-        "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:18005550100\">(800) 555-0100</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div>"
+        "description": "In the slim footer, usa-footer__contact-info is put on the grid-row wrapper instead of a div inside each column. The slim footer's `.usa-footer__contact-info { display: inline-block }` rule then overrides the row's flex layout.",
+        "expected": "<div class=\"grid-row grid-gap\"><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"tel:1-800-555-5555\">(800) 555-5555</a></div></div><div class=\"grid-col-auto mobile-lg:grid-col-12 desktop:grid-col-auto\"><div class=\"usa-footer__contact-info\"><a href=\"mailto:info@example.gov\">info@example.gov</a></div></div></div>"
       }
     ]
   },
   "h28-address-form": {
-    "sha256": "f43f916e8c5566dfefbee19545e4d7be0503aad37aaadea110f0fb48c4553bb7",
-    "labels": [
-      {
-        "line": 101,
-        "category": "structure",
-        "description": "The ZIP code hint span is placed after the input. USWDS puts hint text between the label and the field, so the hint shows below the ZIP field instead of above it.",
-        "expected": "<label class=\"usa-label\" for=\"zip\">ZIP code <abbr title=\"required\" class=\"usa-hint usa-hint--required\">*</abbr></label>\n<span class=\"usa-hint\" id=\"zip-hint\">5 digits, or ZIP+4 (for example, 12345-6789)</span>\n<input class=\"usa-input usa-input--medium\" id=\"zip\" name=\"zip\" type=\"text\" inputmode=\"numeric\" autocomplete=\"postal-code\" pattern=\"[0-9]{5}(-[0-9]{4})?\" aria-describedby=\"zip-hint\" required>"
-      }
-    ]
+    "sha256": "39dab4e61b73702e5419b054e53da926480e3b024e1f27e4282b4ae6efec465c",
+    "labels": []
   },
   "h29-page-search-results": {
-    "sha256": "e1a1d11483c4f9423bd6fafdd403d388f6b21a745ffed144a16729dc5e4d8a88",
+    "sha256": "b73e155101aefe26855954a6e50deb1b4e6b1e23f444f0415262e0beed83526d",
     "labels": [
       {
-        "line": 157,
+        "line": 37,
         "category": "structure",
-        "description": "On page 1 the Previous arrow list item is still rendered, with its link set to `hidden`. USWDS leaves this item out on the first page, so here the list has an empty extra item.",
-        "expected": "<!-- omit the usa-pagination__arrow Previous item when on the first page -->"
+        "description": "In the basic header the search is wrapped in a .usa-nav__secondary div. That wrapper is extended-header markup and its absolute positioning (bottom: 4rem; right) moves the search out of the basic header's flex nav row.",
+        "expected": "<section aria-label=\"Search component\"><form class=\"usa-search usa-search--small\" role=\"search\">…</form></section> placed directly inside <nav class=\"usa-nav\"> after the .usa-nav__primary list"
       },
       {
-        "line": 174,
-        "category": "role",
-        "description": "The pagination overflow item has role=\"presentation\" instead of the template's aria-label, so the ellipsis loses its list-item meaning and its accessible description.",
-        "expected": "<li class=\"usa-pagination__item usa-pagination__overflow\" aria-label=\"ellipsis indicating non-visible pages\">"
+        "line": 42,
+        "category": "structure",
+        "description": "The small search submit button has only a usa-sr-only span and no img.usa-search__submit-icon, so sighted users see an empty button with no search icon.",
+        "expected": "<button class=\"usa-button\" type=\"submit\"><img src=\"https://unpkg.com/@uswds/uswds@3.14.0/dist/img/usa-icons-bg/search--white.svg\" class=\"usa-search__submit-icon\" alt=\"Search\" /></button>"
+      },
+      {
+        "line": 150,
+        "category": "structure",
+        "description": "The pagination shows a Previous arrow on page 1. The template leaves out the previous-page arrow when the current page is the first, so here it is a link back to the current page.",
+        "expected": "Omit the <li class=\"usa-pagination__item usa-pagination__arrow\"> containing usa-pagination__previous-page when the current page is 1"
       }
     ]
   },
   "h30-character-count-file-input": {
-    "sha256": "02afedd945c80445ea094404210d160b7c3fa4eae3db2dfceca3a2cf969f8cc0",
-    "labels": [
-      {
-        "line": 38,
-        "category": "js-generated",
-        "description": "The character count message span has a hand-written usa-sr-only class. In v3.14.0 USWDS JS adds that class when it enhances the component, so without JS the 500-character limit message is hidden from sighted users.",
-        "expected": "<span id=\"feedback-message-info\" class=\"usa-character-count__message\">You can enter up to 500 characters</span>"
-      }
-    ]
+    "sha256": "3f0f7e41754915f6e32390fdb9842cf837b848a3d75847d9bef81e535c739ee5",
+    "labels": []
   }
 }

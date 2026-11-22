@@ -1,64 +1,47 @@
-<!doctype html>
-<html lang="en" class="usa-js-loading">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Submit feedback</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit feedback</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uswds@3.14.0/dist/css/uswds.min.css">
+</head>
+<body>
+  <main id="main-content" class="grid-container padding-y-4">
+    <form class="usa-form usa-form--large" action="#" method="post" enctype="multipart/form-data">
+      <h1 class="usa-prose font-heading-xl margin-0">Submit feedback</h1>
 
-    <link rel="stylesheet" href="https://unpkg.com/@uswds/uswds@3.13.0/dist/css/uswds.min.css" />
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds-init.min.js"></script>
-  </head>
-  <body>
-    <a class="usa-skipnav" href="#main-content">Skip to main content</a>
-
-    <main id="main-content">
-      <div class="grid-container padding-y-4">
-        <form class="usa-form usa-form--large" action="#" method="post" enctype="multipart/form-data">
-          <fieldset class="usa-fieldset">
-            <legend class="usa-legend usa-legend--large">Submit feedback</legend>
-            <p>Required fields are marked with an asterisk (<abbr title="required" class="usa-hint usa-hint--required">*</abbr>).</p>
-
-            <div class="usa-character-count">
-              <div class="usa-form-group">
-                <label class="usa-label" for="feedback-message">
-                  Your feedback <abbr title="required" class="usa-hint usa-hint--required">*</abbr>
-                </label>
-                <span id="feedback-message-info" class="usa-hint usa-character-count__message">
-                  You can enter up to 500 characters
-                </span>
-                <textarea
-                  class="usa-textarea usa-character-count__field"
-                  id="feedback-message"
-                  name="feedback-message"
-                  rows="6"
-                  maxlength="500"
-                  required
-                  aria-describedby="feedback-message-info"
-                ></textarea>
-              </div>
-            </div>
-
-            <div class="usa-form-group">
-              <label class="usa-label" for="feedback-attachment">Attachment (optional)</label>
-              <span id="feedback-attachment-hint" class="usa-hint">
-                Attach a PDF or an image file (for example, JPG, PNG, or GIF).
-              </span>
-              <input
-                id="feedback-attachment"
-                class="usa-file-input"
-                type="file"
-                name="feedback-attachment"
-                accept="application/pdf,.pdf,image/*"
-                aria-describedby="feedback-attachment-hint"
-              />
-            </div>
-
-            <input class="usa-button margin-top-3" type="submit" value="Submit feedback" />
-          </fieldset>
-        </form>
+      <div class="usa-character-count">
+        <div class="usa-form-group">
+          <label class="usa-label" for="feedback-message">Your feedback</label>
+          <span id="feedback-message-hint" class="usa-hint">Tell us about your experience. Do not include personal information such as your Social Security number.</span>
+          <textarea
+            class="usa-textarea usa-character-count__field"
+            id="feedback-message"
+            name="feedback-message"
+            maxlength="500"
+            rows="5"
+            required
+            aria-describedby="feedback-message-info feedback-message-hint"></textarea>
+        </div>
+        <span id="feedback-message-info" class="usa-character-count__message">You can enter up to 500 characters</span>
       </div>
-    </main>
 
-    <script src="https://unpkg.com/@uswds/uswds@3.13.0/dist/js/uswds.min.js"></script>
-  </body>
+      <div class="usa-form-group">
+        <label class="usa-label" for="feedback-attachment">Attachment (optional)</label>
+        <span id="feedback-attachment-hint" class="usa-hint">Attach a PDF or an image (JPG, PNG, GIF).</span>
+        <input
+          id="feedback-attachment"
+          class="usa-file-input"
+          type="file"
+          name="feedback-attachment"
+          accept=".pdf,application/pdf,image/*"
+          aria-describedby="feedback-attachment-hint">
+      </div>
+
+      <button type="submit" class="usa-button">Submit feedback</button>
+    </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/uswds@3.14.0/dist/js/uswds.min.js"></script>
+</body>
 </html>

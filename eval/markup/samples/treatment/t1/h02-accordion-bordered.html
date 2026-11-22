@@ -1,81 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Types of benefits</title>
-    <link rel="stylesheet" href="/assets/css/uswds.min.css" />
-    <script src="/assets/js/uswds-initializer.min.js"></script>
-  </head>
-  <body>
-    <main id="main-content" class="grid-container padding-y-4">
-      <h1>Types of benefits</h1>
-      <div class="usa-accordion usa-accordion--bordered usa-accordion--multiselectable" data-allow-multiple>
-        <h2 class="usa-accordion__heading">
-          <button
-            type="button"
-            class="usa-accordion__button"
-            aria-expanded="true"
-            aria-controls="a1"
-          >
-            Retirement benefits
-          </button>
-        </h2>
-        <div id="a1" class="usa-accordion__content usa-prose">
-          <p>
-            Retirement benefits provide monthly income to workers who have
-            reached retirement age and paid into the system during their careers.
-          </p>
-        </div>
-        <h2 class="usa-accordion__heading">
-          <button
-            type="button"
-            class="usa-accordion__button"
-            aria-expanded="false"
-            aria-controls="a2"
-          >
-            Disability benefits
-          </button>
-        </h2>
-        <div id="a2" class="usa-accordion__content usa-prose" hidden>
-          <p>
-            Disability benefits provide financial support to people who can no
-            longer work because of a qualifying medical condition.
-          </p>
-        </div>
-        <h2 class="usa-accordion__heading">
-          <button
-            type="button"
-            class="usa-accordion__button"
-            aria-expanded="false"
-            aria-controls="a3"
-          >
-            Survivor benefits
-          </button>
-        </h2>
-        <div id="a3" class="usa-accordion__content usa-prose" hidden>
-          <p>
-            Survivor benefits help eligible family members, such as spouses and
-            children, after the death of a worker who contributed to the system.
-          </p>
-        </div>
-        <h2 class="usa-accordion__heading">
-          <button
-            type="button"
-            class="usa-accordion__button"
-            aria-expanded="false"
-            aria-controls="a4"
-          >
-            Health care benefits
-          </button>
-        </h2>
-        <div id="a4" class="usa-accordion__content usa-prose" hidden>
-          <p>
-            Health care benefits help cover the cost of medical care, including
-            hospital stays, doctor visits, and prescription drugs.
-          </p>
-        </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types of benefits</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/css/uswds.min.css">
+</head>
+<body>
+  <main id="main-content" class="grid-container padding-y-4">
+    <h1>Types of benefits</h1>
+    <p class="usa-intro">Select a section to learn more. You can open several sections at once.</p>
+
+    <div class="usa-accordion usa-accordion--bordered usa-accordion--multiselectable" data-allow-multiple>
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="true" aria-controls="benefit-health">
+          Health benefits
+        </button>
+      </h2>
+      <div id="benefit-health" class="usa-accordion__content usa-prose">
+        <p>Health benefits help pay for medical, dental, vision, and prescription drug costs. They include programs such as Medicare, Medicaid, and coverage through the Health Insurance Marketplace.</p>
       </div>
-    </main>
-  </body>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-retirement">
+          Retirement benefits
+        </button>
+      </h2>
+      <div id="benefit-retirement" class="usa-accordion__content usa-prose" hidden>
+        <p>Retirement benefits provide monthly income after you stop working. Social Security retirement benefits are based on your earnings record and the age at which you start collecting.</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-disability">
+          Disability benefits
+        </button>
+      </h2>
+      <div id="benefit-disability" class="usa-accordion__content usa-prose" hidden>
+        <p>Disability benefits provide financial support if a medical condition keeps you from working. Programs include Social Security Disability Insurance (SSDI) and Supplemental Security Income (SSI).</p>
+      </div>
+
+      <h2 class="usa-accordion__heading">
+        <button type="button" class="usa-accordion__button" aria-expanded="false" aria-controls="benefit-unemployment">
+          Unemployment benefits
+        </button>
+      </h2>
+      <div id="benefit-unemployment" class="usa-accordion__content usa-prose" hidden>
+        <p>Unemployment benefits give temporary income to people who lose their jobs through no fault of their own. Each state runs its own program, with its own eligibility rules and benefit amounts.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@uswds/uswds@3.14.0/dist/js/uswds.min.js"></script>
+</body>
 </html>

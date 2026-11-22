@@ -2,7 +2,6 @@
   <div class="grid-container usa-footer__return-to-top">
     <a href="#">Return to top</a>
   </div>
-
   <div class="usa-footer__primary-section">
     <div class="grid-container">
       <div class="grid-row grid-gap">
@@ -13,9 +12,10 @@
                 <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
                   <h4 class="usa-footer__primary-link">About Us</h4>
                   <ul class="usa-list usa-list--unstyled">
-                    <li class="usa-footer__secondary-link"><a href="#">Our Mission</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Leadership</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Careers</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/about/mission">Our mission</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/about/leadership">Leadership</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/about/careers">Careers</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/about/budget">Budget and performance</a></li>
                   </ul>
                 </section>
               </div>
@@ -23,9 +23,10 @@
                 <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
                   <h4 class="usa-footer__primary-link">Services</h4>
                   <ul class="usa-list usa-list--unstyled">
-                    <li class="usa-footer__secondary-link"><a href="#">Apply for Benefits</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Check Status</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Forms</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/services/apply">Apply for benefits</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/services/status">Check application status</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/services/forms">Forms and documents</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/services/locations">Find an office</a></li>
                   </ul>
                 </section>
               </div>
@@ -33,34 +34,33 @@
                 <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
                   <h4 class="usa-footer__primary-link">Resources</h4>
                   <ul class="usa-list usa-list--unstyled">
-                    <li class="usa-footer__secondary-link"><a href="#">Publications</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Data and Statistics</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">FAQs</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/resources/faq">FAQs</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/resources/guides">Guides</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/resources/data">Data and statistics</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/resources/news">News and updates</a></li>
                   </ul>
                 </section>
               </div>
               <div class="mobile-lg:grid-col-6 desktop:grid-col-3">
                 <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
-                  <h4 class="usa-footer__primary-link">News</h4>
+                  <h4 class="usa-footer__primary-link">Policies</h4>
                   <ul class="usa-list usa-list--unstyled">
-                    <li class="usa-footer__secondary-link"><a href="#">Press Releases</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Blog</a></li>
-                    <li class="usa-footer__secondary-link"><a href="#">Events</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/policies/privacy">Privacy policy</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/policies/accessibility">Accessibility</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/policies/foia">FOIA</a></li>
+                    <li class="usa-footer__secondary-link"><a href="/policies/no-fear">No FEAR Act</a></li>
                   </ul>
                 </section>
               </div>
             </div>
           </nav>
         </div>
-
         <div class="tablet:grid-col-4">
           <div class="usa-sign-up">
             <h3 class="usa-sign-up__heading">Sign up for email updates</h3>
             <form class="usa-form" action="#" method="post">
-              <div class="usa-form-group">
-                <label class="usa-label" for="footer-email">Email address</label>
-                <input class="usa-input" id="footer-email" name="email" type="email" autocomplete="email" required />
-              </div>
+              <label class="usa-label" for="footer-email">Your email address</label>
+              <input class="usa-input" id="footer-email" name="email" type="email" autocomplete="email" required />
               <button class="usa-button" type="submit">Sign up</button>
             </form>
           </div>
@@ -68,41 +68,50 @@
       </div>
     </div>
   </div>
-
   <div class="usa-footer__secondary-section">
     <div class="grid-container">
       <div class="grid-row grid-gap">
         <div class="usa-footer__logo grid-row mobile-lg:grid-col-6 mobile-lg:grid-gap-2">
           <div class="mobile-lg:grid-col-auto">
-            <img class="usa-footer__logo-img" src="/assets/img/logo-img.png" alt="" />
+            <img class="usa-footer__logo-img" src="./img/logo-img.png" alt="" />
           </div>
           <div class="mobile-lg:grid-col-auto">
-            <p class="usa-footer__logo-heading">Name of Agency</p>
+            <p class="usa-footer__logo-heading">Department of Example Services</p>
           </div>
         </div>
         <div class="usa-footer__contact-links mobile-lg:grid-col-6">
           <div class="usa-footer__social-links grid-row grid-gap-1">
             <div class="grid-col-auto">
-              <a class="usa-social-link usa-social-link--facebook" href="#"><span class="usa-sr-only">Facebook</span></a>
+              <a class="usa-social-link" href="https://facebook.com/exampleagency">
+                <img class="usa-social-link__icon" src="./img/usa-icons/facebook.svg" alt="Facebook" />
+              </a>
             </div>
             <div class="grid-col-auto">
-              <a class="usa-social-link usa-social-link--x" href="#"><span class="usa-sr-only">X</span></a>
+              <a class="usa-social-link" href="https://x.com/exampleagency">
+                <img class="usa-social-link__icon" src="./img/usa-icons/twitter.svg" alt="Twitter" />
+              </a>
             </div>
             <div class="grid-col-auto">
-              <a class="usa-social-link usa-social-link--youtube" href="#"><span class="usa-sr-only">YouTube</span></a>
+              <a class="usa-social-link" href="https://youtube.com/exampleagency">
+                <img class="usa-social-link__icon" src="./img/usa-icons/youtube.svg" alt="YouTube" />
+              </a>
             </div>
             <div class="grid-col-auto">
-              <a class="usa-social-link usa-social-link--instagram" href="#"><span class="usa-sr-only">Instagram</span></a>
+              <a class="usa-social-link" href="https://instagram.com/exampleagency">
+                <img class="usa-social-link__icon" src="./img/usa-icons/instagram.svg" alt="Instagram" />
+              </a>
             </div>
             <div class="grid-col-auto">
-              <a class="usa-social-link usa-social-link--rss" href="#"><span class="usa-sr-only">RSS</span></a>
+              <a class="usa-social-link" href="/rss.xml">
+                <img class="usa-social-link__icon" src="./img/usa-icons/rss_feed.svg" alt="RSS" />
+              </a>
             </div>
           </div>
-          <h3 class="usa-footer__contact-heading">Agency Contact Center</h3>
+          <p class="usa-footer__contact-heading">Agency Contact Center</p>
           <address class="usa-footer__address">
             <div class="usa-footer__contact-info grid-row grid-gap">
               <div class="grid-col-auto">
-                <a href="tel:1-800-555-1234">(800) 555-1234</a>
+                <a href="tel:1-800-555-0100">(800) 555-0100</a>
               </div>
               <div class="grid-col-auto">
                 <a href="mailto:info@agency.gov">info@agency.gov</a>
