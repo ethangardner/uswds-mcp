@@ -12,7 +12,16 @@ import type { ContentStore } from "./types.js";
 export function createMcpServer(store: ContentStore): Server {
   const server = new Server(
     { name: "uswds-docs", version: "0.1.0" },
-    { capabilities: { tools: {} } },
+    {
+      capabilities: { tools: {} },
+      // Wording measured in #168: with it, 0 of 40 agent runs skipped the tools, against 9 of 40
+      // without. Rerun eval/markup before rewording.
+      instructions:
+        "Reference for USWDS 3.14.0 (U.S. Web Design System). Before writing or editing any USWDS " +
+        "markup, call get_component_markup for each component, or get_template_markup for a full " +
+        "page, and start from the markup it returns instead of writing it from memory. Use search " +
+        "when you don't know a component's name.",
+    },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({

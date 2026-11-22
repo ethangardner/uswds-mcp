@@ -65,6 +65,18 @@ describe("MCP server wiring (in-memory transport)", () => {
     }
   });
 
+  // Claude Code defers MCP tools, so before an agent loads one it sees only tool names and these
+  // instructions. Without them, agents skipped the markup tools (#168).
+  it("sends instructions that point agents at registered markup tools before they write markup", async () => {
+    const client = await connectedClient();
+
+    const instructions = client.getInstructions() ?? "";
+    const named = instructions.match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [];
+
+    expect(named).toEqual(expect.arrayContaining(["get_component_markup", "get_template_markup"]));
+    expect(Object.keys(MINIMAL_ARGS)).toEqual(expect.arrayContaining(named));
+  });
+
   it("returns a graceful error (not a crash) for an unregistered tool name", async () => {
     const client = await connectedClient();
 
