@@ -27,6 +27,7 @@ const store = {
       ["accordion", "usa-accordion"],
       ["unrendered", "usa-unrendered"],
       ["data-visualizations", ""],
+      ["icon", "usa-icon"],
     ].map(([slug, pkg]) => [slug, { slug, package: pkg } as Component]),
   ),
   templates: new Map([
@@ -114,6 +115,20 @@ describe("get_component_markup", () => {
       expect(read).not.toHaveBeenCalled();
     },
   );
+
+  it("notes that usa-icon's sprite href must be repointed at the agent's own hosted sprite.svg", async () => {
+    read.mockResolvedValue({ ...golden, package: "usa-icon", variant: "usa-icon--sizes" });
+
+    const result = await call({ slug: "icon" });
+
+    expect(JSON.parse(result.content[0].text).note).toMatch(/sprite\.svg/);
+  });
+
+  it("has no note for a component outside usa-icon", async () => {
+    const result = await call({ slug: "accordion" });
+
+    expect(JSON.parse(result.content[0].text).note).toBeUndefined();
+  });
 
   it("passes a render error's message on as an error result", async () => {
     read.mockRejectedValue(new Error('"usa-accordion" has no variant "nope". Available: x.'));
