@@ -4,6 +4,7 @@ import {
   errorResult,
   invalidArgsResult,
   jsonResult,
+  markupKindRedirectResult,
   notFoundResult,
   type ToolResult,
 } from "../lib/tool-result.js";
@@ -48,7 +49,19 @@ export const getTemplateMarkupTool = {
     const { slug, variant } = parsed.data;
 
     const template = findTemplate(store.templates, slug);
-    if (!template) return notFoundResult("Template", slug, store.templates.keys());
+    if (!template) {
+      const component = store.components.get(slug);
+      if (component) {
+        return markupKindRedirectResult(
+          slug,
+          "a component",
+          "a page or form template",
+          "get_component_markup",
+          component.slug,
+        );
+      }
+      return notFoundResult("Template", slug, store.templates.keys());
+    }
 
     try {
       const base = twigId(template);

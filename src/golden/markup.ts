@@ -20,6 +20,17 @@ export interface Golden {
 export class NoGoldenMarkupError extends Error {}
 
 /**
+ * Packages whose base variant (named after the package) is a worse default than another of its
+ * variants. `usa-icon`'s base variant is Storybook's full icon gallery — every icon in the
+ * sprite, rendered at once (~68k tokens) — while `usa-icon--sizes` is an ordinary single-icon
+ * usage example. The gallery stays listed and reachable by id; only the no-variant default
+ * changes.
+ */
+const DEFAULT_VARIANT_OVERRIDES: Record<string, string> = {
+  "usa-icon": "usa-icon--sizes",
+};
+
+/**
  * Resolve a requested variant to one of a package's variant ids. Tried in order, and the first
  * tier with a match wins: the exact id; the package plus `~` or `--` and the request
  * (`striped` is `usa-table~striped`, not the `usa-table--scrollable~striped` that also ends in
@@ -115,7 +126,8 @@ export function goldenMarkup(root = USWDS_SOURCE_ROOT) {
    */
   async function readGolden(pkg: string, options: { variant?: string } = {}): Promise<Golden> {
     const { ordered, variants } = await packageCases(pkg);
-    const id = options.variant ? resolveVariant(pkg, variants, options.variant) : variants[0];
+    const defaultId = DEFAULT_VARIANT_OVERRIDES[pkg] ?? variants[0];
+    const id = options.variant ? resolveVariant(pkg, variants, options.variant) : defaultId;
     const found = ordered.find((c) => c.variant === id);
     if (!found) {
       throw new Error(

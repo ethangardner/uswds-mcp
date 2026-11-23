@@ -34,3 +34,26 @@ export function notFoundResult(
     `${typeName} "${slug}" not found. Available slugs: ${[...available].sort().join(", ")}`,
   );
 }
+
+/**
+ * A slug resolved to the wrong kind of content for this markup tool, so point the caller at the
+ * tool and slug that do return it.
+ *
+ * @param slug - The slug the caller passed.
+ * @param actualKind - What the slug actually is, e.g. "a page or form template".
+ * @param wrongKind - What this tool returns markup for, e.g. "a component".
+ * @param otherTool - The tool name that does return this slug's markup.
+ * @param otherSlug - The slug to pass to `otherTool`.
+ */
+export function markupKindRedirectResult(
+  slug: string,
+  actualKind: string,
+  wrongKind: string,
+  otherTool: string,
+  otherSlug: string,
+): ToolResult {
+  return errorResult(
+    `"${slug}" is ${actualKind}, not ${wrongKind}. ` +
+      `Use ${otherTool} with slug "${otherSlug}" for its markup.`,
+  );
+}

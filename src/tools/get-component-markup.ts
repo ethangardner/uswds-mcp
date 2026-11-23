@@ -1,6 +1,12 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
-import { errorResult, jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
+import {
+  errorResult,
+  jsonResult,
+  markupKindRedirectResult,
+  notFoundResult,
+  type ToolResult,
+} from "../lib/tool-result.js";
 import { NoGoldenMarkupError, readGolden } from "../golden/markup.js";
 import { findTemplate } from "../lib/template-lookup.js";
 
@@ -8,6 +14,14 @@ const schema = z.object({
   slug: z.string(),
   variant: z.string().optional(),
 });
+
+/**
+ * usa-icon's templates render their `<use>` hrefs against USWDS's own dev tree path
+ * (`./img/sprite.svg`), which isn't served by an app using this markup.
+ */
+const ICON_SPRITE_NOTE =
+  "This markup's <use> hrefs point at \"./img/sprite.svg\", USWDS's own development path. " +
+  "Point them at wherever this app serves its own copy of sprite.svg instead.";
 
 export const getComponentMarkupTool = {
   name: "get_component_markup",
@@ -52,9 +66,12 @@ export const getComponentMarkupTool = {
     if (!component) {
       const template = findTemplate(store.templates, slug);
       if (template) {
-        return errorResult(
-          `"${slug}" is a page or form template, not a component. ` +
-            `Use get_template_markup with slug "${template.slug}" for its markup.`,
+        return markupKindRedirectResult(
+          slug,
+          "a page or form template",
+          "a component",
+          "get_template_markup",
+          template.slug,
         );
       }
       return notFoundResult("Component", slug, store.components.keys());
@@ -70,6 +87,7 @@ export const getComponentMarkupTool = {
         uswdsVersion: golden.ref,
         markup: golden.markup,
         availableVariants: golden.variants,
+        ...(golden.package === "usa-icon" ? { note: ICON_SPRITE_NOTE } : {}),
       });
     } catch (err) {
       if (err instanceof NoGoldenMarkupError) {

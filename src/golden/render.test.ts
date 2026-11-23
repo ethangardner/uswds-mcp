@@ -36,6 +36,11 @@ const FIXTURE = {
   [SSN]: '{ "mask": "ssn" }',
   [IGNORED]: '{ "mask": "ignored" }',
   [IGNORED_BY_NAME]: '{ "mask": "draft" }',
+  "packages/usa-button/src/usa-button.twig":
+    '<button class="usa-button  ">Default</button>\n\n' +
+    '<button class="usa-button  usa-button--hover">Hover</button>\n\n' +
+    '<button class="usa-button  usa-button--active">Active</button>\n\n' +
+    '<button class="usa-button  usa-focus">Focus</button>\n',
 };
 
 const mapped: Record<string, DataMapping> = {
@@ -171,5 +176,13 @@ describe("renderCase", () => {
 
   it("throws on a template that fails to render", async () => {
     await expect(html("usa-broken/usa-broken")).rejects.toThrow();
+  });
+
+  it("drops Storybook-only state elements (hover, active, focus) but keeps the rest", async () => {
+    const markup = await html("usa-button/usa-button");
+
+    expect(markup).not.toMatch(/usa-button--(hover|active|focus)\b/);
+    expect(markup).toContain(">Default</button>");
+    expect(markup).toContain('class="usa-button  usa-focus">Focus</button>');
   });
 });
