@@ -49,7 +49,8 @@ const CONDITIONAL_PATTERNS = [
   {
     // [\w\s.] (not just [\w\s]) so this literal phrase can cross an abbreviation's periods
     // ("U.S.") too — it's still bounded by the required "are/is not included/served" suffix.
-    regex: /(if (?:the )?(?:armed forces|territories|[\w\s.]+) (?:are|is) not (?:included|served))/i,
+    regex:
+      /(if (?:the )?(?:armed forces|territories|[\w\s.]+) (?:are|is) not (?:included|served))/i,
     captureCondition: true,
   },
   { regex: /(appropriate for your audience)/i, captureCondition: true },
