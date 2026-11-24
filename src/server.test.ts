@@ -8,6 +8,8 @@ import { promisify } from "node:util";
 import { writeTree } from "./lib/test-support/file-tree.js";
 import { makeFixtureStore } from "./tools/test-support/fixture-store.js";
 import { createMcpServer } from "./server.js";
+import { TOOLS } from "./tools/index.js";
+import { toInputSchema } from "./lib/tool-schema.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -52,8 +54,11 @@ describe("MCP server wiring (in-memory transport)", () => {
     const { tools } = await client.listTools();
 
     expect(tools.map((t) => t.name).sort()).toEqual(Object.keys(MINIMAL_ARGS).sort());
+    const byName = new Map(TOOLS.map((t) => [t.name, t]));
     for (const tool of tools) {
-      expect(tool.inputSchema.type).toBe("object");
+      // Served inputSchema must match what the tool's own zod schema derives — not just
+      // "some object" — so drift between the two can't slip past this test.
+      expect(tool.inputSchema).toEqual(toInputSchema(byName.get(tool.name)!.schema));
       expect(typeof tool.description).toBe("string");
       expect(tool.description.length).toBeGreaterThan(0);
     }
