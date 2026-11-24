@@ -27,8 +27,4 @@ describe("getPatternTool", () => {
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("create-account");
   });
-
-  it("rejects a missing slug", async () => {
-    await expect(getPatternTool.handler({}, makeFixtureStore())).rejects.toThrow();
-  });
 });

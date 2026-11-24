@@ -1,25 +1,22 @@
 import { z } from "zod";
 import { releaseTag } from "../config.js";
 import type { ContentStore } from "../types.js";
-import {
-  invalidArgsResult,
-  jsonResult,
-  notFoundResult,
-  type ToolResult,
-} from "../lib/tool-result.js";
+import { jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
 import { findTemplate } from "../lib/template-lookup.js";
+import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
 
 /** The `slug` argument of the template tools. */
-export const TEMPLATE_SLUG_PROPERTY = {
-  type: "string",
-  description:
+export const templateSlugField = z
+  .string()
+  .describe(
     "Template slug from search, e.g. 'landing', 'documentation', '404', " +
-    "'address-form', 'sign-in'.",
-};
+      "'address-form', 'sign-in'.",
+  );
 
 const schema = z.object({
-  slug: z.string(),
+  slug: templateSlugField,
 });
+type Args = z.infer<typeof schema>;
 
 export const getTemplateTool = {
   name: "get_template",
@@ -28,18 +25,12 @@ export const getTemplateTool = {
     "accessibility, implementation, related, any additional sections, and the components it " +
     "uses. Pass the template slug (e.g. 'landing', 'documentation', '404', 'address-form', " +
     "'sign-in'). For its markup and variants, call get_template_markup.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: TEMPLATE_SLUG_PROPERTY,
-    },
-    required: ["slug"],
-  },
+  schema,
+  inputSchema: toInputSchema(schema),
+  annotations: READ_ONLY_ANNOTATIONS,
   /** Return the template's guidance with the USWDS version and source ref it came from. */
-  async handler(args: unknown, store: ContentStore): Promise<ToolResult> {
-    const parsed = schema.safeParse(args);
-    if (!parsed.success) return invalidArgsResult(parsed.error);
-    const { slug } = parsed.data;
+  async handler(args: Args, store: ContentStore): Promise<ToolResult> {
+    const { slug } = args;
 
     const template = findTemplate(store.templates, slug);
     if (!template) return notFoundResult("Template", slug, store.templates.keys());

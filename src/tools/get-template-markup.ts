@@ -1,20 +1,22 @@
 import { z } from "zod";
 import type { ContentStore } from "../types.js";
-import {
-  errorResult,
-  invalidArgsResult,
-  jsonResult,
-  notFoundResult,
-  type ToolResult,
-} from "../lib/tool-result.js";
+import { errorResult, jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
 import { NoGoldenMarkupError, readGolden, resolveVariant, variantsOf } from "../golden/markup.js";
 import { findTemplate, twigId } from "../lib/template-lookup.js";
-import { TEMPLATE_SLUG_PROPERTY } from "./get-template.js";
+import { templateSlugField } from "./get-template.js";
+import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
 
 const schema = z.object({
-  slug: z.string(),
-  variant: z.string().optional(),
+  slug: templateSlugField,
+  variant: z
+    .string()
+    .optional()
+    .describe(
+      "A variant id from availableVariants (e.g. 'usa-error~lang-es') or its end after " +
+        "'~' ('lang-es'). Defaults to the template's base variant.",
+    ),
 });
+type Args = z.infer<typeof schema>;
 
 export const getTemplateMarkupTool = {
   name: "get_template_markup",
@@ -24,28 +26,16 @@ export const getTemplateMarkupTool = {
     "template slug (e.g. 'landing', 'documentation', '404', 'sign-in', 'address-form') and " +
     "optionally a variant from availableVariants (e.g. 'lang-es'). Keep the landmarks, " +
     "containers, grid and nesting as they are, and replace the sample content with your own.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: TEMPLATE_SLUG_PROPERTY,
-      variant: {
-        type: "string",
-        description:
-          "A variant id from availableVariants (e.g. 'usa-error~lang-es') or its end after " +
-          "'~' ('lang-es'). Defaults to the template's base variant.",
-      },
-    },
-    required: ["slug"],
-  },
+  schema,
+  inputSchema: toInputSchema(schema),
+  annotations: READ_ONLY_ANNOTATIONS,
   /**
    * Render one of the template's own variants from the server's USWDS source. A variant is
    * looked up only among the requested template's variants, so markup for another template is
    * never returned under this template's name.
    */
-  async handler(args: unknown, store: ContentStore): Promise<ToolResult> {
-    const parsed = schema.safeParse(args);
-    if (!parsed.success) return invalidArgsResult(parsed.error);
-    const { slug, variant } = parsed.data;
+  async handler(args: Args, store: ContentStore): Promise<ToolResult> {
+    const { slug, variant } = args;
 
     const template = findTemplate(store.templates, slug);
     if (!template) return notFoundResult("Template", slug, store.templates.keys());

@@ -11,17 +11,10 @@ describe("getDesignTokensTool", () => {
     });
   });
 
-  it.each([
-    [
-      "an unknown category, listing the known ones",
-      { category: "nope" },
-      /spacing, typesetting\/size/,
-    ],
-    ["a missing category", {}, /^category: /],
-  ])("refuses %s", (_label, args, message) => {
-    const result = call(args);
+  it("refuses an unknown category, listing the known ones", () => {
+    const result = call({ category: "nope" });
 
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toMatch(message);
+    expect(result.content[0].text).toMatch(/spacing, typesetting\/size/);
   });
 });

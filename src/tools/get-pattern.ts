@@ -3,10 +3,12 @@ import { releaseTag } from "../config.js";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { PATTERN_RELATED_TEMPLATES } from "../lib/related-templates.js";
+import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
 
 const schema = z.object({
-  slug: z.string().describe("Pattern slug derived from its permalink. Use search to find slugs."),
+  slug: z.string().describe("Pattern slug. Use search to find slugs."),
 });
+type Args = z.infer<typeof schema>;
 
 export const getPatternTool = {
   name: "get_pattern",
@@ -15,18 +17,11 @@ export const getPatternTool = {
     "do's and don'ts, accessibility guidance, conditional guidance items requiring " +
     "user decisions, and related components. If the response contains a " +
     "conditionalGuidance field, those items MUST be presented to the user before implementing.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: {
-        type: "string",
-        description: "Pattern slug. Use search to find slugs.",
-      },
-    },
-    required: ["slug"],
-  },
-  async handler(args: unknown, store: ContentStore) {
-    const { slug } = schema.parse(args);
+  schema,
+  inputSchema: toInputSchema(schema),
+  annotations: READ_ONLY_ANNOTATIONS,
+  async handler(args: Args, store: ContentStore) {
+    const { slug } = args;
     const pattern = store.patterns.get(slug);
 
     if (!pattern) {

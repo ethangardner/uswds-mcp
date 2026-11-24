@@ -89,15 +89,11 @@ describe("get_component_markup", () => {
     expect(result.content[0].text).toMatch(message);
   });
 
-  it.each([
-    [{ slug: "nope" }, /not found.*accordion/],
-    [{}, /slug/],
-    [{ slug: 3 }, /slug/],
-  ])("returns isError for %j without rendering", async (args, message) => {
-    const result = await call(args);
+  it("returns isError for an unknown slug without rendering", async () => {
+    const result = await call({ slug: "nope" });
 
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toMatch(message);
+    expect(result.content[0].text).toMatch(/not found.*accordion/);
     expect(read).not.toHaveBeenCalled();
   });
 
