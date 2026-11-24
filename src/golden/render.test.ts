@@ -40,7 +40,8 @@ const FIXTURE = {
     '<button class="usa-button  ">Default</button>\n\n' +
     '<button class="usa-button  usa-button--hover">Hover</button>\n\n' +
     '<button class="usa-button  usa-button--active">Active</button>\n\n' +
-    '<button class="usa-button  usa-focus">Focus</button>\n',
+    '<button class="usa-button  usa-focus">Focus</button>\n' +
+    '<a class="usa-link usa-focus">Focused link</a>\n',
 };
 
 const mapped: Record<string, DataMapping> = {
@@ -182,7 +183,9 @@ describe("renderCase", () => {
     const markup = await html("usa-button/usa-button");
 
     expect(markup).not.toMatch(/usa-button--(hover|active|focus)\b/);
+    expect(markup).not.toMatch(/<button\b[^>]*\bclass="[^"]*\busa-focus\b/);
     expect(markup).toContain(">Default</button>");
-    expect(markup).toContain('class="usa-button  usa-focus">Focus</button>');
+    expect(markup).not.toContain(">Focus</button>");
+    expect(markup).toContain('<a class="usa-link usa-focus">Focused link</a>');
   });
 });

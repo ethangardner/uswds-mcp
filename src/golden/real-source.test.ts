@@ -31,7 +31,12 @@ describe.skipIf(!existsSync(USWDS_SOURCE_ROOT))("rendering the real USWDS source
     const offenders: string[] = [];
     for (const c of plan.cases) {
       const markup = await renderCase(USWDS_SOURCE_ROOT, c);
-      if (/usa-button--(hover|active|focus)\b/.test(markup)) offenders.push(c.id);
+      if (
+        /\busa-button--(?:hover|active|focus)\b|<\w+\b[^>]*\bclass="[^"]*\busa-button\b[^"]*\busa-focus\b/.test(
+          markup,
+        )
+      )
+        offenders.push(c.id);
     }
 
     expect(offenders).toEqual([]);
