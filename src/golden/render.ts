@@ -70,13 +70,13 @@ async function listPackages(root: string): Promise<string[]> {
 
 /**
  * Storybook-only state demos: elements whose class shows a button in a state (`usa-button--hover`,
- * `--active`, `--focus`) a real page's button is never in — it's the browser, not a class, that
- * drives these. Stripped whole, not just the class, since a tool description tells agents to keep
- * classes as rendered: leaving the class behind would still hand an agent a stray hover/active
- * button to copy.
+ * `--active`, `--focus`, or USWDS's `.usa-focus` utility on a `.usa-button`) a real page's button
+ * is never in — it's the browser, not a class, that drives these. Stripped whole, not just the
+ * class, since a tool description tells agents to keep classes as rendered: leaving the class
+ * behind would still hand an agent a stray hover/active/focus button to copy.
  */
 const STORYBOOK_STATE_ELEMENT =
-  /<(\w+)\b[^>]*\bclass="[^"]*\busa-button--(?:hover|active|focus)\b[^"]*"[^>]*>[\s\S]*?<\/\1>\n*/g;
+  /<(\w+)\b(?=[^>]*\bclass="(?:[^"]*\s)?usa-button(?:\s|"))(?=[^>]*\bclass="(?:[^"]*\s)?(?:usa-button--(?:hover|active|focus)|usa-focus)(?:\s|"))[^>]*>[\s\S]*?<\/\1>\n*/g;
 
 /**
  * Trim trailing whitespace, collapse blank-line runs, and drop the render's leading and trailing
