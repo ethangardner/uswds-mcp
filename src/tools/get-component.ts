@@ -3,14 +3,12 @@ import { releaseTag } from "../config.js";
 import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { COMPONENT_RELATED_TEMPLATES } from "../lib/related-templates.js";
+import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
 
 const schema = z.object({
-  slug: z
-    .string()
-    .describe(
-      "Component slug, e.g. 'accordion', 'button', 'date-picker'. Use search to find slugs.",
-    ),
+  slug: z.string().describe("Component slug, e.g. 'accordion', 'button', 'date-picker'."),
 });
+type Args = z.infer<typeof schema>;
 
 export const getComponentTool = {
   name: "get_component",
@@ -20,18 +18,11 @@ export const getComponentTool = {
     "To write markup for the component, start from get_component_markup (USWDS's own render) " +
     "rather than from memory. For components that compose multi-field forms (e.g. form), " +
     "check the relatedTemplates field for full-page form templates.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: {
-        type: "string",
-        description: "Component slug, e.g. 'accordion', 'button', 'date-picker'.",
-      },
-    },
-    required: ["slug"],
-  },
-  async handler(args: unknown, store: ContentStore) {
-    const { slug } = schema.parse(args);
+  schema,
+  inputSchema: toInputSchema(schema),
+  annotations: READ_ONLY_ANNOTATIONS,
+  async handler(args: Args, store: ContentStore) {
+    const { slug } = args;
     const component = store.components.get(slug);
 
     if (!component) {

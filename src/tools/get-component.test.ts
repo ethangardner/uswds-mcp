@@ -35,10 +35,6 @@ describe("getComponentTool", () => {
     expect(result.content[0].text).toContain("button");
   });
 
-  it("rejects a missing slug", async () => {
-    await expect(getComponentTool.handler({}, makeFixtureStore())).rejects.toThrow();
-  });
-
   it("documents relatedTemplates in its tool description", () => {
     expect(getComponentTool.description).toContain("relatedTemplates");
   });

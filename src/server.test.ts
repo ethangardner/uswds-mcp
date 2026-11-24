@@ -25,6 +25,18 @@ const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
   search: { query: "accordion" },
 };
 
+// One argument per tool whose type is wrong, naming the field the bad value is under.
+const WRONG_TYPE_ARGS: Record<string, { args: Record<string, unknown>; field: string }> = {
+  get_component: { args: { slug: 123 }, field: "slug" },
+  get_component_markup: { args: { slug: 123 }, field: "slug" },
+  get_template: { args: { slug: 123 }, field: "slug" },
+  get_template_markup: { args: { slug: 123 }, field: "slug" },
+  get_pattern: { args: { slug: 123 }, field: "slug" },
+  get_utility: { args: { slug: 123 }, field: "slug" },
+  get_design_tokens: { args: { category: 123 }, field: "category" },
+  search: { args: { limit: "ten" }, field: "limit" },
+};
+
 async function connectedClient() {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   const server = createMcpServer(makeFixtureStore());
@@ -46,6 +58,30 @@ describe("MCP server wiring (in-memory transport)", () => {
       expect(tool.description.length).toBeGreaterThan(0);
     }
   });
+
+  it("marks every tool read-only, since none of them write or call outside this server's own data", async () => {
+    const client = await connectedClient();
+
+    const { tools } = await client.listTools();
+
+    for (const tool of tools) {
+      expect(tool.annotations?.readOnlyHint).toBe(true);
+    }
+  });
+
+  it.each(Object.entries(WRONG_TYPE_ARGS))(
+    "rejects %s's wrong-type argument with a message naming the field, not a raw ZodError dump",
+    async (name, { args, field }) => {
+      const client = await connectedClient();
+
+      const result = await client.callTool({ name, arguments: args });
+
+      expect(result.isError).toBe(true);
+      const text = (result.content as Array<{ text: string }>)[0].text;
+      expect(text.startsWith(field)).toBe(true);
+      expect(text).not.toContain("ZodError");
+    },
+  );
 
   it("calling every registered tool with minimal valid input dispatches without an uncaught exception", async () => {
     const client = await connectedClient();

@@ -18,8 +18,4 @@ describe("getUtilityTool", () => {
     expect(result.content[0].text).toContain("not found");
     expect(result.content[0].text).toContain("border");
   });
-
-  it("throws on missing required slug", () => {
-    expect(() => getUtilityTool.handler({}, makeFixtureStore())).toThrow();
-  });
 });

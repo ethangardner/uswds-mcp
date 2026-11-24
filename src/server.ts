@@ -4,7 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { loadAllContent } from "./loaders/index.js";
 import { TOOLS } from "./tools/index.js";
-import { errorResult } from "./lib/tool-result.js";
+import { errorResult, invalidArgsResult } from "./lib/tool-result.js";
 import { ensurePinnedTree } from "./lib/pinned-tree.js";
 import { SITE_PIN, SOURCE_PIN, USWDS_VERSION, pinnedTreeDir } from "./config.js";
 import type { ContentStore } from "./types.js";
@@ -29,6 +29,7 @@ export function createMcpServer(store: ContentStore): Server {
       name: t.name,
       description: t.description,
       inputSchema: t.inputSchema,
+      annotations: t.annotations,
     })),
   }));
 
@@ -37,8 +38,10 @@ export function createMcpServer(store: ContentStore): Server {
     if (!tool) {
       return errorResult(`Unknown tool: ${request.params.name}`);
     }
+    const parsed = tool.schema.safeParse(request.params.arguments ?? {});
+    if (!parsed.success) return invalidArgsResult(parsed.error);
     try {
-      return await tool.handler(request.params.arguments, store);
+      return await tool.handler(parsed.data, store);
     } catch (err) {
       return errorResult(String(err));
     }
