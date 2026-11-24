@@ -10,6 +10,7 @@ import { devAssetNote, NoGoldenMarkupError, readGolden } from "../golden/markup.
 import { markupRequiresJs } from "../lib/js-requirements.js";
 import { findTemplate } from "../lib/template-lookup.js";
 import { defineTool } from "../lib/tool-schema.js";
+import { findComponent } from "../lib/component-lookup.js";
 
 const schema = z.object({
   slug: z.string().describe("Component slug, e.g. 'accordion', 'alert', 'date-picker'."),
@@ -40,7 +41,7 @@ export const getComponentMarkupTool = defineTool({
   async handler(args, store): Promise<ToolResult> {
     const { slug, variant } = args;
 
-    const component = store.components.get(slug);
+    const component = findComponent(store.components, slug);
     if (!component) {
       const template = findTemplate(store.templates, slug);
       if (template) {
@@ -52,7 +53,7 @@ export const getComponentMarkupTool = defineTool({
     try {
       const golden = await readGolden(component.package, { variant });
       return jsonResult({
-        component: slug,
+        component: component.slug,
         package: golden.package,
         variant: golden.variant,
         template: golden.template,
@@ -66,7 +67,7 @@ export const getComponentMarkupTool = defineTool({
       if (err instanceof NoGoldenMarkupError) {
         const pkg = component.package ? ` (package ${component.package})` : "";
         return errorResult(
-          `"${slug}" has no rendered markup${pkg}. Use get_component for its guidance.`,
+          `"${component.slug}" has no rendered markup${pkg}. Use get_component for its guidance.`,
         );
       }
       return errorResult(err instanceof Error ? err.message : String(err));

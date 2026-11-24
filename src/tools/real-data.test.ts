@@ -43,12 +43,24 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
   });
 
-  it("get_component('accordion') returns real guidance", async () => {
-    const result = await getComponentTool.run({ slug: "accordion" }, store);
+  it.each([
+    ["accordion"],
+    // Guidance lives under _components/sidenav/guidance/ on disk, a directory name that differs
+    // from this permalink-derived slug — regression check for the loader bug that left it empty.
+    ["side-navigation"],
+  ])("get_component('%s') returns real guidance", async (slug) => {
+    const result = await getComponentTool.run({ slug }, store);
     const payload = JSON.parse(result.content[result.content.length - 1].text);
 
-    expect(payload.slug).toBe("accordion");
+    expect(payload.slug).toBe(slug);
     expect(payload.guidance.whenToUse).toBeTruthy();
+  });
+
+  it("get_component resolves 'sidenav', side-navigation's package name without usa-", async () => {
+    const result = await getComponentTool.run({ slug: "sidenav" }, store);
+    const payload = JSON.parse(result.content[result.content.length - 1].text);
+
+    expect(payload.slug).toBe("side-navigation");
   });
 
   it.each([
