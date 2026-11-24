@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { makeFixtureStore } from "./test-support/fixture-store.js";
+import { buildComponent, makeFixtureStore } from "./test-support/fixture-store.js";
 import { getComponentTool } from "./get-component.js";
 
 describe("getComponentTool", () => {
@@ -41,20 +41,27 @@ describe("getComponentTool", () => {
 
   it("attaches relatedTemplates when the component composes multi-field forms", async () => {
     const store = makeFixtureStore();
-    store.components.set("form", {
-      slug: "form",
-      title: "Form",
-      lead: "Forms allow users to enter data.",
-      permalink: "/components/form/",
-      package: "usa-form",
-      status: "recommended",
-      variants: [],
-      settings: [],
-      guidance: {},
-    });
+    store.components.set("form", buildComponent("form", { title: "Form" }));
     const result = await getComponentTool.run({ slug: "form" }, store);
     const payload = JSON.parse(result.content[0].text);
     expect(payload.relatedTemplates).toBeDefined();
+    expect(payload.relatedTemplates[0].template).toBe("name-form");
+  });
+
+  it.each([
+    ["a case-insensitive slug", "ACCORDION", "accordion"],
+    ["a package name", "usa-button", "button"],
+  ])("resolves %s (%s) to the component", async (_label, slug, expected) => {
+    const result = await getComponentTool.run({ slug }, makeFixtureStore());
+    const payload = JSON.parse(result.content.at(-1)!.text);
+    expect(payload.slug).toBe(expected);
+  });
+
+  it("resolves relatedTemplates when the component is looked up by an alias", async () => {
+    const store = makeFixtureStore();
+    store.components.set("form", buildComponent("form", { title: "Form" }));
+    const result = await getComponentTool.run({ slug: "usa-form" }, store);
+    const payload = JSON.parse(result.content[0].text);
     expect(payload.relatedTemplates[0].template).toBe("name-form");
   });
 });

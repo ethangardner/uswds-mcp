@@ -113,6 +113,14 @@ describe("get_component_markup", () => {
   );
 
   it.each([
+    ["a case-insensitive slug", "ACCORDION", "accordion"],
+    ["a package name", "usa-accordion", "accordion"],
+  ])("resolves %s (%s) to the canonical slug in the payload", async (_label, slug, expected) => {
+    const result = await call({ slug, variant: "bordered" });
+    expect(JSON.parse(result.content[0].text).component).toBe(expected);
+  });
+
+  it.each([
     [
       "unrendered",
       /^"unrendered" has no rendered markup \(package usa-unrendered\)\. Use get_component for its guidance/,

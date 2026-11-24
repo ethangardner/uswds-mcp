@@ -3,6 +3,7 @@ import { releaseTag } from "../config.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { COMPONENT_RELATED_TEMPLATES } from "../lib/related-templates.js";
 import { defineTool } from "../lib/tool-schema.js";
+import { findComponent } from "../lib/component-lookup.js";
 
 const schema = z.object({
   slug: z.string().describe("Component slug, e.g. 'accordion', 'button', 'date-picker'."),
@@ -19,13 +20,13 @@ export const getComponentTool = defineTool({
   schema,
   async handler(args, store) {
     const { slug } = args;
-    const component = store.components.get(slug);
+    const component = findComponent(store.components, slug);
 
     if (!component) {
       return notFoundResult("Component", slug, store.components.keys());
     }
 
-    const relatedTemplates = COMPONENT_RELATED_TEMPLATES[slug];
+    const relatedTemplates = COMPONENT_RELATED_TEMPLATES[component.slug];
 
     const payload = {
       ...component,
