@@ -14,7 +14,8 @@ export const getPatternTool = defineTool({
     "Get the full guidance document for a USWDS UX pattern including when to use, " +
     "do's and don'ts, accessibility guidance, conditional guidance items requiring " +
     "user decisions, and related components. If the response contains a " +
-    "conditionalGuidance field, those items MUST be presented to the user before implementing.",
+    "conditionalGuidance field, confirm those items with the user before implementing " +
+    "the parts of the pattern they affect.",
   schema,
   async handler(args, store) {
     const { slug } = args;
@@ -38,8 +39,7 @@ export const getPatternTool = defineTool({
     if (hasConditional) {
       const annotation = [
         `⚠️ CONDITIONAL GUIDANCE: This pattern contains ${pattern.conditionalGuidance.length} item(s) that require program-specific decisions.`,
-        `You MUST present each item in the "conditionalGuidance" field to the user and get their input before implementing.`,
-        `Do not assume answers to these questions.`,
+        `The guidance leaves these decisions to the program implementing the pattern. Confirm each item in the "conditionalGuidance" field with the user before implementing the part of the pattern it affects, rather than assuming an answer.`,
         "",
       ].join("\n");
 
