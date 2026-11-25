@@ -21,6 +21,14 @@ describe("getPatternTool", () => {
     expect(result.content[0].text).toContain("Report a problem");
   });
 
+  it("names the conditional guidance item count without saying it MUST be presented", async () => {
+    const result = await getPatternTool.handler({ slug: "report-a-problem" }, makeFixtureStore());
+
+    expect(result.content[0].text).not.toMatch(/\bMUST\b/);
+    expect(getPatternTool.description).not.toMatch(/\bMUST\b/);
+    expect(result.content[0].text).toContain("CONDITIONAL GUIDANCE: This pattern contains 1 item");
+  });
+
   it("returns a not-found error listing available slugs", async () => {
     const result = await getPatternTool.handler({ slug: "nope" }, makeFixtureStore());
 
