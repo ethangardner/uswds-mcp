@@ -1,16 +1,14 @@
 import { z } from "zod";
 import { releaseTag } from "../config.js";
-import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { COMPONENT_RELATED_TEMPLATES } from "../lib/related-templates.js";
-import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
   slug: z.string().describe("Component slug, e.g. 'accordion', 'button', 'date-picker'."),
 });
-type Args = z.infer<typeof schema>;
 
-export const getComponentTool = {
+export const getComponentTool = defineTool({
   name: "get_component",
   description:
     "Get complete documentation for a single USWDS component including guidance, variants, " +
@@ -19,9 +17,7 @@ export const getComponentTool = {
     "rather than from memory. For components that compose multi-field forms (e.g. form), " +
     "check the relatedTemplates field for full-page form templates.",
   schema,
-  inputSchema: toInputSchema(schema),
-  annotations: READ_ONLY_ANNOTATIONS,
-  async handler(args: Args, store: ContentStore) {
+  async handler(args, store) {
     const { slug } = args;
     const component = store.components.get(slug);
 
@@ -61,4 +57,4 @@ export const getComponentTool = {
 
     return jsonResult(payload);
   },
-};
+});

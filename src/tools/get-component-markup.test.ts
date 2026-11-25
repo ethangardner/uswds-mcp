@@ -34,7 +34,7 @@ const store = {
   ]),
 } as ContentStore;
 
-const call = (args: unknown) => getComponentMarkupTool.handler(args, store);
+const call = (args: unknown) => getComponentMarkupTool.run(args, store);
 
 describe("get_component_markup", () => {
   beforeEach(() => {

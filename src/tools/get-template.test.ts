@@ -4,7 +4,7 @@ import { getTemplateTool } from "./get-template.js";
 
 describe("getTemplateTool", () => {
   it("returns full template documentation with guidance and metadata", async () => {
-    const result = await getTemplateTool.handler({ slug: "landing" }, makeFixtureStore());
+    const result = await getTemplateTool.run({ slug: "landing" }, makeFixtureStore());
     const data = JSON.parse(result.content[0].text);
 
     expect(data.slug).toBe("landing");
@@ -22,13 +22,13 @@ describe("getTemplateTool", () => {
     ["usa-landing", "landing"],
     ["address", "address-form"],
   ])("finds the template named %s as %s", async (slug, expected) => {
-    const result = await getTemplateTool.handler({ slug }, makeFixtureStore());
+    const result = await getTemplateTool.run({ slug }, makeFixtureStore());
 
     expect(JSON.parse(result.content[0].text).slug).toBe(expected);
   });
 
   it("returns not found for unknown template slugs", async () => {
-    const result = await getTemplateTool.handler({ slug: "unknown-template" }, makeFixtureStore());
+    const result = await getTemplateTool.run({ slug: "unknown-template" }, makeFixtureStore());
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain('Template "unknown-template" not found');
   });

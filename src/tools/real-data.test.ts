@@ -31,20 +31,20 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ["table", "compact", "usa-table--scrollable~compact", "usa-table--compact"],
     ["text-input", "showcase", "usa-input--showcase", 'role="alert"'],
   ])("get_component_markup(%s, %s) renders %s", async (slug, variant, expected, markup) => {
-    const result = await getComponentMarkupTool.handler({ slug, variant }, store);
+    const result = await getComponentMarkupTool.run({ slug, variant }, store);
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
   });
 
   it("get_design_tokens('spacing') returns the site's spacing scale", () => {
-    const result = getDesignTokensTool.handler({ category: "spacing" }, store);
+    const result = getDesignTokensTool.run({ category: "spacing" }, store);
 
     expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
   });
 
   it("get_component('accordion') returns real guidance", async () => {
-    const result = await getComponentTool.handler({ slug: "accordion" }, store);
+    const result = await getComponentTool.run({ slug: "accordion" }, store);
     const payload = JSON.parse(result.content[result.content.length - 1].text);
 
     expect(payload.slug).toBe("accordion");
@@ -58,14 +58,14 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     for (const [slug, entries] of Object.entries(table)) {
       expect(store[kind].has(slug), slug).toBe(true);
       for (const { template } of entries) {
-        const markup = await getTemplateMarkupTool.handler({ slug: template }, store);
+        const markup = await getTemplateMarkupTool.run({ slug: template }, store);
         expect(markup.isError, template).toBeFalsy();
       }
     }
   });
 
   it("search('accordion') surfaces the accordion component in the top 3 results", async () => {
-    const result = searchTool.handler({ query: "accordion" }, store);
+    const result = searchTool.run({ query: "accordion" }, store);
     const results = JSON.parse(result.content[0].text);
 
     expect(
@@ -78,7 +78,7 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
   });
 
   it("search('form validation') returns plausible, non-empty results", async () => {
-    const result = searchTool.handler({ query: "form validation" }, store);
+    const result = searchTool.run({ query: "form validation" }, store);
     const results = JSON.parse(result.content[0].text);
 
     expect(results.length).toBeGreaterThan(0);

@@ -39,7 +39,7 @@ const store = makeFixtureStore({
 });
 
 const call = async (args: unknown) => {
-  const result = await getTemplateMarkupTool.handler(args, store);
+  const result = await getTemplateMarkupTool.run(args, store);
   return { ...result, text: result.content[0].text };
 };
 

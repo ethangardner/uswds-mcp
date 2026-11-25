@@ -2,8 +2,8 @@ import { z } from "zod";
 import { search } from "../lib/search-index.js";
 import { LISTINGS } from "../lib/listings.js";
 import { jsonResult } from "../lib/tool-result.js";
-import { CONTENT_TYPES, type ContentStore } from "../types.js";
-import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
+import { CONTENT_TYPES } from "../types.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const SEARCH_TYPES = [...CONTENT_TYPES, "all"] as const;
 
@@ -27,9 +27,8 @@ const schema = z.object({
     .default(10)
     .describe("Max ranked results for a query, 1-20. Defaults to 10. Listing returns every item."),
 });
-type Args = z.infer<typeof schema>;
 
-export const searchTool = {
+export const searchTool = defineTool({
   name: "search",
   description:
     "Search USWDS components, templates, patterns, and utilities by keyword, or list them. With a " +
@@ -37,9 +36,7 @@ export const searchTool = {
     "`type`, keyed by type: summaries, except that type 'utility' lists full entries with their " +
     "classes. Use the slugs with get_component, get_template, get_pattern or get_utility.",
   schema,
-  inputSchema: toInputSchema(schema),
-  annotations: READ_ONLY_ANNOTATIONS,
-  handler(args: Args, store: ContentStore) {
+  handler(args, store) {
     const { query, type, limit } = args;
     if (!query.trim()) {
       const types = type === "all" ? CONTENT_TYPES : [type];
@@ -49,4 +46,4 @@ export const searchTool = {
     }
     return jsonResult(search(store.searchIndex, query, type, limit));
   },
-};
+});

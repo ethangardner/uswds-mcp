@@ -4,7 +4,7 @@ import { getPatternTool } from "./get-pattern.js";
 
 describe("getPatternTool", () => {
   it("returns full pattern doc with resolvedRef and no banner when there is no conditional guidance", async () => {
-    const result = await getPatternTool.handler({ slug: "create-account" }, makeFixtureStore());
+    const result = await getPatternTool.run({ slug: "create-account" }, makeFixtureStore());
 
     expect(result.content).toHaveLength(1);
     expect(result.content[0].text).not.toContain("CONDITIONAL GUIDANCE");
@@ -14,7 +14,7 @@ describe("getPatternTool", () => {
   });
 
   it("prepends a CONDITIONAL GUIDANCE banner into the same text block when conditionalGuidance is non-empty", async () => {
-    const result = await getPatternTool.handler({ slug: "report-a-problem" }, makeFixtureStore());
+    const result = await getPatternTool.run({ slug: "report-a-problem" }, makeFixtureStore());
 
     expect(result.content).toHaveLength(1);
     expect(result.content[0].text).toContain("CONDITIONAL GUIDANCE");
@@ -22,7 +22,7 @@ describe("getPatternTool", () => {
   });
 
   it("returns a not-found error listing available slugs", async () => {
-    const result = await getPatternTool.handler({ slug: "nope" }, makeFixtureStore());
+    const result = await getPatternTool.run({ slug: "nope" }, makeFixtureStore());
 
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("create-account");

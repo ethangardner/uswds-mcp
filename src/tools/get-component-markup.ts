@@ -1,9 +1,8 @@
 import { z } from "zod";
-import type { ContentStore } from "../types.js";
 import { errorResult, jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
 import { NoGoldenMarkupError, readGolden } from "../golden/markup.js";
 import { findTemplate } from "../lib/template-lookup.js";
-import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
   slug: z.string().describe("Component slug, e.g. 'accordion', 'alert', 'date-picker'."),
@@ -16,9 +15,8 @@ const schema = z.object({
         "variant. An ambiguous end is rejected with the candidates; pass the full id.",
     ),
 });
-type Args = z.infer<typeof schema>;
 
-export const getComponentMarkupTool = {
+export const getComponentMarkupTool = defineTool({
   name: "get_component_markup",
   description:
     "Get the markup USWDS's own template renders for a component, to start from instead of " +
@@ -31,10 +29,8 @@ export const getComponentMarkupTool = {
     "sample's level is only what USWDS's template renders. A page has only one h1, so lower " +
     "an h1 in the sample if the page already has one.",
   schema,
-  inputSchema: toInputSchema(schema),
-  annotations: READ_ONLY_ANNOTATIONS,
   /** Render the component's variant from the server's USWDS source, at the pinned version. */
-  async handler(args: Args, store: ContentStore): Promise<ToolResult> {
+  async handler(args, store): Promise<ToolResult> {
     const { slug, variant } = args;
 
     const component = store.components.get(slug);
@@ -70,4 +66,4 @@ export const getComponentMarkupTool = {
       return errorResult(err instanceof Error ? err.message : String(err));
     }
   },
-};
+});
