@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, onTestFinished } from "vitest";
 import { rm } from "node:fs/promises";
 import { writeTree } from "../lib/test-support/file-tree.js";
+import { BUTTON_STATE_DEMO } from "./test-support/button-state.js";
 import { planRenders, renderCase, type DataMapping, type RenderPlan } from "./render.js";
 
 const SSN = "packages/usa-mask/src/content/usa-mask-ssn.json";
@@ -36,6 +37,14 @@ const FIXTURE = {
   [SSN]: '{ "mask": "ssn" }',
   [IGNORED]: '{ "mask": "ignored" }',
   [IGNORED_BY_NAME]: '{ "mask": "draft" }',
+  "packages/usa-button/src/usa-button.twig":
+    '<button class="usa-button  ">Default</button>\n\n' +
+    '<button class="usa-button  usa-button--hover">Hover</button>\n\n' +
+    '<button class="usa-button  usa-button--active">Active</button>\n\n' +
+    '<button class="usa-button  usa-focus">Focus</button>\n' +
+    '<a class="usa-link usa-focus">Focused link</a>\n' +
+    '<button class="usa-button usa-button--secondary">Secondary</button>\n' +
+    '<div>\n  <button class="usa-button usa-button--hover">Hover</button>\n  <span>kept</span>\n</div>\n',
 };
 
 const mapped: Record<string, DataMapping> = {
@@ -171,5 +180,21 @@ describe("renderCase", () => {
 
   it("throws on a template that fails to render", async () => {
     await expect(html("usa-broken/usa-broken")).rejects.toThrow();
+  });
+
+  it("drops Storybook-only state elements (hover, active, focus) but keeps the rest", async () => {
+    const markup = await html("usa-button/usa-button");
+
+    expect(markup).not.toMatch(BUTTON_STATE_DEMO);
+    expect(markup).toContain(">Default</button>");
+    expect(markup).not.toContain(">Focus</button>");
+    expect(markup).toContain('<a class="usa-link usa-focus">Focused link</a>');
+    expect(markup).toContain('<button class="usa-button usa-button--secondary">Secondary</button>');
+  });
+
+  it("leaves no indentation behind where it strips an element", async () => {
+    const markup = await html("usa-button/usa-button");
+
+    expect(markup).toContain("<div>\n  <span>kept</span>\n</div>");
   });
 });

@@ -4,10 +4,17 @@ import {
   errorResult,
   invalidArgsResult,
   jsonResult,
+  markupKindRedirectResult,
   notFoundResult,
   type ToolResult,
 } from "../lib/tool-result.js";
-import { NoGoldenMarkupError, readGolden, resolveVariant, variantsOf } from "../golden/markup.js";
+import {
+  devAssetNote,
+  NoGoldenMarkupError,
+  readGolden,
+  resolveVariant,
+  variantsOf,
+} from "../golden/markup.js";
 import { findTemplate, twigId } from "../lib/template-lookup.js";
 import { TEMPLATE_SLUG_PROPERTY } from "./get-template.js";
 
@@ -48,7 +55,13 @@ export const getTemplateMarkupTool = {
     const { slug, variant } = parsed.data;
 
     const template = findTemplate(store.templates, slug);
-    if (!template) return notFoundResult("Template", slug, store.templates.keys());
+    if (!template) {
+      const component = store.components.get(slug);
+      if (component) {
+        return markupKindRedirectResult(slug, "component", component.slug);
+      }
+      return notFoundResult("Template", slug, store.templates.keys());
+    }
 
     try {
       const base = twigId(template);
@@ -70,6 +83,7 @@ export const getTemplateMarkupTool = {
         uswdsVersion: golden.ref,
         markup: golden.markup,
         availableVariants: own,
+        ...devAssetNote(golden.markup),
       });
     } catch (err) {
       if (err instanceof NoGoldenMarkupError) {
