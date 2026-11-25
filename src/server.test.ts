@@ -142,7 +142,7 @@ describe("MCP server wiring (in-memory transport)", () => {
             "openWorldHint": false,
             "readOnlyHint": true,
           },
-          "description": "Get the full guidance document for a USWDS UX pattern including when to use, do's and don'ts, accessibility guidance, conditional guidance items requiring user decisions, and related components. If the response contains a conditionalGuidance field, those items MUST be presented to the user before implementing.",
+          "description": "Get the full guidance document for a USWDS UX pattern including when to use, do's and don'ts, accessibility guidance, conditional guidance items requiring user decisions, and related components. If the response contains a conditionalGuidance field, confirm those items with the user before implementing the parts of the pattern they affect.",
           "fields": {
             "slug": "Pattern slug. Use search to find slugs.",
           },

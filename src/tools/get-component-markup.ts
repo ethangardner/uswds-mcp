@@ -1,6 +1,13 @@
 import { z } from "zod";
-import { errorResult, jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
-import { NoGoldenMarkupError, readGolden } from "../golden/markup.js";
+import {
+  errorResult,
+  jsonResult,
+  markupKindRedirectResult,
+  notFoundResult,
+  type ToolResult,
+} from "../lib/tool-result.js";
+import { devAssetNote, NoGoldenMarkupError, readGolden } from "../golden/markup.js";
+import { markupRequiresJs } from "../lib/js-requirements.js";
 import { findTemplate } from "../lib/template-lookup.js";
 import { defineTool } from "../lib/tool-schema.js";
 
@@ -37,10 +44,7 @@ export const getComponentMarkupTool = defineTool({
     if (!component) {
       const template = findTemplate(store.templates, slug);
       if (template) {
-        return errorResult(
-          `"${slug}" is a page or form template, not a component. ` +
-            `Use get_template_markup with slug "${template.slug}" for its markup.`,
-        );
+        return markupKindRedirectResult(slug, "template", template.slug);
       }
       return notFoundResult("Component", slug, store.components.keys());
     }
@@ -54,7 +58,9 @@ export const getComponentMarkupTool = defineTool({
         template: golden.template,
         uswdsVersion: golden.ref,
         markup: golden.markup,
+        requiresJs: !!component.jsInitialization?.requiresJs || markupRequiresJs(golden.markup),
         availableVariants: golden.variants,
+        ...devAssetNote(golden.markup),
       });
     } catch (err) {
       if (err instanceof NoGoldenMarkupError) {
