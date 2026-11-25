@@ -1,12 +1,28 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
+import { writeTree } from "../lib/test-support/file-tree.js";
 import type { Component } from "../types.js";
 
 let siteRoot: string;
 let cleanup: () => Promise<void>;
-let loadComponents: () => Promise<Map<string, Component>>;
+let loadComponents: (sourceRoot?: string) => Promise<Map<string, Component>>;
+
+function componentFrontMatter(slug: string, pkg: string, title = slug) {
+  return [
+    "---",
+    "type: component",
+    `title: ${title}`,
+    `permalink: /components/${slug}/`,
+    "component:",
+    `  name: ${slug}`,
+    "  status: recommended",
+    `  package: ${pkg}`,
+    "---",
+    "Body.",
+  ].join("\n");
+}
 
 beforeAll(async () => {
   ({ siteRoot, cleanup } = await pinnedSiteFixture());
@@ -71,5 +87,60 @@ describe("loadComponents — resilience to malformed/missing external content", 
 
     expect(good?.packageInfo).toBeUndefined();
     expect(good?.lifecycleStatus).toBeUndefined();
+  });
+});
+
+describe("loadComponents — requiresJs from the source tree", () => {
+  const SLUGS = ["has-js", "no-js", "table"];
+  let sourceRoot: string;
+
+  beforeAll(async () => {
+    // Every package depends on uswds-core (a Sass dependency), so a fix that still keys off
+    // dependency names instead of the source tree would wrongly flag all or none.
+    await writeTree(
+      {
+        ...Object.fromEntries(
+          SLUGS.map((slug) => [
+            `_components/${slug}/${slug}.md`,
+            componentFrontMatter(slug, `usa-${slug}`),
+          ]),
+        ),
+        "_data/packages.yml": SLUGS.flatMap((slug) => [
+          `- name: usa-${slug}`,
+          "  fullSize: 1",
+          "  sourceSize: 1",
+          "  dependencies: [uswds-core]",
+        ]).join("\n"),
+      },
+      siteRoot,
+    );
+    sourceRoot = await writeTree({
+      "packages/usa-has-js/src/index.js": "// initializes behavior",
+      "packages/usa-table/src/index.js": "th[data-sortable]",
+    });
+  });
+
+  afterAll(async () => {
+    await rm(sourceRoot, { recursive: true, force: true });
+    await rm(path.join(siteRoot, "_data/packages.yml"), { force: true });
+    await Promise.all(
+      SLUGS.map((slug) => rm(path.join(siteRoot, "_components", slug), { recursive: true })),
+    );
+  });
+
+  it("flags requiresJs only for the package with packages/<pkg>/src/index.js", async () => {
+    const components = await loadComponents(sourceRoot);
+
+    expect(components.get("has-js")?.jsInitialization).toMatchObject({ requiresJs: true });
+    expect(components.get("no-js")?.jsInitialization).toBeUndefined();
+  });
+
+  it("does not flag a conditional package, and says when it needs JS", async () => {
+    const components = await loadComponents(sourceRoot);
+
+    expect(components.get("table")?.jsInitialization).toMatchObject({
+      requiresJs: false,
+      requiredWhen: expect.stringContaining("sortable"),
+    });
   });
 });

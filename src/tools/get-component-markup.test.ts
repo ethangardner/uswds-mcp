@@ -27,7 +27,10 @@ const store = {
       ["accordion", "usa-accordion"],
       ["unrendered", "usa-unrendered"],
       ["data-visualizations", ""],
-    ].map(([slug, pkg]) => [slug, { slug, package: pkg } as Component]),
+    ].map(([slug, pkg]) => [
+      slug,
+      { slug, package: pkg, jsInitialization: { requiresJs: slug === "accordion" } } as Component,
+    ]),
   ),
   templates: new Map([
     ["landing", buildTemplate("landing", { permalink: "/templates/landing-page/" })],
@@ -67,9 +70,46 @@ describe("get_component_markup", () => {
       template: "packages/usa-accordion/src/usa-accordion.twig",
       uswdsVersion: "v3.14.0",
       markup: golden.markup,
+      requiresJs: true,
       availableVariants: golden.variants,
     });
   });
+
+  it.each([
+    ["always", { requiresJs: true }, "<div></div>", true],
+    ["none", undefined, "<div></div>", false],
+    [
+      "none, but markup has another package's hook",
+      undefined,
+      '<a class="usa-button" href="#">',
+      true,
+    ],
+    [
+      "conditional, markup has the hook",
+      { requiresJs: false, requiredWhen: "sortable" },
+      "<th data-sortable>",
+      true,
+    ],
+    [
+      "conditional, markup lacks the hook",
+      { requiresJs: false, requiredWhen: "sortable" },
+      "<th>",
+      false,
+    ],
+  ])(
+    "reports requiresJs for the variant returned: %s",
+    async (_name, jsInitialization, markup, expected) => {
+      const table = { slug: "table", package: "usa-table", jsInitialization } as Component;
+      read.mockResolvedValue({ ...golden, package: "usa-table", markup });
+
+      const result = await getComponentMarkupTool.handler({ slug: "table" }, {
+        ...store,
+        components: new Map([["table", table]]),
+      } as ContentStore);
+
+      expect(JSON.parse(result.content[0].text).requiresJs).toBe(expected);
+    },
+  );
 
   it.each([
     [
