@@ -12,7 +12,8 @@ export interface ComponentSetting {
 }
 
 export interface JsInitialization {
-  requiresJs: boolean;
+  requiresJs: boolean; // every use of the component needs the USWDS JS bundle
+  requiredWhen?: string; // set when only some uses do (e.g. a sortable table)
   requiresInitScript: boolean; // needs uswds-init.js in <head>
   initNote?: string; // human-readable explanation
 }

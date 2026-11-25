@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ContentStore } from "../types.js";
 import { errorResult, jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
 import { NoGoldenMarkupError, readGolden } from "../golden/markup.js";
+import { markupRequiresJs } from "../lib/js-requirements.js";
 import { findTemplate } from "../lib/template-lookup.js";
 
 const schema = z.object({
@@ -69,6 +70,10 @@ export const getComponentMarkupTool = {
         template: golden.template,
         uswdsVersion: golden.ref,
         markup: golden.markup,
+        requiresJs:
+          !!component.jsInitialization?.requiresJs ||
+          (!!component.jsInitialization?.requiredWhen &&
+            markupRequiresJs(golden.package, golden.markup)),
         availableVariants: golden.variants,
       });
     } catch (err) {
