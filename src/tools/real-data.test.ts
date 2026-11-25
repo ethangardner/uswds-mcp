@@ -84,6 +84,16 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     expect(results.length).toBeGreaterThan(0);
   });
 
+  it("no pattern lists the same item in both dos and donts", () => {
+    const offenders = [...store.patterns]
+      .map(
+        ([slug, pattern]) => [slug, pattern.dos.filter((d) => pattern.donts.includes(d))] as const,
+      )
+      .filter(([, overlap]) => overlap.length > 0);
+
+    expect(offenders).toEqual([]);
+  });
+
   it.each([
     ["alert", false],
     ["tooltip", true],
