@@ -1,6 +1,7 @@
 import path from "node:path";
 import { glob } from "glob";
 import { parseFrontMatter, readGuidanceFile, loadInitNote } from "../lib/frontmatter.js";
+import { CONDITIONAL_JS, jsRequirement } from "../lib/js-requirements.js";
 import { tryLoadYaml } from "../lib/yaml-loader.js";
 import {
   COMPONENTS_DIR,
@@ -8,6 +9,7 @@ import {
   PACKAGES_FILE,
   LIFECYCLE_FILE,
   SITE_DIR,
+  USWDS_SOURCE_ROOT,
 } from "../config.js";
 import type {
   Component,
@@ -93,22 +95,24 @@ async function aggregateVariantGuidance(
   return [topLevel, ...variantGuidance].filter(Boolean).join("\n\n---\n\n");
 }
 
+/**
+ * Work out what JS and init-script setup a component needs.
+ *
+ * @param slug - Component slug, used for the init-script list.
+ * @param sourceRoot - Directory containing `packages/`.
+ * @param pkgName - The component's USWDS package.
+ * @returns `undefined` when it needs neither JS nor the init script. `requiresJs` is true only
+ *   when every use needs JS; packages whose JS acts on specific markup get `requiredWhen`.
+ */
 async function detectJsInitialization(
   slug: string,
-  guidanceDir: string,
+  sourceRoot: string,
   pkgName: string,
-  packagesByName: Map<string, PackageInfo>,
 ): Promise<JsInitialization | undefined> {
   const requiresInitScript = INIT_REQUIRED_COMPONENTS.has(slug);
-
-  // Check if package has JS dependencies or files
-  const pkgInfo = packagesByName.get(pkgName);
-  const requiresJs =
-    !!pkgInfo &&
-    (pkgInfo.dependencies.includes("uswds-core") ||
-      pkgInfo.dependencies.some((d) => d.startsWith("usa-")));
-
-  if (!requiresJs && !requiresInitScript) return undefined;
+  const requirement = jsRequirement(sourceRoot, pkgName);
+  const requiresJs = requirement === "always";
+  const requiredWhen = requirement === "conditional" ? CONDITIONAL_JS[pkgName].when : undefined;
 
   let initNote: string | undefined;
   if (requiresInitScript) {
@@ -121,14 +125,21 @@ async function detectJsInitialization(
     }
   }
 
-  return {
-    requiresJs,
-    requiresInitScript,
-    initNote,
-  };
+  if (!requiresJs && !requiresInitScript && !requiredWhen) return undefined;
+
+  return { requiresJs, requiredWhen, requiresInitScript, initNote };
 }
 
-export async function loadComponents(): Promise<Map<string, Component>> {
+/**
+ * Load every component's guidance, settings, package and lifecycle data from the pinned site.
+ *
+ * @param sourceRoot - The directory containing `packages/`, used to detect `requiresJs`; tests
+ *   pass a fixture.
+ * @returns Components keyed by slug. Files with invalid front matter are skipped with a warning.
+ */
+export async function loadComponents(
+  sourceRoot = USWDS_SOURCE_ROOT,
+): Promise<Map<string, Component>> {
   // Load init-note.html for include resolution
   await loadInitNote(path.join(SITE_DIR, "_includes"));
 
@@ -225,7 +236,7 @@ export async function loadComponents(): Promise<Map<string, Component>> {
       ]);
 
       const pkg = data.component?.package ?? "";
-      const jsInitialization = await detectJsInitialization(slug, guidanceDir, pkg, packagesByName);
+      const jsInitialization = await detectJsInitialization(slug, sourceRoot, pkg);
 
       const component: Component = {
         slug,
