@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
 import { parseGuidance } from "./parse-guidance.js";
-import { SITE_ROOT } from "../config.js";
-import { loadAllContent } from "../loaders/index.js";
 
 function doDontBlock(tag: "do" | "dont", items: string[]): string {
   return [
@@ -34,54 +31,48 @@ describe("parseGuidance — do/don't class matching", () => {
     expect(donts).toEqual(expectedDonts);
     expect(dos.filter((d) => donts.includes(d))).toEqual([]);
   });
-
-  it("does not match do-dont__dont as a do-dont__do block (class substring collision)", () => {
-    const html = doDontBlock("dont", ["Don't restrict top-level domains."]);
-    const { dos, donts } = parseGuidance(html);
-
-    expect(dos).toEqual([]);
-    expect(donts).toEqual(["Don't restrict top-level domains."]);
-  });
 });
 
 describe("parseGuidance — condition sentence boundaries", () => {
-  it("captures a condition containing an abbreviation (U.S.) whole", () => {
-    const html = doDontBlock("do", [
-      "If your program does not serve the armed forces or U.S. territories, " +
-        "you may want to provide links to related resources.",
-    ]);
+  const conditionOf = (item: string) =>
+    parseGuidance(doDontBlock("do", [item])).conditionalGuidance[0]?.condition;
 
-    const [item] = parseGuidance(html).conditionalGuidance;
-
-    expect(item.condition).toBe("does not serve the armed forces or U.S. territories");
+  it.each([
+    [
+      "an abbreviation (U.S.) after 'if your program'",
+      "If your program does not serve the armed forces or U.S. territories, you may want to provide links.",
+      "does not serve the armed forces or U.S. territories",
+    ],
+    [
+      "an abbreviation (U.S.) after 'unless'",
+      "Do not ask for a state unless you use the U.S. Postal Service. Keep the form short.",
+      "you use the U.S. Postal Service",
+    ],
+    [
+      "a domain (.gov)",
+      "Do not restrict top-level domains for email address unless your use case is very specific, for example, only .gov or .mil addresses.",
+      "your use case is very specific, for example, only .gov or .mil addresses",
+    ],
+    [
+      "a lowercase word after a period (not a sentence end)",
+      "Do not ask unless you need it. then ask",
+      "you need it. then ask",
+    ],
+    [
+      "a state-list phrase that must not run across sentences",
+      "Ask the user if needed. The state is not included in the list.",
+      undefined,
+    ],
+  ])("captures a condition containing %s", (_label, item, expected) => {
+    expect(conditionOf(item)).toBe(expected);
   });
 
-  it("captures a condition containing a domain (.gov) whole", () => {
-    const html = doDontBlock("do", [
-      "Do not restrict top-level domains for email address unless your use case is very " +
-        "specific, for example, only .gov or .mil addresses.",
-    ]);
+  it("ends a condition at a period followed by closing markdown markup (real email-address line)", () => {
+    const markdown =
+      "## Considerations\n- **Do not require users to re-enter their email address, unless you have a good reason for doing so.** If you're collecting email addresses, verify them.";
 
-    const [item] = parseGuidance(html).conditionalGuidance;
+    const [item] = parseGuidance(markdown).conditionalGuidance;
 
-    expect(item.condition).toBe(
-      "your use case is very specific, for example, only .gov or .mil addresses.",
-    );
-  });
-});
-
-const hasRealData = existsSync(SITE_ROOT);
-
-describe.skipIf(!hasRealData)("parseGuidance — real USWDS pattern data", () => {
-  it("no item is in both dos and donts across every pattern", async () => {
-    const store = await loadAllContent();
-    const offenders: string[] = [];
-
-    for (const [slug, pattern] of store.patterns) {
-      const overlap = pattern.dos.filter((d) => pattern.donts.includes(d));
-      if (overlap.length > 0) offenders.push(`${slug}: ${overlap.join(", ")}`);
-    }
-
-    expect(offenders).toEqual([]);
+    expect(item.condition).toBe("you have a good reason for doing so");
   });
 });

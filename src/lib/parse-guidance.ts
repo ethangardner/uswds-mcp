@@ -6,54 +6,41 @@ export interface ParsedGuidance {
   conditionalGuidance: ConditionalGuidanceItem[];
 }
 
-// A lazily-captured condition ends at a comma, or at a period only when the period starts a new
-// sentence (followed by whitespace and a capital letter) or ends the text. A bare "\." or "$"
-// stopped at the first period, which cuts off abbreviations ("U.S.") and domains (".gov") that
-// also contain periods but aren't sentence boundaries. These patterns skip the "i" flag — it
-// would make [A-Z] match lowercase too, defeating the capital-letter check — so each keyword's
-// first letter is spelled out in both cases instead (items are whole sentences/fragments, so a
-// keyword only ever starts capitalized when it starts the sentence).
-const PERIOD_OR_END = String.raw`(?:\.(?=\s+[A-Z])|$)`;
-const COMMA_PERIOD_OR_END = String.raw`(?:,|\.(?=\s+[A-Z])|$)`;
+// A lazily-captured condition ends at a period only when it starts a new sentence: followed (after
+// any closing markup such as "**" or a quote) by whitespace and a capital letter, or by the end of
+// the text. A bare "\." stopped at the first period, which cuts off domains (".gov") and
+// abbreviations. Known abbreviations (U.S., e.g., i.e.) are skipped even before a capitalized word
+// ("the U.S. Postal Service"); other abbreviations followed by a capital still end the condition.
+// These patterns skip the "i" flag — it would make [A-Z] match lowercase too — so leadIn() spells
+// out the first letter of each keyword in both cases instead.
+const SENTENCE_END = String.raw`(?<!\b(?:U\.S|e\.g|i\.e))\.(?=[*_)\]"']*(?:\s+[A-Z]|$))|$`;
+const SENTENCE_OR_CLAUSE_END = String.raw`,|${SENTENCE_END}`;
 
-// Patterns that indicate conditional guidance requiring user decision
-const CONDITIONAL_PATTERNS = [
-  { regex: new RegExp(String.raw`[Uu]nless\s+(.+?)${PERIOD_OR_END}`), captureCondition: true },
-  {
-    regex: new RegExp(
-      String.raw`[Ii]f your (?:program|service|agency|use case)\s+(.+?)${COMMA_PERIOD_OR_END}`,
-    ),
-    captureCondition: true,
-  },
-  {
-    regex: new RegExp(String.raw`[Dd]epending on\s+(.+?)${PERIOD_OR_END}`),
-    captureCondition: true,
-  },
-  {
-    regex: new RegExp(String.raw`[Cc]onsider whether\s+(.+?)${PERIOD_OR_END}`),
-    captureCondition: true,
-  },
-  {
-    regex: new RegExp(String.raw`[Yy]ou may want to\s+(.+?)${PERIOD_OR_END}`),
-    captureCondition: true,
-  },
-  {
-    regex: new RegExp(String.raw`[Mm]ay (?:include|exclude)\s+(.+?)${PERIOD_OR_END}`),
-    captureCondition: true,
-  },
-  {
-    regex: new RegExp(String.raw`[Ss]hould (?:include|provide) if\s+(.+?)${PERIOD_OR_END}`),
-    captureCondition: true,
-  },
-  { regex: new RegExp(String.raw`[Oo]mit if\s+(.+?)${PERIOD_OR_END}`), captureCondition: true },
-  {
-    // [\w\s.] (not just [\w\s]) so this literal phrase can cross an abbreviation's periods
-    // ("U.S.") too — it's still bounded by the required "are/is not included/served" suffix.
-    regex:
-      /(if (?:the )?(?:armed forces|territories|[\w\s.]+) (?:are|is) not (?:included|served))/i,
-    captureCondition: true,
-  },
-  { regex: /(appropriate for your audience)/i, captureCondition: true },
+/**
+ * Build a conditional-guidance pattern: a keyword phrase followed by a lazily captured condition.
+ *
+ * @param prefix - Lowercase keyword phrase; its first letter also matches uppercase.
+ * @param end - Regex source that terminates the condition. Defaults to a sentence end.
+ */
+function leadIn(prefix: string, end = SENTENCE_END): RegExp {
+  const head = `[${prefix[0].toUpperCase()}${prefix[0]}]${prefix.slice(1)}`;
+  return new RegExp(String.raw`${head}\s+(.+?)(?:${end})`);
+}
+
+// Patterns that indicate conditional guidance requiring user decision. Group 1 is the condition.
+const CONDITIONAL_PATTERNS: RegExp[] = [
+  leadIn("unless"),
+  leadIn("if your (?:program|service|agency|use case)", SENTENCE_OR_CLAUSE_END),
+  leadIn("depending on"),
+  leadIn("consider whether"),
+  leadIn("you may want to"),
+  leadIn("may (?:include|exclude)"),
+  leadIn("should (?:include|provide) if"),
+  leadIn("omit if"),
+  // Abbreviation periods ("U.S.") are single letters followed by a period; a longer word's period
+  // ends the sentence, so this can't run across sentences.
+  /(if (?:the )?(?:armed forces|territories|(?:[\w\s]|\b[a-z]\.)+) (?:are|is) not (?:included|served))/i,
+  /(appropriate for your audience)/i,
 ];
 
 /**
@@ -89,11 +76,8 @@ function extractListItems(html: string): string[] {
  */
 function detectConditional(text: string): { condition: string } | null {
   for (const pattern of CONDITIONAL_PATTERNS) {
-    const match = text.match(pattern.regex);
-    if (match) {
-      const condition = pattern.captureCondition && match[1] ? match[1].trim() : match[0];
-      return { condition };
-    }
+    const match = text.match(pattern);
+    if (match) return { condition: match[1].trim() };
   }
   return null;
 }
@@ -107,44 +91,28 @@ export function parseGuidance(rawContent: string): ParsedGuidance {
   const donts: string[] = [];
   const conditionalGuidance: ConditionalGuidanceItem[] = [];
 
-  // Extract "do" items
-  // \b after do-dont__do so "do-dont__dont" (a different, longer class) doesn't match here too.
-  const doBlockRegex = /<div[^>]*class="[^"]*\bdo-dont__do\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
-  let doMatch: RegExpExecArray | null;
-
-  while ((doMatch = doBlockRegex.exec(rawContent)) !== null) {
-    const doItems = extractListItems(doMatch[1]);
-    for (const item of doItems) {
-      dos.push(item);
-      const conditional = detectConditional(item);
-      if (conditional) {
-        conditionalGuidance.push({
-          guidance: item,
-          condition: conditional.condition,
-          section: "do",
-        });
+  const addBlockItems = (kind: "do" | "dont", target: string[]) => {
+    // \b after the class so "do-dont__dont" (a different, longer class) doesn't match "do-dont__do".
+    const blockRegex = new RegExp(
+      String.raw`<div[^>]*class="[^"]*\bdo-dont__${kind}\b[^"]*"[^>]*>([\s\S]*?)</div>`,
+      "gi",
+    );
+    for (const block of rawContent.matchAll(blockRegex)) {
+      for (const item of extractListItems(block[1])) {
+        target.push(item);
+        const conditional = detectConditional(item);
+        if (conditional) {
+          conditionalGuidance.push({
+            guidance: item,
+            condition: conditional.condition,
+            section: kind,
+          });
+        }
       }
     }
-  }
-
-  // Extract "don't" items
-  const dontBlockRegex = /<div[^>]*class="[^"]*\bdo-dont__dont\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
-  let dontMatch: RegExpExecArray | null;
-
-  while ((dontMatch = dontBlockRegex.exec(rawContent)) !== null) {
-    const dontItems = extractListItems(dontMatch[1]);
-    for (const item of dontItems) {
-      donts.push(item);
-      const conditional = detectConditional(item);
-      if (conditional) {
-        conditionalGuidance.push({
-          guidance: item,
-          condition: conditional.condition,
-          section: "dont",
-        });
-      }
-    }
-  }
+  };
+  addBlockItems("do", dos);
+  addBlockItems("dont", donts);
 
   // Also scan markdown for considerations sections (fallback for non-HTML patterns)
   const considerationRegex =
