@@ -83,4 +83,50 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
 
     expect(results.length).toBeGreaterThan(0);
   });
+
+  it.each([
+    ["alert", false],
+    ["tooltip", true],
+    ["accordion", true],
+    ["button", false],
+    ["footer", false],
+    ["language-selector", false],
+    ["search", false],
+    ["table", false],
+  ])("%s has requiresJs=%s, keyed off its source tree", (slug, requiresJs) => {
+    expect(store.components.get(slug)?.jsInitialization?.requiresJs ?? false).toBe(requiresJs);
+  });
+
+  it.each([
+    ["button", undefined, false],
+    ["button", "links", true],
+    ["footer", undefined, false],
+    ["footer", "big", true],
+    ["language-selector", undefined, false],
+    ["language-selector", "three-or-more", true],
+    ["search", undefined, false],
+    ["table", undefined, false],
+    ["table", "sortable", true],
+    ["accordion", undefined, true],
+    ["alert", undefined, false],
+    ["card", undefined, true],
+    ["button-group", undefined, true],
+  ])("get_component_markup(%s, %s) reports requiresJs=%s", async (slug, variant, requiresJs) => {
+    const result = await getComponentMarkupTool.handler({ slug, variant }, store);
+
+    expect(JSON.parse(result.content[0].text).requiresJs).toBe(requiresJs);
+  });
+
+  it.each([
+    ["accordion", true],
+    ["button", false],
+    ["footer", false],
+    ["language-selector", false],
+    ["search", false],
+    ["table", false],
+  ])("get_component(%s) JAVASCRIPT REQUIRED banner: %s", async (slug, banner) => {
+    const result = await getComponentTool.handler({ slug }, store);
+
+    expect(result.content[0].text.includes("JAVASCRIPT REQUIRED")).toBe(banner);
+  });
 });
