@@ -19,8 +19,10 @@ const SENTENCE_OR_CLAUSE_END = String.raw`,|${SENTENCE_END}`;
 /**
  * Build a conditional-guidance pattern: a keyword phrase followed by a lazily captured condition.
  *
- * @param prefix - Lowercase keyword phrase; its first letter also matches uppercase.
+ * @param prefix - Lowercase keyword phrase; must start with a letter (not a `(?:…)` group),
+ *   because its first letter is folded to match either case.
  * @param end - Regex source that terminates the condition. Defaults to a sentence end.
+ * @returns A regex whose first capture group is the condition text.
  */
 function leadIn(prefix: string, end = SENTENCE_END): RegExp {
   const head = `[${prefix[0].toUpperCase()}${prefix[0]}]${prefix.slice(1)}`;
