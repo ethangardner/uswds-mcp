@@ -31,6 +31,23 @@ const DEFAULT_VARIANT_OVERRIDES: Record<string, string> = {
 };
 
 /**
+ * USWDS's templates reference assets (`<use>` sprite hrefs, images) under its own development
+ * path, `./img/`, which an app using the markup doesn't serve.
+ *
+ * @param markup - Rendered markup.
+ * @returns A `note` field telling the agent to repoint those paths when the markup has any, else
+ *   nothing, ready to spread into a tool result.
+ */
+export function devAssetNote(markup: string): { note?: string } {
+  if (!markup.includes("./img/")) return {};
+  return {
+    note:
+      "This markup references assets under ./img/ (e.g. sprite.svg), USWDS's own development " +
+      "path. Point them at wherever this app serves its own copies.",
+  };
+}
+
+/**
  * Resolve a requested variant to one of a package's variant ids. Tried in order, and the first
  * tier with a match wins: the exact id; the package plus `~` or `--` and the request
  * (`striped` is `usa-table~striped`, not the `usa-table--scrollable~striped` that also ends in
@@ -119,14 +136,16 @@ export function goldenMarkup(root = USWDS_SOURCE_ROOT) {
    *   templates.
    * @param options.variant - A variant id (`usa-accordion~bordered`) or a suffix of one
    *   (`bordered`, see {@link resolveVariant}); defaults to the base variant, or the first one for
-   *   a package without it.
+   *   a package without it; a package listed in `DEFAULT_VARIANT_OVERRIDES` defaults to its
+   *   override instead (`usa-icon` to `usa-icon--sizes`).
    * @throws NoGoldenMarkupError if the package has no renders.
    * @throws If the USWDS source isn't available, the variant isn't one of the package's, the
    *   suffix is ambiguous, or the template fails to render.
    */
   async function readGolden(pkg: string, options: { variant?: string } = {}): Promise<Golden> {
     const { ordered, variants } = await packageCases(pkg);
-    const defaultId = DEFAULT_VARIANT_OVERRIDES[pkg] ?? variants[0];
+    const override = DEFAULT_VARIANT_OVERRIDES[pkg];
+    const defaultId = override && variants.includes(override) ? override : variants[0];
     const id = options.variant ? resolveVariant(pkg, variants, options.variant) : defaultId;
     const found = ordered.find((c) => c.variant === id);
     if (!found) {

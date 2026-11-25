@@ -2,7 +2,8 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { existsSync } from "node:fs";
 import { USWDS_SOURCE_ROOT } from "../config.js";
 import { planRenders, renderCase, type RenderPlan } from "./render.js";
-import { goldenMarkup } from "./markup.js";
+import { devAssetNote, goldenMarkup } from "./markup.js";
+import { BUTTON_STATE_DEMO } from "./test-support/button-state.js";
 
 // Where the fail-loudly checks live now that rendering degrades at runtime: with a USWDS clone,
 // a release that needs a data map change fails here instead of quietly losing variants.
@@ -31,12 +32,7 @@ describe.skipIf(!existsSync(USWDS_SOURCE_ROOT))("rendering the real USWDS source
     const offenders: string[] = [];
     for (const c of plan.cases) {
       const markup = await renderCase(USWDS_SOURCE_ROOT, c);
-      if (
-        /\busa-button--(?:hover|active|focus)\b|<\w+\b[^>]*\bclass="[^"]*\busa-button\b[^"]*\busa-focus\b/.test(
-          markup,
-        )
-      )
-        offenders.push(c.id);
+      if (BUTTON_STATE_DEMO.test(markup)) offenders.push(c.id);
     }
 
     expect(offenders).toEqual([]);
@@ -48,4 +44,14 @@ describe.skipIf(!existsSync(USWDS_SOURCE_ROOT))("rendering the real USWDS source
     expect(golden.variant).toBe("usa-icon--sizes");
     expect(golden.markup.length).toBeLessThan(5_000);
   });
+
+  it.each(["usa-icon", "usa-pagination", "usa-input-prefix-suffix", "usa-icon-list", "usa-modal"])(
+    "gives %s's default render the ./img/ note, since its markup links to USWDS's dev assets",
+    async (pkg) => {
+      const { markup } = await goldenMarkup(USWDS_SOURCE_ROOT).readGolden(pkg);
+
+      expect(markup).toContain("./img/");
+      expect(devAssetNote(markup).note).toMatch(/\.\/img\//);
+    },
+  );
 });

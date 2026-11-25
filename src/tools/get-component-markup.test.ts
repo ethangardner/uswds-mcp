@@ -116,18 +116,15 @@ describe("get_component_markup", () => {
     },
   );
 
-  it("notes that usa-icon's sprite href must be repointed at the agent's own hosted sprite.svg", async () => {
-    read.mockResolvedValue({ ...golden, package: "usa-icon", variant: "usa-icon--sizes" });
+  it.each([
+    ["references ./img/ assets", '<use href="./img/sprite.svg#info"></use>', true],
+    ["has no ./img/ paths", golden.markup, false],
+  ])("has the dev-asset note only when markup %s", async (_name, markup, hasNote) => {
+    read.mockResolvedValue({ ...golden, markup });
 
-    const result = await call({ slug: "icon" });
-
-    expect(JSON.parse(result.content[0].text).note).toMatch(/sprite\.svg/);
-  });
-
-  it("has no note for a component outside usa-icon", async () => {
     const result = await call({ slug: "accordion" });
 
-    expect(JSON.parse(result.content[0].text).note).toBeUndefined();
+    expect("note" in JSON.parse(result.content[0].text)).toBe(hasNote);
   });
 
   it("passes a render error's message on as an error result", async () => {

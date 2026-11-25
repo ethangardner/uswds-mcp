@@ -35,25 +35,29 @@ export function notFoundResult(
   );
 }
 
+const MARKUP_KINDS = {
+  component: { noun: "a component", tool: "get_component_markup" },
+  template: { noun: "a page or form template", tool: "get_template_markup" },
+} as const;
+
 /**
  * A slug resolved to the wrong kind of content for this markup tool, so point the caller at the
  * tool and slug that do return it.
  *
  * @param slug - The slug the caller passed.
- * @param actualKind - What the slug actually is, e.g. "a page or form template".
- * @param wrongKind - What this tool returns markup for, e.g. "a component".
- * @param otherTool - The tool name that does return this slug's markup.
- * @param otherSlug - The slug to pass to `otherTool`.
+ * @param actualKind - What the slug actually is; the other kind is what this tool returns.
+ * @param otherSlug - The slug to pass to the other kind's markup tool.
+ * @returns An error result naming what the slug is, what it isn't, and the tool and slug to use.
  */
 export function markupKindRedirectResult(
   slug: string,
-  actualKind: string,
-  wrongKind: string,
-  otherTool: string,
+  actualKind: keyof typeof MARKUP_KINDS,
   otherSlug: string,
 ): ToolResult {
+  const actual = MARKUP_KINDS[actualKind];
+  const wrong = MARKUP_KINDS[actualKind === "component" ? "template" : "component"];
   return errorResult(
-    `"${slug}" is ${actualKind}, not ${wrongKind}. ` +
-      `Use ${otherTool} with slug "${otherSlug}" for its markup.`,
+    `"${slug}" is ${actual.noun}, not ${wrong.noun}. ` +
+      `Use ${actual.tool} with slug "${otherSlug}" for its markup.`,
   );
 }
