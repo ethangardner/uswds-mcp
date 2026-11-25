@@ -46,6 +46,8 @@ describe("goldenMarkup", () => {
       "packages/usa-x/src/content/usa-x~big.json": '{ "modifier": "usa-x--big" }',
       "packages/usa-broken/src/usa-broken.twig": "{% if %}",
       "packages/templates/usa-page/usa-page.twig": "<body></body>",
+      "packages/usa-icon/src/usa-icon.twig": "<p>gallery</p>",
+      "packages/usa-icon/src/usa-icon--sizes/usa-icon--sizes.twig": "<p>sizes</p>",
     });
   });
 
@@ -134,5 +136,29 @@ describe("goldenMarkup", () => {
     await expect(goldenMarkup(path.join(root, "nope")).readGolden("usa-x")).rejects.toThrow(
       /^The USWDS source isn't available, so no markup can be rendered\.$/,
     );
+  });
+
+  it("defaults usa-icon to its sizes variant instead of the full gallery, but still lists the gallery first", async () => {
+    const golden = await goldenMarkup(root).readGolden("usa-icon");
+
+    expect(golden.variant).toBe("usa-icon--sizes");
+    expect(golden.markup).toBe("<p>sizes</p>\n");
+    expect(golden.variants).toEqual(["usa-icon", "usa-icon--sizes"]);
+  });
+
+  it("still returns the gallery when it is asked for by id", async () => {
+    const golden = await goldenMarkup(root).readGolden("usa-icon", { variant: "usa-icon" });
+
+    expect(golden.variant).toBe("usa-icon");
+    expect(golden.markup).toBe("<p>gallery</p>\n");
+  });
+
+  it("falls back to the base variant when a package's default override isn't in its renders", async () => {
+    const bare = await writeTree({ "packages/usa-icon/src/usa-icon.twig": "<p>gallery</p>" });
+    onTestFinished(() => rm(bare, { recursive: true, force: true }));
+
+    const golden = await goldenMarkup(bare).readGolden("usa-icon");
+
+    expect(golden.variant).toBe("usa-icon");
   });
 });

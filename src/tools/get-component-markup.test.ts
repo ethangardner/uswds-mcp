@@ -27,6 +27,7 @@ const store = {
       ["accordion", "usa-accordion"],
       ["unrendered", "usa-unrendered"],
       ["data-visualizations", ""],
+      ["icon", "usa-icon"],
     ].map(([slug, pkg]) => [
       slug,
       { slug, package: pkg, jsInitialization: { requiresJs: slug === "accordion" } } as Component,
@@ -154,6 +155,17 @@ describe("get_component_markup", () => {
       expect(read).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    ["references ./img/ assets", '<use href="./img/sprite.svg#info"></use>', true],
+    ["has no ./img/ paths", golden.markup, false],
+  ])("has the dev-asset note only when markup %s", async (_name, markup, hasNote) => {
+    read.mockResolvedValue({ ...golden, markup });
+
+    const result = await call({ slug: "accordion" });
+
+    expect("note" in JSON.parse(result.content[0].text)).toBe(hasNote);
+  });
 
   it("passes a render error's message on as an error result", async () => {
     read.mockRejectedValue(new Error('"usa-accordion" has no variant "nope". Available: x.'));
