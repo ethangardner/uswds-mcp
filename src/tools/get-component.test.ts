@@ -4,7 +4,7 @@ import { getComponentTool } from "./get-component.js";
 
 describe("getComponentTool", () => {
   it("returns full docs merged with _meta including the resolved source ref", async () => {
-    const result = await getComponentTool.handler({ slug: "button" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "button" }, makeFixtureStore());
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload.title).toBe("Button");
@@ -14,12 +14,12 @@ describe("getComponentTool", () => {
   });
 
   it("does not add a JS-required banner when jsInitialization.requiresJs is absent", async () => {
-    const result = await getComponentTool.handler({ slug: "button" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "button" }, makeFixtureStore());
     expect(result.content).toHaveLength(1);
   });
 
   it("prepends a JAVASCRIPT REQUIRED banner as a separate content block when requiresJs is true", async () => {
-    const result = await getComponentTool.handler({ slug: "accordion" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "accordion" }, makeFixtureStore());
 
     expect(result.content).toHaveLength(2);
     expect(result.content[0].text).toContain("JAVASCRIPT REQUIRED");
@@ -28,7 +28,7 @@ describe("getComponentTool", () => {
   });
 
   it("returns a not-found error listing available slugs", async () => {
-    const result = await getComponentTool.handler({ slug: "nope" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "nope" }, makeFixtureStore());
 
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("accordion");
@@ -52,7 +52,7 @@ describe("getComponentTool", () => {
       settings: [],
       guidance: {},
     });
-    const result = await getComponentTool.handler({ slug: "form" }, store);
+    const result = await getComponentTool.run({ slug: "form" }, store);
     const payload = JSON.parse(result.content[0].text);
     expect(payload.relatedTemplates).toBeDefined();
     expect(payload.relatedTemplates[0].template).toBe("name-form");

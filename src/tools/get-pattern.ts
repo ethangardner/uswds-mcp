@@ -1,16 +1,14 @@
 import { z } from "zod";
 import { releaseTag } from "../config.js";
-import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { PATTERN_RELATED_TEMPLATES } from "../lib/related-templates.js";
-import { toInputSchema, READ_ONLY_ANNOTATIONS } from "../lib/tool-schema.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
   slug: z.string().describe("Pattern slug. Use search to find slugs."),
 });
-type Args = z.infer<typeof schema>;
 
-export const getPatternTool = {
+export const getPatternTool = defineTool({
   name: "get_pattern",
   description:
     "Get the full guidance document for a USWDS UX pattern including when to use, " +
@@ -18,9 +16,7 @@ export const getPatternTool = {
     "user decisions, and related components. If the response contains a " +
     "conditionalGuidance field, those items MUST be presented to the user before implementing.",
   schema,
-  inputSchema: toInputSchema(schema),
-  annotations: READ_ONLY_ANNOTATIONS,
-  async handler(args: Args, store: ContentStore) {
+  async handler(args, store) {
     const { slug } = args;
     const pattern = store.patterns.get(slug);
 
@@ -54,4 +50,4 @@ export const getPatternTool = {
 
     return jsonResult(payload);
   },
-};
+});

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { FIXTURE_TOKENS, makeFixtureStore } from "./test-support/fixture-store.js";
 
-const call = (args: unknown) => getDesignTokensTool.handler(args, makeFixtureStore());
+const call = (args: unknown) => getDesignTokensTool.run(args, makeFixtureStore());
 
 describe("getDesignTokensTool", () => {
   it("returns a category's YAML exactly as the site has it", () => {
