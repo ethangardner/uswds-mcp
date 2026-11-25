@@ -128,6 +128,27 @@ describe("get_template_markup", () => {
     expect(result.text).toContain('Template "search-results" not found');
   });
 
+  it("notes that ./img/ asset paths need repointing when the markup has them", async () => {
+    read.mockResolvedValue({
+      package: "templates",
+      variant: "usa-landing",
+      variants: VARIANTS,
+      template: "packages/templates/usa-landing.twig",
+      ref: "v3.14.0",
+      markup: '<img src="./img/logo.svg" alt="">\n',
+    });
+
+    const result = await call({ slug: "landing" });
+
+    expect(JSON.parse(result.text).note).toMatch(/\.\/img\//);
+  });
+
+  it("has no dev-asset note when the markup has no ./img/ paths", async () => {
+    const result = await call({ slug: "landing" });
+
+    expect(JSON.parse(result.text)).not.toHaveProperty("note");
+  });
+
   it("points a component's slug at get_component_markup without rendering", async () => {
     const result = await call({ slug: "accordion" });
 

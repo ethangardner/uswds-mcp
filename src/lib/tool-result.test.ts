@@ -19,25 +19,28 @@ describe("invalidArgsResult", () => {
 });
 
 describe("markupKindRedirectResult", () => {
-  it("names what the slug actually is, what it isn't, and the tool and slug to use instead", () => {
-    const result = markupKindRedirectResult(
+  it.each([
+    [
+      "template",
       "landing",
-      "a page or form template",
-      "a component",
-      "get_template_markup",
-      "landing",
-    );
+      '"landing" is a page or form template, not a component. ' +
+        'Use get_template_markup with slug "landing" for its markup.',
+    ],
+    [
+      "component",
+      "accordion",
+      '"Accordion" is a component, not a page or form template. ' +
+        'Use get_component_markup with slug "accordion" for its markup.',
+    ],
+  ] as const)(
+    "names what a slug that is a %s really is, and the tool and slug to use instead",
+    (kind, otherSlug, text) => {
+      const slug = kind === "template" ? "landing" : "Accordion";
 
-    expect(result).toEqual({
-      content: [
-        {
-          type: "text",
-          text:
-            '"landing" is a page or form template, not a component. ' +
-            'Use get_template_markup with slug "landing" for its markup.',
-        },
-      ],
-      isError: true,
-    });
-  });
+      expect(markupKindRedirectResult(slug, kind, otherSlug)).toEqual({
+        content: [{ type: "text", text }],
+        isError: true,
+      });
+    },
+  );
 });

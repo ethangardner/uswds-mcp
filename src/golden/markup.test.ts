@@ -145,4 +145,20 @@ describe("goldenMarkup", () => {
     expect(golden.markup).toBe("<p>sizes</p>\n");
     expect(golden.variants).toEqual(["usa-icon", "usa-icon--sizes"]);
   });
+
+  it("still returns the gallery when it is asked for by id", async () => {
+    const golden = await goldenMarkup(root).readGolden("usa-icon", { variant: "usa-icon" });
+
+    expect(golden.variant).toBe("usa-icon");
+    expect(golden.markup).toBe("<p>gallery</p>\n");
+  });
+
+  it("falls back to the base variant when a package's default override isn't in its renders", async () => {
+    const bare = await writeTree({ "packages/usa-icon/src/usa-icon.twig": "<p>gallery</p>" });
+    onTestFinished(() => rm(bare, { recursive: true, force: true }));
+
+    const golden = await goldenMarkup(bare).readGolden("usa-icon");
+
+    expect(golden.variant).toBe("usa-icon");
+  });
 });

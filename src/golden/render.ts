@@ -73,10 +73,12 @@ async function listPackages(root: string): Promise<string[]> {
  * `--active`, `--focus`, or USWDS's `.usa-focus` utility on a `.usa-button`) a real page's button
  * is never in — it's the browser, not a class, that drives these. Stripped whole, not just the
  * class, since a tool description tells agents to keep classes as rendered: leaving the class
- * behind would still hand an agent a stray hover/active/focus button to copy.
+ * behind would still hand an agent a stray hover/active/focus button to copy. The element's own
+ * indentation goes with it. A same-tag element nested inside a state element would end the match
+ * at its inner closing tag; no USWDS template does that today.
  */
 const STORYBOOK_STATE_ELEMENT =
-  /<(\w+)\b(?=[^>]*\bclass="(?:[^"]*\s)?usa-button(?:\s|"))(?=[^>]*\bclass="(?:[^"]*\s)?(?:usa-button--(?:hover|active|focus)|usa-focus)(?:\s|"))[^>]*>[\s\S]*?<\/\1>\n*/g;
+  /[ \t]*<(\w+)\b(?=[^>]*\bclass="(?:[^"]*\s)?usa-button(?:\s|"))(?=[^>]*\bclass="(?:[^"]*\s)?(?:usa-button--(?:hover|active|focus)|usa-focus)(?:\s|"))[^>]*>[\s\S]*?<\/\1>\n*/g;
 
 /**
  * Trim trailing whitespace, collapse blank-line runs, and drop the render's leading and trailing
