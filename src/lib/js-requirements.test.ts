@@ -37,19 +37,23 @@ describe("jsRequirement", () => {
 
 describe("markupRequiresJs", () => {
   it.each([
-    ["usa-table", '<table class="usa-table"><th data-sortable scope="col">', true],
-    ["usa-table", '<table class="usa-table"><th scope="col">', false],
-    ["usa-footer", '<footer class="usa-footer usa-footer--big">', true],
-    ["usa-footer", '<footer class="usa-footer usa-footer--slim">', false],
-    ["usa-button", '<a class="usa-button usa-button--big" href="#">', true],
-    ["usa-button", '<button class="usa-button" type="button">', false],
-    ["usa-language-selector", '<ul class="usa-language__submenu">', true],
-    ["usa-language-selector", '<div class="usa-language">', false],
-    ["usa-search", '<button class="js-search-button">', true],
-    ["usa-search", '<button class="usa-button">', false],
-    ["usa-card", '<li class="usa-card"><a href="#" class="usa-button">Go</a></li>', true],
-    ["usa-accordion", '<div class="usa-accordion">', false],
-  ])("%s: %s -> %s", (_pkg, markup, expected) => {
+    ["sortable table header", '<table class="usa-table"><th data-sortable scope="col">', true],
+    ["plain table header", '<table class="usa-table"><th scope="col">', false],
+    ["big footer", '<footer class="usa-footer usa-footer--big">', true],
+    ["slim footer", '<footer class="usa-footer usa-footer--slim">', false],
+    ["link styled as a button", '<a class="usa-button usa-button--big" href="#">', true],
+    ["native button", '<button class="usa-button" type="button">', false],
+    ["language dropdown", '<ul class="usa-language__submenu">', true],
+    ["language selector without a dropdown", '<div class="usa-language">', false],
+    ["search toggle hook", '<button class="js-search-button">', true],
+    ["search with a native button", '<button class="usa-button">', false],
+    [
+      "link-button inside a card",
+      '<li class="usa-card"><a href="#" class="usa-button">Go</a></li>',
+      true,
+    ],
+    ["markup with no conditional hook", '<div class="usa-accordion">', false],
+  ])("%s", (_label, markup, expected) => {
     expect(markupRequiresJs(markup)).toBe(expected);
   });
 });
