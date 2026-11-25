@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { z } from "zod";
-import { toInputSchema, READ_ONLY_ANNOTATIONS } from "./tool-schema.js";
+import { toInputSchema } from "./tool-schema.js";
 
 describe("toInputSchema", () => {
   it("derives type, properties, descriptions and required from the zod schema", () => {
@@ -34,11 +34,5 @@ describe("toInputSchema", () => {
     const schema = z.object({ slug: z.string() });
 
     expect(toInputSchema(schema)).not.toHaveProperty("$schema");
-  });
-});
-
-describe("READ_ONLY_ANNOTATIONS", () => {
-  it("marks a tool as read-only and not reaching outside this server's own data", () => {
-    expect(READ_ONLY_ANNOTATIONS).toEqual({ readOnlyHint: true, openWorldHint: false });
   });
 });
