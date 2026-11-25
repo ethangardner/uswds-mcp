@@ -11,10 +11,13 @@ describe("getDesignTokensTool", () => {
     });
   });
 
-  it("refuses an unknown category, listing the known ones", () => {
-    const result = call({ category: "nope" });
+  it.each(["nope", "constructor", "__proto__", "toString"])(
+    "refuses unknown category %s, listing the known ones, even when it's an Object.prototype key",
+    (category) => {
+      const result = call({ category });
 
-    expect(result.isError).toBe(true);
-    expect(result.content[0].text).toMatch(/spacing, typesetting\/size/);
-  });
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toMatch(/spacing, typesetting\/size/);
+    },
+  );
 });
