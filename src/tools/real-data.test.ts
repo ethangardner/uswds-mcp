@@ -109,6 +109,8 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ["table", "sortable", true],
     ["accordion", undefined, true],
     ["alert", undefined, false],
+    ["card", undefined, true],
+    ["button-group", undefined, true],
   ])("get_component_markup(%s, %s) reports requiresJs=%s", async (slug, variant, requiresJs) => {
     const result = await getComponentMarkupTool.handler({ slug, variant }, store);
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { rm } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -10,29 +10,28 @@ const roots: string[] = [];
 afterAll(() => Promise.all(roots.map((r) => rm(r, { recursive: true, force: true }))));
 
 describe("jsRequirement", () => {
+  let root: string;
+
+  beforeAll(async () => {
+    root = await writeTree({
+      "packages/usa-accordion/src/index.js": "//",
+      "packages/usa-table/src/index.js": "//",
+      "packages/usa-button/src/index.js": "//",
+      "packages/usa-footer/src/styles/_x.scss": "//",
+      "packages/usa-alert/src/styles/_usa-alert.scss": "//",
+    });
+    roots.push(root);
+  });
+
   it.each([
     ["usa-accordion", "always"],
     ["usa-table", "conditional"],
     ["usa-button", "conditional"],
+    ["usa-footer", "none"],
     ["usa-alert", "none"],
     ["usa-missing", "none"],
-  ])("%s -> %s", async (pkg, expected) => {
-    const root = await writeTree({
-      "packages/usa-accordion/src/index.js": "//",
-      "packages/usa-table/src/index.js": "//",
-      "packages/usa-button/src/index.js": "//",
-      "packages/usa-alert/src/styles/_usa-alert.scss": "//",
-    });
-    roots.push(root);
-
+  ])("%s -> %s", (pkg, expected) => {
     expect(jsRequirement(root, pkg)).toBe(expected);
-  });
-
-  it("is none for a conditional package that ships no src/index.js", async () => {
-    const root = await writeTree({ "packages/usa-table/src/styles/_x.scss": "//" });
-    roots.push(root);
-
-    expect(jsRequirement(root, "usa-table")).toBe("none");
   });
 });
 
@@ -48,9 +47,10 @@ describe("markupRequiresJs", () => {
     ["usa-language-selector", '<div class="usa-language">', false],
     ["usa-search", '<button class="js-search-button">', true],
     ["usa-search", '<button class="usa-button">', false],
+    ["usa-card", '<li class="usa-card"><a href="#" class="usa-button">Go</a></li>', true],
     ["usa-accordion", '<div class="usa-accordion">', false],
-  ])("%s: %s -> %s", (pkg, markup, expected) => {
-    expect(markupRequiresJs(pkg, markup)).toBe(expected);
+  ])("%s: %s -> %s", (_pkg, markup, expected) => {
+    expect(markupRequiresJs(markup)).toBe(expected);
   });
 });
 

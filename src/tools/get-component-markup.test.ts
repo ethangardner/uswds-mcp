@@ -79,6 +79,12 @@ describe("get_component_markup", () => {
     ["always", { requiresJs: true }, "<div></div>", true],
     ["none", undefined, "<div></div>", false],
     [
+      "none, but markup has another package's hook",
+      undefined,
+      '<a class="usa-button" href="#">',
+      true,
+    ],
+    [
       "conditional, markup has the hook",
       { requiresJs: false, requiredWhen: "sortable" },
       "<th data-sortable>",
