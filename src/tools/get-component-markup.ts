@@ -70,10 +70,7 @@ export const getComponentMarkupTool = {
         template: golden.template,
         uswdsVersion: golden.ref,
         markup: golden.markup,
-        requiresJs:
-          !!component.jsInitialization?.requiresJs ||
-          (!!component.jsInitialization?.requiredWhen &&
-            markupRequiresJs(golden.package, golden.markup)),
+        requiresJs: !!component.jsInitialization?.requiresJs || markupRequiresJs(golden.markup),
         availableVariants: golden.variants,
       });
     } catch (err) {

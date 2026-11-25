@@ -57,11 +57,13 @@ export function jsRequirement(sourceRoot: string, pkg: string): "always" | "cond
 }
 
 /**
- * Whether rendered markup carries the hook a conditional package's JS acts on.
+ * Whether rendered markup carries a hook that any conditional package's JS acts on. Checks every
+ * package, not only the component's own: USWDS's JS runs page-wide, so a link-button inside a
+ * card needs the same JS as one in a `usa-button` example.
  *
- * @returns `false` for any package not in {@link CONDITIONAL_JS}; callers cover "always"
- *   packages with {@link jsRequirement}.
+ * @param markup - Rendered component markup.
+ * @returns `true` when at least one {@link CONDITIONAL_JS} hook is present.
  */
-export function markupRequiresJs(pkg: string, markup: string): boolean {
-  return CONDITIONAL_JS[pkg]?.matches(markup) ?? false;
+export function markupRequiresJs(markup: string): boolean {
+  return Object.values(CONDITIONAL_JS).some(({ matches }) => matches(markup));
 }
