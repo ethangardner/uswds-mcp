@@ -27,16 +27,23 @@ const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
   search: { query: "accordion" },
 };
 
-// One argument per tool whose type is wrong, naming the field the bad value is under.
+const SLUG_TOOLS = Object.keys(MINIMAL_ARGS).filter(
+  (name) => !["get_design_tokens", "search"].includes(name),
+);
+
+// A wrong-type argument per tool, and the field the error should name. Tools take a `slug`
+// string unless listed here.
 const WRONG_TYPE_ARGS: Record<string, { args: Record<string, unknown>; field: string }> = {
-  get_component: { args: { slug: 123 }, field: "slug" },
-  get_component_markup: { args: { slug: 123 }, field: "slug" },
-  get_template: { args: { slug: 123 }, field: "slug" },
-  get_template_markup: { args: { slug: 123 }, field: "slug" },
-  get_pattern: { args: { slug: 123 }, field: "slug" },
-  get_utility: { args: { slug: 123 }, field: "slug" },
+  ...Object.fromEntries(SLUG_TOOLS.map((name) => [name, { args: { slug: 123 }, field: "slug" }])),
   get_design_tokens: { args: { category: 123 }, field: "category" },
   search: { args: { limit: "ten" }, field: "limit" },
+};
+
+// Tools with a required field, and the field a call with no arguments should name. `search` has
+// none: every one of its fields has a default.
+const MISSING_ARGS: Record<string, string> = {
+  ...Object.fromEntries(SLUG_TOOLS.map((name) => [name, "slug"])),
+  get_design_tokens: "category",
 };
 
 async function connectedClient() {
@@ -74,18 +81,25 @@ describe("MCP server wiring (in-memory transport)", () => {
     }
   });
 
+  async function expectInvalidArg(name: string, args: Record<string, unknown>, field: string) {
+    const client = await connectedClient();
+
+    const result = await client.callTool({ name, arguments: args });
+
+    expect(result.isError).toBe(true);
+    const text = (result.content as Array<{ text: string }>)[0].text;
+    expect(text.startsWith(field)).toBe(true);
+    expect(text).not.toContain("ZodError");
+  }
+
   it.each(Object.entries(WRONG_TYPE_ARGS))(
     "rejects %s's wrong-type argument with a message naming the field, not a raw ZodError dump",
-    async (name, { args, field }) => {
-      const client = await connectedClient();
+    (name, { args, field }) => expectInvalidArg(name, args, field),
+  );
 
-      const result = await client.callTool({ name, arguments: args });
-
-      expect(result.isError).toBe(true);
-      const text = (result.content as Array<{ text: string }>)[0].text;
-      expect(text.startsWith(field)).toBe(true);
-      expect(text).not.toContain("ZodError");
-    },
+  it.each(Object.entries(MISSING_ARGS))(
+    "rejects %s called without its required %s argument, naming the field",
+    (name, field) => expectInvalidArg(name, {}, field),
   );
 
   it("calling every registered tool with minimal valid input dispatches without an uncaught exception", async () => {
