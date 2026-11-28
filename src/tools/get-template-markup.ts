@@ -13,6 +13,7 @@ import {
   resolveVariant,
   variantsOf,
 } from "../golden/markup.js";
+import { findComponent } from "../lib/component-lookup.js";
 import { findTemplate, twigId } from "../lib/template-lookup.js";
 import { templateSlugField } from "./get-template.js";
 import { defineTool } from "../lib/tool-schema.js";
@@ -47,7 +48,7 @@ export const getTemplateMarkupTool = defineTool({
 
     const template = findTemplate(store.templates, slug);
     if (!template) {
-      const component = store.components.get(slug);
+      const component = findComponent(store.components, slug);
       if (component) {
         return markupKindRedirectResult(slug, "component", component.slug);
       }
