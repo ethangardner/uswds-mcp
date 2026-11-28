@@ -3,7 +3,7 @@ import { getTemplateMarkupTool } from "./get-template-markup.js";
 import { getTemplateTool } from "./get-template.js";
 import { TOOLS } from "./index.js";
 import { NoGoldenMarkupError, readGolden, variantsOf } from "../golden/markup.js";
-import { buildTemplate, makeFixtureStore } from "./test-support/fixture-store.js";
+import { buildComponent, buildTemplate, makeFixtureStore } from "./test-support/fixture-store.js";
 
 vi.mock("../golden/markup.js", async (original) => ({
   ...(await original<typeof import("../golden/markup.js")>()),
@@ -37,6 +37,10 @@ const store = makeFixtureStore({
     ].map((t) => [t.slug, t]),
   ),
 });
+store.components.set(
+  "side-navigation",
+  buildComponent("side-navigation", { package: "usa-sidenav" }),
+);
 
 const call = async (args: unknown) => {
   const result = await getTemplateMarkupTool.run(args, store);
@@ -149,16 +153,24 @@ describe("get_template_markup", () => {
     expect(JSON.parse(result.text)).not.toHaveProperty("note");
   });
 
-  it("points a component's slug at get_component_markup without rendering", async () => {
-    const result = await call({ slug: "accordion" });
+  it.each([
+    ["canonical slug", "accordion", "accordion"],
+    ["case-insensitive slug", "ACCORDION", "accordion"],
+    ["package name", "usa-accordion", "accordion"],
+    ["package name without usa-", "sidenav", "side-navigation"],
+  ])(
+    "points a component's %s (%s) at get_component_markup without rendering",
+    async (_label, slug, canonicalSlug) => {
+      const result = await call({ slug });
 
-    expect(result.isError).toBe(true);
-    expect(result.text).toBe(
-      '"accordion" is a component, not a page or form template. ' +
-        'Use get_component_markup with slug "accordion" for its markup.',
-    );
-    expect(read).not.toHaveBeenCalled();
-  });
+      expect(result.isError).toBe(true);
+      expect(result.text).toBe(
+        `"${slug}" is a component, not a page or form template. ` +
+          `Use get_component_markup with slug "${canonicalSlug}" for its markup.`,
+      );
+      expect(read).not.toHaveBeenCalled();
+    },
+  );
 
   it("says when the USWDS source renders no templates", async () => {
     list.mockRejectedValue(new NoGoldenMarkupError("none"));
