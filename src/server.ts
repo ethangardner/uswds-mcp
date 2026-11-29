@@ -29,6 +29,7 @@ export function createMcpServer(store: ContentStore): Server {
       name: t.name,
       description: t.description,
       inputSchema: t.inputSchema,
+      annotations: t.annotations,
     })),
   }));
 
@@ -38,7 +39,7 @@ export function createMcpServer(store: ContentStore): Server {
       return errorResult(`Unknown tool: ${request.params.name}`);
     }
     try {
-      return await tool.handler(request.params.arguments, store);
+      return await tool.run(request.params.arguments ?? {}, store);
     } catch (err) {
       return errorResult(String(err));
     }

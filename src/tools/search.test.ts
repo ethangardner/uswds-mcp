@@ -1,12 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { ZodError } from "zod";
 import { searchTool } from "./search.js";
 import { buildTemplate, makeFixtureStore } from "./test-support/fixture-store.js";
 import type { ContentStore } from "../types.js";
 
-/** Run search and parse its JSON payload. */
+/** Run search through the same validating entry point the server uses, and parse its JSON payload. */
 const run = (args: unknown, store: ContentStore = makeFixtureStore()) =>
-  JSON.parse(searchTool.handler(args, store).content[0].text);
+  JSON.parse(searchTool.run(args, store).content[0].text);
 const slugs = (items: Array<{ slug: string }>) => items.map((s) => s.slug);
 
 describe("searchTool", () => {
@@ -33,9 +32,12 @@ describe("searchTool", () => {
   });
 
   it("rejects the removed 'setting' type", () => {
-    expect(() => searchTool.handler({ query: "a", type: "setting" }, makeFixtureStore())).toThrow(
-      ZodError,
-    );
+    const result = searchTool.run({ query: "a", type: "setting" }, makeFixtureStore());
+
+    expect(result).toMatchObject({
+      isError: true,
+      content: [{ text: expect.stringMatching(/^type/) }],
+    });
   });
 });
 

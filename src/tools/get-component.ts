@@ -1,18 +1,15 @@
 import { z } from "zod";
 import { releaseTag } from "../config.js";
-import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { COMPONENT_RELATED_TEMPLATES } from "../lib/related-templates.js";
+import { defineTool } from "../lib/tool-schema.js";
+import { findComponent } from "../lib/component-lookup.js";
 
 const schema = z.object({
-  slug: z
-    .string()
-    .describe(
-      "Component slug, e.g. 'accordion', 'button', 'date-picker'. Use search to find slugs.",
-    ),
+  slug: z.string().describe("Component slug, e.g. 'accordion', 'button', 'date-picker'."),
 });
 
-export const getComponentTool = {
+export const getComponentTool = defineTool({
   name: "get_component",
   description:
     "Get complete documentation for a single USWDS component including guidance, variants, " +
@@ -20,25 +17,16 @@ export const getComponentTool = {
     "To write markup for the component, start from get_component_markup (USWDS's own render) " +
     "rather than from memory. For components that compose multi-field forms (e.g. form), " +
     "check the relatedTemplates field for full-page form templates.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: {
-        type: "string",
-        description: "Component slug, e.g. 'accordion', 'button', 'date-picker'.",
-      },
-    },
-    required: ["slug"],
-  },
-  async handler(args: unknown, store: ContentStore) {
-    const { slug } = schema.parse(args);
-    const component = store.components.get(slug);
+  schema,
+  async handler(args, store) {
+    const { slug } = args;
+    const component = findComponent(store.components, slug);
 
     if (!component) {
       return notFoundResult("Component", slug, store.components.keys());
     }
 
-    const relatedTemplates = COMPONENT_RELATED_TEMPLATES[slug];
+    const relatedTemplates = COMPONENT_RELATED_TEMPLATES[component.slug];
 
     const payload = {
       ...component,
@@ -70,4 +58,4 @@ export const getComponentTool = {
 
     return jsonResult(payload);
   },
-};
+});

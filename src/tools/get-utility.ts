@@ -1,32 +1,19 @@
 import { z } from "zod";
-import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
-  slug: z
-    .string()
-    .describe(
-      "Utility slug, e.g. 'border', 'color', 'flex', 'margin-and-padding'. Use search to find slugs.",
-    ),
+  slug: z.string().describe("Utility slug, e.g. 'border', 'color', 'flex'."),
 });
 
-export const getUtilityTool = {
+export const getUtilityTool = defineTool({
   name: "get_utility",
   description:
     "Get full documentation for a specific USWDS CSS utility module including all available " +
     "utility variables and their responsive/state variants.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: {
-        type: "string",
-        description: "Utility slug, e.g. 'border', 'color', 'flex'.",
-      },
-    },
-    required: ["slug"],
-  },
-  handler(args: unknown, store: ContentStore) {
-    const { slug } = schema.parse(args);
+  schema,
+  handler(args, store) {
+    const { slug } = args;
     const utility = store.utilities.get(slug);
 
     if (!utility) {
@@ -35,4 +22,4 @@ export const getUtilityTool = {
 
     return jsonResult(utility);
   },
-};
+});

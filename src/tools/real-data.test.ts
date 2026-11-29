@@ -31,24 +31,36 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ["table", "compact", "usa-table--scrollable~compact", "usa-table--compact"],
     ["text-input", "showcase", "usa-input--showcase", 'role="alert"'],
   ])("get_component_markup(%s, %s) renders %s", async (slug, variant, expected, markup) => {
-    const result = await getComponentMarkupTool.handler({ slug, variant }, store);
+    const result = await getComponentMarkupTool.run({ slug, variant }, store);
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
   });
 
   it("get_design_tokens('spacing') returns the site's spacing scale", () => {
-    const result = getDesignTokensTool.handler({ category: "spacing" }, store);
+    const result = getDesignTokensTool.run({ category: "spacing" }, store);
 
     expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
   });
 
-  it("get_component('accordion') returns real guidance", async () => {
-    const result = await getComponentTool.handler({ slug: "accordion" }, store);
+  it.each([
+    ["accordion"],
+    // Guidance lives under _components/sidenav/guidance/ on disk, a directory name that differs
+    // from this permalink-derived slug — regression check for the loader bug that left it empty.
+    ["side-navigation"],
+  ])("get_component('%s') returns real guidance", async (slug) => {
+    const result = await getComponentTool.run({ slug }, store);
     const payload = JSON.parse(result.content[result.content.length - 1].text);
 
-    expect(payload.slug).toBe("accordion");
+    expect(payload.slug).toBe(slug);
     expect(payload.guidance.whenToUse).toBeTruthy();
+  });
+
+  it("get_component resolves 'sidenav', side-navigation's package name without usa-", async () => {
+    const result = await getComponentTool.run({ slug: "sidenav" }, store);
+    const payload = JSON.parse(result.content[result.content.length - 1].text);
+
+    expect(payload.slug).toBe("side-navigation");
   });
 
   it.each([
@@ -58,14 +70,14 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     for (const [slug, entries] of Object.entries(table)) {
       expect(store[kind].has(slug), slug).toBe(true);
       for (const { template } of entries) {
-        const markup = await getTemplateMarkupTool.handler({ slug: template }, store);
+        const markup = await getTemplateMarkupTool.run({ slug: template }, store);
         expect(markup.isError, template).toBeFalsy();
       }
     }
   });
 
   it("search('accordion') surfaces the accordion component in the top 3 results", async () => {
-    const result = searchTool.handler({ query: "accordion" }, store);
+    const result = searchTool.run({ query: "accordion" }, store);
     const results = JSON.parse(result.content[0].text);
 
     expect(
@@ -78,7 +90,7 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
   });
 
   it("search('form validation') returns plausible, non-empty results", async () => {
-    const result = searchTool.handler({ query: "form validation" }, store);
+    const result = searchTool.run({ query: "form validation" }, store);
     const results = JSON.parse(result.content[0].text);
 
     expect(results.length).toBeGreaterThan(0);
@@ -122,7 +134,7 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ["card", undefined, true],
     ["button-group", undefined, true],
   ])("get_component_markup(%s, %s) reports requiresJs=%s", async (slug, variant, requiresJs) => {
-    const result = await getComponentMarkupTool.handler({ slug, variant }, store);
+    const result = await getComponentMarkupTool.run({ slug, variant }, store);
 
     expect(JSON.parse(result.content[0].text).requiresJs).toBe(requiresJs);
   });
@@ -135,7 +147,7 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ["search", false],
     ["table", false],
   ])("get_component(%s) JAVASCRIPT REQUIRED banner: %s", async (slug, banner) => {
-    const result = await getComponentTool.handler({ slug }, store);
+    const result = await getComponentTool.run({ slug }, store);
 
     expect(result.content[0].text.includes("JAVASCRIPT REQUIRED")).toBe(banner);
   });

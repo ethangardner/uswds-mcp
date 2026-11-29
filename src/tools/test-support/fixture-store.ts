@@ -25,6 +25,27 @@ export function buildTemplate(slug: string, overrides: Partial<Template> = {}): 
   };
 }
 
+/**
+ * A component with only what a test cares about filled in.
+ *
+ * @param slug - The component's slug; the permalink and package default from it.
+ * @param overrides - Fields to replace.
+ */
+export function buildComponent(slug: string, overrides: Partial<Component> = {}): Component {
+  return {
+    slug,
+    title: slug,
+    lead: "",
+    permalink: `/components/${slug}/`,
+    package: `usa-${slug}`,
+    status: "recommended",
+    variants: [],
+    settings: [],
+    guidance: {},
+    ...overrides,
+  };
+}
+
 const FIXTURE_TEMPLATES: Template[] = [
   buildTemplate("landing", {
     title: "Landing page",

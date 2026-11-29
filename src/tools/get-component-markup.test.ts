@@ -38,7 +38,7 @@ const store = {
   ]),
 } as ContentStore;
 
-const call = (args: unknown) => getComponentMarkupTool.handler(args, store);
+const call = (args: unknown) => getComponentMarkupTool.run(args, store);
 
 describe("get_component_markup", () => {
   beforeEach(() => {
@@ -103,7 +103,7 @@ describe("get_component_markup", () => {
       const table = { slug: "table", package: "usa-table", jsInitialization } as Component;
       read.mockResolvedValue({ ...golden, package: "usa-table", markup });
 
-      const result = await getComponentMarkupTool.handler({ slug: "table" }, {
+      const result = await getComponentMarkupTool.run({ slug: "table" }, {
         ...store,
         components: new Map([["table", table]]),
       } as ContentStore);
@@ -111,6 +111,14 @@ describe("get_component_markup", () => {
       expect(JSON.parse(result.content[0].text).requiresJs).toBe(expected);
     },
   );
+
+  it.each([
+    ["a case-insensitive slug", "ACCORDION", "accordion"],
+    ["a package name", "usa-accordion", "accordion"],
+  ])("resolves %s (%s) to the canonical slug in the payload", async (_label, slug, expected) => {
+    const result = await call({ slug, variant: "bordered" });
+    expect(JSON.parse(result.content[0].text).component).toBe(expected);
+  });
 
   it.each([
     [
@@ -130,15 +138,11 @@ describe("get_component_markup", () => {
     expect(result.content[0].text).toMatch(message);
   });
 
-  it.each([
-    [{ slug: "nope" }, /not found.*accordion/],
-    [{}, /slug/],
-    [{ slug: 3 }, /slug/],
-  ])("returns isError for %j without rendering", async (args, message) => {
-    const result = await call(args);
+  it("returns isError for an unknown slug without rendering", async () => {
+    const result = await call({ slug: "nope" });
 
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toMatch(message);
+    expect(result.content[0].text).toMatch(/not found.*accordion/);
     expect(read).not.toHaveBeenCalled();
   });
 

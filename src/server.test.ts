@@ -8,6 +8,8 @@ import { promisify } from "node:util";
 import { writeTree } from "./lib/test-support/file-tree.js";
 import { makeFixtureStore } from "./tools/test-support/fixture-store.js";
 import { createMcpServer } from "./server.js";
+import { TOOLS } from "./tools/index.js";
+import { toInputSchema } from "./lib/tool-schema.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -25,6 +27,25 @@ const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
   search: { query: "accordion" },
 };
 
+const SLUG_TOOLS = Object.keys(MINIMAL_ARGS).filter(
+  (name) => !["get_design_tokens", "search"].includes(name),
+);
+
+// A wrong-type argument per tool, and the field the error should name. Tools take a `slug`
+// string unless listed here.
+const WRONG_TYPE_ARGS: Record<string, { args: Record<string, unknown>; field: string }> = {
+  ...Object.fromEntries(SLUG_TOOLS.map((name) => [name, { args: { slug: 123 }, field: "slug" }])),
+  get_design_tokens: { args: { category: 123 }, field: "category" },
+  search: { args: { limit: "ten" }, field: "limit" },
+};
+
+// Tools with a required field, and the field a call with no arguments should name. `search` has
+// none: every one of its fields has a default.
+const MISSING_ARGS: Record<string, string> = {
+  ...Object.fromEntries(SLUG_TOOLS.map((name) => [name, "slug"])),
+  get_design_tokens: "category",
+};
+
 async function connectedClient() {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   const server = createMcpServer(makeFixtureStore());
@@ -40,12 +61,162 @@ describe("MCP server wiring (in-memory transport)", () => {
     const { tools } = await client.listTools();
 
     expect(tools.map((t) => t.name).sort()).toEqual(Object.keys(MINIMAL_ARGS).sort());
+    const byName = new Map(TOOLS.map((t) => [t.name, t]));
     for (const tool of tools) {
-      expect(tool.inputSchema.type).toBe("object");
+      // Served inputSchema must match what the tool's own zod schema derives — not just
+      // "some object" — so drift between the two can't slip past this test.
+      expect(tool.inputSchema).toEqual(toInputSchema(byName.get(tool.name)!.schema));
       expect(typeof tool.description).toBe("string");
       expect(tool.description.length).toBeGreaterThan(0);
     }
   });
+
+  it("pins every tool's description, field descriptions and read-only annotations", async () => {
+    const client = await connectedClient();
+
+    const { tools } = await client.listTools();
+
+    // Eval-tuned wording (#168): changing any of these strings needs a rerun of eval/markup.
+    expect(
+      tools.map((t) => ({
+        name: t.name,
+        description: t.description,
+        annotations: t.annotations,
+        fields: Object.fromEntries(
+          Object.entries(t.inputSchema.properties ?? {}).map(([field, schema]) => [
+            field,
+            (schema as { description?: string }).description,
+          ]),
+        ),
+      })),
+    ).toMatchInlineSnapshot(`
+      [
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get complete documentation for a single USWDS component including guidance, variants, SCSS settings, and package info. Pass the component slug (e.g. 'accordion', 'button'). To write markup for the component, start from get_component_markup (USWDS's own render) rather than from memory. For components that compose multi-field forms (e.g. form), check the relatedTemplates field for full-page form templates.",
+          "fields": {
+            "slug": "Component slug, e.g. 'accordion', 'button', 'date-picker'.",
+          },
+          "name": "get_component",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get the markup USWDS's own template renders for a component, to start from instead of writing the component from memory. Pass the component slug (e.g. 'accordion', 'alert') and optionally a variant; the result lists the variants available as availableVariants, so pick a variant from that list on a second call. A component that shows its states (such as error or disabled) may have them only in a showcase variant: copy the part you need. Replace the sample text, ids and hrefs with your own content and keep the classes, nesting and attributes as they are. Set heading levels to fit the page's heading outline; the sample's level is only what USWDS's template renders. A page has only one h1, so lower an h1 in the sample if the page already has one.",
+          "fields": {
+            "slug": "Component slug, e.g. 'accordion', 'alert', 'date-picker'.",
+            "variant": "A variant id from availableVariants (e.g. 'usa-alert~error', 'usa-input--showcase') or the end of one after its '~' or '--' ('error', 'showcase'). Defaults to the base variant. An ambiguous end is rejected with the candidates; pass the full id.",
+          },
+          "name": "get_component_markup",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get the guidance for a USWDS page or form template: about, when to use, usability, accessibility, implementation, related, any additional sections, and the components it uses. Pass the template slug (e.g. 'landing', 'documentation', '404', 'address-form', 'sign-in'). For its markup and variants, call get_template_markup.",
+          "fields": {
+            "slug": "Template slug from search, e.g. 'landing', 'documentation', '404', 'address-form', 'sign-in'.",
+          },
+          "name": "get_template",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get the markup USWDS's own Twig template renders for a page or form template, to start a page or composite form from instead of writing its structure from memory. Pass the template slug (e.g. 'landing', 'documentation', '404', 'sign-in', 'address-form') and optionally a variant from availableVariants (e.g. 'lang-es'). Keep the landmarks, containers, grid and nesting as they are, and replace the sample content with your own.",
+          "fields": {
+            "slug": "Template slug from search, e.g. 'landing', 'documentation', '404', 'address-form', 'sign-in'.",
+            "variant": "A variant id from availableVariants (e.g. 'usa-error~lang-es') or its end after '~' ('lang-es'). Defaults to the template's base variant.",
+          },
+          "name": "get_template_markup",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get the full guidance document for a USWDS UX pattern including when to use, do's and don'ts, accessibility guidance, conditional guidance items requiring user decisions, and related components. If the response contains a conditionalGuidance field, confirm those items with the user before implementing the parts of the pattern they affect.",
+          "fields": {
+            "slug": "Pattern slug. Use search to find slugs.",
+          },
+          "name": "get_pattern",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get full documentation for a specific USWDS CSS utility module including all available utility variables and their responsive/state variants.",
+          "fields": {
+            "slug": "Utility slug, e.g. 'border', 'color', 'flex'.",
+          },
+          "name": "get_utility",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Get one category of USWDS design tokens, as the USWDS site's YAML data lists them: each token's name, as used in utility classes and Sass functions, and its value. Categories include 'color', 'spacing', 'shadow', 'opacity', 'z-index', 'flex', 'order', 'special', 'conversion' and the typesetting ones, such as 'typesetting/size'. An unknown category lists them all.",
+          "fields": {
+            "category": "A token category, e.g. 'spacing', 'color' or 'typesetting/size'.",
+          },
+          "name": "get_design_tokens",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Search USWDS components, templates, patterns, and utilities by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists full entries with their classes. Use the slugs with get_component, get_template, get_pattern or get_utility.",
+          "fields": {
+            "limit": "Max ranked results for a query, 1-20. Defaults to 10. Listing returns every item.",
+            "query": "Search keywords, e.g. 'navigation menu', 'file upload'. Omit to list every item.",
+            "type": "Filter by content type. Defaults to 'all'.",
+          },
+          "name": "search",
+        },
+      ]
+    `);
+  });
+
+  it("passes the parsed, defaulted arguments to the handler, not the raw ones", async () => {
+    const client = await connectedClient();
+
+    const result = await client.callTool({ name: "search", arguments: {} });
+
+    expect(result.isError).toBeFalsy();
+    const listing = JSON.parse((result.content as Array<{ text: string }>)[0].text);
+    expect(Object.keys(listing)).toEqual(["component", "template", "pattern", "utility"]);
+  });
+
+  async function expectInvalidArg(name: string, args: Record<string, unknown>, field: string) {
+    const client = await connectedClient();
+
+    const result = await client.callTool({ name, arguments: args });
+
+    expect(result.isError).toBe(true);
+    const text = (result.content as Array<{ text: string }>)[0].text;
+    expect(text.startsWith(field)).toBe(true);
+    expect(text).not.toContain("ZodError");
+  }
+
+  it.each(Object.entries(WRONG_TYPE_ARGS))(
+    "rejects %s's wrong-type argument with a message naming the field, not a raw ZodError dump",
+    (name, { args, field }) => expectInvalidArg(name, args, field),
+  );
+
+  it.each(Object.entries(MISSING_ARGS))(
+    "rejects %s called without its required %s argument, naming the field",
+    (name, field) => expectInvalidArg(name, {}, field),
+  );
 
   it("calling every registered tool with minimal valid input dispatches without an uncaught exception", async () => {
     const client = await connectedClient();

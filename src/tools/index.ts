@@ -6,19 +6,10 @@ import { getPatternTool } from "./get-pattern.js";
 import { getUtilityTool } from "./get-utility.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
-import type { ContentStore } from "../types.js";
-import type { ToolResult } from "../lib/tool-result.js";
+import type { defineTool } from "../lib/tool-schema.js";
 
-export interface Tool {
-  name: string;
-  description: string;
-  inputSchema: {
-    type: "object";
-    properties: Record<string, unknown>;
-    required?: string[];
-  };
-  handler(args: unknown, store: ContentStore): ToolResult | Promise<ToolResult>;
-}
+/** A tool as the server sees it; build one with `defineTool`. */
+export type Tool = ReturnType<typeof defineTool>;
 
 export const TOOLS: Tool[] = [
   getComponentTool,

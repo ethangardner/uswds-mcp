@@ -1,4 +1,5 @@
 import type { Template } from "../types.js";
+import { findByName } from "./name-lookup.js";
 
 /** Site slugs whose USWDS Twig template id isn't `usa-<slug>`. */
 const TWIG_ID_EXCEPTIONS: Record<string, string> = {
@@ -41,9 +42,5 @@ function namesFor(template: Template): string[] {
  * @returns The template, or undefined when no template answers to the name.
  */
 export function findTemplate(templates: Map<string, Template>, name: string): Template | undefined {
-  const wanted = name.toLowerCase();
-  return (
-    templates.get(wanted) ??
-    [...templates.values()].find((t) => namesFor(t).some((n) => n.toLowerCase() === wanted))
-  );
+  return findByName(templates, name, namesFor);
 }
