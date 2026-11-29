@@ -1,4 +1,4 @@
-import { USWDS_SOURCE_ROOT, USWDS_VERSION, releaseTag } from "../config.js";
+import { USWDS_SOURCE_ROOT } from "../config.js";
 import { memo } from "../lib/memo.js";
 import { planRenders, renderCase, type RenderCase } from "./render.js";
 
@@ -11,8 +11,6 @@ export interface Golden {
   variants: string[];
   /** The USWDS Twig template the render came from. */
   template: string;
-  /** The pinned release's tag, e.g. `v3.14.0`. */
-  ref: string;
   markup: string;
 }
 
@@ -90,7 +88,6 @@ export function resolveVariant(
  * @param root - The directory containing `packages/`; tests pass a fixture.
  */
 export function goldenMarkup(root = USWDS_SOURCE_ROOT) {
-  const ref = releaseTag(USWDS_VERSION);
   const plans = new Map<string, Promise<RenderCase[]>>();
   const renders = new Map<string, Promise<string>>();
 
@@ -160,7 +157,6 @@ export function goldenMarkup(root = USWDS_SOURCE_ROOT) {
       variant: found.variant,
       variants,
       template: found.template,
-      ref,
       markup,
     };
   }
