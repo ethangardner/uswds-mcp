@@ -57,7 +57,7 @@ export const getComponentMarkupTool = defineTool({
         package: golden.package,
         variant: golden.variant,
         template: golden.template,
-        uswdsVersion: golden.ref,
+        uswdsVersion: store.uswdsVersion,
         markup: golden.markup,
         requiresJs: !!component.jsInitialization?.requiresJs || markupRequiresJs(golden.markup),
         availableVariants: golden.variants,
