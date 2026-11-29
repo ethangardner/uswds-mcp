@@ -29,6 +29,7 @@ beforeAll(async () => {
 
   await mkdir(path.join(siteRoot, "_components/good"), { recursive: true });
   await mkdir(path.join(siteRoot, "_components/bad"), { recursive: true });
+  await mkdir(path.join(siteRoot, "_components/mismatched/guidance"), { recursive: true });
   await mkdir(path.join(siteRoot, "_data/settings/components"), { recursive: true });
   await mkdir(path.join(siteRoot, "_includes"), { recursive: true });
 
@@ -62,6 +63,28 @@ beforeAll(async () => {
     ].join("\n"),
   );
 
+  // Directory name ("mismatched") differs from the permalink-derived slug ("renamed") —
+  // the real-world case is `_components/sidenav/` serving permalink /components/side-navigation/.
+  await writeFile(
+    path.join(siteRoot, "_components/mismatched/mismatched.md"),
+    [
+      "---",
+      "type: component",
+      "title: Renamed",
+      "permalink: /components/renamed/",
+      "component:",
+      "  name: Renamed",
+      "  status: recommended",
+      "  package: usa-renamed",
+      "---",
+      "Body.",
+    ].join("\n"),
+  );
+  await writeFile(
+    path.join(siteRoot, "_components/mismatched/guidance/when-to-use.md"),
+    "Use when renamed.",
+  );
+
   // Deliberately NOT creating _data/packages.yml or _data/lifecycle-status.yml —
   // exercises the "required metadata file is missing" crash path.
 
@@ -87,6 +110,12 @@ describe("loadComponents — resilience to malformed/missing external content", 
 
     expect(good?.packageInfo).toBeUndefined();
     expect(good?.lifecycleStatus).toBeUndefined();
+  });
+
+  it("loads guidance from the file's own directory, even when it differs from the permalink slug", async () => {
+    const components = await loadComponents();
+
+    expect(components.get("renamed")?.guidance.whenToUse).toBe("Use when renamed.");
   });
 });
 

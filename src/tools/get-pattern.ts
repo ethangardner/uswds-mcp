@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { releaseTag } from "../config.js";
-import type { ContentStore } from "../types.js";
 import { jsonResult, notFoundResult } from "../lib/tool-result.js";
 import { PATTERN_RELATED_TEMPLATES } from "../lib/related-templates.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
-  slug: z.string().describe("Pattern slug derived from its permalink. Use search to find slugs."),
+  slug: z.string().describe("Pattern slug. Use search to find slugs."),
 });
 
-export const getPatternTool = {
+export const getPatternTool = defineTool({
   name: "get_pattern",
   description:
     "Get the full guidance document for a USWDS UX pattern including when to use, " +
@@ -16,18 +16,9 @@ export const getPatternTool = {
     "user decisions, and related components. If the response contains a " +
     "conditionalGuidance field, confirm those items with the user before implementing " +
     "the parts of the pattern they affect.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: {
-        type: "string",
-        description: "Pattern slug. Use search to find slugs.",
-      },
-    },
-    required: ["slug"],
-  },
-  async handler(args: unknown, store: ContentStore) {
-    const { slug } = schema.parse(args);
+  schema,
+  async handler(args, store) {
+    const { slug } = args;
     const pattern = store.patterns.get(slug);
 
     if (!pattern) {
@@ -59,4 +50,4 @@ export const getPatternTool = {
 
     return jsonResult(payload);
   },
-};
+});

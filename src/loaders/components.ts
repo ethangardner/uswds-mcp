@@ -208,7 +208,9 @@ export async function loadComponents(
       if (!permalinkMatch) return;
 
       const slug = permalinkMatch[1];
-      const guidanceDir = path.join(COMPONENTS_DIR, slug, "guidance");
+      // Not COMPONENTS_DIR/slug/guidance: a component's on-disk directory name can differ from
+      // its permalink-derived slug (e.g. _components/sidenav/ serves /components/side-navigation/).
+      const guidanceDir = path.join(path.dirname(filePath), "guidance");
 
       const [
         about,

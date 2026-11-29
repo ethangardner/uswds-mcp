@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { makeFixtureStore } from "./test-support/fixture-store.js";
+import { buildComponent, makeFixtureStore } from "./test-support/fixture-store.js";
 import { getComponentTool } from "./get-component.js";
 
 describe("getComponentTool", () => {
   it("returns full docs merged with _meta including the resolved source ref", async () => {
-    const result = await getComponentTool.handler({ slug: "button" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "button" }, makeFixtureStore());
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload.title).toBe("Button");
@@ -14,12 +14,12 @@ describe("getComponentTool", () => {
   });
 
   it("does not add a JS-required banner when jsInitialization.requiresJs is absent", async () => {
-    const result = await getComponentTool.handler({ slug: "button" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "button" }, makeFixtureStore());
     expect(result.content).toHaveLength(1);
   });
 
   it("prepends a JAVASCRIPT REQUIRED banner as a separate content block when requiresJs is true", async () => {
-    const result = await getComponentTool.handler({ slug: "accordion" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "accordion" }, makeFixtureStore());
 
     expect(result.content).toHaveLength(2);
     expect(result.content[0].text).toContain("JAVASCRIPT REQUIRED");
@@ -28,15 +28,11 @@ describe("getComponentTool", () => {
   });
 
   it("returns a not-found error listing available slugs", async () => {
-    const result = await getComponentTool.handler({ slug: "nope" }, makeFixtureStore());
+    const result = await getComponentTool.run({ slug: "nope" }, makeFixtureStore());
 
     expect(result.isError).toBe(true);
     expect(result.content[0].text).toContain("accordion");
     expect(result.content[0].text).toContain("button");
-  });
-
-  it("rejects a missing slug", async () => {
-    await expect(getComponentTool.handler({}, makeFixtureStore())).rejects.toThrow();
   });
 
   it("documents relatedTemplates in its tool description", () => {
@@ -45,20 +41,27 @@ describe("getComponentTool", () => {
 
   it("attaches relatedTemplates when the component composes multi-field forms", async () => {
     const store = makeFixtureStore();
-    store.components.set("form", {
-      slug: "form",
-      title: "Form",
-      lead: "Forms allow users to enter data.",
-      permalink: "/components/form/",
-      package: "usa-form",
-      status: "recommended",
-      variants: [],
-      settings: [],
-      guidance: {},
-    });
-    const result = await getComponentTool.handler({ slug: "form" }, store);
+    store.components.set("form", buildComponent("form", { title: "Form" }));
+    const result = await getComponentTool.run({ slug: "form" }, store);
     const payload = JSON.parse(result.content[0].text);
     expect(payload.relatedTemplates).toBeDefined();
+    expect(payload.relatedTemplates[0].template).toBe("name-form");
+  });
+
+  it.each([
+    ["a case-insensitive slug", "ACCORDION", "accordion"],
+    ["a package name", "usa-button", "button"],
+  ])("resolves %s (%s) to the component", async (_label, slug, expected) => {
+    const result = await getComponentTool.run({ slug }, makeFixtureStore());
+    const payload = JSON.parse(result.content.at(-1)!.text);
+    expect(payload.slug).toBe(expected);
+  });
+
+  it("resolves relatedTemplates when the component is looked up by an alias", async () => {
+    const store = makeFixtureStore();
+    store.components.set("form", buildComponent("form", { title: "Form" }));
+    const result = await getComponentTool.run({ slug: "usa-form" }, store);
+    const payload = JSON.parse(result.content[0].text);
     expect(payload.relatedTemplates[0].template).toBe("name-form");
   });
 });

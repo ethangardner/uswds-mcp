@@ -1,8 +1,6 @@
 import { z } from "zod";
-import type { ContentStore } from "../types.js";
 import {
   errorResult,
-  invalidArgsResult,
   jsonResult,
   markupKindRedirectResult,
   notFoundResult,
@@ -15,15 +13,23 @@ import {
   resolveVariant,
   variantsOf,
 } from "../golden/markup.js";
+import { findComponent } from "../lib/component-lookup.js";
 import { findTemplate, twigId } from "../lib/template-lookup.js";
-import { TEMPLATE_SLUG_PROPERTY } from "./get-template.js";
+import { templateSlugField } from "./get-template.js";
+import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
-  slug: z.string(),
-  variant: z.string().optional(),
+  slug: templateSlugField,
+  variant: z
+    .string()
+    .optional()
+    .describe(
+      "A variant id from availableVariants (e.g. 'usa-error~lang-es') or its end after " +
+        "'~' ('lang-es'). Defaults to the template's base variant.",
+    ),
 });
 
-export const getTemplateMarkupTool = {
+export const getTemplateMarkupTool = defineTool({
   name: "get_template_markup",
   description:
     "Get the markup USWDS's own Twig template renders for a page or form template, to start " +
@@ -31,32 +37,18 @@ export const getTemplateMarkupTool = {
     "template slug (e.g. 'landing', 'documentation', '404', 'sign-in', 'address-form') and " +
     "optionally a variant from availableVariants (e.g. 'lang-es'). Keep the landmarks, " +
     "containers, grid and nesting as they are, and replace the sample content with your own.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: TEMPLATE_SLUG_PROPERTY,
-      variant: {
-        type: "string",
-        description:
-          "A variant id from availableVariants (e.g. 'usa-error~lang-es') or its end after " +
-          "'~' ('lang-es'). Defaults to the template's base variant.",
-      },
-    },
-    required: ["slug"],
-  },
+  schema,
   /**
    * Render one of the template's own variants from the server's USWDS source. A variant is
    * looked up only among the requested template's variants, so markup for another template is
    * never returned under this template's name.
    */
-  async handler(args: unknown, store: ContentStore): Promise<ToolResult> {
-    const parsed = schema.safeParse(args);
-    if (!parsed.success) return invalidArgsResult(parsed.error);
-    const { slug, variant } = parsed.data;
+  async handler(args, store): Promise<ToolResult> {
+    const { slug, variant } = args;
 
     const template = findTemplate(store.templates, slug);
     if (!template) {
-      const component = store.components.get(slug);
+      const component = findComponent(store.components, slug);
       if (component) {
         return markupKindRedirectResult(slug, "component", component.slug);
       }
@@ -92,4 +84,4 @@ export const getTemplateMarkupTool = {
       return errorResult(err instanceof Error ? err.message : String(err));
     }
   },
-};
+});

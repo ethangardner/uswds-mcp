@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { ContentStore } from "../types.js";
 import {
   errorResult,
   jsonResult,
@@ -10,13 +9,22 @@ import {
 import { devAssetNote, NoGoldenMarkupError, readGolden } from "../golden/markup.js";
 import { markupRequiresJs } from "../lib/js-requirements.js";
 import { findTemplate } from "../lib/template-lookup.js";
+import { defineTool } from "../lib/tool-schema.js";
+import { findComponent } from "../lib/component-lookup.js";
 
 const schema = z.object({
-  slug: z.string(),
-  variant: z.string().optional(),
+  slug: z.string().describe("Component slug, e.g. 'accordion', 'alert', 'date-picker'."),
+  variant: z
+    .string()
+    .optional()
+    .describe(
+      "A variant id from availableVariants (e.g. 'usa-alert~error', 'usa-input--showcase') " +
+        "or the end of one after its '~' or '--' ('error', 'showcase'). Defaults to the base " +
+        "variant. An ambiguous end is rejected with the candidates; pass the full id.",
+    ),
 });
 
-export const getComponentMarkupTool = {
+export const getComponentMarkupTool = defineTool({
   name: "get_component_markup",
   description:
     "Get the markup USWDS's own template renders for a component, to start from instead of " +
@@ -28,34 +36,12 @@ export const getComponentMarkupTool = {
     "and attributes as they are. Set heading levels to fit the page's heading outline; the " +
     "sample's level is only what USWDS's template renders. A page has only one h1, so lower " +
     "an h1 in the sample if the page already has one.",
-  inputSchema: {
-    type: "object" as const,
-    properties: {
-      slug: {
-        type: "string",
-        description: "Component slug, e.g. 'accordion', 'alert', 'date-picker'.",
-      },
-      variant: {
-        type: "string",
-        description:
-          "A variant id from availableVariants (e.g. 'usa-alert~error', 'usa-input--showcase') " +
-          "or the end of one after its '~' or '--' ('error', 'showcase'). Defaults to the base " +
-          "variant. An ambiguous end is rejected with the candidates; pass the full id.",
-      },
-    },
-    required: ["slug"],
-  },
+  schema,
   /** Render the component's variant from the server's USWDS source, at the pinned version. */
-  async handler(args: unknown, store: ContentStore): Promise<ToolResult> {
-    const parsed = schema.safeParse(args);
-    if (!parsed.success) {
-      return errorResult(
-        parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
-      );
-    }
-    const { slug, variant } = parsed.data;
+  async handler(args, store): Promise<ToolResult> {
+    const { slug, variant } = args;
 
-    const component = store.components.get(slug);
+    const component = findComponent(store.components, slug);
     if (!component) {
       const template = findTemplate(store.templates, slug);
       if (template) {
@@ -67,7 +53,7 @@ export const getComponentMarkupTool = {
     try {
       const golden = await readGolden(component.package, { variant });
       return jsonResult({
-        component: slug,
+        component: component.slug,
         package: golden.package,
         variant: golden.variant,
         template: golden.template,
@@ -81,10 +67,10 @@ export const getComponentMarkupTool = {
       if (err instanceof NoGoldenMarkupError) {
         const pkg = component.package ? ` (package ${component.package})` : "";
         return errorResult(
-          `"${slug}" has no rendered markup${pkg}. Use get_component for its guidance.`,
+          `"${component.slug}" has no rendered markup${pkg}. Use get_component for its guidance.`,
         );
       }
       return errorResult(err instanceof Error ? err.message : String(err));
     }
   },
-};
+});
