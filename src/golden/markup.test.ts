@@ -3,7 +3,6 @@ import { rm } from "node:fs/promises";
 import path from "node:path";
 import { writeTree } from "../lib/test-support/file-tree.js";
 import { NoGoldenMarkupError, goldenMarkup, resolveVariant } from "./markup.js";
-import { USWDS_VERSION } from "../config.js";
 
 describe("resolveVariant", () => {
   const variants = [
@@ -59,7 +58,6 @@ describe("goldenMarkup", () => {
       variant: "usa-x",
       variants: ["usa-x", "usa-x~big"],
       template: "packages/usa-x/src/usa-x.twig",
-      ref: `v${USWDS_VERSION}`,
       markup: '<div class="usa-x ">base</div>\n',
     });
   });
@@ -70,7 +68,6 @@ describe("goldenMarkup", () => {
       variant: "usa-page",
       variants: ["usa-page"],
       template: "packages/templates/usa-page/usa-page.twig",
-      ref: `v${USWDS_VERSION}`,
       markup: "<body></body>\n",
     });
   });

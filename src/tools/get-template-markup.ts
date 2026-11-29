@@ -72,7 +72,7 @@ export const getTemplateMarkupTool = defineTool({
         template: template.slug,
         variant: golden.variant,
         templateFile: golden.template,
-        uswdsVersion: golden.ref,
+        uswdsVersion: store.uswdsVersion,
         markup: golden.markup,
         availableVariants: own,
         ...devAssetNote(golden.markup),

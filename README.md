@@ -88,8 +88,8 @@ input closes:
 node dist/server.js < /dev/null
 ```
 
-Each golden render reports the release's tag (e.g. `v3.14.0`) as `uswdsVersion`, and the guidance tools report it as
-`resolvedRef`.
+Every tool that includes `uswdsVersion` reports the bare release number (e.g. `3.14.0`). Guidance tools also report
+the release's tag (e.g. `v3.14.0`) as `resolvedRef`.
 
 To move to a new USWDS release, change `USWDS_VERSION`, `SOURCE_PIN.commit` and `SITE_PIN.commit` together in
 `src/config.ts`. The next start fetches the new commits; old cache folders can be deleted.
