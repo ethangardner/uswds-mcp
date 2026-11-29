@@ -17,11 +17,11 @@ const golden: Golden = {
   variant: "usa-accordion~bordered",
   variants: ["usa-accordion", "usa-accordion~bordered"],
   template: "packages/usa-accordion/src/usa-accordion.twig",
-  ref: "v3.14.0",
   markup: '<div class="usa-accordion usa-accordion--bordered"></div>\n',
 };
 
 const store = {
+  uswdsVersion: "3.9.0",
   components: new Map(
     [
       ["accordion", "usa-accordion"],
@@ -69,7 +69,7 @@ describe("get_component_markup", () => {
       package: "usa-accordion",
       variant: "usa-accordion~bordered",
       template: "packages/usa-accordion/src/usa-accordion.twig",
-      uswdsVersion: "v3.14.0",
+      uswdsVersion: "3.9.0",
       markup: golden.markup,
       requiresJs: true,
       availableVariants: golden.variants,

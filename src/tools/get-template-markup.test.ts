@@ -57,7 +57,6 @@ describe("get_template_markup", () => {
       variant: opts!.variant!,
       variants: VARIANTS,
       template: `packages/templates/${opts!.variant}.twig`,
-      ref: "v3.14.0",
       markup: `<main>${opts!.variant}</main>\n`,
     }));
   });
@@ -89,7 +88,7 @@ describe("get_template_markup", () => {
         template,
         variant,
         templateFile: `packages/templates/${variant}.twig`,
-        uswdsVersion: "v3.14.0",
+        uswdsVersion: "3.9.0",
         markup: `<main>${variant}</main>\n`,
         availableVariants,
       });
@@ -138,7 +137,6 @@ describe("get_template_markup", () => {
       variant: "usa-landing",
       variants: VARIANTS,
       template: "packages/templates/usa-landing.twig",
-      ref: "v3.14.0",
       markup: '<img src="./img/logo.svg" alt="">\n',
     });
 
