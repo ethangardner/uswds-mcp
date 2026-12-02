@@ -10,6 +10,7 @@ import { makeFixtureStore } from "./tools/test-support/fixture-store.js";
 import { createMcpServer } from "./server.js";
 import { TOOLS } from "./tools/index.js";
 import { toInputSchema } from "./lib/tool-schema.js";
+import { CONTENT_TYPES } from "./types.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -206,13 +207,7 @@ describe("MCP server wiring (in-memory transport)", () => {
 
     expect(result.isError).toBeFalsy();
     const listing = JSON.parse((result.content as Array<{ text: string }>)[0].text);
-    expect(Object.keys(listing)).toEqual([
-      "component",
-      "template",
-      "pattern",
-      "utility",
-      "color-guidance",
-    ]);
+    expect(Object.keys(listing)).toEqual([...CONTENT_TYPES]);
   });
 
   async function expectInvalidArg(name: string, args: Record<string, unknown>, field: string) {
