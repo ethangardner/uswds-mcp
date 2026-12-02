@@ -88,7 +88,7 @@ export function stripLiquid(markdown: string): string {
   return markdown
     .replace(/\{%-?\s[\s\S]*?-?%\}/g, "") // {% ... %} including multiline
     .replace(/\{\{[^}]*\}\}/g, "") // {{ ... }}
-    .replace(/\{:[^}]*\}\s*/g, "") // {:.attr} kramdown attributes
+    .replace(/\{:[^}]*\}/g, "") // {:.attr} kramdown attributes; the whitespace around them is text
     .replace(/<[^>]+>/g, "") // HTML tags
     .replace(/\n{3,}/g, "\n\n")
     .trim();
