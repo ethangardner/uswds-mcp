@@ -3,8 +3,8 @@ import { getUtilityTool } from "./get-utility.js";
 import { makeFixtureStore } from "./test-support/fixture-store.js";
 
 describe("getUtilityTool", () => {
-  it("returns the full utility doc for a known slug", () => {
-    const result = getUtilityTool.run({ slug: "border" }, makeFixtureStore());
+  it.each(["border", "Border"])("returns the full utility doc for %s", (slug) => {
+    const result = getUtilityTool.run({ slug }, makeFixtureStore());
     const utility = JSON.parse(result.content[0].text);
 
     expect(utility.title).toBe("Border");
