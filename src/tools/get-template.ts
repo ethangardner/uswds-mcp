@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { releaseTag } from "../config.js";
-import { jsonResult, notFoundResult, type ToolResult } from "../lib/tool-result.js";
+import { jsonResult, notFoundResult, type ToolResult, versionMeta } from "../lib/tool-result.js";
 import { findTemplate } from "../lib/template-lookup.js";
 import { defineTool } from "../lib/tool-schema.js";
 
@@ -33,10 +32,7 @@ export const getTemplateTool = defineTool({
 
     return jsonResult({
       ...template,
-      _meta: {
-        uswdsVersion: store.uswdsVersion,
-        resolvedRef: releaseTag(store.uswdsVersion),
-      },
+      _meta: versionMeta(store),
     });
   },
 });

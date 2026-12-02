@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
 import { COLOR_GUIDANCE_DIR, INCLUDES_DIR } from "../config.js";
-import { FENCED_CODE, parseFrontMatter, stripLiquid } from "../lib/frontmatter.js";
+import { FENCED_CODE, stripLiquid, tryParseFrontMatter } from "../lib/frontmatter.js";
 import type { ColorGuidance } from "../types.js";
 
 interface ColorGuidanceFrontMatter {
@@ -175,16 +175,9 @@ function subnavPageList(subnav: ColorGuidanceFrontMatter["subnav"] = []): string
  *   its front matter won't parse (after a warning).
  */
 async function loadPage(filePath: string): Promise<ColorGuidance | undefined> {
-  let data: ColorGuidanceFrontMatter;
-  let content: string;
-  try {
-    ({ data, content } = await parseFrontMatter<ColorGuidanceFrontMatter>(filePath));
-  } catch (err) {
-    process.stderr.write(
-      `Warning: skipping color guidance file with invalid front matter: ${filePath} (${String(err)})\n`,
-    );
-    return undefined;
-  }
+  const parsed = await tryParseFrontMatter<ColorGuidanceFrontMatter>(filePath, "color guidance");
+  if (!parsed) return undefined;
+  const { data, content } = parsed;
 
   if (data.layout !== "styleguide" || data.type !== "docs" || !data.title || !data.permalink) {
     return undefined;
