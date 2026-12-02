@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { searchTool } from "./search.js";
 import { buildTemplate, makeFixtureStore } from "./test-support/fixture-store.js";
-import type { ContentStore } from "../types.js";
+import { CONTENT_TYPES, type ContentStore } from "../types.js";
 
 /** Run search through the same validating entry point the server uses, and parse its JSON payload. */
 const run = (args: unknown, store: ContentStore = makeFixtureStore()) =>
@@ -49,13 +49,7 @@ describe("searchTool with no query lists every item of the type", () => {
   it.each([{}, { query: "" }, { query: "  " }])(
     "lists every type, keyed by type, for %o",
     (args) => {
-      expect(Object.keys(run(args))).toEqual([
-        "component",
-        "template",
-        "pattern",
-        "utility",
-        "color-guidance",
-      ]);
+      expect(Object.keys(run(args))).toEqual([...CONTENT_TYPES]);
     },
   );
 
