@@ -7,6 +7,7 @@ import type {
   Template,
   Utility,
 } from "../../types.js";
+import { buildSearchIndex } from "../../lib/search-index.js";
 
 /**
  * A page template with only what a test cares about filled in.
@@ -194,6 +195,9 @@ const FIXTURE_COLOR_GUIDANCE: ColorGuidance[] = [
   },
 ];
 
+/** A fresh map of the color guidance fixtures, so a test can change it without affecting others. */
+const colorGuidanceBySlug = () => new Map(FIXTURE_COLOR_GUIDANCE.map((page) => [page.slug, page]));
+
 const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
   {
     type: "component",
@@ -255,20 +259,13 @@ const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
     bodyText: "use as the homepage or main entry point. ensure landmarks are clearly defined.",
     rawBody: "Use as the homepage or main entry point. Ensure landmarks are clearly defined.",
   },
-  {
-    type: "color-guidance",
-    slug: "overview",
-    title: "Using color",
-    permalink: "/design-tokens/color/overview/",
-    titleText: "using color",
-    leadText: "color is a practical and emotional tool.",
-    bodyText:
-      "a magic number of 40+ supports large text. a magic number of 50+ supports aa contrast. " +
-      "a magic number of 70+ supports aaa contrast.",
-    rawBody:
-      "A magic number of 40+ supports large text. A magic number of 50+ supports AA contrast. " +
-      "A magic number of 70+ supports AAA contrast.",
-  },
+  ...buildSearchIndex({
+    components: new Map(),
+    templates: new Map(),
+    patterns: new Map(),
+    utilities: new Map(),
+    colorGuidance: colorGuidanceBySlug(),
+  }),
 ];
 
 /** Token files as the site has them, keyed by category. */
@@ -283,7 +280,7 @@ function makeFixtureContentStore(): ContentStore {
     templates: new Map(FIXTURE_TEMPLATES.map((t) => [t.slug, t])),
     patterns: new Map(FIXTURE_PATTERNS.map((p) => [p.slug, p])),
     utilities: new Map(FIXTURE_UTILITIES.map((u) => [u.slug, u])),
-    colorGuidance: new Map(FIXTURE_COLOR_GUIDANCE.map((page) => [page.slug, page])),
+    colorGuidance: colorGuidanceBySlug(),
     tokens: new Map(Object.entries(FIXTURE_TOKENS)),
     uswdsVersion: "3.9.0",
     searchIndex: FIXTURE_SEARCH_INDEX,
