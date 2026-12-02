@@ -25,6 +25,38 @@ const SLUGS = [
   "landing",
 ];
 
+const OVERVIEW_BODY =
+  "{% assign colors = site.data.tokens.color %}\n\n<style>.swatch { color: red; }</style>\n\n## Magic number\nA magic number of 50+ results in AA contrast.\n\n<div>Readable HTML text.</div>";
+
+/** Mirrors the real page: a generated palette table inside a loop, then a hand-written usage table. */
+const SYSTEM_TOKENS_BODY = `{% for family in page.families %}
+<div><span class="text-normal"> vivid</span>
+<table>
+  <thead><tr><th scope="col">Color</th><th scope="col">Token</th></tr></thead>
+  <tbody>{% for item in system_colors[family] %}<tr><td>{{ item.token }}</td><td>x</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% endfor %}
+
+<table><thead><tr><th>Empty</th></tr></thead><tbody><tr><td></td></tr></tbody></table>
+
+## Using color tokens
+<table>
+  <thead><tr><th scope="col">Context</th><th scope="col">Usage</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row"><span>mixin</span><br/><span>background-color</span></th>
+      <td>@include u-bg(<a href="{{ site.baseurl }}/state-tokens/">color</a>) | u-bg(<code>'gray-30'</code>)</td>
+    </tr>
+    <tr><td></td><td></td></tr>
+  </tbody>
+</table>`;
+
+const BODIES: Record<string, string> = {
+  overview: OVERVIEW_BODY,
+  "system-tokens": SYSTEM_TOKENS_BODY,
+};
+
 let cleanup: () => Promise<void>;
 let guidance: Map<string, ColorGuidance>;
 
@@ -39,9 +71,7 @@ beforeAll(async () => {
           slug,
           slug === "overview" ? "Using color" : slug,
           `Lead for ${slug}.`,
-          slug === "overview"
-            ? "{% assign colors = site.data.tokens.color %}\n\n<style>.swatch { color: red; }</style>\n\n## Magic number\nA magic number of 50+ results in AA contrast.\n\n<div>Readable HTML text.</div>"
-            : `Guidance for ${slug}.`,
+          BODIES[slug] ?? `Guidance for ${slug}.`,
         ),
       ]),
     ),
@@ -64,5 +94,17 @@ describe("loadColorGuidance", () => {
       permalink: "/design-tokens/color/overview/",
       body: "## Magic number\nA magic number of 50+ results in AA contrast.\n\nReadable HTML text.",
     });
+  });
+
+  it("drops generated palette loops and rebuilds hand-written tables as Markdown tables", () => {
+    expect(guidance.get("system-tokens")?.body).toBe(
+      [
+        "## Using color tokens",
+        "",
+        "| Context | Usage |",
+        "| --- | --- |",
+        "| mixin background-color | @include u-bg(color) \\| u-bg('gray-30') |",
+      ].join("\n"),
+    );
   });
 });

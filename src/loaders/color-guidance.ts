@@ -12,8 +12,53 @@ interface ColorGuidanceFrontMatter {
   type?: string;
 }
 
+const LOOP_TAG = /\{%-?\s*(for|endfor)\b[^%]*%\}/g;
+
+/**
+ * Remove every `{% for %}...{% endfor %}` block, nested loops included. The pages loop over
+ * `_data` to render swatch tables; the rows are token data that `get_design_tokens` serves, and
+ * what the loop leaves behind once Liquid is stripped is empty markup and stray captions.
+ */
+function removeLiquidLoops(text: string): string {
+  let depth = 0;
+  let keepFrom = 0;
+  let result = "";
+  for (const tag of text.matchAll(LOOP_TAG)) {
+    const opens = tag[1] === "for";
+    if (depth === 0 && opens) result += text.slice(keepFrom, tag.index);
+    depth += opens ? 1 : -1;
+    if (depth === 0) keepFrom = tag.index + tag[0].length;
+  }
+  return result + (depth === 0 ? text.slice(keepFrom) : "");
+}
+
+function cellText(html: string): string {
+  return stripLiquid(html.replace(/<br\s*\/?>/gi, " "))
+    .replace(/\s+/g, " ")
+    .replace(/\|/g, "\\|")
+    .trim();
+}
+
+/** Rebuild a table as a Markdown table, or return nothing when it has no non-empty body row. */
+function tableToMarkdown(tableHtml: string): string {
+  const rows = [...tableHtml.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
+    [...row[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((cell) => cellText(cell[1])),
+  );
+  const [header, ...body] = rows;
+  const dataRows = body.filter((cells) => cells.some(Boolean));
+  if (!header || dataRows.length === 0) return "";
+
+  const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
+  return [line(header), line(header.map(() => "---")), ...dataRows.map(line)].join("\n");
+}
+
 function cleanPageBody(content: string): string {
-  return stripLiquid(content.replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, ""));
+  const withoutAssets = content.replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const withTables = removeLiquidLoops(withoutAssets).replace(
+    /<table\b[^>]*>[\s\S]*?<\/table>/gi,
+    (table) => `\n\n${tableToMarkdown(table)}\n\n`,
+  );
+  return stripLiquid(withTables);
 }
 
 async function loadPage(filePath: string): Promise<ColorGuidance | undefined> {
