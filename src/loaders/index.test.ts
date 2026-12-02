@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { Component } from "../types.js";
+import type { ColorGuidance, Component } from "../types.js";
 
 vi.mock("./components.js", () => ({ loadComponents: vi.fn() }));
 vi.mock("./templates.js", () => ({ loadTemplates: vi.fn() }));
@@ -15,6 +15,7 @@ const { loadPatterns } = await import("./patterns.js");
 const { loadUtilities } = await import("./utilities.js");
 const { loadTokens } = await import("./tokens.js");
 const { loadColorGuidance } = await import("./color-guidance.js");
+const { buildSearchIndex } = await import("../lib/search-index.js");
 const { loadAllContent } = await import("./index.js");
 
 describe("loadAllContent — one bad category must not take down the whole store", () => {
@@ -63,6 +64,18 @@ describe("loadAllContent — one bad category must not take down the whole store
     expect(store.utilities.size).toBe(0);
     expect(store.templates.size).toBe(0);
     expect(store.colorGuidance.size).toBe(0);
+  });
+});
+
+describe("loadAllContent — color guidance", () => {
+  it("puts the loaded pages in the store and passes the same pages to the search index", async () => {
+    const pages = new Map([["overview", { slug: "overview" } as ColorGuidance]]);
+    vi.mocked(loadColorGuidance).mockResolvedValue(pages);
+
+    const store = await loadAllContent();
+
+    expect(store.colorGuidance).toBe(pages);
+    expect(vi.mocked(buildSearchIndex).mock.lastCall?.[0].colorGuidance).toBe(pages);
   });
 });
 
