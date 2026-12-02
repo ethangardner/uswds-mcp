@@ -65,11 +65,15 @@ const UNBALANCED_BODIES: Record<string, string> = {
 
 const rawPage = (frontMatter: string[]) => ["---", ...frontMatter, "---", "Body."].join("\n");
 
-/** Pages the loader must skip, and one that omits `lead`, which it must keep. */
+/**
+ * Pages the loader must skip, including one whose YAML won't parse, and one that omits `lead`,
+ * which it must keep.
+ */
 const EXTRA_FILES: Record<string, string> = {
   "wrong-layout": rawPage(["permalink: /x/", "layout: page", "title: X", "type: docs"]),
   "wrong-type": rawPage(["permalink: /x/", "layout: styleguide", "title: X", "type: blog"]),
   "no-permalink": rawPage(["layout: styleguide", "title: X", "type: docs"]),
+  "bad-yaml": rawPage(["permalink: /z/", "layout: styleguide", "title: [unclosed", "type: docs"]),
   "no-lead": rawPage(["permalink: /y/", "layout: styleguide", "title: Y", "type: docs"]),
 };
 
@@ -146,6 +150,11 @@ describe("loadColorGuidance", () => {
       expect(guidance.has(slug)).toBe(false);
     },
   );
+
+  it("skips a page whose front matter won't parse and still loads the valid pages", () => {
+    expect(guidance.has("bad-yaml")).toBe(false);
+    expect(guidance.get("overview")?.title).toBe("Using color");
+  });
 
   it("defaults a missing lead to an empty string", () => {
     expect(guidance.get("no-lead")?.lead).toBe("");
