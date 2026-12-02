@@ -44,9 +44,12 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
   });
 
+  /** The cleaned body `get_color_guidance` serves for a pinned color page. */
+  const colorBody = (slug: string): string =>
+    JSON.parse(getColorGuidanceTool.run({ slug }, store).content[0].text).body;
+
   it("the color overview includes the 40+/50+/70+ magic-number rules", () => {
-    const result = getColorGuidanceTool.run({ slug: "overview" }, store);
-    const body = JSON.parse(result.content[0].text).body;
+    const body = colorBody("overview");
 
     expect(body).toMatch(/magic number of 40\+/i);
     expect(body).toMatch(/magic number of 50\+/i);
@@ -54,11 +57,21 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
   });
 
   it("serves the system-tokens usage table as Markdown without the generated palette", () => {
-    const result = getColorGuidanceTool.run({ slug: "system-tokens" }, store);
-    const body = JSON.parse(result.content[0].text).body;
+    const body = colorBody("system-tokens");
 
     expect(body).toContain("| function | color: color(color) | color: color('gray-30') |");
     expect(body).not.toMatch(/vivid|<|\{%/);
+  });
+
+  // Kramdown attributes such as `{:.token}` sit against real text; removing them must not remove
+  // the space, line break or blank line after them.
+  it.each([
+    ["theme-tokens", "[system color](/design-tokens/color/system-tokens/) token"],
+    ["state-tokens", "[color](/design-tokens/color/system-tokens/) token"],
+    ["overview", "#color-and-contrast)\n- Color and readability\n"],
+    ["overview", "/low-vision-needs/)\n\n## Tools\n"],
+  ])("color guidance %s keeps the text around a Kramdown attribute: %j", (slug, text) => {
+    expect(colorBody(slug)).toContain(text);
   });
 
   it.each([

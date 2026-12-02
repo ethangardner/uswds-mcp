@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { parseFrontMatter } from "./frontmatter.js";
+import { parseFrontMatter, stripLiquid } from "./frontmatter.js";
 
 async function writeFixture(content: string): Promise<string> {
   const dir = await mkdtemp(path.join(tmpdir(), "uswds-mcp-frontmatter-"));
@@ -67,5 +67,28 @@ describe("parseFrontMatter — duplicate YAML key recovery", () => {
     expect(data.title).toBe("Only Title");
     expect(data.tags).toEqual(["a", "b"]);
     expect(content.trim()).toBe("Body text.");
+  });
+});
+
+describe("stripLiquid — Kramdown attributes", () => {
+  it.each([
+    [
+      "a span attribute before a word",
+      "a [system color](/x/){:.token} token",
+      "a [system color](/x/) token",
+    ],
+    [
+      "a span attribute at the end of a list item",
+      "- First\n  [a](/a/){:.display-block}\n- Second",
+      "- First\n  [a](/a/)\n- Second",
+    ],
+    [
+      "a span attribute before a heading",
+      "- Last\n  [z](/z/){:.display-block}\n\n## Tools",
+      "- Last\n  [z](/z/)\n\n## Tools",
+    ],
+    ["a block attribute on its own line", "Intro.\n{:#intro}\n\nNext.", "Intro.\n\nNext."],
+  ])("removes %s without the whitespace around it", (_label, input, expected) => {
+    expect(stripLiquid(input)).toBe(expected);
   });
 });
