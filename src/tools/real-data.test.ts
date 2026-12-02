@@ -66,19 +66,38 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
   it("serves the system-tokens usage table as Markdown without the generated palette", () => {
     const body = colorBody("system-tokens");
 
-    expect(body).toContain("| function | color: color(color) | color: color('gray-30') |");
+    expect(body).toContain("| function | color: color({color}) | color: color('gray-30') |");
     expect(body).not.toMatch(/vivid|<|\{%/);
   });
 
-  // Kramdown attributes such as `{:.token}` sit against real text; removing them must not remove
-  // the space, line break or blank line after them.
   it.each([
+    // Kramdown attributes such as `{:.token}` sit against real text; removing them must not remove
+    // the space, line break or blank line after them.
     ["theme-tokens", "[system color](/design-tokens/color/system-tokens/) token"],
     ["state-tokens", "[color](/design-tokens/color/system-tokens/) token"],
     ["overview", "#color-and-contrast)\n- Color and readability\n"],
     ["overview", "/low-vision-needs/)\n\n## Tools\n"],
-  ])("color guidance %s keeps the text around a Kramdown attribute: %j", (slug, text) => {
+    // The customize-color-token include, with its arguments filled in.
+    ["theme-tokens", '$theme-color-primary-vivid: "blue-warm-50v"'],
+    ["state-tokens", "Set any unused theme color to `false`."],
+    // HTML inside a fenced code example.
+    ["theme-tokens", '// utility\n<div class="bg-primary">...</div>'],
+    // Removed token-data loops leave a pointer; the landing page lists its guidance pages.
+    ["theme-tokens", "## Theme color tokens table\n\nToken data: use `get_design_tokens`"],
+    ["system-palette-adjust", "Token data: use `get_design_tokens` with category `color`."],
+    [
+      "landing",
+      "Color guidance pages: `overview`, `theme-tokens`, `state-tokens`, `system-tokens`.",
+    ],
+  ])("color guidance %s serves %j", (slug, text) => {
     expect(colorBody(slug)).toContain(text);
+  });
+
+  it("the color overview drops its gray-grade figure and whitespace-only lines", () => {
+    const body = colorBody("overview");
+
+    expect(body).not.toMatch(/^[ \t]*\d+[ \t]*$/m);
+    expect(body).not.toMatch(/^[ \t]+$/m);
   });
 
   it.each([
