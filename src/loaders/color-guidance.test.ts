@@ -4,7 +4,13 @@ import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { ColorGuidance } from "../types.js";
 
 /** A color guidance page as the site has it, under its own permalink. */
-const page = (slug: string, title: string, lead: string, body: string) =>
+const page = (
+  slug: string,
+  title: string,
+  lead: string,
+  body: string,
+  frontMatter: string[] = [],
+) =>
   sitePage(
     [
       `permalink: /design-tokens/color/${slug === "landing" ? "" : `${slug}/`}`,
@@ -13,9 +19,13 @@ const page = (slug: string, title: string, lead: string, body: string) =>
       "category: Design tokens",
       `lead: ${lead}`,
       "type: docs",
+      ...frontMatter,
     ],
     body,
   );
+
+/** The pointer the loader leaves where it drops a loop over the site's token data. */
+const TOKEN_DATA_POINTER = "Token data: use `get_design_tokens` with category `color`.";
 
 const SLUGS = [
   "overview",
@@ -27,7 +37,7 @@ const SLUGS = [
 ];
 
 const OVERVIEW_BODY =
-  "{% assign colors = site.data.tokens.color %}\n\n<style>.swatch { color: red; }</style>\n\n## Magic number\nA magic number of 50+ results in AA contrast.\n\n<div>Readable HTML text.</div>";
+  "{% assign colors = site.data.tokens.color %}\n\n<style>.swatch { color: red; }</style>\n\n## Magic number\nA magic number of 50+ results in AA contrast.\n\n{% capture gray-grade %}\n  <div>5</div>\n  <div>10</div>\n{% endcapture %}\n  \n<div>Readable HTML text.</div>";
 
 /** Mirrors the real page: a generated palette table inside a loop, then a hand-written usage table. */
 const SYSTEM_TOKENS_BODY = `{% for family in page.families %}
@@ -53,9 +63,51 @@ const SYSTEM_TOKENS_BODY = `{% for family in page.families %}
   </tbody>
 </table>`;
 
+/**
+ * Mirrors the real page: an include that takes arguments, a loop-rendered token table, a code
+ * example with HTML in it, and a usage table whose token links stand for any color token.
+ */
+const THEME_TOKENS_BODY = `{% include tokens/get-system-colors.html %}
+
+{% include tokens/customize-color-token.html token_type="theme" example_token="primary-vivid" example_value="blue-warm-50v" %}
+
+## Theme color tokens table
+<table><thead><tr><th>Token</th></tr></thead><tbody>{% for item in colors.theme %}<tr><td>{{ item.token }}</td></tr>{% endfor %}</tbody></table>
+
+## Using theme color tokens
+\`\`\`
+// utility
+<div class="bg-primary">...</div>
+\`\`\`
+
+<table><thead><tr><th>Context</th><th>Usage</th></tr></thead>
+<tbody><tr><th>utility</th><td>.bg-<a href="{{ site.baseurl }}/x/" class="token">color</a></td></tr></tbody></table>`;
+
+const INCLUDES: Record<string, string> = {
+  "tokens/get-system-colors.html": "{% assign system-colors = site.data.tokens.color.system %}",
+  "tokens/customize-color-token.html": `## Customizing {{ include.token_type }} color tokens
+Set unused {{ include.token_type}} colors to \`false\`.
+
+\`\`\`
+$theme-color-{{ include.example_token }}: "{{ include.example_value }}",
+\`\`\``,
+};
+
 const BODIES: Record<string, string> = {
   overview: OVERVIEW_BODY,
   "system-tokens": SYSTEM_TOKENS_BODY,
+  "theme-tokens": THEME_TOKENS_BODY,
+  landing: "",
+};
+
+/** The landing page has no body; its front matter lists the guidance pages and one other page. */
+const FRONT_MATTER: Record<string, string[]> = {
+  landing: [
+    "subnav:",
+    "  - href: /design-tokens/color/overview/",
+    "  - href: /design-tokens/color/theme-tokens/",
+    "  - href: /design-tokens/spacing/",
+  ],
 };
 
 /** Pages whose loop tags don't pair up; none of their prose may be lost. */
@@ -84,6 +136,7 @@ beforeAll(async () => {
   cleanup = fixture.cleanup;
   await writeTree(
     Object.fromEntries([
+      ...Object.entries(INCLUDES).map(([name, text]) => [`_includes/${name}`, text]),
       ...Object.entries(EXTRA_FILES).map(([slug, text]) => [
         `pages/design-tokens/color/${slug}.md`,
         text,
@@ -95,6 +148,7 @@ beforeAll(async () => {
           slug === "overview" ? "Using color" : slug,
           `Lead for ${slug}.`,
           BODIES[slug] ?? UNBALANCED_BODIES[slug] ?? `Guidance for ${slug}.`,
+          FRONT_MATTER[slug],
         ),
       ]),
     ]),
@@ -121,15 +175,50 @@ describe("loadColorGuidance", () => {
     });
   });
 
-  it("drops generated palette loops and rebuilds hand-written tables as Markdown tables", () => {
+  it("replaces generated palette loops with a pointer and rebuilds tables as Markdown", () => {
     expect(guidance.get("system-tokens")?.body).toBe(
       [
+        TOKEN_DATA_POINTER,
+        "",
         "## Using color tokens",
         "",
         "| Context | Usage |",
         "| --- | --- |",
         "| mixin background-color | @include u-bg(color) \\| u-bg('gray-30') |",
       ].join("\n"),
+    );
+  });
+
+  it("inlines includes, keeps HTML in code examples and marks token placeholders", () => {
+    expect(guidance.get("theme-tokens")?.body).toBe(
+      [
+        "## Customizing theme color tokens",
+        "Set unused theme colors to `false`.",
+        "",
+        "```",
+        '$theme-color-primary-vivid: "blue-warm-50v",',
+        "```",
+        "",
+        "## Theme color tokens table",
+        "",
+        TOKEN_DATA_POINTER,
+        "",
+        "## Using theme color tokens",
+        "```",
+        "// utility",
+        '<div class="bg-primary">...</div>',
+        "```",
+        "",
+        "| Context | Usage |",
+        "| --- | --- |",
+        "| utility | .bg-{color} |",
+      ].join("\n"),
+    );
+  });
+
+  it("lists the guidance pages on a landing page that has no body of its own", () => {
+    expect(guidance.get("landing")?.body).toBe(
+      "Color guidance pages: `overview`, `theme-tokens`. Get one with `get_color_guidance`.",
     );
   });
 

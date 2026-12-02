@@ -62,6 +62,7 @@ export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
 export const TEMPLATES_DIR = path.join(SITE_ROOT, "_templates");
 export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");
 export const COLOR_GUIDANCE_DIR = path.join(SITE_ROOT, "pages/design-tokens/color");
+export const INCLUDES_DIR = path.join(SITE_ROOT, "_includes");
 export const UTILITIES_DIR = path.join(SITE_ROOT, "_utilities");
 export const TOKENS_DIR = path.join(SITE_ROOT, "_data/tokens");
 export const SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings/components");
