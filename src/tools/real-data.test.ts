@@ -53,6 +53,14 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     expect(body).toMatch(/magic number of 70\+/i);
   });
 
+  it("serves the system-tokens usage table as Markdown without the generated palette", () => {
+    const result = getColorGuidanceTool.run({ slug: "system-tokens" }, store);
+    const body = JSON.parse(result.content[0].text).body;
+
+    expect(body).toContain("| function | color: color(color) | color: color('gray-30') |");
+    expect(body).not.toMatch(/vivid|<|\{%/);
+  });
+
   it.each([
     ["accordion"],
     // Guidance lives under _components/sidenav/guidance/ on disk, a directory name that differs
