@@ -94,7 +94,7 @@ function tableToMarkdown(tableHtml: string): string {
   );
   const [header, ...body] = rows;
   const dataRows = body.filter((cells) => cells.some(Boolean));
-  if (!header || dataRows.length === 0) {
+  if (dataRows.length === 0) {
     return tableHtml.includes(TOKEN_DATA_POINTER) ? TOKEN_DATA_POINTER : "";
   }
 
@@ -163,7 +163,7 @@ async function loadPage(filePath: string): Promise<ColorGuidance | undefined> {
 
 /** Load the six color design-token guidance pages, keyed by their filename slug. */
 export async function loadColorGuidance(): Promise<Map<string, ColorGuidance>> {
-  const files = await glob(`${COLOR_GUIDANCE_DIR}/*.{md,html}`, { nodir: true });
+  const files = await glob(`${COLOR_GUIDANCE_DIR}/*.md`, { nodir: true });
   const loaded = await Promise.all(files.map(loadPage));
   return new Map(
     loaded.filter((page): page is ColorGuidance => !!page).map((page) => [page.slug, page]),
