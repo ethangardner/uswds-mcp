@@ -29,6 +29,10 @@ describe("searchTool", () => {
       type: "template",
       slug: "landing",
     });
+    expect(run({ query: "magic number", type: "color-guidance" })[0]).toMatchObject({
+      type: "color-guidance",
+      slug: "overview",
+    });
   });
 
   it("rejects the removed 'setting' type", () => {
@@ -45,7 +49,13 @@ describe("searchTool with no query lists every item of the type", () => {
   it.each([{}, { query: "" }, { query: "  " }])(
     "lists every type, keyed by type, for %o",
     (args) => {
-      expect(Object.keys(run(args))).toEqual(["component", "template", "pattern", "utility"]);
+      expect(Object.keys(run(args))).toEqual([
+        "component",
+        "template",
+        "pattern",
+        "utility",
+        "color-guidance",
+      ]);
     },
   );
 
@@ -119,5 +129,12 @@ describe("searchTool with no query lists every item of the type", () => {
 
     expect(slugs(utility)).toEqual(["border", "zeta"]);
     expect(utility[0].utilities[0].var).toBe("$theme-border-width");
+  });
+
+  it("lists color guidance pages by title", () => {
+    const listing = run({ type: "color-guidance" })["color-guidance"];
+
+    expect(slugs(listing)).toEqual(["landing", "system-tokens", "overview"]);
+    expect(Object.keys(listing[0]).sort()).toEqual(["lead", "permalink", "slug", "title"].sort());
   });
 });

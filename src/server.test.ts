@@ -24,6 +24,7 @@ const MINIMAL_ARGS: Record<string, Record<string, unknown>> = {
   get_pattern: { slug: "create-account" },
   get_utility: { slug: "border" },
   get_design_tokens: { category: "spacing" },
+  get_color_guidance: { slug: "overview" },
   search: { query: "accordion" },
 };
 
@@ -175,7 +176,18 @@ describe("MCP server wiring (in-memory transport)", () => {
             "openWorldHint": false,
             "readOnlyHint": true,
           },
-          "description": "Search USWDS components, templates, patterns, and utilities by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists full entries with their classes. Use the slugs with get_component, get_template, get_pattern or get_utility.",
+          "description": "Get one USWDS color design-token guidance page by slug, including the guidance for choosing accessible color pairs. Use search with type 'color-guidance' to find page slugs.",
+          "fields": {
+            "slug": "Color guidance page slug from search, e.g. 'overview', 'theme-tokens', or 'system-tokens'.",
+          },
+          "name": "get_color_guidance",
+        },
+        {
+          "annotations": {
+            "openWorldHint": false,
+            "readOnlyHint": true,
+          },
+          "description": "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists full entries with their classes. Use the slugs with the corresponding get tool.",
           "fields": {
             "limit": "Max ranked results for a query, 1-20. Defaults to 10. Listing returns every item.",
             "query": "Search keywords, e.g. 'navigation menu', 'file upload'. Omit to list every item.",
@@ -194,7 +206,13 @@ describe("MCP server wiring (in-memory transport)", () => {
 
     expect(result.isError).toBeFalsy();
     const listing = JSON.parse((result.content as Array<{ text: string }>)[0].text);
-    expect(Object.keys(listing)).toEqual(["component", "template", "pattern", "utility"]);
+    expect(Object.keys(listing)).toEqual([
+      "component",
+      "template",
+      "pattern",
+      "utility",
+      "color-guidance",
+    ]);
   });
 
   async function expectInvalidArg(name: string, args: Record<string, unknown>, field: string) {

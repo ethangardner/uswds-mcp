@@ -6,6 +6,7 @@ vi.mock("./templates.js", () => ({ loadTemplates: vi.fn() }));
 vi.mock("./patterns.js", () => ({ loadPatterns: vi.fn() }));
 vi.mock("./utilities.js", () => ({ loadUtilities: vi.fn() }));
 vi.mock("./tokens.js", () => ({ loadTokens: vi.fn() }));
+vi.mock("./color-guidance.js", () => ({ loadColorGuidance: vi.fn() }));
 vi.mock("../lib/search-index.js", () => ({ buildSearchIndex: vi.fn(() => []) }));
 
 const { loadComponents } = await import("./components.js");
@@ -13,6 +14,7 @@ const { loadTemplates } = await import("./templates.js");
 const { loadPatterns } = await import("./patterns.js");
 const { loadUtilities } = await import("./utilities.js");
 const { loadTokens } = await import("./tokens.js");
+const { loadColorGuidance } = await import("./color-guidance.js");
 const { loadAllContent } = await import("./index.js");
 
 describe("loadAllContent — one bad category must not take down the whole store", () => {
@@ -24,6 +26,7 @@ describe("loadAllContent — one bad category must not take down the whole store
     vi.mocked(loadPatterns).mockRejectedValue(new Error("malformed pattern content"));
     vi.mocked(loadUtilities).mockResolvedValue(new Map());
     vi.mocked(loadTokens).mockResolvedValue(new Map());
+    vi.mocked(loadColorGuidance).mockResolvedValue(new Map());
   });
 
   it("degrades the failing category to empty instead of rejecting the whole store", async () => {
@@ -49,6 +52,7 @@ describe("loadAllContent — one bad category must not take down the whole store
     vi.mocked(loadComponents).mockRejectedValue(new Error("boom"));
     vi.mocked(loadTemplates).mockRejectedValue(new Error("boom"));
     vi.mocked(loadUtilities).mockRejectedValue(new Error("boom"));
+    vi.mocked(loadColorGuidance).mockRejectedValue(new Error("boom"));
 
     const store = await loadAllContent();
     // Even in the worst case, loadAllContent resolves with empty categories
@@ -58,6 +62,7 @@ describe("loadAllContent — one bad category must not take down the whole store
     expect(store.patterns.size).toBe(0);
     expect(store.utilities.size).toBe(0);
     expect(store.templates.size).toBe(0);
+    expect(store.colorGuidance.size).toBe(0);
   });
 });
 

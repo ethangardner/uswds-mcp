@@ -1,5 +1,6 @@
 import type {
   Component,
+  ColorGuidance,
   ContentStore,
   Pattern,
   SearchDocument,
@@ -167,6 +168,32 @@ const FIXTURE_UTILITIES: Utility[] = [
   },
 ];
 
+const FIXTURE_COLOR_GUIDANCE: ColorGuidance[] = [
+  {
+    slug: "overview",
+    title: "Using color",
+    lead: "Color is a practical and emotional tool.",
+    permalink: "/design-tokens/color/overview/",
+    body:
+      "## Magic number\nA magic number of 40+ supports large text. " +
+      "A magic number of 50+ supports AA contrast. A magic number of 70+ supports AAA contrast.",
+  },
+  {
+    slug: "landing",
+    title: "Color overview",
+    lead: "USWDS theme colors provide flexible choices.",
+    permalink: "/design-tokens/color/",
+    body: "",
+  },
+  {
+    slug: "system-tokens",
+    title: "System color tokens",
+    lead: "The complete USWDS system color palette.",
+    permalink: "/design-tokens/color/system-tokens/",
+    body: "Use system color tokens to build a theme palette.",
+  },
+];
+
 const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
   {
     type: "component",
@@ -228,6 +255,20 @@ const FIXTURE_SEARCH_INDEX: SearchDocument[] = [
     bodyText: "use as the homepage or main entry point. ensure landmarks are clearly defined.",
     rawBody: "Use as the homepage or main entry point. Ensure landmarks are clearly defined.",
   },
+  {
+    type: "color-guidance",
+    slug: "overview",
+    title: "Using color",
+    permalink: "/design-tokens/color/overview/",
+    titleText: "using color",
+    leadText: "color is a practical and emotional tool.",
+    bodyText:
+      "a magic number of 40+ supports large text. a magic number of 50+ supports aa contrast. " +
+      "a magic number of 70+ supports aaa contrast.",
+    rawBody:
+      "A magic number of 40+ supports large text. A magic number of 50+ supports AA contrast. " +
+      "A magic number of 70+ supports AAA contrast.",
+  },
 ];
 
 /** Token files as the site has them, keyed by category. */
@@ -242,6 +283,7 @@ function makeFixtureContentStore(): ContentStore {
     templates: new Map(FIXTURE_TEMPLATES.map((t) => [t.slug, t])),
     patterns: new Map(FIXTURE_PATTERNS.map((p) => [p.slug, p])),
     utilities: new Map(FIXTURE_UTILITIES.map((u) => [u.slug, u])),
+    colorGuidance: new Map(FIXTURE_COLOR_GUIDANCE.map((page) => [page.slug, page])),
     tokens: new Map(Object.entries(FIXTURE_TOKENS)),
     uswdsVersion: "3.9.0",
     searchIndex: FIXTURE_SEARCH_INDEX,

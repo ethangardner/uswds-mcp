@@ -31,10 +31,10 @@ const schema = z.object({
 export const searchTool = defineTool({
   name: "search",
   description:
-    "Search USWDS components, templates, patterns, and utilities by keyword, or list them. With a " +
-    "query, returns up to `limit` ranked results with excerpts. Without one, lists every item of " +
-    "`type`, keyed by type: summaries, except that type 'utility' lists full entries with their " +
-    "classes. Use the slugs with get_component, get_template, get_pattern or get_utility.",
+    "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or " +
+    "list them. With a query, returns up to `limit` ranked results with excerpts. Without one, " +
+    "lists every item of `type`, keyed by type: summaries, except that type 'utility' lists full " +
+    "entries with their classes. Use the slugs with the corresponding get tool.",
   schema,
   handler(args, store) {
     const { query, type, limit } = args;
