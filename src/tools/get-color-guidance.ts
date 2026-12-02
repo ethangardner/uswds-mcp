@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { releaseTag } from "../config.js";
-import { jsonResult, notFoundResult } from "../lib/tool-result.js";
+import { jsonResult, notFoundResult, versionMeta } from "../lib/tool-result.js";
 import { defineTool } from "../lib/tool-schema.js";
 
 const schema = z.object({
@@ -23,10 +22,7 @@ export const getColorGuidanceTool = defineTool({
 
     return jsonResult({
       ...page,
-      _meta: {
-        uswdsVersion: store.uswdsVersion,
-        resolvedRef: releaseTag(store.uswdsVersion),
-      },
+      _meta: versionMeta(store),
     });
   },
 });
