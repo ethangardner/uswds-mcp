@@ -24,7 +24,10 @@ function guidanceDocument(
 }
 
 export function buildSearchIndex(
-  content: Pick<ContentStore, "components" | "templates" | "patterns" | "utilities">,
+  content: Pick<
+    ContentStore,
+    "components" | "templates" | "patterns" | "utilities" | "colorGuidance"
+  >,
 ): SearchDocument[] {
   const index: SearchDocument[] = [];
 
@@ -87,6 +90,10 @@ export function buildSearchIndex(
       bodyText: varText.toLowerCase(),
       rawBody: varText,
     });
+  }
+
+  for (const page of content.colorGuidance.values()) {
+    index.push(guidanceDocument("color-guidance", page, [page.body]));
   }
 
   return index;

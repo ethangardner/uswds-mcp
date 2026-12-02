@@ -29,7 +29,15 @@ export const SITE_PIN: Pin = {
   name: "uswds-site",
   url: "https://github.com/ethangardner/uswds-site.git",
   commit: "ff93f88c4b48de4564177b5689c92e7498046d85",
-  paths: ["_components", "_templates", "_utilities", "_data", "_includes", "pages/patterns"],
+  paths: [
+    "_components",
+    "_templates",
+    "_utilities",
+    "_data",
+    "_includes",
+    "pages/patterns",
+    "pages/design-tokens/color",
+  ],
 };
 
 /**
@@ -53,6 +61,7 @@ export const SITE_DIR = SITE_ROOT; // Alias for clarity in some contexts
 export const COMPONENTS_DIR = path.join(SITE_ROOT, "_components");
 export const TEMPLATES_DIR = path.join(SITE_ROOT, "_templates");
 export const PATTERNS_DIR = path.join(SITE_ROOT, "pages/patterns");
+export const COLOR_GUIDANCE_DIR = path.join(SITE_ROOT, "pages/design-tokens/color");
 export const UTILITIES_DIR = path.join(SITE_ROOT, "_utilities");
 export const TOKENS_DIR = path.join(SITE_ROOT, "_data/tokens");
 export const SETTINGS_DIR = path.join(SITE_ROOT, "_data/settings/components");

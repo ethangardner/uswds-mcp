@@ -7,6 +7,7 @@ import { searchTool } from "./search.js";
 import { getComponentMarkupTool } from "./get-component-markup.js";
 import { getTemplateMarkupTool } from "./get-template-markup.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
+import { getColorGuidanceTool } from "./get-color-guidance.js";
 import type { ContentStore } from "../types.js";
 import {
   COMPONENT_RELATED_TEMPLATES,
@@ -41,6 +42,15 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     const result = getDesignTokensTool.run({ category: "spacing" }, store);
 
     expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
+  });
+
+  it("the color overview includes the 40+/50+/70+ magic-number rules", () => {
+    const result = getColorGuidanceTool.run({ slug: "overview" }, store);
+    const body = JSON.parse(result.content[0].text).body;
+
+    expect(body).toMatch(/magic number of 40\+/i);
+    expect(body).toMatch(/magic number of 50\+/i);
+    expect(body).toMatch(/magic number of 70\+/i);
   });
 
   it.each([

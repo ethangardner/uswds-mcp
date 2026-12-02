@@ -92,6 +92,17 @@ describe("buildSearchIndex (templates)", () => {
   });
 });
 
+describe("buildSearchIndex (color guidance)", () => {
+  it("indexes the guidance body so magic-number searches find the overview", () => {
+    const index = buildSearchIndex(makeFixtureStore());
+
+    expect(search(index, "magic number", "color-guidance")[0]).toMatchObject({
+      type: "color-guidance",
+      slug: "overview",
+    });
+  });
+});
+
 describe("makeExcerpt", () => {
   it("returns the plain start of the text with no leading ellipsis when the match is near the start", () => {
     const excerpt = makeExcerpt("accordion content goes here and continues on for a while", [

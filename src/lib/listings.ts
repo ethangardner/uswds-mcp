@@ -57,4 +57,8 @@ export const LISTINGS: Record<ContentType, (store: ContentStore, brief: boolean)
       .map((u) =>
         brief ? { slug: u.slug, title: u.title, lead: u.lead, permalink: u.permalink } : u,
       ),
+  "color-guidance": (store) =>
+    [...store.colorGuidance.values()]
+      .sort((a, b) => a.title.localeCompare(b.title))
+      .map(({ slug, title, lead, permalink }) => ({ slug, title, lead, permalink })),
 };
