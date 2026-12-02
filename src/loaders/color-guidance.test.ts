@@ -57,6 +57,16 @@ const BODIES: Record<string, string> = {
   "system-tokens": SYSTEM_TOKENS_BODY,
 };
 
+const rawPage = (frontMatter: string[]) => ["---", ...frontMatter, "---", "Body."].join("\n");
+
+/** Pages the loader must skip, and one that omits `lead`, which it must keep. */
+const EXTRA_FILES: Record<string, string> = {
+  "wrong-layout": rawPage(["permalink: /x/", "layout: page", "title: X", "type: docs"]),
+  "wrong-type": rawPage(["permalink: /x/", "layout: styleguide", "title: X", "type: blog"]),
+  "no-permalink": rawPage(["layout: styleguide", "title: X", "type: docs"]),
+  "no-lead": rawPage(["permalink: /y/", "layout: styleguide", "title: Y", "type: docs"]),
+};
+
 let cleanup: () => Promise<void>;
 let guidance: Map<string, ColorGuidance>;
 
@@ -64,8 +74,12 @@ beforeAll(async () => {
   const fixture = await pinnedSiteFixture();
   cleanup = fixture.cleanup;
   await writeTree(
-    Object.fromEntries(
-      SLUGS.map((slug) => [
+    Object.fromEntries([
+      ...Object.entries(EXTRA_FILES).map(([slug, text]) => [
+        `pages/design-tokens/color/${slug}.md`,
+        text,
+      ]),
+      ...SLUGS.map((slug) => [
         `pages/design-tokens/color/${slug}.md`,
         page(
           slug,
@@ -74,7 +88,7 @@ beforeAll(async () => {
           BODIES[slug] ?? `Guidance for ${slug}.`,
         ),
       ]),
-    ),
+    ]),
     fixture.siteRoot,
   );
 
@@ -86,7 +100,7 @@ afterAll(async () => cleanup());
 
 describe("loadColorGuidance", () => {
   it("loads each color design-token page with its title, lead and guidance body", () => {
-    expect([...guidance.keys()].sort()).toEqual([...SLUGS].sort());
+    expect([...guidance.keys()].sort()).toEqual([...SLUGS, "no-lead"].sort());
     expect(guidance.get("overview")).toEqual({
       slug: "overview",
       title: "Using color",
@@ -106,5 +120,16 @@ describe("loadColorGuidance", () => {
         "| mixin background-color | @include u-bg(color) \\| u-bg('gray-30') |",
       ].join("\n"),
     );
+  });
+
+  it.each(["wrong-layout", "wrong-type", "no-permalink"])(
+    "skips %s, which is not a color guidance page",
+    (slug) => {
+      expect(guidance.has(slug)).toBe(false);
+    },
+  );
+
+  it("defaults a missing lead to an empty string", () => {
+    expect(guidance.get("no-lead")?.lead).toBe("");
   });
 });
