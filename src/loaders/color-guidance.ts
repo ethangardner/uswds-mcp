@@ -18,18 +18,29 @@ const LOOP_TAG = /\{%-?\s*(for|endfor)\b[^%]*%\}/g;
  * Remove every `{% for %}...{% endfor %}` block, nested loops included. The pages loop over
  * `_data` to render swatch tables; the rows are token data that `get_design_tokens` serves, and
  * what the loop leaves behind once Liquid is stripped is empty markup and stray captions.
+ *
+ * Unpaired tags remove nothing: a stray `{% endfor %}` is skipped, and an unclosed `{% for %}`
+ * keeps the rest of the page, so a malformed page leaks a loop body rather than losing its prose.
+ * `stripLiquid` removes the leftover tags.
  */
 function removeLiquidLoops(text: string): string {
   let depth = 0;
+  let blockStart = 0;
   let keepFrom = 0;
   let result = "";
   for (const tag of text.matchAll(LOOP_TAG)) {
-    const opens = tag[1] === "for";
-    if (depth === 0 && opens) result += text.slice(keepFrom, tag.index);
-    depth += opens ? 1 : -1;
-    if (depth === 0) keepFrom = tag.index + tag[0].length;
+    if (tag[1] === "for") {
+      if (depth === 0) blockStart = tag.index;
+      depth += 1;
+      continue;
+    }
+    if (depth === 0) continue;
+    depth -= 1;
+    if (depth > 0) continue;
+    result += text.slice(keepFrom, blockStart);
+    keepFrom = tag.index + tag[0].length;
   }
-  return result + (depth === 0 ? text.slice(keepFrom) : "");
+  return result + text.slice(keepFrom);
 }
 
 function cellText(html: string): string {

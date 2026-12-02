@@ -57,6 +57,12 @@ const BODIES: Record<string, string> = {
   "system-tokens": SYSTEM_TOKENS_BODY,
 };
 
+/** Pages whose loop tags don't pair up; none of their prose may be lost. */
+const UNBALANCED_BODIES: Record<string, string> = {
+  "stray-endfor": "Before.\n{% endfor %}\nMiddle.\n{% for i in x %}Row.{% endfor %}\nAfter.",
+  "unclosed-for": "Before.\n{% for i in x %}Row.{% endfor %}\nMiddle.\n{% for i in y %}\nAfter.",
+};
+
 const rawPage = (frontMatter: string[]) => ["---", ...frontMatter, "---", "Body."].join("\n");
 
 /** Pages the loader must skip, and one that omits `lead`, which it must keep. */
@@ -79,13 +85,13 @@ beforeAll(async () => {
         `pages/design-tokens/color/${slug}.md`,
         text,
       ]),
-      ...SLUGS.map((slug) => [
+      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES)].map((slug) => [
         `pages/design-tokens/color/${slug}.md`,
         page(
           slug,
           slug === "overview" ? "Using color" : slug,
           `Lead for ${slug}.`,
-          BODIES[slug] ?? `Guidance for ${slug}.`,
+          BODIES[slug] ?? UNBALANCED_BODIES[slug] ?? `Guidance for ${slug}.`,
         ),
       ]),
     ]),
@@ -100,7 +106,9 @@ afterAll(async () => cleanup());
 
 describe("loadColorGuidance", () => {
   it("loads each color design-token page with its title, lead and guidance body", () => {
-    expect([...guidance.keys()].sort()).toEqual([...SLUGS, "no-lead"].sort());
+    expect([...guidance.keys()].sort()).toEqual(
+      [...SLUGS, ...Object.keys(UNBALANCED_BODIES), "no-lead"].sort(),
+    );
     expect(guidance.get("overview")).toEqual({
       slug: "overview",
       title: "Using color",
@@ -121,6 +129,16 @@ describe("loadColorGuidance", () => {
       ].join("\n"),
     );
   });
+
+  it.each(Object.keys(UNBALANCED_BODIES))(
+    "keeps all prose on %s and still drops the balanced loop",
+    (slug) => {
+      const body = guidance.get(slug)?.body;
+
+      expect(body).toMatch(/Before\.[\s\S]*Middle\.[\s\S]*After\./);
+      expect(body).not.toContain("Row.");
+    },
+  );
 
   it.each(["wrong-layout", "wrong-type", "no-permalink"])(
     "skips %s, which is not a color guidance page",
