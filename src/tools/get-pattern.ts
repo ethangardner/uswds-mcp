@@ -19,13 +19,13 @@ export const getPatternTool = defineTool({
   schema,
   async handler(args, store) {
     const { slug } = args;
-    const pattern = store.patterns.get(slug);
+    const pattern = store.patterns.get(slug.toLowerCase());
 
     if (!pattern) {
       return notFoundResult("Pattern", slug, store.patterns.keys());
     }
 
-    const relatedTemplates = PATTERN_RELATED_TEMPLATES[slug];
+    const relatedTemplates = PATTERN_RELATED_TEMPLATES[pattern.slug];
 
     const payload = {
       ...pattern,
