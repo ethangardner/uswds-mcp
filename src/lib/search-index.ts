@@ -93,7 +93,11 @@ export function buildSearchIndex(
   }
 
   for (const page of content.colorGuidance.values()) {
-    index.push(guidanceDocument("color-guidance", page, [page.body]));
+    // A page's lead is a one-line summary; its headings name the guidance a search is after,
+    // such as "Magic number" and "Color, contrast, and readability", so they score as lead text.
+    const headings = [...page.body.matchAll(/^#{2,6} (.+)$/gm)].map((match) => match[1]);
+    const lead = [page.lead, ...headings].join(" ");
+    index.push(guidanceDocument("color-guidance", { ...page, lead }, [page.body]));
   }
 
   return index;
