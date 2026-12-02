@@ -101,6 +101,14 @@ describe("buildSearchIndex (color guidance)", () => {
       slug: "overview",
     });
   });
+
+  it("ranks a color page by its headings above a pattern whose lead mentions the query", () => {
+    const store = makeFixtureStore();
+    const pattern = store.patterns.get("create-account")!;
+    store.patterns.set("ssn", { ...pattern, slug: "ssn", lead: "Never ask for a magic number." });
+
+    expect(search(buildSearchIndex(store), "magic number")[0].slug).toBe("overview");
+  });
 });
 
 describe("makeExcerpt", () => {

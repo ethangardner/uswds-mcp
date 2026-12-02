@@ -93,6 +93,15 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     expect(colorBody(slug)).toContain(text);
   });
 
+  it.each(["contrast", "magic number"])(
+    "search(%j) across every type ranks the color overview in the top 3",
+    (query) => {
+      const results = JSON.parse(searchTool.run({ query }, store).content[0].text);
+
+      expect(results.slice(0, 3).map((r: { slug: string }) => r.slug)).toContain("overview");
+    },
+  );
+
   it("the color overview drops its gray-grade figure and whitespace-only lines", () => {
     const body = colorBody("overview");
 
