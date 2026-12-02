@@ -25,14 +25,13 @@ describe("searchTool", () => {
 
     expect(results.length).toBeGreaterThan(0);
     expect(results.every((r: { type: string }) => r.type === "pattern")).toBe(true);
-    expect(run({ query: "landing", type: "template" })[0]).toMatchObject({
-      type: "template",
-      slug: "landing",
-    });
-    expect(run({ query: "magic number", type: "color-guidance" })[0]).toMatchObject({
-      type: "color-guidance",
-      slug: "overview",
-    });
+  });
+
+  it.each([
+    ["landing", "template", "landing"],
+    ["magic number", "color-guidance", "overview"],
+  ])("ranks %j first among %s results as %s", (query, type, slug) => {
+    expect(run({ query, type })[0]).toMatchObject({ type, slug });
   });
 
   it("rejects the removed 'setting' type", () => {

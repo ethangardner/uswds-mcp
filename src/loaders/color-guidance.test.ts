@@ -1,20 +1,21 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { writeTree } from "../lib/test-support/file-tree.js";
+import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { ColorGuidance } from "../types.js";
 
+/** A color guidance page as the site has it, under its own permalink. */
 const page = (slug: string, title: string, lead: string, body: string) =>
-  [
-    "---",
-    `permalink: /design-tokens/color/${slug === "landing" ? "" : `${slug}/`}`,
-    "layout: styleguide",
-    `title: ${title}`,
-    "category: Design tokens",
-    `lead: ${lead}`,
-    "type: docs",
-    "---",
+  sitePage(
+    [
+      `permalink: /design-tokens/color/${slug === "landing" ? "" : `${slug}/`}`,
+      "layout: styleguide",
+      `title: ${title}`,
+      "category: Design tokens",
+      `lead: ${lead}`,
+      "type: docs",
+    ],
     body,
-  ].join("\n");
+  );
 
 const SLUGS = [
   "overview",
@@ -63,18 +64,16 @@ const UNBALANCED_BODIES: Record<string, string> = {
   "unclosed-for": "Before.\n{% for i in x %}Row.{% endfor %}\nMiddle.\n{% for i in y %}\nAfter.",
 };
 
-const rawPage = (frontMatter: string[]) => ["---", ...frontMatter, "---", "Body."].join("\n");
-
 /**
  * Pages the loader must skip, including one whose YAML won't parse, and one that omits `lead`,
  * which it must keep.
  */
 const EXTRA_FILES: Record<string, string> = {
-  "wrong-layout": rawPage(["permalink: /x/", "layout: page", "title: X", "type: docs"]),
-  "wrong-type": rawPage(["permalink: /x/", "layout: styleguide", "title: X", "type: blog"]),
-  "no-permalink": rawPage(["layout: styleguide", "title: X", "type: docs"]),
-  "bad-yaml": rawPage(["permalink: /z/", "layout: styleguide", "title: [unclosed", "type: docs"]),
-  "no-lead": rawPage(["permalink: /y/", "layout: styleguide", "title: Y", "type: docs"]),
+  "wrong-layout": sitePage(["permalink: /x/", "layout: page", "title: X", "type: docs"]),
+  "wrong-type": sitePage(["permalink: /x/", "layout: styleguide", "title: X", "type: blog"]),
+  "no-permalink": sitePage(["layout: styleguide", "title: X", "type: docs"]),
+  "bad-yaml": sitePage(["permalink: /z/", "layout: styleguide", "title: [unclosed", "type: docs"]),
+  "no-lead": sitePage(["permalink: /y/", "layout: styleguide", "title: Y", "type: docs"]),
 };
 
 let cleanup: () => Promise<void>;

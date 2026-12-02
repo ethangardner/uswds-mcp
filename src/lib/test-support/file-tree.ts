@@ -18,3 +18,12 @@ export async function writeTree(files: Record<string, string>, root?: string): P
   }
   return dir;
 }
+
+/**
+ * A site page as Jekyll reads it: YAML front matter between `---` lines, then the body.
+ *
+ * @param frontMatter - The front matter's lines, e.g. `["title: Landing", "type: docs"]`.
+ * @param body - The page body; empty by default.
+ */
+export const sitePage = (frontMatter: string[], body = "") =>
+  ["---", ...frontMatter, "---", body].join("\n");
