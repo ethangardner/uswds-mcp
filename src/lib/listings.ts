@@ -1,4 +1,20 @@
-import type { ComponentSummary, ContentStore, ContentType, PatternSummary } from "../types.js";
+import type {
+  ColorGuidance,
+  ComponentSummary,
+  ContentStore,
+  ContentType,
+  PatternSummary,
+} from "../types.js";
+
+type Summary = Pick<ColorGuidance, "slug" | "title" | "lead" | "permalink">;
+
+/** The fields every item has, for types whose listing needs nothing more specific. */
+const summary = ({ slug, title, lead, permalink }: Summary): Summary => ({
+  slug,
+  title,
+  lead,
+  permalink,
+});
 
 /**
  * Every item of each content type, in the order and with the fields an agent browsing that type
@@ -54,11 +70,7 @@ export const LISTINGS: Record<ContentType, (store: ContentStore, brief: boolean)
   utility: (store, brief) =>
     [...store.utilities.values()]
       .sort((a, b) => a.title.localeCompare(b.title))
-      .map((u) =>
-        brief ? { slug: u.slug, title: u.title, lead: u.lead, permalink: u.permalink } : u,
-      ),
+      .map((u) => (brief ? summary(u) : u)),
   "color-guidance": (store) =>
-    [...store.colorGuidance.values()]
-      .sort((a, b) => a.title.localeCompare(b.title))
-      .map(({ slug, title, lead, permalink }) => ({ slug, title, lead, permalink })),
+    [...store.colorGuidance.values()].sort((a, b) => a.title.localeCompare(b.title)).map(summary),
 };
