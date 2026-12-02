@@ -48,6 +48,17 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
   const colorBody = (slug: string): string =>
     JSON.parse(getColorGuidanceTool.run({ slug }, store).content[0].text).body;
 
+  it("loads exactly the six pinned color guidance pages", () => {
+    expect([...store.colorGuidance.keys()].sort()).toEqual([
+      "landing",
+      "overview",
+      "state-tokens",
+      "system-palette-adjust",
+      "system-tokens",
+      "theme-tokens",
+    ]);
+  });
+
   it("the color overview includes the 40+/50+/70+ magic-number rules", () => {
     const body = colorBody("overview");
 
