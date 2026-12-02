@@ -124,6 +124,7 @@ const EXTRA_FILES: Record<string, string> = {
   "wrong-layout": sitePage(["permalink: /x/", "layout: page", "title: X", "type: docs"]),
   "wrong-type": sitePage(["permalink: /x/", "layout: styleguide", "title: X", "type: blog"]),
   "no-permalink": sitePage(["layout: styleguide", "title: X", "type: docs"]),
+  "no-title": sitePage(["permalink: /t/", "layout: styleguide", "type: docs"]),
   "bad-yaml": sitePage(["permalink: /z/", "layout: styleguide", "title: [unclosed", "type: docs"]),
   "no-lead": sitePage(["permalink: /y/", "layout: styleguide", "title: Y", "type: docs"]),
 };
@@ -232,7 +233,7 @@ describe("loadColorGuidance", () => {
     },
   );
 
-  it.each(["wrong-layout", "wrong-type", "no-permalink"])(
+  it.each(["wrong-layout", "wrong-type", "no-permalink", "no-title"])(
     "skips %s, which is not a color guidance page",
     (slug) => {
       expect(guidance.has(slug)).toBe(false);
