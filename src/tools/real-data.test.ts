@@ -59,12 +59,8 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ]);
   });
 
-  it("the color overview includes the 40+/50+/70+ magic-number rules", () => {
-    const body = colorBody("overview");
-
-    expect(body).toMatch(/magic number of 40\+/i);
-    expect(body).toMatch(/magic number of 50\+/i);
-    expect(body).toMatch(/magic number of 70\+/i);
+  it.each(["40", "50", "70"])("the color overview includes the %s+ magic-number rule", (n) => {
+    expect(colorBody("overview")).toMatch(new RegExp(`magic number of ${n}\\+`, "i"));
   });
 
   it("serves the system-tokens usage table as Markdown without the generated palette", () => {
