@@ -1,7 +1,6 @@
 import path from "node:path";
 import { glob } from "glob";
-import { parseFrontMatter } from "../lib/frontmatter.js";
-import { stripLiquid } from "../lib/frontmatter.js";
+import { stripLiquid, tryParseFrontMatter } from "../lib/frontmatter.js";
 import { parseGuidance } from "../lib/parse-guidance.js";
 import { PATTERNS_DIR } from "../config.js";
 import type { Pattern } from "../types.js";
@@ -16,8 +15,15 @@ interface PatternFrontMatter {
   "sub-category"?: string;
 }
 
+/**
+ * A pattern's slug from its permalink, e.g. `/patterns/create-a-user-profile/` becomes
+ * `patterns-create-a-user-profile`. Lowercase, because `get_pattern` lowercases the slug it's sent.
+ */
 function permalinkToSlug(permalink: string): string {
-  return permalink.replace(/^\/|\/$/g, "").replace(/\//g, "-");
+  return permalink
+    .replace(/^\/|\/$/g, "")
+    .replace(/\//g, "-")
+    .toLowerCase();
 }
 
 export async function loadPatterns(): Promise<Map<string, Pattern>> {
@@ -29,16 +35,9 @@ export async function loadPatterns(): Promise<Map<string, Pattern>> {
       const basename = path.basename(filePath, ".md");
       if (basename === "overview" || basename === "introduction") return;
 
-      let data: PatternFrontMatter;
-      let content: string;
-      try {
-        ({ data, content } = await parseFrontMatter<PatternFrontMatter>(filePath));
-      } catch (err) {
-        process.stderr.write(
-          `Warning: skipping pattern file with invalid front matter: ${filePath} (${String(err)})\n`,
-        );
-        return;
-      }
+      const parsed = await tryParseFrontMatter<PatternFrontMatter>(filePath, "pattern");
+      if (!parsed) return;
+      const { data, content } = parsed;
 
       if (data.layout !== "pattern") return;
       if (!data.title || !data.permalink) return;

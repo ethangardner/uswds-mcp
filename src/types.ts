@@ -113,6 +113,18 @@ export interface Utility {
   utilities: UtilityEntry[];
 }
 
+/** The fields every content item has, and all a summary listing of most types shows. */
+export interface ItemSummary {
+  slug: string;
+  title: string;
+  lead: string;
+  permalink: string;
+}
+
+export interface ColorGuidance extends ItemSummary {
+  body: string;
+}
+
 export const TEMPLATE_CATEGORIES = ["Page templates", "Form templates"] as const;
 
 /** A guidance section a template's front matter adds beyond the standard ones. */
@@ -136,7 +148,13 @@ export interface Template {
 }
 
 /** The kinds of content the store holds and search indexes. */
-export const CONTENT_TYPES = ["component", "template", "pattern", "utility"] as const;
+export const CONTENT_TYPES = [
+  "component",
+  "template",
+  "pattern",
+  "utility",
+  "color-guidance",
+] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
 export interface SearchResult {
@@ -164,6 +182,7 @@ export interface ContentStore {
   templates: Map<string, Template>;
   patterns: Map<string, Pattern>;
   utilities: Map<string, Utility>;
+  colorGuidance: Map<string, ColorGuidance>;
   /** The site's `_data/tokens` YAML files, unparsed, keyed by category (e.g. `typesetting/size`). */
   tokens: Map<string, string>;
   /** The pinned USWDS version, without the `v`, e.g. `3.14.0`. */

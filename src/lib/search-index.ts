@@ -1,3 +1,4 @@
+import { FENCED_CODE } from "./frontmatter.js";
 import type { ContentStore, ContentType, SearchDocument, SearchResult } from "../types.js";
 
 /**
@@ -23,8 +24,14 @@ function guidanceDocument(
   };
 }
 
+/** Headings that label a page's sections rather than name a topic, so they don't score as lead. */
+const NAVIGATION_HEADINGS = new Set(["introduction", "further reading", "tools"]);
+
 export function buildSearchIndex(
-  content: Pick<ContentStore, "components" | "templates" | "patterns" | "utilities">,
+  content: Pick<
+    ContentStore,
+    "components" | "templates" | "patterns" | "utilities" | "colorGuidance"
+  >,
 ): SearchDocument[] {
   const index: SearchDocument[] = [];
 
@@ -87,6 +94,17 @@ export function buildSearchIndex(
       bodyText: varText.toLowerCase(),
       rawBody: varText,
     });
+  }
+
+  for (const page of content.colorGuidance.values()) {
+    // A page's lead is a one-line summary; its headings name the guidance a search is after,
+    // such as "Magic number" and "Color, contrast, and readability", so they score as lead text.
+    // Lines in code examples aren't headings.
+    const headings = [...page.body.replace(FENCED_CODE, "").matchAll(/^#{2,6} (.+)$/gm)]
+      .map((match) => match[1])
+      .filter((heading) => !NAVIGATION_HEADINGS.has(heading.toLowerCase()));
+    const lead = [page.lead, ...headings].join(" ");
+    index.push(guidanceDocument("color-guidance", { ...page, lead }, [page.body]));
   }
 
   return index;

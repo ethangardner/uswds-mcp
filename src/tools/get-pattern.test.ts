@@ -29,10 +29,22 @@ describe("getPatternTool", () => {
     expect(result.content[0].text).toContain("CONDITIONAL GUIDANCE: This pattern contains 1 item");
   });
 
-  it("returns a not-found error listing available slugs", async () => {
-    const result = await getPatternTool.run({ slug: "nope" }, makeFixtureStore());
+  it("matches the slug case-insensitively, keeping the pattern's related templates", async () => {
+    const store = makeFixtureStore();
+    const slug = "patterns-create-a-user-profile-name";
+    store.patterns.set(slug, { ...store.patterns.get("create-account")!, slug });
+    const result = await getPatternTool.run({ slug: slug.toUpperCase() }, store);
+    const payload = JSON.parse(result.content[0].text);
+
+    expect(payload.slug).toBe(slug);
+    expect(payload.relatedTemplates[0].template).toBe("name-form");
+  });
+
+  it("returns a not-found error naming the slug as sent and listing available slugs", async () => {
+    const result = await getPatternTool.run({ slug: "Nope" }, makeFixtureStore());
 
     expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('Pattern "Nope" not found');
     expect(result.content[0].text).toContain("create-account");
   });
 });

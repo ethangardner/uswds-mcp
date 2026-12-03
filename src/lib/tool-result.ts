@@ -1,4 +1,6 @@
 import type { ZodError } from "zod";
+import { releaseTag } from "../config.js";
+import type { ContentStore } from "../types.js";
 
 // Must stay a `type` (object literal), not an `interface` — the MCP SDK's
 // ServerResult union relies on the implicit index signature TS gives to
@@ -10,6 +12,11 @@ export type ToolResult = {
 
 export function jsonResult(data: unknown): ToolResult {
   return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+}
+
+/** The `_meta` a guidance tool reports: the pinned release, and its tag in the uswds repo. */
+export function versionMeta(store: ContentStore) {
+  return { uswdsVersion: store.uswdsVersion, resolvedRef: releaseTag(store.uswdsVersion) };
 }
 
 export function errorResult(text: string): ToolResult {

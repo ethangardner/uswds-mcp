@@ -1,12 +1,19 @@
 import { describe, it, expect } from "vitest";
 import { searchTool } from "./search.js";
 import { buildTemplate, makeFixtureStore } from "./test-support/fixture-store.js";
-import type { ContentStore } from "../types.js";
+import { CONTENT_TYPES, type ContentStore, type ItemSummary } from "../types.js";
 
 /** Run search through the same validating entry point the server uses, and parse its JSON payload. */
 const run = (args: unknown, store: ContentStore = makeFixtureStore()) =>
   JSON.parse(searchTool.run(args, store).content[0].text);
 const slugs = (items: Array<{ slug: string }>) => items.map((s) => s.slug);
+/** The fields a summary listing keeps from an item. */
+const summaryOf = ({ slug, title, lead, permalink }: ItemSummary) => ({
+  slug,
+  title,
+  lead,
+  permalink,
+});
 
 describe("searchTool", () => {
   it("defaults to type 'all' and limit 10 when omitted", () => {
@@ -25,10 +32,13 @@ describe("searchTool", () => {
 
     expect(results.length).toBeGreaterThan(0);
     expect(results.every((r: { type: string }) => r.type === "pattern")).toBe(true);
-    expect(run({ query: "landing", type: "template" })[0]).toMatchObject({
-      type: "template",
-      slug: "landing",
-    });
+  });
+
+  it.each([
+    ["landing", "template", "landing"],
+    ["magic number", "color-guidance", "overview"],
+  ])("ranks %j first among %s results as %s", (query, type, slug) => {
+    expect(run({ query, type })[0]).toMatchObject({ type, slug });
   });
 
   it("rejects the removed 'setting' type", () => {
@@ -45,14 +55,14 @@ describe("searchTool with no query lists every item of the type", () => {
   it.each([{}, { query: "" }, { query: "  " }])(
     "lists every type, keyed by type, for %o",
     (args) => {
-      expect(Object.keys(run(args))).toEqual(["component", "template", "pattern", "utility"]);
+      expect(Object.keys(run(args))).toEqual([...CONTENT_TYPES]);
     },
   );
 
   it("lists utilities as summaries when listing every type, to keep that response small", () => {
-    const [utility] = run({}).utility;
+    const [border] = makeFixtureStore().utilities.values();
 
-    expect(Object.keys(utility).sort()).toEqual(["lead", "permalink", "slug", "title"]);
+    expect(run({}).utility).toEqual([summaryOf(border)]);
   });
 
   it("lists only the requested type, and ignores limit", () => {
@@ -119,5 +129,14 @@ describe("searchTool with no query lists every item of the type", () => {
 
     expect(slugs(utility)).toEqual(["border", "zeta"]);
     expect(utility[0].utilities[0].var).toBe("$theme-border-width");
+  });
+
+  it("lists color guidance pages by title", () => {
+    const listing = run({ type: "color-guidance" })["color-guidance"];
+
+    const landing = makeFixtureStore().colorGuidance.get("landing")!;
+
+    expect(slugs(listing)).toEqual(["landing", "system-tokens", "overview"]);
+    expect(listing[0]).toEqual(summaryOf(landing));
   });
 });

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { z } from "zod";
-import { invalidArgsResult, markupKindRedirectResult } from "./tool-result.js";
+import { invalidArgsResult, markupKindRedirectResult, versionMeta } from "./tool-result.js";
+import { makeFixtureStore } from "../tools/test-support/fixture-store.js";
 
 describe("invalidArgsResult", () => {
   it("names each invalid argument with zod's message, as an error result", () => {
@@ -43,4 +44,13 @@ describe("markupKindRedirectResult", () => {
       });
     },
   );
+});
+
+describe("versionMeta", () => {
+  it("reports the pinned release and its tag", () => {
+    expect(versionMeta(makeFixtureStore())).toEqual({
+      uswdsVersion: "3.9.0",
+      resolvedRef: "v3.9.0",
+    });
+  });
 });

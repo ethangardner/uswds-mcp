@@ -7,6 +7,7 @@ import { searchTool } from "./search.js";
 import { getComponentMarkupTool } from "./get-component-markup.js";
 import { getTemplateMarkupTool } from "./get-template-markup.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
+import { getColorGuidanceTool } from "./get-color-guidance.js";
 import type { ContentStore } from "../types.js";
 import {
   COMPONENT_RELATED_TEMPLATES,
@@ -41,6 +42,78 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     const result = getDesignTokensTool.run({ category: "spacing" }, store);
 
     expect(result.content[0].text).toMatch(/token: '205'\n\s+value: 20px/);
+  });
+
+  /** The cleaned body `get_color_guidance` serves for a pinned color page. */
+  const colorBody = (slug: string): string =>
+    JSON.parse(getColorGuidanceTool.run({ slug }, store).content[0].text).body;
+
+  it("loads exactly the six pinned color guidance pages", () => {
+    expect([...store.colorGuidance.keys()].sort()).toEqual([
+      "landing",
+      "overview",
+      "state-tokens",
+      "system-palette-adjust",
+      "system-tokens",
+      "theme-tokens",
+    ]);
+  });
+
+  it.each(["40", "50", "70"])("the color overview includes the %s+ magic-number rule", (n) => {
+    expect(colorBody("overview")).toMatch(new RegExp(`magic number of ${n}\\+`, "i"));
+  });
+
+  it("serves the system-tokens usage table as Markdown without the generated palette", () => {
+    const body = colorBody("system-tokens");
+
+    expect(body).toContain("| function | color: color({color}) | color: color('gray-30') |");
+    expect(body).not.toMatch(/vivid|<|\{%/);
+  });
+
+  it.each([
+    // Kramdown attributes such as `{:.token}` sit against real text; removing them must not remove
+    // the space, line break or blank line after them.
+    ["theme-tokens", "[system color](/design-tokens/color/system-tokens/) token"],
+    ["state-tokens", "[color](/design-tokens/color/system-tokens/) token"],
+    ["overview", "#color-and-contrast)\n- Color and readability\n"],
+    ["overview", "/low-vision-needs/)\n\n## Tools\n"],
+    // The customize-color-token include, with its arguments filled in.
+    ["theme-tokens", '$theme-color-primary-vivid: "blue-warm-50v"'],
+    ["state-tokens", "Set any unused theme color to `false`."],
+    // HTML inside a fenced code example.
+    ["theme-tokens", '// utility\n<div class="bg-primary">...</div>'],
+    // Removed token-data loops leave a pointer; the landing page lists its guidance pages.
+    ["theme-tokens", "## Theme color tokens table\n\nToken data: use `get_design_tokens`"],
+    ["system-palette-adjust", "Token data: use `get_design_tokens` with category `color`."],
+    ["overview", "grades 5–90:\n\n(Rendered example omitted.)"],
+    [
+      "landing",
+      "Color guidance pages: `overview`, `theme-tokens`, `state-tokens`, `system-tokens`.",
+    ],
+  ])("color guidance %s serves %j", (slug, text) => {
+    expect(colorBody(slug)).toContain(text);
+  });
+
+  it.each(["contrast", "magic number"])(
+    "search(%j) across every type ranks the color overview in the top 3",
+    (query) => {
+      const results = JSON.parse(searchTool.run({ query }, store).content[0].text);
+
+      expect(results.slice(0, 3).map((r: { slug: string }) => r.slug)).toContain("overview");
+    },
+  );
+
+  it("search('further reading') doesn't rank color guidance first for its navigation heading", () => {
+    const [first] = JSON.parse(searchTool.run({ query: "further reading" }, store).content[0].text);
+
+    expect(first.type).not.toBe("color-guidance");
+  });
+
+  it("the color overview drops its gray-grade figure and whitespace-only lines", () => {
+    const body = colorBody("overview");
+
+    expect(body).not.toMatch(/^[ \t]*\d+[ \t]*$/m);
+    expect(body).not.toMatch(/^[ \t]+$/m);
   });
 
   it.each([

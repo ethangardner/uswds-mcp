@@ -4,16 +4,17 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 
 ## Tools
 
-| Tool                   | Description                                                                                                     |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `search`               | Keyword search across components, templates, patterns, and utilities; with no query, lists every item of a type |
-| `get_component`        | Full component docs: guidance, variants, SCSS settings, package info                                            |
-| `get_component_markup` | The markup USWDS's own Twig template renders for a component variant (golden render)                            |
-| `get_template`         | Full template guidance, including the components it uses                                                        |
-| `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                            |
-| `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                             |
-| `get_utility`          | Full utility documentation with all CSS variables                                                               |
-| `get_design_tokens`    | One category of design tokens (color, spacing, typesetting/size, ...), as the site's YAML data lists them       |
+| Tool                   | Description                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `search`               | Keyword search across components, templates, patterns, utilities, and color guidance; with no query, lists every item |
+| `get_component`        | Full component docs: guidance, variants, SCSS settings, package info                                                  |
+| `get_component_markup` | The markup USWDS's own Twig template renders for a component variant (golden render)                                  |
+| `get_template`         | Full template guidance, including the components it uses                                                              |
+| `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                                  |
+| `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                                   |
+| `get_utility`          | Full utility documentation with all CSS variables                                                                     |
+| `get_design_tokens`    | One category of design tokens (color, spacing, typesetting/size, ...), as the site's YAML data lists them             |
+| `get_color_guidance`   | Color design-token guidance, including how to choose accessible color pairs                                           |
 
 ## Setup
 
@@ -65,10 +66,10 @@ Requires `tsx` (included in devDependencies).
 
 The server serves one pinned USWDS release, set in `src/config.ts`:
 
-| Repo                                                                  | Commit    | What it provides                                                                   |
-| --------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------- |
-| [ethangardner/uswds](https://github.com/ethangardner/uswds)           | `92391c3` | `packages/`, which the golden renders come from; the `v3.14.0` tag                 |
-| [ethangardner/uswds-site](https://github.com/ethangardner/uswds-site) | `ff93f88` | the guidance, templates, patterns, utilities and design tokens; the 3.14.0 release |
+| Repo                                                    | Commit    | What it provides                                                                                  |
+| ------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
+| [uswds/uswds](https://github.com/uswds/uswds)           | `92391c3` | `packages/`, which the golden renders come from; the `v3.14.0` tag                                |
+| [uswds/uswds-site](https://github.com/uswds/uswds-site) | `ff93f88` | component, template, pattern, utility, token, and color design-token guidance; the 3.14.0 release |
 
 On first start, the server fetches only the folders it reads from each commit (about 19 MB on disk) with git into
 `$XDG_CACHE_HOME/uswds-mcp/`, or `~/.cache/uswds-mcp/` when `XDG_CACHE_HOME` isn't set. Each commit and set of
@@ -77,7 +78,7 @@ the network. The first start needs git 2.35 or later and network access; without
 
 ```
 uswds-mcp can't get USWDS 3.14.0 and won't start. It fetches the pinned commits once, on first start, so it needs git and network access then:
-- uswds: couldn't fetch https://github.com/ethangardner/uswds.git at 92391c3b1bf536d15fe85846c16c2c0937049b16. fatal: unable to access 'https://github.com/ethangardner/uswds.git/': Could not resolve host: github.com
+- uswds: couldn't fetch https://github.com/uswds/uswds.git at 92391c3b1bf536d15fe85846c16c2c0937049b16. fatal: unable to access 'https://github.com/uswds/uswds.git/': Could not resolve host: github.com
 ```
 
 An MCP client waits for the server to start, and on a slow connection it may give up before the first fetch

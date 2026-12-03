@@ -14,7 +14,7 @@ export const getUtilityTool = defineTool({
   schema,
   handler(args, store) {
     const { slug } = args;
-    const utility = store.utilities.get(slug);
+    const utility = store.utilities.get(slug.toLowerCase());
 
     if (!utility) {
       return notFoundResult("Utility", slug, store.utilities.keys());

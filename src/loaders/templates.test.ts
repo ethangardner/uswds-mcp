@@ -1,10 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { writeTree } from "../lib/test-support/file-tree.js";
+import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Template } from "../types.js";
-
-/** A site page: YAML front matter, then the body. */
-const page = (frontMatter: string[], body = "") => ["---", ...frontMatter, "---", body].join("\n");
 
 const LANDING = "_templates/page-templates/landing";
 const ADDRESS = "_templates/form-templates/address";
@@ -17,7 +14,7 @@ beforeAll(async () => {
   ({ siteRoot, cleanup } = await pinnedSiteFixture());
   await writeTree(
     {
-      [`${LANDING}/landing.html`]: page(
+      [`${LANDING}/landing.html`]: sitePage(
         [
           "type: template",
           "title: Landing page",
@@ -40,22 +37,22 @@ beforeAll(async () => {
       [`${LANDING}/guidance/definitions.md`]: "Hero: the top section.",
       [`${LANDING}/guidance/components-used.md`]:
         "- [Extended header](/components/header/)\n- Hero\n* [Footer](/components/footer/)",
-      [`${LANDING}/template-landing.html`]: page([
+      [`${LANDING}/template-landing.html`]: sitePage([
         "title: Demo Landing",
         "permalink: /templates/landing/",
         "layout: demo",
       ]),
-      "_templates/page-templates/overview.md": page([
+      "_templates/page-templates/overview.md": sitePage([
         "title: Templates",
         "permalink: /templates/",
         "layout: styleguide",
       ]),
-      "_templates/page-templates/bad/bad.md": page([
+      "_templates/page-templates/bad/bad.md": sitePage([
         "title: [Unterminated",
         "permalink: /templates/bad/",
         "layout: component",
       ]),
-      [`${ADDRESS}/address-form.md`]: page([
+      [`${ADDRESS}/address-form.md`]: sitePage([
         "type: template",
         "title: Address form",
         "permalink: /templates/form-templates/address-form/",

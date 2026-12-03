@@ -6,6 +6,7 @@ import { getPatternTool } from "./get-pattern.js";
 import { getUtilityTool } from "./get-utility.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { searchTool } from "./search.js";
+import { getColorGuidanceTool } from "./get-color-guidance.js";
 import type { defineTool } from "../lib/tool-schema.js";
 
 /** A tool as the server sees it; build one with `defineTool`. */
@@ -19,5 +20,6 @@ export const TOOLS: Tool[] = [
   getPatternTool,
   getUtilityTool,
   getDesignTokensTool,
+  getColorGuidanceTool,
   searchTool,
 ];
