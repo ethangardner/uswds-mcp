@@ -113,11 +113,15 @@ export interface Utility {
   utilities: UtilityEntry[];
 }
 
-export interface ColorGuidance {
+/** The fields every content item has, and all a summary listing of most types shows. */
+export interface ItemSummary {
   slug: string;
   title: string;
   lead: string;
   permalink: string;
+}
+
+export interface ColorGuidance extends ItemSummary {
   body: string;
 }
 
