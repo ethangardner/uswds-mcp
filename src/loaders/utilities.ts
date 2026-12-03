@@ -18,7 +18,7 @@ export async function loadUtilities(): Promise<Map<string, Utility>> {
 
   await Promise.all(
     files.map(async (filePath) => {
-      const slug = path.basename(filePath, ".md");
+      const slug = path.basename(filePath, ".md").toLowerCase();
       if (slug === "overview") return;
 
       const parsed = await tryParseFrontMatter<UtilityFrontMatter>(filePath, "utility");

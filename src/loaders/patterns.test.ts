@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Pattern } from "../types.js";
 
@@ -38,6 +39,17 @@ beforeAll(async () => {
     ].join("\n"),
   );
 
+  await writeTree(
+    {
+      "Mixed-Case.md": sitePage([
+        "layout: pattern",
+        "title: Mixed Case",
+        "permalink: /patterns/Mixed-Case/",
+      ]),
+    },
+    patternsDir,
+  );
+
   ({ loadPatterns } = await import("./patterns.js"));
 });
 
@@ -54,6 +66,12 @@ describe("loadPatterns — resilience to malformed front matter", () => {
     expect(patterns.has("patterns-good")).toBe(true);
     expect(patterns.get("patterns-good")?.title).toBe("Good Pattern");
     expect(patterns.has("patterns-bad")).toBe(false);
-    expect(patterns.size).toBe(1);
+    expect(patterns.size).toBe(2);
+  });
+});
+
+describe("loadPatterns — slugs", () => {
+  it("lowercases a mixed-case permalink's slug, so case-insensitive lookups can find it", async () => {
+    expect((await loadPatterns()).get("patterns-mixed-case")?.slug).toBe("patterns-mixed-case");
   });
 });
