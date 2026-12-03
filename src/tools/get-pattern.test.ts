@@ -40,10 +40,11 @@ describe("getPatternTool", () => {
     expect(payload.relatedTemplates[0].template).toBe("name-form");
   });
 
-  it("returns a not-found error listing available slugs", async () => {
-    const result = await getPatternTool.run({ slug: "nope" }, makeFixtureStore());
+  it("returns a not-found error naming the slug as sent and listing available slugs", async () => {
+    const result = await getPatternTool.run({ slug: "Nope" }, makeFixtureStore());
 
     expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain('Pattern "Nope" not found');
     expect(result.content[0].text).toContain("create-account");
   });
 });
