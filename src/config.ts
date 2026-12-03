@@ -19,7 +19,7 @@ export interface Pin {
 /** The USWDS source at the v3.14.0 tag's commit; the golden renders come from its packages/. */
 export const SOURCE_PIN: Pin = {
   name: "uswds",
-  url: "https://github.com/ethangardner/uswds.git",
+  url: "https://github.com/uswds/uswds.git",
   commit: "92391c3b1bf536d15fe85846c16c2c0937049b16",
   paths: ["packages"],
 };
@@ -27,7 +27,7 @@ export const SOURCE_PIN: Pin = {
 /** uswds-site at its 3.14.0 release merge; the guidance comes from it. */
 export const SITE_PIN: Pin = {
   name: "uswds-site",
-  url: "https://github.com/ethangardner/uswds-site.git",
+  url: "https://github.com/uswds/uswds-site.git",
   commit: "ff93f88c4b48de4564177b5689c92e7498046d85",
   paths: [
     "_components",
