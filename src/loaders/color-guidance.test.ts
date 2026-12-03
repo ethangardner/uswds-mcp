@@ -282,17 +282,12 @@ describe("loadColorGuidance", () => {
     },
   );
 
-  it.each(["wrong-layout", "wrong-type", "no-permalink", "no-title"])(
-    "skips %s, which is not a color guidance page",
+  it.each(["wrong-layout", "wrong-type", "no-permalink", "no-title", "bad-yaml"])(
+    "skips %s, which is not a color guidance page it can load",
     (slug) => {
       expect(guidance.has(slug)).toBe(false);
     },
   );
-
-  it("skips a page whose front matter won't parse and still loads the valid pages", () => {
-    expect(guidance.has("bad-yaml")).toBe(false);
-    expect(guidance.get("overview")?.title).toBe("Using color");
-  });
 
   it("defaults a missing lead to an empty string", () => {
     expect(guidance.get("no-lead")?.lead).toBe("");
