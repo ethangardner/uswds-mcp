@@ -8,6 +8,7 @@ import { getComponentMarkupTool } from "./get-component-markup.js";
 import { getTemplateMarkupTool } from "./get-template-markup.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { getColorGuidanceTool } from "./get-color-guidance.js";
+import { getUtilityTool } from "./get-utility.js";
 import type { ContentStore } from "../types.js";
 import {
   COMPONENT_RELATED_TEMPLATES,
@@ -36,6 +37,27 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
+  });
+
+  it.each([
+    ["margin-and-padding", "margin-top-2", "margin-top: 1rem", "tablet:"],
+    ["color", "bg-primary", "background-color: #005ea2", "hover:"],
+    ["text-styles", "text-bold", "font-weight: 700", "tablet:"],
+    ["paragraph-styles", "text-center", "text-align: center", undefined],
+    ["flex", "flex-align-center", "align-items: center", undefined],
+    ["layout-grid", "grid-col-6", "flex: 0 1 auto; width: 50%", "tablet:"],
+  ])("get_utility(%s) lists %s as %j", (slug, name, css, variant) => {
+    const { classes } = JSON.parse(getUtilityTool.run({ slug }, store).content[0].text);
+    const group = classes.find((g: { css: Record<string, string> }) => name in g.css);
+
+    expect(group?.css[name]).toBe(css);
+    expect(group?.variants).toEqual(variant ? expect.arrayContaining([variant]) : []);
+  });
+
+  it("gives every utility page with utilities some classes", () => {
+    const empty = [...store.utilities.values()].filter((u) => u.classes.length === 0);
+
+    expect(empty.map((u) => u.slug)).toEqual([]);
   });
 
   it("get_design_tokens('spacing') returns the site's spacing scale", () => {

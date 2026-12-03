@@ -33,9 +33,9 @@ export const searchTool = defineTool({
   description:
     "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or " +
     "list them. With a query, returns up to `limit` ranked results with excerpts. Without one, " +
-    "lists every item of `type`, keyed by type: summaries, except that type 'utility' lists full " +
-    "entries with their classes. Use the slugs with get_component, get_template, get_pattern, " +
-    "get_utility or get_color_guidance.",
+    "lists every item of `type`, keyed by type: summaries, except that type 'utility' lists each " +
+    "module's utilities; get_utility adds its classes. Use the slugs with get_component, " +
+    "get_template, get_pattern, get_utility or get_color_guidance.",
   schema,
   handler(args, store) {
     const { query, type, limit } = args;

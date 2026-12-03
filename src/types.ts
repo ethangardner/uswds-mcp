@@ -115,6 +115,14 @@ export interface UtilityClass {
   variants?: string[];
 }
 
+/** Classes that share their variants, each with the declarations it sets. */
+export interface UtilityClassGroup {
+  /** Prefixes every class in the group takes, e.g. `tablet:`; empty when there are none. */
+  variants: string[];
+  /** Each class's declarations, keyed by class, e.g. `"margin-top-2": "margin-top: 1rem"`. */
+  css: Record<string, string>;
+}
+
 /** Each compiled USWDS package's classes, keyed by package, e.g. `usa-layout-grid`. */
 export type UtilityClassTable = Record<string, UtilityClass[]>;
 
@@ -124,6 +132,8 @@ export interface Utility {
   lead: string;
   permalink: string;
   utilities: UtilityEntry[];
+  /** The classes its utilities produce, as USWDS compiles them with default settings. */
+  classes: UtilityClassGroup[];
 }
 
 /** The fields every content item has, and all a summary listing of most types shows. */
