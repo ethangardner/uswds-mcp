@@ -11,11 +11,11 @@ describe("getUtilityTool", () => {
     expect(utility.utilities).toHaveLength(1);
   });
 
-  it("returns a not-found error listing available slugs for an unknown slug", () => {
-    const result = getUtilityTool.run({ slug: "nope" }, makeFixtureStore());
+  it("returns a not-found error naming the slug as sent and listing available slugs", () => {
+    const result = getUtilityTool.run({ slug: "Nope" }, makeFixtureStore());
 
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toContain("not found");
+    expect(result.content[0].text).toContain('Utility "Nope" not found');
     expect(result.content[0].text).toContain("border");
   });
 });
