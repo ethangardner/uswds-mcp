@@ -105,6 +105,19 @@ export interface UtilityEntry {
   visited: boolean;
 }
 
+/** One utility class as USWDS compiles it with its default settings. */
+export interface UtilityClass {
+  /** The class name, e.g. `margin-top-2`. */
+  class: string;
+  /** The declarations it sets, e.g. `margin-top: 1rem`. */
+  css: string;
+  /** Prefixes that make a variant of it, e.g. `tablet:` or `hover:`; absent when there are none. */
+  variants?: string[];
+}
+
+/** Each compiled USWDS package's classes, keyed by package, e.g. `usa-layout-grid`. */
+export type UtilityClassTable = Record<string, UtilityClass[]>;
+
 export interface Utility {
   slug: string;
   title: string;
