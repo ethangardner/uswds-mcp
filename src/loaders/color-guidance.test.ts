@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { ColorGuidance } from "../types.js";
@@ -93,7 +93,12 @@ $theme-color-{{ include.example_token }}: "{{ include.example_value }}",
 \`\`\``,
 };
 
+/** Includes the loader can't use: one that doesn't exist, and one outside `_includes`. */
+const BAD_INCLUDES_BODY =
+  "Before.\n{% include missing.html %}\nMiddle.\n{% include ../outside.html %}\nAfter.";
+
 const BODIES: Record<string, string> = {
+  "bad-includes": BAD_INCLUDES_BODY,
   overview: OVERVIEW_BODY,
   "system-tokens": SYSTEM_TOKENS_BODY,
   "theme-tokens": THEME_TOKENS_BODY,
@@ -131,6 +136,7 @@ const EXTRA_FILES: Record<string, string> = {
 
 let cleanup: () => Promise<void>;
 let guidance: Map<string, ColorGuidance>;
+let warnings: string;
 
 beforeAll(async () => {
   const fixture = await pinnedSiteFixture();
@@ -138,11 +144,12 @@ beforeAll(async () => {
   await writeTree(
     Object.fromEntries([
       ...Object.entries(INCLUDES).map(([name, text]) => [`_includes/${name}`, text]),
+      ["outside.html", "Outside the includes directory."],
       ...Object.entries(EXTRA_FILES).map(([slug, text]) => [
         `pages/design-tokens/color/${slug}.md`,
         text,
       ]),
-      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES)].map((slug) => [
+      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES), "bad-includes"].map((slug) => [
         `pages/design-tokens/color/${slug}.md`,
         page(
           slug,
@@ -156,8 +163,11 @@ beforeAll(async () => {
     fixture.siteRoot,
   );
 
+  const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
   const { loadColorGuidance } = await import("./color-guidance.js");
   guidance = await loadColorGuidance();
+  warnings = stderr.mock.calls.map(([text]) => String(text)).join("");
+  stderr.mockRestore();
 });
 
 afterAll(async () => cleanup());
@@ -165,7 +175,7 @@ afterAll(async () => cleanup());
 describe("loadColorGuidance", () => {
   it("loads each color design-token page with its title, lead and guidance body", () => {
     expect([...guidance.keys()].sort()).toEqual(
-      [...SLUGS, ...Object.keys(UNBALANCED_BODIES), "no-lead"].sort(),
+      [...SLUGS, ...Object.keys(UNBALANCED_BODIES), "bad-includes", "no-lead"].sort(),
     );
     expect(guidance.get("overview")).toEqual({
       slug: "overview",
@@ -221,6 +231,12 @@ describe("loadColorGuidance", () => {
     expect(guidance.get("landing")?.body).toBe(
       "Color guidance pages: `overview`, `theme-tokens`. Get one with `get_color_guidance`.",
     );
+  });
+
+  it("drops an include it can't read, warning about it, and keeps the page's prose", () => {
+    expect(guidance.get("bad-includes")?.body).toBe("Before.\n\nMiddle.\n\nAfter.");
+    expect(warnings).toMatch(/Warning: .*include.*missing\.html/);
+    expect(warnings).toMatch(/Warning: .*include.*\.\.\/outside\.html/);
   });
 
   it.each(Object.keys(UNBALANCED_BODIES))(

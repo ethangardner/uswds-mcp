@@ -23,24 +23,37 @@ const TOKEN_LINK = /<a\b[^>]*\bclass="token"[^>]*>([^<]*)<\/a>/gi;
 const TOKEN_DATA_POINTER = "Token data: use `get_design_tokens` with category `color`.";
 
 /**
+ * Read a file from `_includes`, or warn and return nothing when it's missing or the name points
+ * outside `_includes`, so a page keeps its prose when one include can't be used.
+ */
+async function readInclude(name: string): Promise<string> {
+  const filePath = path.resolve(INCLUDES_DIR, name);
+  try {
+    if (!filePath.startsWith(INCLUDES_DIR + path.sep)) throw new Error("outside _includes");
+    return await readFile(filePath, "utf8");
+  } catch (err) {
+    process.stderr.write(`Warning: dropping color guidance include ${name} (${String(err)})\n`);
+    return "";
+  }
+}
+
+/**
  * Replace each `{% include file key="value" %}` with the file from `_includes`, filling in its
- * `{{ include.key }}` references. A missing file leaves nothing. Includes inside an included file
- * aren't followed; none of the color pages' includes nest prose.
+ * `{{ include.key }}` references. An include that can't be read leaves nothing. Includes inside an
+ * included file aren't followed; none of the color pages' includes nest prose.
  */
 async function inlineIncludes(text: string): Promise<string> {
-  const tags = [...text.matchAll(INCLUDE_TAG)];
-  const files = await Promise.all(
-    tags.map(([, name]) => readFile(path.join(INCLUDES_DIR, name), "utf8").catch(() => "")),
+  const names = new Set([...text.matchAll(INCLUDE_TAG)].map(([, name]) => name));
+  const files = new Map(
+    await Promise.all([...names].map(async (name) => [name, await readInclude(name)] as const)),
   );
-  let next = 0;
-  return text.replace(INCLUDE_TAG, (_tag, _name, args: string) => {
+  return text.replace(INCLUDE_TAG, (_tag, name: string, args: string) => {
     const params = new Map(
       [...args.matchAll(/(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value]),
     );
-    return files[next++].replace(
-      /\{\{\s*include\.(\w+)\s*\}\}/g,
-      (_ref, key: string) => params.get(key) ?? "",
-    );
+    return files
+      .get(name)!
+      .replace(/\{\{\s*include\.(\w+)\s*\}\}/g, (_ref, key: string) => params.get(key) ?? "");
   });
 }
 
