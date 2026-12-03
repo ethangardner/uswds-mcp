@@ -90,6 +90,7 @@ Set unused {{ include.token_type}} colors to \`false\`.
 
 \`\`\`
 $theme-color-{{ include.example_token }}: "{{ include.example_value }}",
+<div class="bg-{{ include.example_token }}">
 \`\`\``,
 };
 
@@ -97,8 +98,12 @@ $theme-color-{{ include.example_token }}: "{{ include.example_value }}",
 const BAD_INCLUDES_BODY =
   "Before.\n{% include missing.html %}\nMiddle.\n{% include ../outside.html %}\nAfter.";
 
+/** A code example that shows an include tag, which must stay as written. */
+const INCLUDE_EXAMPLE_BODY = "```\n{% include tokens/get-system-colors.html %}\n```";
+
 const BODIES: Record<string, string> = {
   "bad-includes": BAD_INCLUDES_BODY,
+  "include-example": INCLUDE_EXAMPLE_BODY,
   overview: OVERVIEW_BODY,
   "system-tokens": SYSTEM_TOKENS_BODY,
   "theme-tokens": THEME_TOKENS_BODY,
@@ -149,16 +154,18 @@ beforeAll(async () => {
         `pages/design-tokens/color/${slug}.md`,
         text,
       ]),
-      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES), "bad-includes"].map((slug) => [
-        `pages/design-tokens/color/${slug}.md`,
-        page(
-          slug,
-          slug === "overview" ? "Using color" : slug,
-          `Lead for ${slug}.`,
-          BODIES[slug] ?? UNBALANCED_BODIES[slug] ?? `Guidance for ${slug}.`,
-          FRONT_MATTER[slug],
-        ),
-      ]),
+      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES), "bad-includes", "include-example"].map(
+        (slug) => [
+          `pages/design-tokens/color/${slug}.md`,
+          page(
+            slug,
+            slug === "overview" ? "Using color" : slug,
+            `Lead for ${slug}.`,
+            BODIES[slug] ?? UNBALANCED_BODIES[slug] ?? `Guidance for ${slug}.`,
+            FRONT_MATTER[slug],
+          ),
+        ],
+      ),
     ]),
     fixture.siteRoot,
   );
@@ -175,7 +182,13 @@ afterAll(async () => cleanup());
 describe("loadColorGuidance", () => {
   it("loads each color design-token page with its title, lead and guidance body", () => {
     expect([...guidance.keys()].sort()).toEqual(
-      [...SLUGS, ...Object.keys(UNBALANCED_BODIES), "bad-includes", "no-lead"].sort(),
+      [
+        ...SLUGS,
+        ...Object.keys(UNBALANCED_BODIES),
+        "bad-includes",
+        "include-example",
+        "no-lead",
+      ].sort(),
     );
     expect(guidance.get("overview")).toEqual({
       slug: "overview",
@@ -208,6 +221,7 @@ describe("loadColorGuidance", () => {
         "",
         "```",
         '$theme-color-primary-vivid: "blue-warm-50v",',
+        '<div class="bg-primary-vivid">',
         "```",
         "",
         "## Theme color tokens table",
@@ -237,6 +251,10 @@ describe("loadColorGuidance", () => {
     expect(guidance.get("bad-includes")?.body).toBe("Before.\n\nMiddle.\n\nAfter.");
     expect(warnings).toMatch(/Warning: .*include.*missing\.html/);
     expect(warnings).toMatch(/Warning: .*include.*\.\.\/outside\.html/);
+  });
+
+  it("keeps an include tag shown in a code example as written", () => {
+    expect(guidance.get("include-example")?.body).toBe(INCLUDE_EXAMPLE_BODY);
   });
 
   it.each(Object.keys(UNBALANCED_BODIES))(
