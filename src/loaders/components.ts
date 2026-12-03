@@ -1,6 +1,6 @@
 import path from "node:path";
 import { glob } from "glob";
-import { parseFrontMatter, readGuidanceFile, loadInitNote } from "../lib/frontmatter.js";
+import { tryParseFrontMatter, readGuidanceFile, loadInitNote } from "../lib/frontmatter.js";
 import { CONDITIONAL_JS, jsRequirement } from "../lib/js-requirements.js";
 import { tryLoadYaml } from "../lib/yaml-loader.js";
 import {
@@ -190,15 +190,9 @@ export async function loadComponents(
 
   await Promise.all(
     files.map(async (filePath) => {
-      let data: ComponentFrontMatter;
-      try {
-        ({ data } = await parseFrontMatter<ComponentFrontMatter>(filePath));
-      } catch (err) {
-        process.stderr.write(
-          `Warning: skipping component file with invalid front matter: ${filePath} (${String(err)})\n`,
-        );
-        return;
-      }
+      const parsed = await tryParseFrontMatter<ComponentFrontMatter>(filePath, "component");
+      if (!parsed) return;
+      const { data } = parsed;
 
       if (data.type !== "component") return;
       if (!data.permalink) return;

@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { releaseTag } from "../config.js";
-import { jsonResult, notFoundResult } from "../lib/tool-result.js";
+import { jsonResult, notFoundResult, versionMeta } from "../lib/tool-result.js";
 import { COMPONENT_RELATED_TEMPLATES } from "../lib/related-templates.js";
 import { defineTool } from "../lib/tool-schema.js";
 import { findComponent } from "../lib/component-lookup.js";
@@ -32,9 +31,8 @@ export const getComponentTool = defineTool({
       ...component,
       ...(relatedTemplates ? { relatedTemplates } : {}),
       _meta: {
-        uswdsVersion: store.uswdsVersion,
+        ...versionMeta(store),
         cdnBase: `https://unpkg.com/@uswds/uswds@${store.uswdsVersion}/dist`,
-        resolvedRef: releaseTag(store.uswdsVersion),
       },
     };
 

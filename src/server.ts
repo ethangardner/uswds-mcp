@@ -68,7 +68,9 @@ async function main() {
   process.stderr.write(`Loading USWDS ${USWDS_VERSION} documentation...\n`);
   const store = await loadAllContent();
   process.stderr.write(
-    `Loaded ${store.components.size} components, ${store.templates.size} templates, ${store.patterns.size} patterns, ${store.utilities.size} utilities\n`,
+    `Loaded ${store.components.size} components, ${store.templates.size} templates, ` +
+      `${store.patterns.size} patterns, ${store.utilities.size} utilities, ` +
+      `${store.colorGuidance.size} color guidance pages\n`,
   );
 
   const server = createMcpServer(store);

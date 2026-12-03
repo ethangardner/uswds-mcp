@@ -1,6 +1,6 @@
 import path from "node:path";
 import { glob } from "glob";
-import { parseFrontMatter, readGuidanceFile, stripLiquid } from "../lib/frontmatter.js";
+import { tryParseFrontMatter, readGuidanceFile, stripLiquid } from "../lib/frontmatter.js";
 import { TEMPLATES_DIR } from "../config.js";
 import type { GuidanceSection, Template } from "../types.js";
 
@@ -52,16 +52,9 @@ async function readAdditionalGuidance(
 }
 
 async function loadTemplate(filePath: string): Promise<Template | undefined> {
-  let data: TemplateFrontMatter;
-  let content: string;
-  try {
-    ({ data, content } = await parseFrontMatter<TemplateFrontMatter>(filePath));
-  } catch (err) {
-    process.stderr.write(
-      `Warning: skipping template file with invalid front matter: ${filePath} (${String(err)})\n`,
-    );
-    return undefined;
-  }
+  const parsed = await tryParseFrontMatter<TemplateFrontMatter>(filePath, "template");
+  if (!parsed) return undefined;
+  const { data, content } = parsed;
   // Overview pages are `styleguide`, live previews `demo`, and guidance files have no front
   // matter; only template pages are `component`.
   if (data.layout !== "component" || !data.title || !data.permalink) return undefined;

@@ -92,6 +92,46 @@ describe("buildSearchIndex (templates)", () => {
   });
 });
 
+describe("buildSearchIndex (color guidance)", () => {
+  it("indexes the guidance body so magic-number searches find the overview", () => {
+    const index = buildSearchIndex(makeFixtureStore());
+
+    expect(search(index, "magic number", "color-guidance")[0]).toMatchObject({
+      type: "color-guidance",
+      slug: "overview",
+    });
+  });
+
+  it("scores topic headings at every level as lead text, but not navigation headings or code", () => {
+    const overview = makeFixtureStore().colorGuidance.get("overview")!;
+    const body = [
+      "## Introduction",
+      "### Accessible color pairings",
+      "#### Contrast examples",
+      "```",
+      "## Not a heading",
+      "```",
+      "## Further reading",
+      "## Tools",
+    ].join("\n");
+    const store = makeFixtureStore({
+      colorGuidance: new Map([["overview", { ...overview, lead: "Lead.", body }]]),
+    });
+
+    expect(buildSearchIndex(store).find((d) => d.type === "color-guidance")?.leadText).toBe(
+      "lead. accessible color pairings contrast examples",
+    );
+  });
+
+  it("ranks a color page by its headings above a pattern whose lead mentions the query", () => {
+    const store = makeFixtureStore();
+    const pattern = store.patterns.get("create-account")!;
+    store.patterns.set("ssn", { ...pattern, slug: "ssn", lead: "Never ask for a magic number." });
+
+    expect(search(buildSearchIndex(store), "magic number")[0].slug).toBe("overview");
+  });
+});
+
 describe("makeExcerpt", () => {
   it("returns the plain start of the text with no leading ellipsis when the match is near the start", () => {
     const excerpt = makeExcerpt("accordion content goes here and continues on for a while", [

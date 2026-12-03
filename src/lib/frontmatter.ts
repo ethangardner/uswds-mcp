@@ -73,6 +73,27 @@ export async function parseFrontMatter<T = Record<string, unknown>>(
   }
 }
 
+/**
+ * Parse a file's front matter, or warn and skip the file when it won't parse, so one bad file
+ * drops out instead of failing its whole content type.
+ *
+ * @param kind - What the file is, for the warning, e.g. `pattern` or `color guidance`.
+ * @returns The front matter and body, or undefined after writing the warning to stderr.
+ */
+export async function tryParseFrontMatter<T>(
+  filePath: string,
+  kind: string,
+): Promise<{ data: T; content: string } | undefined> {
+  try {
+    return await parseFrontMatter<T>(filePath);
+  } catch (err) {
+    process.stderr.write(
+      `Warning: skipping ${kind} file with invalid front matter: ${filePath} (${String(err)})\n`,
+    );
+    return undefined;
+  }
+}
+
 export async function readGuidanceFile(filePath: string): Promise<string | undefined> {
   try {
     const raw = await readFile(filePath, "utf8");
@@ -84,11 +105,14 @@ export async function readGuidanceFile(filePath: string): Promise<string | undef
   }
 }
 
+/** A fenced Markdown code block, from its opening fence line to its closing one. */
+export const FENCED_CODE = /^```[\s\S]*?^```/gm;
+
 export function stripLiquid(markdown: string): string {
   return markdown
     .replace(/\{%-?\s[\s\S]*?-?%\}/g, "") // {% ... %} including multiline
     .replace(/\{\{[^}]*\}\}/g, "") // {{ ... }}
-    .replace(/\{:[^}]*\}\s*/g, "") // {:.attr} kramdown attributes
+    .replace(/\{:[^}]*\}/g, "") // {:.attr} kramdown attributes; the whitespace around them is text
     .replace(/<[^>]+>/g, "") // HTML tags
     .replace(/\n{3,}/g, "\n\n")
     .trim();

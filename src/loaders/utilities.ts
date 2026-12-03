@@ -1,6 +1,6 @@
 import path from "node:path";
 import { glob } from "glob";
-import { parseFrontMatter } from "../lib/frontmatter.js";
+import { tryParseFrontMatter } from "../lib/frontmatter.js";
 import { UTILITIES_DIR } from "../config.js";
 import type { Utility, UtilityEntry } from "../types.js";
 
@@ -18,18 +18,12 @@ export async function loadUtilities(): Promise<Map<string, Utility>> {
 
   await Promise.all(
     files.map(async (filePath) => {
-      const slug = path.basename(filePath, ".md");
+      const slug = path.basename(filePath, ".md").toLowerCase();
       if (slug === "overview") return;
 
-      let data: UtilityFrontMatter;
-      try {
-        ({ data } = await parseFrontMatter<UtilityFrontMatter>(filePath));
-      } catch (err) {
-        process.stderr.write(
-          `Warning: skipping utility file with invalid front matter: ${filePath} (${String(err)})\n`,
-        );
-        return;
-      }
+      const parsed = await tryParseFrontMatter<UtilityFrontMatter>(filePath, "utility");
+      if (!parsed) return;
+      const { data } = parsed;
       if (!data.title) return;
 
       const utility: Utility = {
