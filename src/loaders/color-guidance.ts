@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
 import { COLOR_GUIDANCE_DIR, INCLUDES_DIR } from "../config.js";
-import { parseFrontMatter, stripLiquid } from "../lib/frontmatter.js";
+import { FENCED_CODE, parseFrontMatter, stripLiquid } from "../lib/frontmatter.js";
 import type { ColorGuidance } from "../types.js";
 
 interface ColorGuidanceFrontMatter {
@@ -16,7 +16,6 @@ interface ColorGuidanceFrontMatter {
 
 const BLOCK_TAG = /\{%-?\s*(for|endfor|capture|endcapture)\b[^%]*%\}/g;
 const INCLUDE_TAG = /\{%-?\s*include\s+(\S+)([^%]*?)-?%\}/g;
-const FENCED_CODE = /^```[\s\S]*?^```/gm;
 const CODE_PLACEHOLDER = /\uE000(\d+)\uE000/g;
 const TOKEN_LINK = /<a\b[^>]*\bclass="token"[^>]*>([^<]*)<\/a>/gi;
 

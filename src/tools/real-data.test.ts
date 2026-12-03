@@ -102,6 +102,12 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     },
   );
 
+  it("search('further reading') doesn't rank color guidance first for its navigation heading", () => {
+    const [first] = JSON.parse(searchTool.run({ query: "further reading" }, store).content[0].text);
+
+    expect(first.type).not.toBe("color-guidance");
+  });
+
   it("the color overview drops its gray-grade figure and whitespace-only lines", () => {
     const body = colorBody("overview");
 

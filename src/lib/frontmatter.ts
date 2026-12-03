@@ -84,6 +84,9 @@ export async function readGuidanceFile(filePath: string): Promise<string | undef
   }
 }
 
+/** A fenced Markdown code block, from its opening fence line to its closing one. */
+export const FENCED_CODE = /^```[\s\S]*?^```/gm;
+
 export function stripLiquid(markdown: string): string {
   return markdown
     .replace(/\{%-?\s[\s\S]*?-?%\}/g, "") // {% ... %} including multiline
