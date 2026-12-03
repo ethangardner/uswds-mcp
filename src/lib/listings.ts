@@ -1,15 +1,13 @@
 import type {
-  ColorGuidance,
   ComponentSummary,
   ContentStore,
   ContentType,
+  ItemSummary,
   PatternSummary,
 } from "../types.js";
 
-type Summary = Pick<ColorGuidance, "slug" | "title" | "lead" | "permalink">;
-
 /** The fields every item has, for types whose listing needs nothing more specific. */
-const summary = ({ slug, title, lead, permalink }: Summary): Summary => ({
+const summary = ({ slug, title, lead, permalink }: ItemSummary): ItemSummary => ({
   slug,
   title,
   lead,
