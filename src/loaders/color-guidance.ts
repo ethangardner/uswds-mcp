@@ -89,6 +89,7 @@ function removeLiquidBlocks(text: string): string {
   return result + text.slice(keepFrom);
 }
 
+/** One table cell as Markdown table text: tags dropped, on one line, with its pipes escaped. */
 function cellText(html: string): string {
   return stripLiquid(html.replace(/<br\s*\/?>/gi, " "))
     .replace(/\s+/g, " ")
@@ -151,6 +152,12 @@ function subnavPageList(subnav: ColorGuidanceFrontMatter["subnav"] = []): string
   return `Color guidance pages: ${list}. Get one with \`get_color_guidance\`.`;
 }
 
+/**
+ * Load one file as a color guidance page.
+ *
+ * @returns The page, or undefined when the file isn't a docs page with a title and permalink, or
+ *   its front matter won't parse (after a warning).
+ */
 async function loadPage(filePath: string): Promise<ColorGuidance | undefined> {
   let data: ColorGuidanceFrontMatter;
   let content: string;
