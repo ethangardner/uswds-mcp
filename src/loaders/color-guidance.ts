@@ -22,6 +22,9 @@ const TOKEN_LINK = /<a\b[^>]*\bclass="token"[^>]*>([^<]*)<\/a>/gi;
 /** Left where a loop over the site's token data was: `get_design_tokens` serves that data. */
 const TOKEN_DATA_POINTER = "Token data: use `get_design_tokens` with category `color`.";
 
+/** Left where a page prints a block it captured, such as a figure built from swatches. */
+const RENDERED_EXAMPLE_NOTE = "(Rendered example omitted.)";
+
 /**
  * Read a file from `_includes`, or warn and return nothing when it's missing or the name points
  * outside `_includes`, so a page keeps its prose when one include can't be used.
@@ -55,6 +58,19 @@ async function inlineIncludes(text: string): Promise<string> {
       .get(name)!
       .replace(/\{\{\s*include\.(\w+)\s*\}\}/g, (_ref, key: string) => params.get(key) ?? "");
   });
+}
+
+/**
+ * Replace each line that only prints a captured block, like `{{ gray-grade }}`, with
+ * `RENDERED_EXAMPLE_NOTE`, so the prose that introduces the block isn't left pointing at nothing.
+ */
+function markPrintedCaptures(text: string): string {
+  const captured = new Set(
+    [...text.matchAll(/\{%-?\s*capture\s+([\w-]+)/g)].map(([, name]) => name),
+  );
+  return text.replace(/^[ \t]*\{\{\s*([\w-]+)\s*\}\}[ \t]*$/gm, (line, name: string) =>
+    captured.has(name) ? RENDERED_EXAMPLE_NOTE : line,
+  );
 }
 
 /**
@@ -128,7 +144,7 @@ async function cleanPageBody(content: string): Promise<string> {
   const text = setAsideCode(await inlineIncludes(setAsideCode(content)))
     .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
     .replace(TOKEN_LINK, "{$1}");
-  const withTables = removeLiquidBlocks(text).replace(
+  const withTables = removeLiquidBlocks(markPrintedCaptures(text)).replace(
     /<table\b[^>]*>[\s\S]*?<\/table>/gi,
     (table) => `\n\n${tableToMarkdown(table)}\n\n`,
   );

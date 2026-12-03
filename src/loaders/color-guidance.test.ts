@@ -27,6 +27,9 @@ const page = (
 /** The pointer the loader leaves where it drops a loop over the site's token data. */
 const TOKEN_DATA_POINTER = "Token data: use `get_design_tokens` with category `color`.";
 
+/** The note the loader leaves where a page prints a block it captured, such as a figure. */
+const RENDERED_EXAMPLE_NOTE = "(Rendered example omitted.)";
+
 const SLUGS = [
   "overview",
   "theme-tokens",
@@ -37,7 +40,7 @@ const SLUGS = [
 ];
 
 const OVERVIEW_BODY =
-  "{% assign colors = site.data.tokens.color %}\n\n<style>.swatch { color: red; }</style>\n\n## Magic number\nA magic number of 50+ results in AA contrast.\n\n{% capture gray-grade %}\n  <div>5</div>\n  <div>10</div>\n{% endcapture %}\n  \n<div>Readable HTML text.</div>";
+  "{% assign colors = site.data.tokens.color %}\n\n<style>.swatch { color: red; }</style>\n\n## Magic number\nA magic number of 50+ results in AA contrast.\n\n{% capture gray-grade %}\n  <div>5</div>\n  <div>10</div>\n{% endcapture %}\n{{ gray-grade }}\n  \n<div>Readable HTML text.</div>";
 
 /** Mirrors the real page: a generated palette table inside a loop, then a hand-written usage table. */
 const SYSTEM_TOKENS_BODY = `{% for family in page.families %}
@@ -194,7 +197,14 @@ describe("loadColorGuidance", () => {
       title: "Using color",
       lead: "Lead for overview.",
       permalink: "/design-tokens/color/overview/",
-      body: "## Magic number\nA magic number of 50+ results in AA contrast.\n\nReadable HTML text.",
+      body: [
+        "## Magic number",
+        "A magic number of 50+ results in AA contrast.",
+        "",
+        RENDERED_EXAMPLE_NOTE,
+        "",
+        "Readable HTML text.",
+      ].join("\n"),
     });
   });
 
