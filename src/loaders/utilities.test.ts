@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import type { Utility } from "../types.js";
 
@@ -24,6 +25,8 @@ beforeAll(async () => {
     ["---", "title: [Unterminated", "permalink: /utilities/bad/", "---", "Body."].join("\n"),
   );
 
+  await writeTree({ "Display-Grid.md": sitePage(["title: Display grid"]) }, utilitiesDir);
+
   ({ loadUtilities } = await import("./utilities.js"));
 });
 
@@ -38,5 +41,14 @@ describe("loadUtilities — resilience to malformed front matter", () => {
     expect(utilities.has("good")).toBe(true);
     expect(utilities.get("good")?.title).toBe("Good Utility");
     expect(utilities.has("bad")).toBe(false);
+  });
+});
+
+describe("loadUtilities — slugs", () => {
+  it("lowercases a mixed-case filename's slug, so case-insensitive lookups can find it", async () => {
+    expect((await loadUtilities()).get("display-grid")).toMatchObject({
+      slug: "display-grid",
+      permalink: "/utilities/display-grid/",
+    });
   });
 });

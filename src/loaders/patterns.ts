@@ -15,8 +15,15 @@ interface PatternFrontMatter {
   "sub-category"?: string;
 }
 
+/**
+ * A pattern's slug from its permalink, e.g. `/patterns/create-a-user-profile/` becomes
+ * `patterns-create-a-user-profile`. Lowercase, because `get_pattern` lowercases the slug it's sent.
+ */
 function permalinkToSlug(permalink: string): string {
-  return permalink.replace(/^\/|\/$/g, "").replace(/\//g, "-");
+  return permalink
+    .replace(/^\/|\/$/g, "")
+    .replace(/\//g, "-")
+    .toLowerCase();
 }
 
 export async function loadPatterns(): Promise<Map<string, Pattern>> {
