@@ -116,7 +116,7 @@ describe("searchTool with no query lists every item of the type", () => {
     );
   });
 
-  it("lists full utility entries by title", () => {
+  it("lists utility entries by title with their utilities, not their classes", () => {
     const [border] = makeFixtureStore().utilities.values();
     const zeta = { ...border, slug: "zeta", title: "Zeta" };
     const store = makeFixtureStore({
@@ -129,6 +129,7 @@ describe("searchTool with no query lists every item of the type", () => {
 
     expect(slugs(utility)).toEqual(["border", "zeta"]);
     expect(utility[0].utilities[0].var).toBe("$theme-border-width");
+    expect(utility[0]).not.toHaveProperty("classes");
   });
 
   it("lists color guidance pages by title", () => {

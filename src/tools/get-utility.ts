@@ -9,8 +9,10 @@ const schema = z.object({
 export const getUtilityTool = defineTool({
   name: "get_utility",
   description:
-    "Get full documentation for a specific USWDS CSS utility module including all available " +
-    "utility variables and their responsive/state variants.",
+    "Get one USWDS CSS utility module: its utilities, and every class it provides with the CSS " +
+    "each sets, grouped by the responsive and state prefixes they take (e.g. `tablet:`, " +
+    "`hover:`). Classes are as USWDS compiles them with default settings; a project's settings " +
+    "can turn some off.",
   schema,
   handler(args, store) {
     const { slug } = args;
