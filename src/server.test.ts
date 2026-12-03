@@ -188,7 +188,7 @@ describe("MCP server wiring (in-memory transport)", () => {
             "openWorldHint": false,
             "readOnlyHint": true,
           },
-          "description": "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists full entries with their classes. Use the slugs with the corresponding get tool.",
+          "description": "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists full entries with their classes. Use the slugs with get_component, get_template, get_pattern, get_utility or get_color_guidance.",
           "fields": {
             "limit": "Max ranked results for a query, 1-20. Defaults to 10. Listing returns every item.",
             "query": "Search keywords, e.g. 'navigation menu', 'file upload'. Omit to list every item.",
