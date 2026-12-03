@@ -3,17 +3,21 @@ import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseFrontMatter, stripLiquid, tryParseFrontMatter } from "./frontmatter.js";
+import { sitePage } from "./test-support/file-tree.js";
 
+const cleanupDirs: string[] = [];
+
+/** Write `content` to a file in a fresh temp directory, which `afterEach` removes. */
 async function writeFixture(content: string): Promise<string> {
   const dir = await mkdtemp(path.join(tmpdir(), "uswds-mcp-frontmatter-"));
+  cleanupDirs.push(dir);
   const filePath = path.join(dir, "fixture.md");
   await writeFile(filePath, content, "utf8");
   return filePath;
 }
 
-const cleanupDirs: string[] = [];
-
 afterEach(async () => {
+  vi.restoreAllMocks();
   await Promise.all(cleanupDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 
@@ -22,7 +26,6 @@ describe("parseFrontMatter — duplicate YAML key recovery", () => {
     const filePath = await writeFixture(
       ["---", "title: Old Title", "title: New Title", "---", "Body text."].join("\n"),
     );
-    cleanupDirs.push(path.dirname(filePath));
 
     const { data } = await parseFrontMatter<{ title: string }>(filePath);
     expect(data.title).toBe("New Title");
@@ -47,7 +50,6 @@ describe("parseFrontMatter — duplicate YAML key recovery", () => {
         "Body text.",
       ].join("\n"),
     );
-    cleanupDirs.push(path.dirname(filePath));
 
     const { data } = await parseFrontMatter<{ authors: string[]; tags: string[] }>(filePath);
 
@@ -59,7 +61,6 @@ describe("parseFrontMatter — duplicate YAML key recovery", () => {
     const filePath = await writeFixture(
       ["---", "title: Only Title", "tags:", "  - a", "  - b", "---", "Body text."].join("\n"),
     );
-    cleanupDirs.push(path.dirname(filePath));
 
     const { data, content } = await parseFrontMatter<{ title: string; tags: string[] }>(filePath);
     expect(data.title).toBe("Only Title");
@@ -70,8 +71,7 @@ describe("parseFrontMatter — duplicate YAML key recovery", () => {
 
 describe("tryParseFrontMatter", () => {
   it("returns the parsed front matter and body", async () => {
-    const filePath = await writeFixture(["---", "title: Good", "---", "Body."].join("\n"));
-    cleanupDirs.push(path.dirname(filePath));
+    const filePath = await writeFixture(sitePage(["title: Good"], "Body."));
 
     const parsed = await tryParseFrontMatter<{ title: string }>(filePath, "pattern");
 
@@ -79,16 +79,14 @@ describe("tryParseFrontMatter", () => {
     expect(parsed?.content.trim()).toBe("Body.");
   });
 
-  it("warns, naming the kind and file, and returns undefined when the YAML won't parse", async () => {
-    const filePath = await writeFixture(["---", "title: [unclosed", "---"].join("\n"));
-    cleanupDirs.push(path.dirname(filePath));
+  it("warns, naming the kind, file and YAML error, and returns undefined when it won't parse", async () => {
+    const filePath = await writeFixture(sitePage(["title: [unclosed"]));
     const warn = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
 
     await expect(tryParseFrontMatter(filePath, "pattern")).resolves.toBeUndefined();
     expect(String(warn.mock.calls[0]?.[0])).toContain(
-      `Warning: skipping pattern file with invalid front matter: ${filePath}`,
+      `Warning: skipping pattern file with invalid front matter: ${filePath} (YAMLException: `,
     );
-    warn.mockRestore();
   });
 });
 
