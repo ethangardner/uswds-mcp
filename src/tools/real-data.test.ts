@@ -85,6 +85,7 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     // Removed token-data loops leave a pointer; the landing page lists its guidance pages.
     ["theme-tokens", "## Theme color tokens table\n\nToken data: use `get_design_tokens`"],
     ["system-palette-adjust", "Token data: use `get_design_tokens` with category `color`."],
+    ["overview", "grades 5–90:\n\n(Rendered example omitted.)"],
     [
       "landing",
       "Color guidance pages: `overview`, `theme-tokens`, `state-tokens`, `system-tokens`.",
