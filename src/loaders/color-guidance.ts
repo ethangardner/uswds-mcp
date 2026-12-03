@@ -116,12 +116,15 @@ function tableToMarkdown(tableHtml: string): string {
 
 /**
  * Turn a page's Liquid and HTML into the Markdown an agent reads. Fenced code is set aside first
- * and put back last, so the HTML in code examples survives the tag stripping.
+ * and put back last, so the HTML and Liquid in code examples survive the tag stripping. That
+ * happens twice: before inlining includes, so a code example's include tag stays as written, and
+ * after, for the code examples the included files bring.
  */
 async function cleanPageBody(content: string): Promise<string> {
   const code: string[] = [];
-  const text = (await inlineIncludes(content))
-    .replace(FENCED_CODE, (block) => `\uE000${code.push(block) - 1}\uE000`)
+  const setAsideCode = (text: string) =>
+    text.replace(FENCED_CODE, (block) => `\uE000${code.push(block) - 1}\uE000`);
+  const text = setAsideCode(await inlineIncludes(setAsideCode(content)))
     .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
     .replace(TOKEN_LINK, "{$1}");
   const withTables = removeLiquidBlocks(text).replace(
