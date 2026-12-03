@@ -97,8 +97,8 @@ function cellText(html: string): string {
 }
 
 /**
- * Rebuild a table as a Markdown table. A table with no non-empty body row becomes the token-data
- * pointer when a loop rendered its rows, and nothing otherwise.
+ * Rebuild a table as a Markdown table. When a loop rendered some of its rows, the token-data
+ * pointer follows the table, or replaces it when no non-empty body row is left.
  */
 function tableToMarkdown(tableHtml: string): string {
   const rows = [...tableHtml.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
@@ -106,12 +106,12 @@ function tableToMarkdown(tableHtml: string): string {
   );
   const [header, ...body] = rows;
   const dataRows = body.filter((cells) => cells.some(Boolean));
-  if (dataRows.length === 0) {
-    return tableHtml.includes(TOKEN_DATA_POINTER) ? TOKEN_DATA_POINTER : "";
-  }
+  const pointer = tableHtml.includes(TOKEN_DATA_POINTER) ? TOKEN_DATA_POINTER : "";
+  if (dataRows.length === 0) return pointer;
 
   const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
-  return [line(header), line(header.map(() => "---")), ...dataRows.map(line)].join("\n");
+  const table = [line(header), line(header.map(() => "---")), ...dataRows.map(line)].join("\n");
+  return pointer ? `${table}\n\n${pointer}` : table;
 }
 
 /**
