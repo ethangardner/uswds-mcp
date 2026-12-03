@@ -94,16 +94,23 @@ $theme-color-{{ include.example_token }}: "{{ include.example_value }}",
 \`\`\``,
 };
 
-/** Includes the loader can't use: one that doesn't exist, and one outside `_includes`. */
-const BAD_INCLUDES_BODY =
-  "Before.\n{% include missing.html %}\nMiddle.\n{% include ../outside.html %}\nAfter.";
-
 /** A code example that shows an include tag, which must stay as written. */
 const INCLUDE_EXAMPLE_BODY = "```\n{% include tokens/get-system-colors.html %}\n```";
 
-const BODIES: Record<string, string> = {
-  "bad-includes": BAD_INCLUDES_BODY,
+/** Valid pages beyond the six real ones, each with one case the cleanup must handle. */
+const EDGE_BODIES: Record<string, string> = {
+  // Includes the loader can't use: one that doesn't exist, and one outside `_includes`.
+  "bad-includes":
+    "Before.\n{% include missing.html %}\nMiddle.\n{% include ../outside.html %}\nAfter.",
   "include-example": INCLUDE_EXAMPLE_BODY,
+  // A hand-written row and a loop-rendered row in one table.
+  "mixed-table":
+    "<table><thead><tr><th>Token</th></tr></thead><tbody><tr><td>static</td></tr>" +
+    "{% for item in colors %}<tr><td>{{ item }}</td></tr>{% endfor %}</tbody></table>",
+};
+
+const BODIES: Record<string, string> = {
+  ...EDGE_BODIES,
   overview: OVERVIEW_BODY,
   "system-tokens": SYSTEM_TOKENS_BODY,
   "theme-tokens": THEME_TOKENS_BODY,
@@ -154,18 +161,16 @@ beforeAll(async () => {
         `pages/design-tokens/color/${slug}.md`,
         text,
       ]),
-      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES), "bad-includes", "include-example"].map(
-        (slug) => [
-          `pages/design-tokens/color/${slug}.md`,
-          page(
-            slug,
-            slug === "overview" ? "Using color" : slug,
-            `Lead for ${slug}.`,
-            BODIES[slug] ?? UNBALANCED_BODIES[slug] ?? `Guidance for ${slug}.`,
-            FRONT_MATTER[slug],
-          ),
-        ],
-      ),
+      ...[...SLUGS, ...Object.keys(UNBALANCED_BODIES), ...Object.keys(EDGE_BODIES)].map((slug) => [
+        `pages/design-tokens/color/${slug}.md`,
+        page(
+          slug,
+          slug === "overview" ? "Using color" : slug,
+          `Lead for ${slug}.`,
+          BODIES[slug] ?? UNBALANCED_BODIES[slug] ?? `Guidance for ${slug}.`,
+          FRONT_MATTER[slug],
+        ),
+      ]),
     ]),
     fixture.siteRoot,
   );
@@ -182,13 +187,7 @@ afterAll(async () => cleanup());
 describe("loadColorGuidance", () => {
   it("loads each color design-token page with its title, lead and guidance body", () => {
     expect([...guidance.keys()].sort()).toEqual(
-      [
-        ...SLUGS,
-        ...Object.keys(UNBALANCED_BODIES),
-        "bad-includes",
-        "include-example",
-        "no-lead",
-      ].sort(),
+      [...SLUGS, ...Object.keys(UNBALANCED_BODIES), ...Object.keys(EDGE_BODIES), "no-lead"].sort(),
     );
     expect(guidance.get("overview")).toEqual({
       slug: "overview",
@@ -251,6 +250,12 @@ describe("loadColorGuidance", () => {
     expect(guidance.get("bad-includes")?.body).toBe("Before.\n\nMiddle.\n\nAfter.");
     expect(warnings).toMatch(/Warning: .*include.*missing\.html/);
     expect(warnings).toMatch(/Warning: .*include.*\.\.\/outside\.html/);
+  });
+
+  it("keeps the token-data pointer for a table that also has hand-written rows", () => {
+    expect(guidance.get("mixed-table")?.body).toBe(
+      ["| Token |", "| --- |", "| static |", "", TOKEN_DATA_POINTER].join("\n"),
+    );
   });
 
   it("keeps an include tag shown in a code example as written", () => {
