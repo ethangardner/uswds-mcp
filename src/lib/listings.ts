@@ -20,7 +20,7 @@ const summary = ({ slug, title, lead, permalink }: ItemSummary): ItemSummary => 
  * tables, which are the point of browsing them. Their classes are left to `get_utility`.
  *
  * @param brief - List utilities as summaries too. Listing every type at once sets it, since the
- *   full utility entries are most of that response's size.
+ *   utilities tables are most of that response's size.
  */
 export const LISTINGS: Record<ContentType, (store: ContentStore, brief: boolean) => unknown[]> = {
   component: (store) =>
