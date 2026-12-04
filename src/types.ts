@@ -129,8 +129,12 @@ export interface UtilityClass {
 export interface UtilityClassGroup {
   /** Prefixes every class in the group takes, e.g. `tablet:`; empty when there are none. */
   variants: string[];
-  /** Each class's complete compiled rules, keyed by class name. */
-  rules: Record<string, UtilityClassRule[]>;
+  /**
+   * Each class's compiled rules, keyed by class name. A class whose only rule is its plain
+   * `.class` selector, outside any at-rule, is given as that rule's declarations, e.g.
+   * `"margin-top-2": "margin-top: 1rem"`.
+   */
+  rules: Record<string, string | UtilityClassRule[]>;
 }
 
 /** Each compiled USWDS package's classes, keyed by package, e.g. `usa-layout-grid`. */

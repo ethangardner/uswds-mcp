@@ -37,14 +37,36 @@ const CLASS_PAGES: Record<string, string> = {
   "layout-grid.md": sitePage(["title: Layout grid"]),
 };
 
-const utilityClass = (name: string, css: string, variants?: string[]): UtilityClass => ({
-  class: name,
-  rules: [{ selector: `.${name}`, css }],
-  ...(variants ? { variants } : {}),
-});
+/** The declarations each plain fixture class, built by `utilityClass`, is listed as. */
+const plainCss = new Map<UtilityClass, string>();
+/** A class whose only rule is its plain `.name` selector. */
+const utilityClass = (name: string, css: string, variants?: string[]): UtilityClass => {
+  const built = {
+    class: name,
+    rules: [{ selector: `.${name}`, css }],
+    ...(variants && { variants }),
+  };
+  plainCss.set(built, css);
+  return built;
+};
 const MARGIN_TOP_2 = utilityClass("margin-top-2", "margin-top: 1rem", ["tablet:"]);
 const MARGIN_0 = utilityClass("margin-0", "margin: 0");
 const MARGIN_AUTO = utilityClass("margin-auto", "margin: auto", ["tablet:"]);
+const MARGIN_PRINT_0: UtilityClass = {
+  class: "margin-print-0",
+  rules: [{ selector: ".margin-print-0", css: "margin: 0", atRules: ["@media print"] }],
+};
+const MARGIN_LIST_0: UtilityClass = {
+  class: "margin-list-0",
+  rules: [
+    { selector: ".margin-list-0", css: "margin: 0" },
+    { selector: ".margin-list-0>li", css: "margin: 0" },
+  ],
+};
+const MARGIN_CHILDREN_0: UtilityClass = {
+  class: "margin-children-0",
+  rules: [{ selector: ".margin-children-0>*", css: "margin: 0" }],
+};
 const CIRCLE = utilityClass("circle", "border-radius: 50%");
 const CIRCLE_1 = utilityClass("circle-1", "height: 0.5rem; width: 0.5rem; border-radius: 50%");
 const TEXT_RED = utilityClass("text-red", "color: #e52207");
@@ -67,6 +89,9 @@ const CLASS_TABLE: UtilityClassTable = {
     MARGIN_TOP_2,
     MARGIN_0,
     MARGIN_AUTO,
+    MARGIN_PRINT_0,
+    MARGIN_LIST_0,
+    MARGIN_CHILDREN_0,
     CIRCLE_1,
     CIRCLE,
     TEXT_RED,
@@ -137,12 +162,13 @@ describe("loadUtilities — classes", () => {
 
   /**
    * A page's class groups, built from `[variants, ...classes]` lists, with each group's classes
-   * as entries so a comparison checks their order too.
+   * as entries so a comparison checks their order too. A plain class is listed as its
+   * declarations, any other as its rules.
    */
   const groups = (...lists: Array<[string[], ...UtilityClass[]]>) =>
     lists.map(([variants, ...classes]) => ({
       variants,
-      rules: classes.map((c) => [c.class, c.rules]),
+      rules: classes.map((c) => [c.class, plainCss.get(c) ?? c.rules]),
     }));
   const ordered = (classes: UtilityClassGroup[] = []) =>
     classes.map(({ variants, rules }) => ({ variants, rules: Object.entries(rules) }));
@@ -150,8 +176,11 @@ describe("loadUtilities — classes", () => {
   it.each([
     [
       "margin-and-padding",
-      "a base only it has, grouped by their variants",
-      groups([["tablet:"], MARGIN_TOP_2, MARGIN_AUTO], [[], MARGIN_0]),
+      "a base only it has, grouped by their variants, keeping rules a plain one can't show",
+      groups(
+        [["tablet:"], MARGIN_TOP_2, MARGIN_AUTO],
+        [[], MARGIN_0, MARGIN_PRINT_0, MARGIN_LIST_0, MARGIN_CHILDREN_0],
+      ),
     ],
     [
       "height-and-width",
