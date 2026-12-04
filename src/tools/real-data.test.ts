@@ -10,6 +10,7 @@ import { getDesignTokensTool } from "./get-design-tokens.js";
 import { getColorGuidanceTool } from "./get-color-guidance.js";
 import { getUtilityTool } from "./get-utility.js";
 import UTILITY_CLASSES from "../data/utility-classes.json" with { type: "json" };
+import { assignedClassNames, classRules } from "../lib/test-support/utility-classes.js";
 import type { ContentStore } from "../types.js";
 import {
   COMPONENT_RELATED_TEMPLATES,
@@ -65,12 +66,8 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
   });
 
   it("retains descendant and conditional rules for classes that have them", () => {
-    const aspect = store.utilities
-      .get("height-and-width")!
-      .classes.flatMap((group) => group.rules["add-aspect-1x1"] ?? []);
-    const container = store.utilities
-      .get("layout-grid")!
-      .classes.flatMap((group) => group.rules["grid-container"] ?? []);
+    const aspect = classRules(store.utilities.get("height-and-width")!, "add-aspect-1x1");
+    const container = classRules(store.utilities.get("layout-grid")!, "grid-container");
 
     expect(aspect).toEqual(
       expect.arrayContaining([
@@ -98,9 +95,7 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
 
   it("assigns every generated class exactly once except the undocumented cursor classes", () => {
     const empty = [...store.utilities.values()].filter((u) => u.classes.length === 0);
-    const assigned = [...store.utilities.values()].flatMap((page) =>
-      page.classes.flatMap((group) => Object.keys(group.rules)),
-    );
+    const assigned = assignedClassNames(store.utilities.values());
     const generated = Object.values(UTILITY_CLASSES).flatMap((classes) =>
       classes.map((utilityClass) => utilityClass.class),
     );

@@ -51,6 +51,11 @@ describe("extractUtilityClasses", () => {
       ],
     ],
     [
+      "a descendant's class, by the class it descends from",
+      ".a>.b{x:1}",
+      [{ class: "a", rules: [{ selector: ".a>.b", css: "x: 1" }] }],
+    ],
+    [
       "a pseudo-class argument, by the class it qualifies",
       ".x:not(.y){color:red}.x:not(.y,.z){color:blue}",
       [
