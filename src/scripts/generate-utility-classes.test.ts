@@ -14,5 +14,5 @@ describe.skipIf(!existsSync(USWDS_SOURCE_ROOT))("the committed utility class tab
     const committed = await readFile(UTILITY_CLASSES_FILE, "utf8");
 
     expect(formatUtilityClasses(compileUtilityClasses())).toBe(committed);
-  }, 30_000); // Compiling the Sass takes about 3 s alone, and longer beside the rest of the suite.
+  }, 60_000); // Compiling the Sass took 4-9 s here, and 22 s once on a cold, loaded machine.
 });
