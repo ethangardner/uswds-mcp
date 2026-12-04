@@ -10,6 +10,8 @@ export const UTILITY_PACKAGES = ["uswds-utilities", "usa-layout-grid"] as const;
 /** A selector's leading compound, e.g. `.grid-row.grid-gap-2` in `.grid-row.grid-gap-2>*`. */
 const LEADING_COMPOUND = /^[^\s>+~]*/;
 const CLASS = /\.((?:[\w-]|\\.)+)/g;
+/** A pseudo-class's argument, e.g. `(.y,.z)` in `.x:not(.y,.z)`; USWDS never nests them. */
+const PSEUDO_ARGUMENT = /\([^()]*\)/g;
 /** The substring a `[class*=font-mono-]` selector matches. */
 const CLASS_SUBSTRING = /\[class\*=["']?([^"'\]]+)["']?\]/;
 
@@ -17,10 +19,11 @@ const CLASS_SUBSTRING = /\[class\*=["']?([^"'\]]+)["']?\]/;
  * The class a selector styles, split into its prefix and its unprefixed name: `tablet:` and
  * `grid-gap-2` for `.grid-row.tablet\:grid-gap-2`. It's the leading compound's last class, since
  * USWDS qualifies some classes with a parent class, as it does `grid-gap-2` with `grid-row`.
+ * Classes inside a pseudo-class's argument, like `y` in `.x:not(.y)`, don't count.
  */
 function classOf(selector: string): { variant: string; base: string } | undefined {
-  const classes = [...selector.match(LEADING_COMPOUND)![0].matchAll(CLASS)];
-  const escaped = classes.at(-1)?.[1];
+  const compound = selector.replace(PSEUDO_ARGUMENT, "").match(LEADING_COMPOUND)![0];
+  const escaped = [...compound.matchAll(CLASS)].at(-1)?.[1];
   if (!escaped) return undefined;
   const name = escaped.replace(/\\(.)/g, "$1");
   const split = name.lastIndexOf(":") + 1;
