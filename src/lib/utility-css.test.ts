@@ -6,22 +6,36 @@ describe("extractUtilityClasses", () => {
     [
       "a single-class rule",
       ".margin-top-2{margin-top:1rem}",
-      [{ class: "margin-top-2", css: "margin-top: 1rem" }],
+      [
+        {
+          class: "margin-top-2",
+          rules: [{ selector: ".margin-top-2", css: "margin-top: 1rem" }],
+        },
+      ],
     ],
     [
       "a rule with several declarations",
       ".margin-x-auto{margin-left:auto;margin-right:auto}",
-      [{ class: "margin-x-auto", css: "margin-left: auto; margin-right: auto" }],
+      [
+        {
+          class: "margin-x-auto",
+          rules: [{ selector: ".margin-x-auto", css: "margin-left: auto; margin-right: auto" }],
+        },
+      ],
     ],
     [
-      "a selector list, by its first class",
+      "every selector and descendant rule for a class",
       "img.add-aspect-1x1,.add-aspect-1x1>img{height:100%}.add-aspect-1x1>*{position:absolute}",
-      [{ class: "add-aspect-1x1", css: "height: 100%" }],
-    ],
-    [
-      "a class with no rule of its own, by the first rule that styles it",
-      ".add-aspect-4x3>*{position:absolute}",
-      [{ class: "add-aspect-4x3", css: "position: absolute" }],
+      [
+        {
+          class: "add-aspect-1x1",
+          rules: [
+            { selector: "img.add-aspect-1x1", css: "height: 100%" },
+            { selector: ".add-aspect-1x1>img", css: "height: 100%" },
+            { selector: ".add-aspect-1x1>*", css: "position: absolute" },
+          ],
+        },
+      ],
     ],
   ])("reads %s", (_case, css, expected) => {
     expect(extractUtilityClasses(css)).toEqual(expected);
@@ -31,23 +45,53 @@ describe("extractUtilityClasses", () => {
     const css =
       ".bg-red{background-color:#e52207}.hover\\:bg-red:hover{background-color:#e52207}" +
       ".border-1px{border:1px solid}" +
-      "@media all and (min-width: 40em){.tablet\\:border-1px{border:1px solid}" +
+      "@media all and (min-width:40em){.tablet\\:border-1px{border:1px solid}" +
       ".tablet\\:hover\\:border-1px:hover{border:1px solid}}";
 
     expect(extractUtilityClasses(css)).toEqual([
-      { class: "bg-red", css: "background-color: #e52207", variants: ["hover:"] },
-      { class: "border-1px", css: "border: 1px solid", variants: ["tablet:", "tablet:hover:"] },
+      {
+        class: "bg-red",
+        rules: [{ selector: ".bg-red", css: "background-color: #e52207" }],
+        variants: ["hover:"],
+      },
+      {
+        class: "border-1px",
+        rules: [{ selector: ".border-1px", css: "border: 1px solid" }],
+        variants: ["tablet:", "tablet:hover:"],
+      },
     ]);
   });
 
-  it.each([
-    ["a media query", "@media all and (min-width: 64em)"],
-    ["a supports rule", "@supports (aspect-ratio: 1)"],
-  ])("keeps a class's own declarations, not the ones %s changes", (_case, atRule) => {
-    const css = `.grid-container{max-width:64rem}${atRule}{.grid-container{padding-left:2rem}}`;
+  it("retains conditional rules with their complete at-rule ancestry", () => {
+    const css =
+      ".grid-container{max-width:64rem}" +
+      "@media all and (min-width:64em){" +
+      ".grid-container{padding-left:2rem}" +
+      "@supports (container-type:inline-size){.grid-container{max-width:100cqi}}" +
+      ".grid-container{padding-right:2rem}}";
 
     expect(extractUtilityClasses(css)).toEqual([
-      { class: "grid-container", css: "max-width: 64rem" },
+      {
+        class: "grid-container",
+        rules: [
+          { selector: ".grid-container", css: "max-width: 64rem" },
+          {
+            selector: ".grid-container",
+            css: "padding-left: 2rem",
+            atRules: ["@media all and (min-width:64em)"],
+          },
+          {
+            selector: ".grid-container",
+            css: "max-width: 100cqi",
+            atRules: ["@media all and (min-width:64em)", "@supports (container-type:inline-size)"],
+          },
+          {
+            selector: ".grid-container",
+            css: "padding-right: 2rem",
+            atRules: ["@media all and (min-width:64em)"],
+          },
+        ],
+      },
     ]);
   });
 });

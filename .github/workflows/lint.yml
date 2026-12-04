@@ -15,6 +15,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Fetch pinned USWDS trees
+        run: npm run dev < /dev/null
+      - name: Verify generated utility class table
+        run: |
+          npm run generate:utilities
+          git diff --exit-code -- src/data/utility-classes.json
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run format:check
