@@ -4,17 +4,17 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 
 ## Tools
 
-| Tool                   | Description                                                                                                            |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `search`               | Keyword search across components, templates, patterns, utilities, and color guidance; with no query, lists every item  |
-| `get_component`        | Full component docs: guidance, variants, SCSS settings, package info                                                   |
-| `get_component_markup` | The markup USWDS's own Twig template renders for a component variant (golden render)                                   |
-| `get_template`         | Full template guidance, including the components it uses                                                               |
-| `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                                   |
-| `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                                    |
-| `get_utility`          | A utility module's utilities and every class it provides, with the CSS each sets and its responsive and state prefixes |
-| `get_design_tokens`    | One category of design tokens (color, spacing, typesetting/size, ...), as the site's YAML data lists them              |
-| `get_color_guidance`   | Color design-token guidance, including how to choose accessible color pairs                                            |
+| Tool                   | Description                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `search`               | Keyword search across components, templates, patterns, utilities, and color guidance; with no query, lists every item |
+| `get_component`        | Full component docs: guidance, variants, SCSS settings, package info                                                  |
+| `get_component_markup` | The markup USWDS's own Twig template renders for a component variant (golden render)                                  |
+| `get_template`         | Full template guidance, including the components it uses                                                              |
+| `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                                  |
+| `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                                   |
+| `get_utility`          | A utility module's classes, complete CSS rules, and responsive and state prefixes                                     |
+| `get_design_tokens`    | One category of design tokens (color, spacing, typesetting/size, ...), as the site's YAML data lists them             |
+| `get_color_guidance`   | Color design-token guidance, including how to choose accessible color pairs                                           |
 
 ## Setup
 
@@ -95,4 +95,5 @@ the release's tag (e.g. `v3.14.0`) as `resolvedRef`.
 To move to a new USWDS release, change `USWDS_VERSION`, `SOURCE_PIN.commit` and `SITE_PIN.commit` together in
 `src/config.ts`. The next start fetches the new commits; old cache folders can be deleted.
 Then run `npm run generate:utilities` to recompile the utility class table in `src/data/utility-classes.json` from
-the new source, and commit it. A test fails while the committed table doesn't match the pinned source.
+the new source, and commit it. CI fetches both pinned trees and fails when the committed table doesn't match the
+pinned source or when a generated class isn't assigned exactly once (apart from documented omissions).

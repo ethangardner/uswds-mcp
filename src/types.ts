@@ -105,22 +105,32 @@ export interface UtilityEntry {
   visited: boolean;
 }
 
+/** One compiled CSS rule that applies a utility class. */
+export interface UtilityClassRule {
+  /** The complete selector, e.g. `.add-aspect-1x1 > img`. */
+  selector: string;
+  /** The rule's declarations, e.g. `object-fit: cover`. */
+  css: string;
+  /** Ordered enclosing conditions, outermost first, e.g. `@supports (aspect-ratio:1)`. */
+  atRules?: string[];
+}
+
 /** One utility class as USWDS compiles it with its default settings. */
 export interface UtilityClass {
   /** The class name, e.g. `margin-top-2`. */
   class: string;
-  /** The declarations it sets, e.g. `margin-top: 1rem`. */
-  css: string;
+  /** Every rule for the unprefixed class, including descendant and conditional rules. */
+  rules: UtilityClassRule[];
   /** Prefixes that make a variant of it, e.g. `tablet:` or `hover:`; absent when there are none. */
   variants?: string[];
 }
 
-/** Classes that share their variants, each with the declarations it sets. */
+/** Classes that share their variants, each with all CSS rules it participates in. */
 export interface UtilityClassGroup {
   /** Prefixes every class in the group takes, e.g. `tablet:`; empty when there are none. */
   variants: string[];
-  /** Each class's declarations, keyed by class, e.g. `"margin-top-2": "margin-top: 1rem"`. */
-  css: Record<string, string>;
+  /** Each class's complete compiled rules, keyed by class name. */
+  rules: Record<string, UtilityClassRule[]>;
 }
 
 /** Each compiled USWDS package's classes, keyed by package, e.g. `usa-layout-grid`. */

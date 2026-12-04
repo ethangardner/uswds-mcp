@@ -36,7 +36,9 @@ function pageForClass(pages: Utility[], bases: string[], utilityClass: UtilityCl
   const withBase = pages.filter((page) => page.utilities.some((entry) => entry.base === base));
   if (withBase.length <= 1) return withBase[0];
 
-  const properties = utilityClass.css.split("; ").map((d) => bare(d.slice(0, d.indexOf(":"))));
+  const properties = utilityClass.rules.flatMap((rule) =>
+    rule.css.split("; ").map((declaration) => bare(declaration.slice(0, declaration.indexOf(":")))),
+  );
   const setsProperty = (entry: UtilityEntry) =>
     entry.base === base && properties.some((p) => p.startsWith(bare(entry.var)));
   const matching = withBase.filter((page) => page.utilities.some(setsProperty));
@@ -46,10 +48,10 @@ function pageForClass(pages: Utility[], bases: string[], utilityClass: UtilityCl
 /** Group classes that take the same variants, in the order each group first appears. */
 function groupByVariants(classes: UtilityClass[]): UtilityClassGroup[] {
   const groups = new Map<string, UtilityClassGroup>();
-  for (const { class: name, css, variants = [] } of classes) {
-    const group = groups.get(variants.join(" ")) ?? { variants, css: {} };
+  for (const { class: name, rules, variants = [] } of classes) {
+    const group = groups.get(variants.join(" ")) ?? { variants, rules: {} };
     groups.set(variants.join(" "), group);
-    group.css[name] = css;
+    group.rules[name] = rules;
   }
   return [...groups.values()];
 }

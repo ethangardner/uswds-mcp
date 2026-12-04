@@ -125,11 +125,10 @@ describe("searchTool with no query lists every item of the type", () => {
         ["border", border],
       ]),
     });
-    const { utility } = run({ type: "utility" }, store);
+    const result = searchTool.run({ type: "utility" }, store).content[0].text;
+    const listed = [border, zeta].map(({ classes: _classes, ...utility }) => utility);
 
-    expect(slugs(utility)).toEqual(["border", "zeta"]);
-    expect(utility[0].utilities[0].var).toBe("$theme-border-width");
-    expect(utility[0]).not.toHaveProperty("classes");
+    expect(result).toBe(JSON.stringify({ utility: listed }, null, 2));
   });
 
   it("lists color guidance pages by title", () => {

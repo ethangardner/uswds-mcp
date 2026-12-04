@@ -36,7 +36,10 @@ const CLASS_PAGES: Record<string, string> = {
   "layout-grid.md": sitePage(["title: Layout grid"]),
 };
 
-const utilityClass = (name: string, css: string): UtilityClass => ({ class: name, css });
+const utilityClass = (name: string, css: string): UtilityClass => ({
+  class: name,
+  rules: [{ selector: `.${name}`, css }],
+});
 const MARGIN_TOP_2 = { ...utilityClass("margin-top-2", "margin-top: 1rem"), variants: ["tablet:"] };
 const MARGIN_0 = utilityClass("margin-0", "margin: 0");
 const MARGIN_AUTO = { ...utilityClass("margin-auto", "margin: auto"), variants: ["tablet:"] };
@@ -116,7 +119,7 @@ describe("loadUtilities — classes", () => {
   const groups = (...lists: Array<[string[], ...UtilityClass[]]>): UtilityClassGroup[] =>
     lists.map(([variants, ...classes]) => ({
       variants,
-      css: Object.fromEntries(classes.map((c) => [c.class, c.css])),
+      rules: Object.fromEntries(classes.map((c) => [c.class, c.rules])),
     }));
 
   it.each([
@@ -149,7 +152,9 @@ describe("loadUtilities — classes", () => {
 
   it("gives a class that no page's utilities name to no page", async () => {
     const pages = [...(await loadUtilities(CLASS_TABLE)).values()];
-    const names = pages.flatMap((page) => page.classes.flatMap((group) => Object.keys(group.css)));
+    const names = pages.flatMap((page) =>
+      page.classes.flatMap((group) => Object.keys(group.rules)),
+    );
 
     expect(names).not.toContain("cursor-pointer");
   });

@@ -155,7 +155,7 @@ describe("MCP server wiring (in-memory transport)", () => {
             "openWorldHint": false,
             "readOnlyHint": true,
           },
-          "description": "Get one USWDS CSS utility module: its utilities, and every class it provides with the CSS each sets, grouped by the responsive and state prefixes they take (e.g. \`tablet:\`, \`hover:\`). Classes are as USWDS compiles them with default settings; a project's settings can turn some off.",
+          "description": "Get one USWDS CSS utility module: its utilities, and every class it provides with each complete selector, declaration block and enclosing at-rule, grouped by the responsive and state prefixes they take (e.g. \`tablet:\`, \`hover:\`). Classes are as USWDS compiles them with default settings; a project's settings can turn some off.",
           "fields": {
             "slug": "Utility slug, e.g. 'border', 'color', 'flex'.",
           },

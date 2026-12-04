@@ -1,3 +1,4 @@
+import postcss, { type AtRule, type Rule } from "postcss";
 import type { UtilityClass } from "../types.js";
 
 /**
@@ -6,58 +7,67 @@ import type { UtilityClass } from "../types.js";
  */
 export const UTILITY_PACKAGES = ["uswds-utilities", "usa-layout-grid"] as const;
 
-/** An at-rule's opening (`@media`, `@supports`), its closing brace, or a rule and its declarations. */
-const CSS_TOKEN = /(@[^{]*\{)|\}|([^{}]+)\{([^{}]*)\}/g;
 const FIRST_CLASS = /\.((?:[\w-]|\\.)+)/;
 
-/** `margin-left:auto;margin-right:auto` as `margin-left: auto; margin-right: auto`. */
-function formatDeclarations(block: string): string {
-  return block
-    .split(";")
-    .filter(Boolean)
-    .map((declaration) => declaration.replace(":", ": "))
+/** A rule's declarations as `margin-left: auto; margin-right: auto`. */
+function formatDeclarations(rule: Rule): string {
+  return rule.nodes
+    .filter((node) => node.type === "decl")
+    .map(({ prop, value, important }) => `${prop}: ${value}${important ? " !important" : ""}`)
     .join("; ");
 }
 
+/** A rule's enclosing conditions, outermost first. */
+function enclosingAtRules(rule: Rule): string[] {
+  const atRules: string[] = [];
+  for (let parent = rule.parent; parent; parent = parent.parent as Rule["parent"]) {
+    if (parent.type !== "atrule") continue;
+    const { name, params } = parent as AtRule;
+    atRules.unshift(`@${name}${params ? ` ${params}` : ""}`);
+  }
+  return atRules;
+}
+
 /**
- * Read compiled, compressed USWDS utility CSS into one entry per class.
+ * Read compiled USWDS utility CSS into one entry per class.
  *
  * A rule's class is the first class in each selector of its list. A prefixed class such as
  * `tablet:hover:border-1px` becomes the `tablet:hover:` variant of `border-1px`, not an entry of
- * its own. A class's `css` is its own rule's declarations, outside any `@media` or
- * `@supports` block. A class with no rule of its own, like `add-aspect-4x3`, takes the first rule
- * that styles it.
+ * its own. Every selector for the unprefixed class is retained with its declarations and full
+ * enclosing at-rule ancestry.
  *
  * @param css - Sass output in `compressed` style, which has no comments.
  * @returns The classes in the order the CSS defines them.
  */
 export function extractUtilityClasses(css: string): UtilityClass[] {
-  const classes = new Map<string, { own?: string; first: string; variants: string[] }>();
-  let inAtRule = false;
+  const classes = new Map<string, UtilityClass>();
 
-  for (const [token, atRuleOpen, selectors, block] of css.matchAll(CSS_TOKEN)) {
-    if (atRuleOpen) inAtRule = true;
-    if (token === "}") inAtRule = false;
-    if (!selectors) continue;
-
-    for (const selector of selectors.split(",")) {
+  postcss.parse(css).walkRules((rule) => {
+    for (const selector of rule.selectors) {
       const escaped = selector.match(FIRST_CLASS)?.[1];
       if (!escaped) continue;
       const name = escaped.replace(/\\(.)/g, "$1");
       const split = name.lastIndexOf(":") + 1;
       const [variant, base] = [name.slice(0, split), name.slice(split)];
 
-      const entry = classes.get(base) ?? { first: formatDeclarations(block), variants: [] };
+      const entry = classes.get(base) ?? { class: base, rules: [], variants: [] };
       classes.set(base, entry);
-      if (variant && !entry.variants.includes(variant)) entry.variants.push(variant);
-      if (!variant && !inAtRule && selector === `.${escaped}`)
-        entry.own = formatDeclarations(block);
-    }
-  }
+      if (variant) {
+        if (!entry.variants!.includes(variant)) entry.variants!.push(variant);
+        continue;
+      }
 
-  return [...classes].map(([name, { own, first, variants }]) => ({
-    class: name,
-    css: own ?? first,
-    ...(variants.length ? { variants } : {}),
+      const atRules = enclosingAtRules(rule);
+      entry.rules.push({
+        selector,
+        css: formatDeclarations(rule),
+        ...(atRules.length ? { atRules } : {}),
+      });
+    }
+  });
+
+  return [...classes.values()].map(({ variants, ...entry }) => ({
+    ...entry,
+    ...(variants?.length ? { variants } : {}),
   }));
 }
