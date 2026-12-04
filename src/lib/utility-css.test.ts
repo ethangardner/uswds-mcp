@@ -37,6 +37,45 @@ describe("extractUtilityClasses", () => {
         },
       ],
     ],
+    [
+      "a compound selector, by its last class",
+      ".grid-row{display:flex}.grid-row.grid-gap-2{margin-left:-0.5rem}" +
+        ".grid-row.tablet\\:grid-gap-2{margin-left:-0.5rem}",
+      [
+        { class: "grid-row", rules: [{ selector: ".grid-row", css: "display: flex" }] },
+        {
+          class: "grid-gap-2",
+          rules: [{ selector: ".grid-row.grid-gap-2", css: "margin-left: -0.5rem" }],
+          variants: ["tablet:"],
+        },
+      ],
+    ],
+    [
+      "an attribute substring rule, for each class whose name contains it",
+      ".font-sans-xs{font-size:1rem}[class*=font-mono-]{font-family:Mono}" +
+        ".font-mono-3xs{font-size:0.77rem}",
+      [
+        { class: "font-sans-xs", rules: [{ selector: ".font-sans-xs", css: "font-size: 1rem" }] },
+        {
+          class: "font-mono-3xs",
+          rules: [
+            { selector: "[class*=font-mono-]", css: "font-family: Mono" },
+            { selector: ".font-mono-3xs", css: "font-size: 0.77rem" },
+          ],
+        },
+      ],
+    ],
+    [
+      "a prefix two rules give, as one variant",
+      ".bg-red{color:red}.hover\\:bg-red:hover{color:red}.hover\\:bg-red:focus{color:red}",
+      [
+        {
+          class: "bg-red",
+          rules: [{ selector: ".bg-red", css: "color: red" }],
+          variants: ["hover:"],
+        },
+      ],
+    ],
   ])("reads %s", (_case, css, expected) => {
     expect(extractUtilityClasses(css)).toEqual(expected);
   });

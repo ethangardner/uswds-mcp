@@ -47,6 +47,13 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     ["paragraph-styles", "text-center", "text-align: center", undefined],
     ["flex", "flex-align-center", "align-items: center", undefined],
     ["layout-grid", "grid-col-6", "flex: 0 1 auto; width: 50%", "tablet:"],
+    ["layout-grid", "grid-gap-2", "margin-left: -0.5rem; margin-right: -0.5rem", "tablet:"],
+    [
+      "font-size-and-family",
+      "font-mono-3xs",
+      "font-family: Roboto Mono Web, Bitstream Vera Sans Mono, Consolas, Courier, monospace",
+      "tablet:",
+    ],
   ])("get_utility(%s) lists %s as %j", (slug, name, css, variant) => {
     const { classes } = JSON.parse(getUtilityTool.run({ slug }, store).content[0].text);
     const group = classes.find(
