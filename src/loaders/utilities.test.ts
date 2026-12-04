@@ -36,13 +36,15 @@ const CLASS_PAGES: Record<string, string> = {
   "layout-grid.md": sitePage(["title: Layout grid"]),
 };
 
-const utilityClass = (name: string, css: string): UtilityClass => ({
+const utilityClass = (name: string, css: string, variants?: string[]): UtilityClass => ({
   class: name,
   rules: [{ selector: `.${name}`, css }],
+  ...(variants ? { variants } : {}),
 });
-const MARGIN_TOP_2 = { ...utilityClass("margin-top-2", "margin-top: 1rem"), variants: ["tablet:"] };
+const MARGIN_TOP_2 = utilityClass("margin-top-2", "margin-top: 1rem", ["tablet:"]);
 const MARGIN_0 = utilityClass("margin-0", "margin: 0");
-const MARGIN_AUTO = { ...utilityClass("margin-auto", "margin: auto"), variants: ["tablet:"] };
+const MARGIN_AUTO = utilityClass("margin-auto", "margin: auto", ["tablet:"]);
+const CIRCLE = utilityClass("circle", "border-radius: 50%");
 const CIRCLE_1 = utilityClass("circle-1", "height: 0.5rem; width: 0.5rem; border-radius: 50%");
 const TEXT_RED = utilityClass("text-red", "color: #e52207");
 const TEXT_BOLD = utilityClass("text-bold", "font-weight: 700");
@@ -57,12 +59,14 @@ const CLASS_TABLE: UtilityClassTable = {
     MARGIN_0,
     MARGIN_AUTO,
     CIRCLE_1,
+    CIRCLE,
     TEXT_RED,
     TEXT_BOLD,
     TEXT_NO_WRAP,
     TEXT_CENTER,
     TEXT_INDENT_0,
     utilityClass("cursor-pointer", "cursor: pointer"),
+    utilityClass("text-bold-center", "font-weight: 700; text-align: center"),
   ],
   "usa-layout-grid": [GRID_COL_6],
 };
@@ -115,12 +119,22 @@ describe("loadUtilities — slugs", () => {
 });
 
 describe("loadUtilities — classes", () => {
-  /** The groups a page's classes form, from `[variants, ...classes]` lists. */
-  const groups = (...lists: Array<[string[], ...UtilityClass[]]>): UtilityClassGroup[] =>
+  let utilities: Map<string, Utility>;
+  beforeAll(async () => {
+    utilities = await loadUtilities(CLASS_TABLE);
+  });
+
+  /**
+   * A page's class groups, built from `[variants, ...classes]` lists, with each group's classes
+   * as entries so a comparison checks their order too.
+   */
+  const groups = (...lists: Array<[string[], ...UtilityClass[]]>) =>
     lists.map(([variants, ...classes]) => ({
       variants,
-      rules: Object.fromEntries(classes.map((c) => [c.class, c.rules])),
+      rules: classes.map((c) => [c.class, c.rules]),
     }));
+  const ordered = (classes: UtilityClassGroup[] = []) =>
+    classes.map(({ variants, rules }) => ({ variants, rules: Object.entries(rules) }));
 
   it.each([
     [
@@ -130,8 +144,8 @@ describe("loadUtilities — classes", () => {
     ],
     [
       "height-and-width",
-      "a base only it has, though no property is named after it",
-      groups([[], CIRCLE_1]),
+      "a base only it has, or named after it, though no property is",
+      groups([[], CIRCLE_1, CIRCLE]),
     ],
     ["color", "a shared base, by the property its utility sets", groups([[], TEXT_RED])],
     [
@@ -145,17 +159,19 @@ describe("loadUtilities — classes", () => {
       groups([[], TEXT_CENTER, TEXT_INDENT_0]),
     ],
     ["layout-grid", "the package named after it", groups([[], GRID_COL_6])],
-    ["good", "no utility, when it lists none", []],
-  ])("gives %s the classes of %s", async (slug, _case, classes) => {
-    expect((await loadUtilities(CLASS_TABLE)).get(slug)?.classes).toEqual(classes);
+    ["good", "none, since it lists no utilities", []],
+  ])("gives %s the classes of %s", (slug, _case, expected) => {
+    expect(ordered(utilities.get(slug)?.classes)).toEqual(expected);
   });
 
-  it("gives a class that no page's utilities name to no page", async () => {
-    const pages = [...(await loadUtilities(CLASS_TABLE)).values()];
-    const names = pages.flatMap((page) =>
+  it.each([
+    ["no page's utilities name", "cursor-pointer"],
+    ["sets properties of two pages that share its base", "text-bold-center"],
+  ])("gives a class that %s to no page", (_case, name) => {
+    const names = [...utilities.values()].flatMap((page) =>
       page.classes.flatMap((group) => Object.keys(group.rules)),
     );
 
-    expect(names).not.toContain("cursor-pointer");
+    expect(names).not.toContain(name);
   });
 });

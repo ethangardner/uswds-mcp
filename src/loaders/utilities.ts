@@ -25,7 +25,7 @@ const bare = (property: string) => property.replace(/-/g, "");
 /**
  * The page a utility class belongs to: the one whose utilities have the longest base the class
  * starts with. When several pages share that base, as `text` is shared, it's the one whose
- * utility for it sets one of the class's properties.
+ * utility for it names one of the properties the class sets.
  *
  * @returns The page, or undefined when no page's utilities name the class, or more than one does.
  */
@@ -33,6 +33,7 @@ function pageForClass(pages: Utility[], bases: string[], utilityClass: UtilityCl
   const base = bases.find(
     (b) => utilityClass.class === b || utilityClass.class.startsWith(`${b}-`),
   );
+  if (!base) return undefined;
   const withBase = pages.filter((page) => page.utilities.some((entry) => entry.base === base));
   if (withBase.length <= 1) return withBase[0];
 
@@ -40,7 +41,7 @@ function pageForClass(pages: Utility[], bases: string[], utilityClass: UtilityCl
     rule.css.split("; ").map((declaration) => bare(declaration.slice(0, declaration.indexOf(":")))),
   );
   const setsProperty = (entry: UtilityEntry) =>
-    entry.base === base && properties.some((p) => p.startsWith(bare(entry.var)));
+    entry.base === base && properties.includes(bare(entry.var));
   const matching = withBase.filter((page) => page.utilities.some(setsProperty));
   return matching.length === 1 ? matching[0] : undefined;
 }
@@ -49,8 +50,9 @@ function pageForClass(pages: Utility[], bases: string[], utilityClass: UtilityCl
 function groupByVariants(classes: UtilityClass[]): UtilityClassGroup[] {
   const groups = new Map<string, UtilityClassGroup>();
   for (const { class: name, rules, variants = [] } of classes) {
-    const group = groups.get(variants.join(" ")) ?? { variants, rules: {} };
-    groups.set(variants.join(" "), group);
+    const key = variants.join(" ");
+    const group = groups.get(key) ?? { variants, rules: {} };
+    groups.set(key, group);
     group.rules[name] = rules;
   }
   return [...groups.values()];
