@@ -51,6 +51,19 @@ describe("extractUtilityClasses", () => {
       ],
     ],
     [
+      "a pseudo-class argument, by the class it qualifies",
+      ".x:not(.y){color:red}.x:not(.y,.z){color:blue}",
+      [
+        {
+          class: "x",
+          rules: [
+            { selector: ".x:not(.y)", css: "color: red" },
+            { selector: ".x:not(.y,.z)", css: "color: blue" },
+          ],
+        },
+      ],
+    ],
+    [
       "an attribute substring rule, for each class whose name contains it",
       ".font-sans-xs{font-size:1rem}[class*=font-mono-]{font-family:Mono}" +
         ".font-mono-3xs{font-size:0.77rem}",
