@@ -4,6 +4,7 @@ import path from "node:path";
 import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
 import { assignedClassNames } from "../lib/test-support/utility-classes.js";
+import UTILITY_CLASSES from "../data/utility-classes.json" with { type: "json" };
 import type { Utility, UtilityClass, UtilityClassGroup, UtilityClassTable } from "../types.js";
 
 let siteRoot: string;
@@ -210,5 +211,21 @@ describe("loadUtilities — classes", () => {
     ["sets only a longer property than its base's utilities name", "text-align-last-center"],
   ])("gives a class that %s to no page", (_case, name) => {
     expect(assignedClassNames(utilities.values())).not.toContain(name);
+  });
+});
+
+describe("the committed class table", () => {
+  // pageForClass reads a class's properties by splitting each rule's css on "; ", so a value
+  // that contains "; ", like a content string, would add a bogus property.
+  it("splits every rule's css into `property: value` declarations", () => {
+    const unsplittable = Object.values(UTILITY_CLASSES)
+      .flat()
+      .flatMap(({ class: name, rules }) =>
+        rules
+          .filter((rule) => !rule.css.split("; ").every((d) => /^[a-z-]+: \S/.test(d)))
+          .map((rule) => `${name} ${rule.selector} { ${rule.css} }`),
+      );
+
+    expect(unsplittable).toEqual([]);
   });
 });
