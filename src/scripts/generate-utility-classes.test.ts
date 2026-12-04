@@ -29,7 +29,10 @@ describe("the build", () => {
     const { devDependencies } = await readJson("package.json");
     const ignore = exclude.map((p: string) => (p.endsWith(".ts") ? p : `${p}/**`));
     const built = await glob("src/**/*.ts", { ignore, posix: true });
-    const leftOut = new Set(await glob(exclude, { posix: true }));
+    // Every source the build skips, including files inside an excluded directory.
+    const leftOut = new Set(
+      (await glob("src/**/*.ts", { posix: true })).filter((file) => !built.includes(file)),
+    );
 
     const offending = [];
     for (const file of built) {
