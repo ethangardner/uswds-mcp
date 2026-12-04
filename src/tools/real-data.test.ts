@@ -41,27 +41,35 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
   });
 
+  /** A class's rule list, matched by one rule's declarations. */
+  const withRule = (css: string) => expect.arrayContaining([expect.objectContaining({ css })]);
+
   it.each([
     ["margin-and-padding", "margin-top-2", "margin-top: 1rem", "tablet:"],
     ["color", "bg-primary", "background-color: #005ea2", "hover:"],
     ["text-styles", "text-bold", "font-weight: 700", "tablet:"],
     ["paragraph-styles", "text-center", "text-align: center", undefined],
     ["flex", "flex-align-center", "align-items: center", undefined],
-    ["layout-grid", "grid-col-6", "flex: 0 1 auto; width: 50%", "tablet:"],
-    ["layout-grid", "grid-gap-2", "margin-left: -0.5rem; margin-right: -0.5rem", "tablet:"],
+    ["layout-grid", "grid-col-6", withRule("flex: 0 1 auto; width: 50%"), "tablet:"],
+    [
+      "layout-grid",
+      "grid-gap-2",
+      withRule("margin-left: -0.5rem; margin-right: -0.5rem"),
+      "tablet:",
+    ],
     [
       "font-size-and-family",
       "font-mono-3xs",
-      "font-family: Roboto Mono Web, Bitstream Vera Sans Mono, Consolas, Courier, monospace",
+      withRule(
+        "font-family: Roboto Mono Web, Bitstream Vera Sans Mono, Consolas, Courier, monospace",
+      ),
       "tablet:",
     ],
-  ])("get_utility(%s) lists %s as %j", (slug, name, css, variant) => {
+  ])("get_utility(%s) lists %s with its CSS", (slug, name, css, variant) => {
     const { classes } = JSON.parse(getUtilityTool.run({ slug }, store).content[0].text);
-    const group = classes.find(
-      (g: { rules: Record<string, Array<{ css: string }>> }) => name in g.rules,
-    );
+    const group = classes.find((g: { rules: Record<string, unknown> }) => name in g.rules);
 
-    expect(group?.rules[name]).toEqual(expect.arrayContaining([expect.objectContaining({ css })]));
+    expect(group?.rules[name]).toEqual(css);
     expect(group?.variants).toEqual(variant ? expect.arrayContaining([variant]) : []);
   });
 

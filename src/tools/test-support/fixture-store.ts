@@ -169,9 +169,7 @@ const FIXTURE_UTILITIES: Utility[] = [
     classes: [
       {
         variants: ["hover:"],
-        rules: {
-          "border-1px": [{ selector: ".border-1px", css: "border: 1px solid" }],
-        },
+        rules: { "border-1px": "border: 1px solid" },
       },
     ],
   },

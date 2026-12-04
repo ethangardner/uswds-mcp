@@ -46,14 +46,20 @@ function pageForClass(pages: Utility[], bases: string[], utilityClass: UtilityCl
   return matching.length === 1 ? matching[0] : undefined;
 }
 
-/** Group classes that take the same variants, in the order each group first appears. */
+/**
+ * Group classes that take the same variants, in the order each group first appears. A class
+ * whose only rule is its plain `.class` selector is listed as that rule's declarations, the
+ * form most classes take, so responses don't repeat a selector the class name already gives.
+ */
 function groupByVariants(classes: UtilityClass[]): UtilityClassGroup[] {
   const groups = new Map<string, UtilityClassGroup>();
   for (const { class: name, rules, variants = [] } of classes) {
     const key = variants.join(" ");
     const group = groups.get(key) ?? { variants, rules: {} };
     groups.set(key, group);
-    group.rules[name] = rules;
+    const [rule] = rules;
+    const plain = rules.length === 1 && rule.selector === `.${name}` && !rule.atRules;
+    group.rules[name] = plain ? rule.css : rules;
   }
   return [...groups.values()];
 }
