@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { sitePage, writeTree } from "../lib/test-support/file-tree.js";
 import { pinnedSiteFixture } from "../lib/test-support/site-fixture.js";
+import { assignedClassNames } from "../lib/test-support/utility-classes.js";
 import type { Utility, UtilityClass, UtilityClassGroup, UtilityClassTable } from "../types.js";
 
 let siteRoot: string;
@@ -49,6 +50,14 @@ const CIRCLE_1 = utilityClass("circle-1", "height: 0.5rem; width: 0.5rem; border
 const TEXT_RED = utilityClass("text-red", "color: #e52207");
 const TEXT_BOLD = utilityClass("text-bold", "font-weight: 700");
 const TEXT_NO_WRAP = utilityClass("text-no-wrap", "white-space: nowrap");
+/** Its page-deciding property is in its second rule, as `font-mono-*`'s family is. */
+const TEXT_HEAVY: UtilityClass = {
+  class: "text-heavy",
+  rules: [
+    { selector: "[class*=text-heavy]", css: "letter-spacing: 1px" },
+    { selector: ".text-heavy", css: "font-weight: 900" },
+  ],
+};
 const TEXT_CENTER = utilityClass("text-center", "text-align: center");
 const TEXT_INDENT_0 = utilityClass("text-indent-0", "text-indent: 0");
 const GRID_COL_6 = utilityClass("grid-col-6", "flex: 0 1 auto; width: 50%");
@@ -63,10 +72,12 @@ const CLASS_TABLE: UtilityClassTable = {
     TEXT_RED,
     TEXT_BOLD,
     TEXT_NO_WRAP,
+    TEXT_HEAVY,
     TEXT_CENTER,
     TEXT_INDENT_0,
     utilityClass("cursor-pointer", "cursor: pointer"),
     utilityClass("text-bold-center", "font-weight: 700; text-align: center"),
+    utilityClass("text-align-last-center", "text-align-last: center"),
   ],
   "usa-layout-grid": [GRID_COL_6],
 };
@@ -150,8 +161,8 @@ describe("loadUtilities — classes", () => {
     ["color", "a shared base, by the property its utility sets", groups([[], TEXT_RED])],
     [
       "text-styles",
-      "a shared base, matching a property written without hyphens",
-      groups([[], TEXT_BOLD, TEXT_NO_WRAP]),
+      "a shared base, by a property written without hyphens or set in any rule",
+      groups([[], TEXT_BOLD, TEXT_NO_WRAP, TEXT_HEAVY]),
     ],
     [
       "paragraph-styles",
@@ -167,11 +178,8 @@ describe("loadUtilities — classes", () => {
   it.each([
     ["no page's utilities name", "cursor-pointer"],
     ["sets properties of two pages that share its base", "text-bold-center"],
+    ["sets only a longer property than its base's utilities name", "text-align-last-center"],
   ])("gives a class that %s to no page", (_case, name) => {
-    const names = [...utilities.values()].flatMap((page) =>
-      page.classes.flatMap((group) => Object.keys(group.rules)),
-    );
-
-    expect(names).not.toContain(name);
+    expect(assignedClassNames(utilities.values())).not.toContain(name);
   });
 });
