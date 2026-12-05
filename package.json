@@ -1,7 +1,8 @@
 {
-  "name": "uswds-mcp-server",
+  "name": "@ethangardner/uswds-mcp",
   "version": "0.1.0",
   "private": true,
+  "license": "CC0-1.0",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
