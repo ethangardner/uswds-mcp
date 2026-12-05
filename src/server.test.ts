@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { execFile } from "node:child_process";
-import { rm } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { writeTree } from "./lib/test-support/file-tree.js";
@@ -71,6 +71,13 @@ describe("MCP server wiring (in-memory transport)", () => {
       expect(typeof tool.description).toBe("string");
       expect(tool.description.length).toBeGreaterThan(0);
     }
+  });
+
+  it("reports the version in package.json as its own", async () => {
+    const client = await connectedClient();
+    const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+
+    expect(client.getServerVersion()?.version).toBe(pkg.version);
   });
 
   it("pins every tool's description, field descriptions and read-only annotations", async () => {

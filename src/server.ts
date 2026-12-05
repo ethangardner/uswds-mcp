@@ -11,7 +11,7 @@ import type { ContentStore } from "./types.js";
 
 export function createMcpServer(store: ContentStore): Server {
   const server = new Server(
-    { name: "uswds-docs", version: "0.1.0" },
+    { name: "uswds-docs", version: "0.1.0-beta.1" },
     {
       capabilities: { tools: {} },
       // Wording measured in #168: with it, 0 of 40 agent runs skipped the tools, against 9 of 40
