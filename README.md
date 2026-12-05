@@ -12,7 +12,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that e
 | `get_template`         | Full template guidance, including the components it uses                                                              |
 | `get_template_markup`  | The markup USWDS renders for a page or form template (golden render)                                                  |
 | `get_pattern`          | Full pattern guidance including do's/don'ts and accessibility notes                                                   |
-| `get_utility`          | Full utility documentation with all CSS variables                                                                     |
+| `get_utility`          | A utility module's classes, complete CSS rules, and responsive and state prefixes                                     |
 | `get_design_tokens`    | One category of design tokens (color, spacing, typesetting/size, ...), as the site's YAML data lists them             |
 | `get_color_guidance`   | Color design-token guidance, including how to choose accessible color pairs                                           |
 
@@ -68,7 +68,7 @@ The server serves one pinned USWDS release, set in `src/config.ts`:
 
 | Repo                                                    | Commit    | What it provides                                                                                  |
 | ------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------- |
-| [uswds/uswds](https://github.com/uswds/uswds)           | `92391c3` | `packages/`, which the golden renders come from; the `v3.14.0` tag                                |
+| [uswds/uswds](https://github.com/uswds/uswds)           | `92391c3` | `packages/`, which the golden renders and the utility class table come from; the `v3.14.0` tag    |
 | [uswds/uswds-site](https://github.com/uswds/uswds-site) | `ff93f88` | component, template, pattern, utility, token, and color design-token guidance; the 3.14.0 release |
 
 On first start, the server fetches only the folders it reads from each commit (about 19 MB on disk) with git into
@@ -94,3 +94,6 @@ the release's tag (e.g. `v3.14.0`) as `resolvedRef`.
 
 To move to a new USWDS release, change `USWDS_VERSION`, `SOURCE_PIN.commit` and `SITE_PIN.commit` together in
 `src/config.ts`. The next start fetches the new commits; old cache folders can be deleted.
+Then run `npm run generate:utilities` to recompile the utility class table in `src/data/utility-classes.json` from
+the new source, and commit it. CI fetches both pinned trees and fails when the committed table doesn't match the
+pinned source or when a generated class isn't assigned exactly once (apart from documented omissions).

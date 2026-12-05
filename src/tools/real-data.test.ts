@@ -8,6 +8,9 @@ import { getComponentMarkupTool } from "./get-component-markup.js";
 import { getTemplateMarkupTool } from "./get-template-markup.js";
 import { getDesignTokensTool } from "./get-design-tokens.js";
 import { getColorGuidanceTool } from "./get-color-guidance.js";
+import { getUtilityTool } from "./get-utility.js";
+import UTILITY_CLASSES from "../data/utility-classes.json" with { type: "json" };
+import { assignedClassNames, classRules } from "../lib/test-support/utility-classes.js";
 import type { ContentStore } from "../types.js";
 import {
   COMPONENT_RELATED_TEMPLATES,
@@ -36,6 +39,89 @@ describe.skipIf(!hasRealData)("real USWDS data spot checks", () => {
     const payload = JSON.parse(result.content[0].text);
 
     expect(payload).toMatchObject({ variant: expected, markup: expect.stringContaining(markup) });
+  });
+
+  /** A class's rule list, matched by one rule's declarations. */
+  const withRule = (css: string) => expect.arrayContaining([expect.objectContaining({ css })]);
+
+  it.each([
+    ["margin-and-padding", "margin-top-2", "margin-top: 1rem", "tablet:"],
+    ["color", "bg-primary", "background-color: #005ea2", "hover:"],
+    ["text-styles", "text-bold", "font-weight: 700", "tablet:"],
+    ["paragraph-styles", "text-center", "text-align: center", undefined],
+    ["flex", "flex-align-center", "align-items: center", undefined],
+    ["layout-grid", "grid-col-6", withRule("flex: 0 1 auto; width: 50%"), "tablet:"],
+    [
+      "layout-grid",
+      "grid-gap-2",
+      withRule("margin-left: -0.5rem; margin-right: -0.5rem"),
+      "tablet:",
+    ],
+    [
+      "font-size-and-family",
+      "font-mono-3xs",
+      withRule(
+        "font-family: Roboto Mono Web, Bitstream Vera Sans Mono, Consolas, Courier, monospace",
+      ),
+      "tablet:",
+    ],
+  ])("get_utility(%s) lists %s with its CSS", (slug, name, css, variant) => {
+    const { classes } = JSON.parse(getUtilityTool.run({ slug }, store).content[0].text);
+    const group = classes.find((g: { rules: Record<string, unknown> }) => name in g.rules);
+
+    expect(group?.rules[name]).toEqual(css);
+    expect(group?.variants).toEqual(variant ? expect.arrayContaining([variant]) : []);
+  });
+
+  it("retains descendant and conditional rules for classes that have them", () => {
+    const aspect = classRules(store.utilities.get("height-and-width")!, "add-aspect-1x1");
+    const container = classRules(store.utilities.get("layout-grid")!, "grid-container");
+
+    expect(aspect).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          selector: ".add-aspect-1x1>*",
+          atRules: ["@supports (aspect-ratio: 1)"],
+        }),
+        expect.objectContaining({
+          selector: "img.add-aspect-1x1",
+          css: "object-fit: cover",
+          atRules: ["@supports (aspect-ratio: 1)"],
+        }),
+      ]),
+    );
+    expect(container).toEqual(
+      expect.arrayContaining([
+        {
+          selector: ".grid-container",
+          css: "padding-left: 2rem; padding-right: 2rem",
+          atRules: ["@media all and (min-width: 64em)"],
+        },
+      ]),
+    );
+  });
+
+  it("assigns every generated class exactly once except the undocumented cursor classes", () => {
+    const empty = [...store.utilities.values()].filter((u) => u.classes.length === 0);
+    const assigned = assignedClassNames(store.utilities.values());
+    const generated = Object.values(UTILITY_CLASSES).flatMap((classes) =>
+      classes.map((utilityClass) => utilityClass.class),
+    );
+    const expectedMissing = [
+      "cursor-auto",
+      "cursor-default",
+      "cursor-move",
+      "cursor-not-allowed",
+      "cursor-pointer",
+      "cursor-wait",
+    ];
+
+    expect(empty.map((u) => u.slug)).toEqual([]);
+    expect(assigned).toHaveLength(new Set(assigned).size);
+    expect(generated.filter((name) => !assigned.includes(name)).sort()).toEqual(expectedMissing);
+    expect([...assigned].sort()).toEqual(
+      generated.filter((name) => !expectedMissing.includes(name)).sort(),
+    );
   });
 
   it("get_design_tokens('spacing') returns the site's spacing scale", () => {

@@ -166,6 +166,12 @@ const FIXTURE_UTILITIES: Utility[] = [
         visited: false,
       },
     ],
+    classes: [
+      {
+        variants: ["hover:"],
+        rules: { "border-1px": "border: 1px solid" },
+      },
+    ],
   },
 ];
 

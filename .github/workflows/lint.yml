@@ -15,6 +15,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Starting the server fetches and caches the pinned trees; the real-data tests in the
+      # `npm test` step below read them. stdin closes, so the server exits once it has loaded.
+      - name: Fetch pinned USWDS trees
+        run: npm run dev < /dev/null
+      - name: Verify generated utility class table
+        run: |
+          npm run generate:utilities
+          git diff --exit-code -- src/data/utility-classes.json
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run format:check

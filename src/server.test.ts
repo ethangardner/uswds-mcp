@@ -155,7 +155,7 @@ describe("MCP server wiring (in-memory transport)", () => {
             "openWorldHint": false,
             "readOnlyHint": true,
           },
-          "description": "Get full documentation for a specific USWDS CSS utility module including all available utility variables and their responsive/state variants.",
+          "description": "Get one USWDS CSS utility module: its utilities, and every class it provides, grouped by the responsive and state prefixes they take (e.g. \`tablet:\`, \`hover:\`). A class whose only rule is its plain \`.class\` selector is given as that rule's declarations; any other class lists each rule's selector, declarations and enclosing at-rules. Classes are as USWDS compiles them with default settings; a project's settings can turn some off.",
           "fields": {
             "slug": "Utility slug, e.g. 'border', 'color', 'flex'.",
           },
@@ -188,7 +188,7 @@ describe("MCP server wiring (in-memory transport)", () => {
             "openWorldHint": false,
             "readOnlyHint": true,
           },
-          "description": "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists full entries with their classes. Use the slugs with get_component, get_template, get_pattern, get_utility or get_color_guidance.",
+          "description": "Search USWDS components, templates, patterns, utilities, and color guidance by keyword, or list them. With a query, returns up to \`limit\` ranked results with excerpts. Without one, lists every item of \`type\`, keyed by type: summaries, except that type 'utility' lists each module's utilities; get_utility adds its classes. Use the slugs with get_component, get_template, get_pattern, get_utility or get_color_guidance.",
           "fields": {
             "limit": "Max ranked results for a query, 1-20. Defaults to 10. Listing returns every item.",
             "query": "Search keywords, e.g. 'navigation menu', 'file upload'. Omit to list every item.",

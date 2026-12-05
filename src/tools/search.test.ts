@@ -116,7 +116,7 @@ describe("searchTool with no query lists every item of the type", () => {
     );
   });
 
-  it("lists full utility entries by title", () => {
+  it("lists utility entries by title with their utilities, not their classes", () => {
     const [border] = makeFixtureStore().utilities.values();
     const zeta = { ...border, slug: "zeta", title: "Zeta" };
     const store = makeFixtureStore({
@@ -125,10 +125,10 @@ describe("searchTool with no query lists every item of the type", () => {
         ["border", border],
       ]),
     });
-    const { utility } = run({ type: "utility" }, store);
+    const result = searchTool.run({ type: "utility" }, store).content[0].text;
+    const listed = [border, zeta].map(({ classes: _classes, ...utility }) => utility);
 
-    expect(slugs(utility)).toEqual(["border", "zeta"]);
-    expect(utility[0].utilities[0].var).toBe("$theme-border-width");
+    expect(result).toBe(JSON.stringify({ utility: listed }, null, 2));
   });
 
   it("lists color guidance pages by title", () => {
