@@ -12,6 +12,7 @@ import {
   runPool,
   selectById,
   serverBuild,
+  uswdsReferenceArgs,
   writeMcpConfig,
   writeSortedJson,
 } from "./headless.mjs";
@@ -201,5 +202,34 @@ describe("writeMcpConfig", () => {
 
     expect(path.isAbsolute(serverJs)).toBe(true);
     expect(serverJs).toBe(path.resolve("..", "uswds-mcp-control", "dist", "server.js"));
+  });
+});
+
+describe("uswdsReferenceArgs", () => {
+  /** Makes a git repo with one commit, tagged `tag` when given. */
+  function repoAt(tag) {
+    const dir = tmp();
+    const git = (...args) => execFileSync("git", ["-C", dir, ...args], { stdio: "ignore" });
+    git("init", "-q");
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x");
+    if (tag) git("tag", tag);
+    return dir;
+  }
+
+  it("grants read-only file tools scoped to the checkout", () => {
+    const dir = repoAt("v3.14.0");
+    expect(uswdsReferenceArgs(dir, "v3.14.0")).toEqual([
+      "--add-dir",
+      dir,
+      "--allowedTools",
+      `Read(/${dir}/**),Glob(/${dir}/**),Grep(/${dir}/**)`,
+    ]);
+  });
+
+  it.each([
+    ["a different tag", "v3.13.0"],
+    ["no tag", undefined],
+  ])("rejects a checkout with %s", (_label, tag) => {
+    expect(() => uswdsReferenceArgs(repoAt(tag), "v3.14.0")).toThrow(/v3\.14\.0/);
   });
 });

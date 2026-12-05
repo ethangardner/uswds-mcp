@@ -43,7 +43,8 @@ hears, or does change?" If not, it isn't a defect.
 Judge against USWDS **v3.14.0**. Use these sources, in this order:
 
 1. The component's Twig template and content JSON in the uswds repo, `packages/usa-<name>/src/`.
-   Through the uswds-mcp server: `get_component_source`, `get_uswds_source_file`.
+   The labeler reads them directly from a v3.14.0 checkout (`USWDS_DIR`, default `../uswds`), not
+   through the server, so the reference stays independent of the tool under test.
 2. uswds-site guidance, `_components/<slug>/` (especially `guidance/accessibility.md`). Through
    the server: `get_component`.
 3. The HTML spec and WAI-ARIA 1.2, for the `html` category only.
@@ -119,9 +120,10 @@ The labels for one sample are a JSON array. A sample with no defects is `[]`.
   skills, and `Bash`, `WebFetch`, `WebSearch` and `Agent` disallowed, so a sample reflects what
   the model and the server know.
 - **Labeler.** `claude-opus-5-5` (`label.mjs`), one fresh run per sample, given only the labeling
-  guide above, the sample and the uswds-mcp tools. It isn't told which condition produced the
-  sample, and file and shell tools are disallowed, so it can't read the samples' `index.json`,
-  which records the condition. The sample itself can still hint at it (see [Limits](#limits)).
+  guide above, the sample, the uswds-mcp tools, and read-only `Read`, `Glob` and `Grep` scoped to
+  the uswds v3.14.0 checkout (`label.mjs` refuses any other tag). It isn't told which condition
+  produced the sample, and it has no shell and no path to the samples' `index.json`, which records
+  the condition. The sample itself can still hint at it (see [Limits](#limits)).
   Every sample is labeled with the treatment server, so both conditions get the same labeler.
 - **Analysis.** `compare.mjs` reports defects per sample, the share of samples with a defect, and
   how many runs called the tool. Both differences get a percentile bootstrap interval over prompts
@@ -184,6 +186,10 @@ commit doesn't contain it.
   repeated is counted each time (five social links with one wrong class are five labels), and
   five prompts hold 51 of the 81 control defects. The direction is well supported (sign test over
   prompts); the size of the cut leans on this rule.
+- **The committed labels used a different reference path.** They were made against the 77c744f
+  build (#159), where the labeler read the Twig templates through two source-file tools that
+  #155 later removed. Labels made with the current `label.mjs` read
+  the same templates from the checkout, but they aren't a like-for-like rerun of that labeler.
 - **The reference is shared with the tool.** The labeler judges against USWDS's templates, and
   `get_component_markup` serves renders of those same templates. Copying the render is correct by
   construction, so the gap is partly "matches the reference" and partly "wrong in a way a user

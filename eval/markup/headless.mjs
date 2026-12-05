@@ -49,6 +49,32 @@ export function isolatedClaudeArgs(prompt, model, mcpConfig) {
 }
 
 /**
+ * Arguments that give a run read-only file tools (`Read`, `Glob`, `Grep`) scoped to a USWDS
+ * checkout, so a labeler can read the Twig templates without reaching the eval's own files.
+ * @param {string} uswdsDir path to a checkout of the uswds repo
+ * @param {string} tag the release tag the checkout must be exactly at
+ * @returns {string[]}
+ * @throws if the checkout isn't at `tag`, so labels can't silently come from another version
+ */
+export function uswdsReferenceArgs(uswdsDir, tag) {
+  const dir = path.resolve(uswdsDir);
+  let at = "none";
+  try {
+    at = execFileSync("git", ["-C", dir, "describe", "--tags", "--exact-match"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    // Not a repo, or HEAD has no tag: reported below.
+  }
+  if (at !== tag) throw new Error(`${dir} is at ${at}, not ${tag}`);
+  // A leading `//` makes a permission rule an absolute path; a bare tool name would allow reads
+  // anywhere, including the samples' index.json.
+  const scope = ["Read", "Glob", "Grep"].map((tool) => `${tool}(/${dir}/**)`).join(",");
+  return ["--add-dir", dir, "--allowedTools", scope];
+}
+
+/**
  * Runs one headless `claude` process, saves its raw stdout as a transcript, and
  * parses it. Everything after the child exits runs inside the Promise, so a
  * truncated or malformed transcript rejects (and {@link runPool} skips the item)
