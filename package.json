@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",
-    "glob": "^14.0.2",
+    "glob": "^14.0.6",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.3.2",
     "twig": "3.0.0",
