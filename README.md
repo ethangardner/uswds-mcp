@@ -97,3 +97,10 @@ To move to a new USWDS release, change `USWDS_VERSION`, `SOURCE_PIN.commit` and 
 Then run `npm run generate:utilities` to recompile the utility class table in `src/data/utility-classes.json` from
 the new source, and commit it. CI fetches both pinned trees and fails when the committed table doesn't match the
 pinned source or when a generated class isn't assigned exactly once (apart from documented omissions).
+
+## License
+
+This project is dedicated to the public domain under [CC0 1.0 Universal](LICENSE.md), the same license USWDS uses
+for its own work. It is an unofficial project: it is not affiliated with, endorsed by, or maintained by GSA or the
+USWDS team. The USWDS content it serves comes from the pinned commits above and keeps the licenses stated in those
+repositories.

@@ -2,6 +2,7 @@
   "name": "uswds-mcp-server",
   "version": "0.1.0",
   "private": true,
+  "license": "CC0-1.0",
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
