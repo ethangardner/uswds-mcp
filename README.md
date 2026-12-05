@@ -26,6 +26,8 @@ npm run build
 
 ## Add to Claude Code
 
+Replace `/absolute/path/to/uswds-mcp` below with the directory where you cloned this repository.
+
 Add to `~/.claude/settings.json` (user-level) or `.claude/settings.json` (project-level):
 
 ```json
@@ -33,7 +35,7 @@ Add to `~/.claude/settings.json` (user-level) or `.claude/settings.json` (projec
   "mcpServers": {
     "uswds-docs": {
       "command": "node",
-      "args": ["/home/ethan/devspace/uswds-mcp/dist/server.js"]
+      "args": ["/absolute/path/to/uswds-mcp/dist/server.js"]
     }
   }
 }
@@ -48,7 +50,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
   "mcpServers": {
     "uswds-docs": {
       "command": "node",
-      "args": ["/home/ethan/devspace/uswds-mcp/dist/server.js"]
+      "args": ["/absolute/path/to/uswds-mcp/dist/server.js"]
     }
   }
 }
