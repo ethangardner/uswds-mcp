@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
-    "build": "tsc",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "dev": "tsx src/server.ts",
     "start": "node dist/server.js",
@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "generate:utilities": "tsx src/scripts/generate-utility-classes.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",
@@ -30,7 +31,9 @@
     "@types/node": "^22.0.0",
     "eslint": "^10.5.0",
     "eslint-config-prettier": "^10.1.8",
+    "postcss": "8.5.34",
     "prettier": "^3.8.4",
+    "sass": "1.108.2",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.61.1",

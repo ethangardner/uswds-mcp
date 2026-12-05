@@ -16,11 +16,11 @@ const summary = ({ slug, title, lead, permalink }: ItemSummary): ItemSummary => 
 
 /**
  * Every item of each content type, in the order and with the fields an agent browsing that type
- * needs: summaries for components, templates and patterns, and full entries for utilities, whose
- * class tables are the point of browsing them.
+ * needs: summaries for components, templates and patterns, and for utilities, their utilities
+ * tables, which are the point of browsing them. Their classes are left to `get_utility`.
  *
  * @param brief - List utilities as summaries too. Listing every type at once sets it, since the
- *   full utility entries are most of that response's size.
+ *   utilities tables are most of that response's size.
  */
 export const LISTINGS: Record<ContentType, (store: ContentStore, brief: boolean) => unknown[]> = {
   component: (store) =>
@@ -68,7 +68,7 @@ export const LISTINGS: Record<ContentType, (store: ContentStore, brief: boolean)
   utility: (store, brief) =>
     [...store.utilities.values()]
       .sort((a, b) => a.title.localeCompare(b.title))
-      .map((u) => (brief ? summary(u) : u)),
+      .map((u) => (brief ? summary(u) : { ...summary(u), utilities: u.utilities })),
   "color-guidance": (store) =>
     [...store.colorGuidance.values()].sort((a, b) => a.title.localeCompare(b.title)).map(summary),
 };
